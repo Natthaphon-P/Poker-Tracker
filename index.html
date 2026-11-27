@@ -1,0 +1,5117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#07131a" />
+  <title>NP_Poker V 1.2 - Dashboard & Hand History</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" async onload="if(window._onChartJsReady)window._onChartJsReady()"></script>
+  <style>
+    :root {
+      --bg-base: #07131a;
+      --bg-surface: #0c1e28;
+      --bg-card: #102633;
+      --bg-card-hover: #143040;
+      --bg-input: #091821;
+      --border: rgba(91, 180, 229, 0.16);
+      --border-strong: rgba(91, 180, 229, 0.32);
+      --text-primary: #eef6fa;
+      --text-secondary: #8faab9;
+      --text-muted: #5d7b8c;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --amber: #f59e0b;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overscroll-behavior-y: contain;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #07131a 0%, #091822 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(20px + var(--safe-bottom));
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .brand-version {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .brand-page-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+      white-space: nowrap;
+    }
+
+    .sync-pill.syncing {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    .splash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+
+    .audit-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 1px 2px;
+      white-space: nowrap;
+    }
+    .audit-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .audit-info { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .audit-danger { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .audit-verified { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .audit-pending { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .tab-count-pill {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 28, 38, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--accent);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.26);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-upload {
+      background: linear-gradient(135deg, #1dd196 0%, #10b981 100%);
+      border: 1px solid #34d399;
+      color: #042419;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 8px 16px;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-upload:hover:not(:disabled) {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border-color: #6ee7b7;
+      color: #021810;
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.5);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Slide-out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 12, 0.68);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 82vw;
+      background: #0a1b24;
+      border-right: 1px solid var(--border);
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .drawer-close:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    .drawer-nav {
+      padding: 10px 0;
+      flex: 1;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(91, 180, 229, 0.08);
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+      touch-action: manipulation;
+    }
+
+    .nav-item:hover {
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border-left: 3px solid var(--accent);
+      padding-left: 15px;
+      font-weight: 600;
+    }
+
+    .drawer-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px calc(16px + var(--safe-right)) 14px calc(16px + var(--safe-left));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Upload & Sync Progress Banner with Live ETA Countdown */
+    .progress-banner {
+      display: none;
+      background: linear-gradient(135deg, #0f2735 0%, #102a38 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      gap: 8px;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .progress-banner.show {
+      display: flex;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-primary);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .progress-eta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .eta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    /* Filter Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      padding: 0 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+      color-scheme: dark;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--accent);
+    }
+
+    .quick-dates {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(91, 180, 229, 0.1);
+    }
+
+    .quick-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      touch-action: manipulation;
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sub-toolbar inside All Hands */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: rgba(7, 19, 26, 0.75);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    thead th.sortable:hover {
+      color: var(--text-primary);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    thead th.sortable.active-sort {
+      color: var(--accent);
+    }
+
+    thead th.num,
+    tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(91, 180, 229, 0.08);
+      transition: background 0.12s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr.clickable {
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .pos-val { color: var(--green); font-weight: 600; }
+    .neg-val { color: var(--red); font-weight: 600; }
+    .zero-val { color: var(--text-secondary); }
+    .rake-val { color: var(--amber); font-weight: 500; }
+
+    .pos-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(91, 180, 229, 0.12);
+      color: var(--accent);
+    }
+
+    /* 4-Color Playing Card Pills & Mini Cards */
+    .cards-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+      letter-spacing: -0.02em;
+    }
+
+    .suit-s { color: #0f172a; }
+    .suit-h { color: #dc2626; }
+    .suit-d { color: #2563eb; }
+    .suit-c { color: #16a34a; }
+
+    .pcard {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 40px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      font-weight: 800;
+      line-height: 1;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .pcard-rank {
+      font-size: 13px;
+      letter-spacing: -0.04em;
+    }
+
+    .pcard-suit {
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    .pcard-back {
+      display: inline-block;
+      width: 30px;
+      height: 40px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 2px, transparent 2px, transparent 4px),
+        linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* CoinPoker-Style Hand Detail Modal */
+    .hd-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 4px;
+    }
+
+    .hd-tab-btn {
+      background: #0a1821;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      touch-action: manipulation;
+    }
+
+    .hd-tab-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .hd-tab-btn.active {
+      color: #ffffff;
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    .hd-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: #091720;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .hd-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .hd-street-card {
+      background: #091720;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .hd-street-head {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(91, 180, 229, 0.12);
+      background: rgba(16, 38, 51, 0.65);
+    }
+
+    .hd-street-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hd-act-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid rgba(91, 180, 229, 0.07);
+    }
+
+    .hd-act-row:last-child {
+      border-bottom: none;
+    }
+
+    .hd-act-row.is-hero {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .hd-player-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .hd-player-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hd-pos-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #334155;
+      color: #e2e8f0;
+      letter-spacing: 0.02em;
+    }
+
+    .hd-pos-pill.hero {
+      background: rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .hd-player-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hd-action-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .hd-verb-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hd-v-blind { background: #0284c7; }
+    .hd-v-fold { background: #1f4e5b; color: #94d2bd; }
+    .hd-v-check { background: #15803d; }
+    .hd-v-call { background: #16a34a; }
+    .hd-v-bet { background: #d97706; }
+    .hd-v-raise { background: #ea580c; }
+    .hd-v-allin { background: #dc2626; }
+    .hd-v-win { background: #16a34a; }
+
+    .hd-amt-line {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hd-overview-pot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(91, 180, 229, 0.12);
+      font-size: 13px;
+    }
+
+    .hd-ov-player {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(91, 180, 229, 0.08);
+    }
+
+    .hd-ov-player:last-child {
+      border-bottom: none;
+    }
+
+    .hd-ov-player.is-hero {
+      background: rgba(56, 189, 248, 0.16);
+      border-left: 3px solid #38bdf8;
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .empty-state {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 12, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom)) 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88dvh;
+      background: #0c1e28;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #091720;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-body > * {
+      flex-shrink: 0;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #091720;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(18px + var(--safe-bottom));
+      right: 16px;
+      left: 16px;
+      max-width: 420px;
+      margin-left: auto;
+      z-index: 100;
+      background: #102a38;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dashboard Layout & Charts */
+    .dash-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    .chart-box-tall {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    /* P/L Calendar */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 4px 0;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cal-cell {
+      min-height: 70px;
+      border-radius: 9px;
+      border: 1px solid rgba(91, 180, 229, 0.1);
+      background: rgba(9, 24, 33, 0.65);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-cell.played {
+      cursor: pointer;
+    }
+
+    .cal-cell.played:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .cal-cell.win {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.32);
+    }
+
+    .cal-cell.loss {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+
+    .cal-cell.even {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .cal-day-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-hands {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cal-pl {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Responsive Breakpoints (Tablet & Mobile iOS/Android) */
+    @media (max-width: 960px) {
+      .dash-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: calc(8px + var(--safe-top)) calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left));
+        gap: 6px;
+      }
+      .brand-version,
+      .brand-page-tag,
+      .sync-pill {
+        display: none !important;
+      }
+      .brand-name {
+        font-size: 15px;
+      }
+      .topbar-actions {
+        gap: 5px;
+      }
+      .btn {
+        min-height: 36px;
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+      .btn-upload {
+        padding: 6px 12px;
+      }
+      #syncNowBtn {
+        padding: 6px 8px;
+      }
+      .container {
+        padding-left: calc(10px + var(--safe-left));
+        padding-right: calc(10px + var(--safe-right));
+        gap: 10px;
+      }
+
+      /* From Date & To Date side-by-side on mobile */
+      .filter-grid,
+      #dashboardPage .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px;
+      }
+      .filter-grid > .field:nth-child(3),
+      .filter-grid > .field:nth-child(4),
+      #dashboardPage .filter-grid > .field:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+
+      /* Prevent iOS Safari input zoom */
+      .input, .select {
+        font-size: 16px;
+        height: 40px;
+        padding: 0 8px;
+      }
+
+      /* Single-row horizontal scrollable date chips */
+      .quick-dates {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .quick-dates::-webkit-scrollbar {
+        display: none;
+      }
+      .chip-btn {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      #resetFilterBtn,
+      #dashResetFilterBtn {
+        margin-left: 4px !important;
+      }
+
+      /* Compact tables with sticky first column */
+      thead th, tbody td {
+        padding: 8px 8px;
+        font-size: 12px;
+      }
+      thead th:first-child,
+      tbody td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #0c1e28;
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.35);
+      }
+      thead th:first-child {
+        background: #081720;
+        z-index: 3;
+      }
+
+      .kpi-value {
+        font-size: 18px;
+      }
+      .chart-box {
+        height: 240px;
+      }
+      .chart-box-tall {
+        height: 260px;
+      }
+      .cal-cell {
+        min-height: 54px;
+        padding: 4px 5px;
+      }
+      .cal-pl {
+        font-size: 10px;
+      }
+      .cal-hands {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="menuToggleBtn" type="button" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="brand-title-wrap" id="headerTitle">
+        <span class="brand-name">NP_Poker</span>
+        <span class="brand-version">V 1.2</span>
+        <span class="brand-page-tag" id="pageSubTag">Dashboard</span>
+        <span class="sync-pill" id="syncStatusPill" title="Local cache status">⚡ Cached</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-sm" id="syncNowBtn" type="button" title="Sync latest data from Google Sheets">↻ Sync</button>
+      <input type="file" id="fileInput" accept=".txt,text/plain" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
+      <label class="btn btn-upload" id="uploadBtn" for="fileInput" style="cursor:pointer;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <span>Upload</span>
+      </label>
+      <button class="btn btn-danger" id="clearAllBtn" type="button">Clear All</button>
+    </div>
+  </header>
+
+  <!-- Slide-out Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Navigation menu">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span class="drawer-brand-dot"></span>
+        <span>NP_Poker <small style="color:var(--accent);font-weight:600;">V 1.2</small></span>
+      </div>
+      <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <button class="nav-item active" data-page="dashboard" type="button">
+        <span>📈</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="history" type="button">
+        <span>📊</span>
+        <span>History</span>
+      </button>
+    </nav>
+    <div class="drawer-footer">
+      <div>CoinPoker Hand History <span id="envBadge" style="color:var(--accent);"></span></div>
+      <div id="cacheInfoText" style="font-size:11px; color:var(--text-secondary);">Local DB: Ready</div>
+    </div>
+  </aside>
+
+  <!-- Shared Upload / Sync Progress with Live Countdown -->
+  <div class="container" style="padding-bottom:0;">
+    <div class="progress-banner" id="progressBanner">
+      <div class="progress-row">
+        <span id="progressText">Importing hands...</span>
+        <span id="progressPct" style="color:var(--accent); font-weight:800;">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-eta-row" id="progressEtaRow" style="display:none;">
+        <span id="progressSpeedText">Calculating speed...</span>
+        <span class="eta-badge" id="progressEtaText">⏱ Estimating time...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content: Dashboard Page (Default) -->
+  <main class="container" id="dashboardPage">
+    <section class="card" aria-label="Dashboard Filters">
+      <div class="filter-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="field">
+          <label for="dashDateFrom">From Date</label>
+          <input class="input" type="date" id="dashDateFrom" />
+        </div>
+        <div class="field">
+          <label for="dashDateTo">To Date</label>
+          <input class="input" type="date" id="dashDateTo" />
+        </div>
+        <div class="field">
+          <label for="dashStakeFilter">Stakes</label>
+          <select class="select" id="dashStakeFilter">
+            <option value="ALL">All Stakes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-dates">
+        <span class="quick-label">Range:</span>
+        <button class="chip-btn active" data-dash-range="ALL" type="button">All</button>
+        <button class="chip-btn" data-dash-range="TODAY" type="button">Today</button>
+        <button class="chip-btn" data-dash-range="THIS_WEEK" type="button">This Week</button>
+        <button class="chip-btn" data-dash-range="THIS_MONTH" type="button">This Month</button>
+        <button class="chip-btn" id="dashResetFilterBtn" type="button" style="margin-left:auto;">Reset</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid-5" aria-label="Dashboard KPIs">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Hands</span>
+        <span class="kpi-value" id="dashKpiHands">0</span>
+        <span class="kpi-sub" id="dashKpiDays">0 days</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Net P/L</span>
+        <span class="kpi-value" id="dashKpiNetPL">₮0.00</span>
+        <span class="kpi-sub" id="dashKpiNetBB">+0.0 BB</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">All-in EV P/L</span>
+        <span class="kpi-value" id="dashKpiEvPL">₮0.00</span>
+        <span class="kpi-sub" id="dashKpiEvDiff">Diff: ₮0.00</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">BB / 100</span>
+        <span class="kpi-value" id="dashKpiBB100">0.0</span>
+        <span class="kpi-sub" id="dashKpiEvBB100">EV: 0.0 BB/100</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Rake</span>
+        <span class="kpi-value rake-val" id="dashKpiRake">₮0.00</span>
+        <span class="kpi-sub" id="dashKpiSplash">Splash: ₮0.00</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title">Cumulative P/L & All-in EV</div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="seg-group" id="cumUnitGroup">
+            <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ Money</button>
+            <button class="seg-btn" data-cum-unit="BB" type="button">BB</button>
+          </div>
+          <div class="seg-group" id="cumAxisGroup">
+            <button class="seg-btn active" data-cum-axis="HAND" type="button">By Hand</button>
+            <button class="seg-btn" data-cum-axis="DATE" type="button">By Date</button>
+          </div>
+          <button class="chip-btn active" id="toggleEvLineBtn" type="button">All-in EV: ON</button>
+        </div>
+      </div>
+      <div class="chart-box-tall">
+        <canvas id="cumChartCanvas"></canvas>
+      </div>
+    </section>
+
+    <section class="dash-grid-2">
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">P/L by Time</div>
+          <div class="seg-group" id="timeBarModeGroup">
+            <button class="seg-btn active" data-time-mode="DAILY" type="button">Daily</button>
+            <button class="seg-btn" data-time-mode="HOURLY" type="button">Hourly (00–23)</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="timeBarCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Actual P/L vs All-in EV</div>
+          <div class="seg-group" id="evCompModeGroup">
+            <button class="seg-btn active" data-ev-mode="OVERALL" type="button">Overall</button>
+            <button class="seg-btn" data-ev-mode="STAKES" type="button">By Stakes</button>
+            <button class="seg-btn" data-ev-mode="DAILY" type="button">Daily</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="evCompCanvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title">
+          <span>P/L Calendar</span>
+          <span id="calMonthSummary" style="font-size:12px; font-weight:600; color:var(--text-secondary);"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="btn btn-sm" id="calPrevBtn" type="button">‹ Prev</button>
+          <span id="calMonthTitle" style="font-size:13px; font-weight:700; min-width:118px; text-align:center;"></span>
+          <button class="btn btn-sm" id="calNextBtn" type="button">Next ›</button>
+          <button class="btn btn-sm" id="calLatestBtn" type="button">Latest</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <div class="cal-weekday">Mon</div>
+        <div class="cal-weekday">Tue</div>
+        <div class="cal-weekday">Wed</div>
+        <div class="cal-weekday">Thu</div>
+        <div class="cal-weekday">Fri</div>
+        <div class="cal-weekday">Sat</div>
+        <div class="cal-weekday">Sun</div>
+      </div>
+      <div class="cal-grid" id="dashCalendarGrid"></div>
+    </section>
+
+    <section class="dash-grid-2">
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Breakdown by Position</div>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:520px;">
+            <thead>
+              <tr id="dashPosHeadRow">
+                <th class="sortable" data-psort="position">Pos <span class="sort-ind"></span></th>
+                <th class="num sortable" data-psort="hands">Hands <span class="sort-ind"></span></th>
+                <th class="num sortable active-sort" data-psort="netPL">Net P/L <span class="sort-ind">▼</span></th>
+                <th class="num sortable" data-psort="evPL">EV P/L <span class="sort-ind"></span></th>
+                <th class="num sortable" data-psort="bb100">BB/100 <span class="sort-ind"></span></th>
+                <th class="num sortable" data-psort="rake">Rake <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="dashPosTableBody">
+              <tr><td colspan="6" class="empty-state">No hands loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">Breakdown by Stakes</div>
+        </div>
+        <div class="table-wrap">
+          <table style="min-width:540px;">
+            <thead>
+              <tr id="dashStakesHeadRow">
+                <th class="sortable" data-ksort="stakes">Stakes <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ksort="hands">Hands <span class="sort-ind"></span></th>
+                <th class="num sortable active-sort" data-ksort="netPL">Net P/L <span class="sort-ind">▼</span></th>
+                <th class="num sortable" data-ksort="evPL">EV P/L <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ksort="bb100">BB/100 <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ksort="rake">Rake <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ksort="splash">Splash <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="dashStakesTableBody">
+              <tr><td colspan="7" class="empty-state">No hands loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Content: History Page -->
+  <main class="container" id="historyPage" style="display:none;">
+    <section class="card" aria-label="Filters">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="dateFrom">From Date</label>
+          <input class="input" type="date" id="dateFrom" />
+        </div>
+        <div class="field">
+          <label for="dateTo">To Date</label>
+          <input class="input" type="date" id="dateTo" />
+        </div>
+        <div class="field">
+          <label for="stakeFilter">Stakes</label>
+          <select class="select" id="stakeFilter">
+            <option value="ALL">All Stakes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="searchInput">Search ID / Cards</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input class="input" type="text" id="searchInput" placeholder="ID (3+ digits) or cards" style="min-width:0; flex:1;" />
+            <button class="btn btn-sm" id="toggleToIdBtn" type="button" title="Filter up to ending Hand ID" style="height:38px; flex-shrink:0;">+ To ID</button>
+          </div>
+          <div id="toIdWrap" style="display:none; margin-top:6px;">
+            <input class="input" type="text" id="searchIdTo" inputmode="numeric" placeholder="To Hand ID (3+ digits)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-dates">
+        <span class="quick-label">Range:</span>
+        <button class="chip-btn active" data-range="ALL" type="button">All</button>
+        <button class="chip-btn" data-range="TODAY" type="button">Today</button>
+        <button class="chip-btn" data-range="THIS_WEEK" type="button">This Week</button>
+        <button class="chip-btn" data-range="THIS_MONTH" type="button">This Month</button>
+        <button class="chip-btn" id="resetFilterBtn" type="button" style="margin-left:auto;">Reset</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Summary metrics">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Hands</span>
+        <span class="kpi-value" id="kpiHands">0</span>
+        <span class="kpi-sub" id="kpiDays">0 days</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Net P/L</span>
+        <span class="kpi-value" id="kpiNetPL">₮0.00</span>
+        <span class="kpi-sub" id="kpiNetBB">+0.0 BB</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">BB / 100</span>
+        <span class="kpi-value" id="kpiBB100">0.0</span>
+        <span class="kpi-sub" id="kpiWinRate">Win Rate: 0.0%</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Rake</span>
+        <span class="kpi-value rake-val" id="kpiRake">₮0.00</span>
+        <span class="kpi-sub">Filtered selection</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs-bar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="daily" type="button">Daily Log</button>
+          <button class="tab-btn" data-tab="sessions" type="button">Sessions</button>
+          <button class="tab-btn" data-tab="hands" type="button">All Hands</button>
+          <button class="tab-btn" data-tab="audit" type="button">Audit <span class="tab-count-pill" id="auditTabCount">0</span></button>
+        </div>
+        <span id="tabSummaryCount" style="font-size:12px; color:var(--text-secondary);"></span>
+      </div>
+
+      <div id="dailyTabPanel" style="margin-top:12px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="dailyHeadRow">
+                <th class="sortable active-sort" data-dsort="date">Date <span class="sort-ind">▼</span></th>
+                <th class="num sortable" data-dsort="hands">Hands <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="netPL">Net P/L <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="netBB">BB <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="bb100">BB/100 <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="rake">Rake <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="dailyTableBody">
+              <tr><td colspan="6" class="empty-state">Loading hands...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sessionsTabPanel" style="display:none; margin-top:12px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="sessionsHeadRow">
+                <th class="sortable active-sort" data-ssort="startTime">Time Range <span class="sort-ind">▼</span></th>
+                <th class="sortable" data-ssort="stakes">Stakes <span class="sort-ind"></span></th>
+                <th class="sortable" data-ssort="firstId">Hand ID Range <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="hands">Hands <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="netPL">Net P/L <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="netBB">BB <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="bb100">BB/100 <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="rake">Rake <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="splash">Splash <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody">
+              <tr><td colspan="9" class="empty-state">No sessions loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="handsTabPanel" style="display:none;">
+        <div class="table-toolbar">
+          <div class="toolbar-left">
+            <select class="select" id="sortSelect" style="width:auto; min-width:155px;">
+              <option value="NEWEST">Newest First</option>
+              <option value="OLDEST">Oldest First</option>
+              <option value="BIG_WIN">Biggest Win</option>
+              <option value="BIG_LOSS">Biggest Loss</option>
+            </select>
+            <span id="sessionFilterPill" style="display:none; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--border-strong); color:var(--accent); font-size:12px; font-weight:600;">
+              <span id="sessionFilterLabel"></span>
+              <button type="button" id="clearSessionFilterBtn" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;">×</button>
+            </span>
+          </div>
+          <div class="pagination">
+            <span id="pageInfo">Page 1/1 (0 hands)</span>
+            <button class="btn btn-sm" id="prevPageBtn" type="button">Prev</button>
+            <button class="btn btn-sm" id="nextPageBtn" type="button">Next</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="handsHeadRow">
+                <th class="sortable active-sort" data-hsort="timestamp">Date / Time <span class="sort-ind">▼</span></th>
+                <th class="sortable" data-hsort="handId">Hand ID <span class="sort-ind"></span></th>
+                <th class="sortable" data-hsort="stakes">Stakes <span class="sort-ind"></span></th>
+                <th class="sortable" data-hsort="position">Pos <span class="sort-ind"></span></th>
+                <th class="sortable" data-hsort="heroCards">Hero Cards <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="netPL">Win / Loss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="netBB">BB <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="rake">Rake <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="splash">Splash <span class="sort-ind"></span></th>
+                <th style="text-align:center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="handsTableBody">
+              <tr><td colspan="10" class="empty-state">No hands loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="auditTabPanel" style="display:none;">
+        <div class="table-toolbar">
+          <div class="toolbar-left">
+            <select class="select" id="auditTypeFilter" style="width:auto; min-width:190px;">
+              <option value="ALL">All Splash Est. Hands</option>
+              <option value="PENDING">Pending Review</option>
+              <option value="VERIFIED">Verified / Edited</option>
+              <option value="SPLASH_EST">Splash (Estimated)</option>
+            </select>
+          </div>
+          <span id="auditSummaryText" style="font-size:12px; color:var(--text-secondary);"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Hand ID</th>
+                <th>Status</th>
+                <th>Risk Flags</th>
+                <th>Details / Trigger Line</th>
+                <th class="num">Net P/L</th>
+                <th class="num">Splash</th>
+                <th style="text-align:center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="8" class="empty-state">No flagged hands found.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hand Detail Popup Modal -->
+  <div class="modal-backdrop" id="handModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="handModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="handModalTitle">Hand Details</div>
+        <button class="drawer-close" id="handModalClose" type="button" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="handModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn" id="handModalDone" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Confirmation Modal -->
+  <div class="modal-backdrop" id="clearModalBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="clearModalTitle" style="color:#fda4af;">Confirm Clear All History</div>
+        <button class="drawer-close" id="clearModalClose" type="button" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--text-secondary); line-height:1.5;">
+          This will permanently delete <strong id="clearCountText" style="color:var(--text-primary);">all</strong> saved hands from your Google Sheet and local cache. This action cannot be undone.
+        </p>
+        <div class="field">
+          <label for="clearConfirmInput">Type DELETE to confirm</label>
+          <input class="input" type="text" id="clearConfirmInput" placeholder="DELETE" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="clearCancelBtn" type="button">Cancel</button>
+        <button class="btn btn-danger" id="clearConfirmBtn" type="button" disabled>Delete All Hands</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      window.addEventListener('error', function (ev) {
+        try {
+          var t = document.getElementById('toast');
+          if (t) {
+            t.textContent = 'JS Error: ' + (ev.message || 'Unknown error');
+            t.classList.add('show');
+          }
+        } catch (_) {}
+      });
+
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby_EftsgatFzGuxAO-B5OB-RryiDJwF5l7zU3PrODyX7vOCkduIX_Pi24oeER28UAqX9g/exec';
+      const PAGE_SIZE = 50;
+      const BATCH_SIZE = 1500;
+
+      let allHands = [];
+      let filteredHands = [];
+      let currentTab = 'daily';
+      let currentPage = 1;
+      let dailySort = { key: 'date', dir: 'desc' };
+      let sessionsSort = { key: 'startTime', dir: 'desc' };
+      let activeSessionHandIds = null;
+      let handsSort = { key: 'timestamp', dir: 'desc' };
+
+      // Dashboard State & DOM refs
+      const dashDateFromEl = document.getElementById('dashDateFrom');
+      const dashDateToEl = document.getElementById('dashDateTo');
+      const dashStakeFilterEl = document.getElementById('dashStakeFilter');
+      const dashResetFilterBtn = document.getElementById('dashResetFilterBtn');
+
+      let dashFilteredHands = [];
+      let cumUnit = 'MONEY';
+      let cumAxis = 'HAND';
+      let showEvLine = true;
+      let timeBarMode = 'DAILY';
+      let evCompMode = 'OVERALL';
+      let dashPosSort = { key: 'netPL', dir: 'desc' };
+      let dashStakesSort = { key: 'netPL', dir: 'desc' };
+      let calYear = new Date().getFullYear();
+      let calMonth = new Date().getMonth();
+      let calMonthInitialized = false;
+
+      let cumChartInst = null;
+      let timeBarChartInst = null;
+      let evCompChartInst = null;
+
+      // DOM refs
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+      const fileInput = document.getElementById('fileInput');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const syncNowBtn = document.getElementById('syncNowBtn');
+      const syncStatusPill = document.getElementById('syncStatusPill');
+      const cacheInfoText = document.getElementById('cacheInfoText');
+
+      const progressBanner = document.getElementById('progressBanner');
+      const progressText = document.getElementById('progressText');
+      const progressPct = document.getElementById('progressPct');
+      const progressFill = document.getElementById('progressFill');
+      const progressEtaRow = document.getElementById('progressEtaRow');
+      const progressSpeedText = document.getElementById('progressSpeedText');
+      const progressEtaText = document.getElementById('progressEtaText');
+
+      const dateFromEl = document.getElementById('dateFrom');
+      const dateToEl = document.getElementById('dateTo');
+      const stakeFilterEl = document.getElementById('stakeFilter');
+      const searchInputEl = document.getElementById('searchInput');
+      const sortSelectEl = document.getElementById('sortSelect');
+      const toggleToIdBtn = document.getElementById('toggleToIdBtn');
+      const toIdWrapEl = document.getElementById('toIdWrap');
+      const searchIdToEl = document.getElementById('searchIdTo');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+      const dailyTabPanel = document.getElementById('dailyTabPanel');
+      const sessionsTabPanel = document.getElementById('sessionsTabPanel');
+      const sessionsTableBody = document.getElementById('sessionsTableBody');
+      const sessionFilterPill = document.getElementById('sessionFilterPill');
+      const sessionFilterLabel = document.getElementById('sessionFilterLabel');
+      const clearSessionFilterBtn = document.getElementById('clearSessionFilterBtn');
+      const handsTabPanel = document.getElementById('handsTabPanel');
+      const auditTabPanel = document.getElementById('auditTabPanel');
+      const dailyTableBody = document.getElementById('dailyTableBody');
+      const handsTableBody = document.getElementById('handsTableBody');
+      const auditTableBody = document.getElementById('auditTableBody');
+      const auditTabCount = document.getElementById('auditTabCount');
+      const auditTypeFilterEl = document.getElementById('auditTypeFilter');
+      const auditSummaryText = document.getElementById('auditSummaryText');
+      const tabSummaryCount = document.getElementById('tabSummaryCount');
+
+      const pageInfoEl = document.getElementById('pageInfo');
+      const prevPageBtn = document.getElementById('prevPageBtn');
+      const nextPageBtn = document.getElementById('nextPageBtn');
+
+      const handModalBackdrop = document.getElementById('handModalBackdrop');
+      const handModalTitle = document.getElementById('handModalTitle');
+      const handModalBody = document.getElementById('handModalBody');
+
+      const clearModalBackdrop = document.getElementById('clearModalBackdrop');
+      const clearCountText = document.getElementById('clearCountText');
+      const clearConfirmInput = document.getElementById('clearConfirmInput');
+      const clearConfirmBtn = document.getElementById('clearConfirmBtn');
+
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 3600);
+      }
+
+      // Live ETA Countdown Controller
+      let etaTimer = null;
+      let etaRemainingSec = 0;
+
+      function formatDurationThai(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        if (s < 60) return `${s} วินาที`;
+        const m = Math.floor(s / 60);
+        const remS = s % 60;
+        if (m < 60) return `${m} นาที ${remS} วินาที`;
+        const h = Math.floor(m / 60);
+        const remM = m % 60;
+        return `${h} ชม. ${remM} นาที`;
+      }
+
+      function startEtaCountdown(initialSec, speedLabel) {
+        etaRemainingSec = Math.max(1, initialSec);
+        progressEtaRow.style.display = 'flex';
+        if (speedLabel) progressSpeedText.textContent = speedLabel;
+        progressEtaText.textContent = `⏱ เหลือเวลาอีก ~${formatDurationThai(etaRemainingSec)}`;
+
+        if (etaTimer) clearInterval(etaTimer);
+        etaTimer = setInterval(() => {
+          if (etaRemainingSec > 1) {
+            etaRemainingSec -= 1;
+            progressEtaText.textContent = `⏱ เหลือเวลาอีก ~${formatDurationThai(etaRemainingSec)}`;
+          } else {
+            progressEtaText.textContent = '⏱ กำลังบันทึกชุดสุดท้าย...';
+          }
+        }, 1000);
+      }
+
+      function stopEtaCountdown() {
+        if (etaTimer) {
+          clearInterval(etaTimer);
+          etaTimer = null;
+        }
+        progressEtaRow.style.display = 'none';
+      }
+
+      function setSyncStatus(state, label) {
+        if (!syncStatusPill) return;
+        syncStatusPill.classList.toggle('syncing', state === 'syncing');
+        syncStatusPill.textContent = label;
+      }
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        drawerBackdrop.classList.add('open');
+      }
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBackdrop.classList.remove('open');
+      }
+      menuToggleBtn.addEventListener('click', openDrawer);
+      drawerCloseBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      const dashboardPageEl = document.getElementById('dashboardPage');
+      const historyPageEl = document.getElementById('historyPage');
+      const pageSubTagEl = document.getElementById('pageSubTag');
+
+      function switchPage(page) {
+        document.querySelectorAll('.nav-item').forEach(b => {
+          b.classList.toggle('active', b.dataset.page === page);
+        });
+        if (page === 'dashboard') {
+          dashboardPageEl.style.display = '';
+          historyPageEl.style.display = 'none';
+          if (pageSubTagEl) pageSubTagEl.textContent = 'Dashboard';
+          renderDashboard();
+        } else {
+          dashboardPageEl.style.display = 'none';
+          historyPageEl.style.display = '';
+          if (pageSubTagEl) pageSubTagEl.textContent = 'History';
+          renderActiveTab();
+        }
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetPage = btn.dataset.page || 'dashboard';
+          switchPage(targetPage);
+          closeDrawer();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTab = btn.dataset.tab;
+          dailyTabPanel.style.display = currentTab === 'daily' ? '' : 'none';
+          sessionsTabPanel.style.display = currentTab === 'sessions' ? '' : 'none';
+          handsTabPanel.style.display = currentTab === 'hands' ? '' : 'none';
+          auditTabPanel.style.display = currentTab === 'audit' ? '' : 'none';
+          renderActiveTab();
+        });
+      });
+
+      function fmtLocalDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      document.querySelectorAll('.chip-btn[data-range]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const range = btn.dataset.range;
+          const now = new Date();
+
+          if (range === 'ALL') {
+            dateFromEl.value = '';
+            dateToEl.value = '';
+          } else if (range === 'TODAY') {
+            const today = fmtLocalDate(now);
+            dateFromEl.value = today;
+            dateToEl.value = today;
+          } else if (range === 'THIS_WEEK') {
+            const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const dayOfWeek = start.getDay();
+            const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+            start.setDate(start.getDate() - diffToMon);
+            dateFromEl.value = fmtLocalDate(start);
+            dateToEl.value = fmtLocalDate(now);
+          } else if (range === 'THIS_MONTH') {
+            const start = new Date(now.getFullYear(), now.getMonth(), 1);
+            dateFromEl.value = fmtLocalDate(start);
+            dateToEl.value = fmtLocalDate(now);
+          }
+          currentPage = 1;
+          applyFilters();
+        });
+      });
+
+      resetFilterBtn.addEventListener('click', () => {
+        activeSessionHandIds = null;
+        dateFromEl.value = '';
+        dateToEl.value = '';
+        stakeFilterEl.value = 'ALL';
+        searchInputEl.value = '';
+        if (searchIdToEl) searchIdToEl.value = '';
+        if (toIdWrapEl) toIdWrapEl.style.display = 'none';
+        if (toggleToIdBtn) {
+          toggleToIdBtn.textContent = '+ To ID';
+          toggleToIdBtn.classList.remove('btn-primary');
+        }
+        document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
+        document.querySelector('.chip-btn[data-range="ALL"]').classList.add('active');
+        currentPage = 1;
+        applyFilters();
+      });
+
+      [dateFromEl, dateToEl].forEach(el => {
+        el.addEventListener('change', () => {
+          document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
+          currentPage = 1;
+          applyFilters();
+        });
+      });
+
+      if (clearSessionFilterBtn) {
+        clearSessionFilterBtn.addEventListener('click', () => {
+          activeSessionHandIds = null;
+          currentPage = 1;
+          applyFilters();
+        });
+      }
+
+      document.querySelectorAll('#sessionsHeadRow th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.ssort;
+          if (sessionsSort.key === key) {
+            sessionsSort.dir = sessionsSort.dir === 'desc' ? 'asc' : 'desc';
+          } else {
+            sessionsSort.key = key;
+            sessionsSort.dir = 'desc';
+          }
+          updateSortIndicators('sessionsHeadRow', 'ssort', sessionsSort);
+          renderSessions();
+        });
+      });
+
+      if (auditTypeFilterEl) {
+        auditTypeFilterEl.addEventListener('change', () => renderActiveTab());
+      }
+
+      stakeFilterEl.addEventListener('change', () => {
+        currentPage = 1;
+        applyFilters();
+      });
+
+      if (toggleToIdBtn && toIdWrapEl) {
+        toggleToIdBtn.addEventListener('click', () => {
+          const isOpen = toIdWrapEl.style.display !== 'none';
+          if (isOpen) {
+            toIdWrapEl.style.display = 'none';
+            searchIdToEl.value = '';
+            toggleToIdBtn.textContent = '+ To ID';
+            toggleToIdBtn.classList.remove('btn-primary');
+            currentPage = 1;
+            applyFilters();
+          } else {
+            toIdWrapEl.style.display = '';
+            toggleToIdBtn.textContent = '× To ID';
+            toggleToIdBtn.classList.add('btn-primary');
+            searchIdToEl.focus();
+          }
+        });
+      }
+
+      if (searchIdToEl) {
+        searchIdToEl.addEventListener('input', () => {
+          searchIdToEl.value = searchIdToEl.value.replace(/\D/g, '');
+          currentPage = 1;
+          applyFilters();
+        });
+      }
+
+      searchInputEl.addEventListener('input', () => {
+        currentPage = 1;
+        applyFilters();
+      });
+
+      const POS_ORDER = {
+        'UTG': 1, 'UTG+1': 2, 'UTG+2': 3, 'MP': 4, 'CO': 5, 'BTN': 6, 'BTN/SB': 7, 'SB': 8, 'BB': 9
+      };
+
+      function updateSortIndicators(rowId, attrName, state) {
+        const row = document.getElementById(rowId);
+        if (!row) return;
+        row.querySelectorAll('th.sortable').forEach(th => {
+          const ind = th.querySelector('.sort-ind');
+          if (th.dataset[attrName] === state.key) {
+            th.classList.add('active-sort');
+            if (ind) ind.textContent = state.dir === 'asc' ? '▲' : '▼';
+          } else {
+            th.classList.remove('active-sort');
+            if (ind) ind.textContent = '';
+          }
+        });
+      }
+
+      document.querySelectorAll('#dailyHeadRow th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.dsort;
+          if (dailySort.key === key) {
+            dailySort.dir = dailySort.dir === 'desc' ? 'asc' : 'desc';
+          } else {
+            dailySort.key = key;
+            dailySort.dir = 'desc';
+          }
+          updateSortIndicators('dailyHeadRow', 'dsort', dailySort);
+          renderDailyLog();
+        });
+      });
+
+      document.querySelectorAll('#handsHeadRow th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.hsort;
+          if (handsSort.key === key) {
+            handsSort.dir = handsSort.dir === 'desc' ? 'asc' : 'desc';
+          } else {
+            handsSort.key = key;
+            handsSort.dir = (key === 'position') ? 'asc' : 'desc';
+          }
+          updateSortIndicators('handsHeadRow', 'hsort', handsSort);
+          currentPage = 1;
+          applyFilters();
+        });
+      });
+
+      sortSelectEl.addEventListener('change', () => {
+        const v = sortSelectEl.value;
+        if (v === 'NEWEST') handsSort = { key: 'timestamp', dir: 'desc' };
+        else if (v === 'OLDEST') handsSort = { key: 'timestamp', dir: 'asc' };
+        else if (v === 'BIG_WIN') handsSort = { key: 'netPL', dir: 'desc' };
+        else if (v === 'BIG_LOSS') handsSort = { key: 'netPL', dir: 'asc' };
+        updateSortIndicators('handsHeadRow', 'hsort', handsSort);
+        currentPage = 1;
+        applyFilters();
+      });
+
+      prevPageBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderAllHands();
+        }
+      });
+
+      nextPageBtn.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(filteredHands.length / PAGE_SIZE));
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderAllHands();
+        }
+      });
+
+      // Manual Sync Button
+      if (syncNowBtn) {
+        syncNowBtn.addEventListener('click', async () => {
+          syncNowBtn.disabled = true;
+          try {
+            await loadHandsFromSheet(true);
+            showToast('ซิงก์ข้อมูลล่าสุดกับ Google Sheets เรียบร้อยแล้ว');
+          } finally {
+            syncNowBtn.disabled = false;
+          }
+        });
+      }
+
+      // High-Speed Upload Flow with Client Pre-Deduplication & Live ETA Countdown
+      fileInput.addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        e.target.value = '';
+        if (!files.length) return;
+
+        clearAllBtn.disabled = true;
+        if (syncNowBtn) syncNowBtn.disabled = true;
+        progressBanner.classList.add('show');
+        progressFill.style.width = '4%';
+        progressPct.textContent = '4%';
+        progressText.textContent = `กำลังอ่านไฟล์ ${files.length} ไฟล์...`;
+        stopEtaCountdown();
+
+        try {
+          let parsedHands = [];
+          for (let fIdx = 0; fIdx < files.length; fIdx++) {
+            const file = files[fIdx];
+            progressText.textContent = `กำลังประมวลผลไฟล์ ${fIdx + 1}/${files.length}: ${file.name}`;
+            const text = await file.text();
+            const hands = parseCoinPokerText(text);
+            parsedHands = parsedHands.concat(hands);
+          }
+
+          if (!parsedHands.length) {
+            showToast('ไม่พบข้อมูล Hand History ของ CoinPoker ในไฟล์ที่เลือก');
+            progressBanner.classList.remove('show');
+            clearAllBtn.disabled = false;
+            if (syncNowBtn) syncNowBtn.disabled = false;
+            return;
+          }
+
+          const localKnownIds = new Set(allHands.map(h => String(h.handId).trim()));
+          const uniqueNewHands = [];
+          let preSkipped = 0;
+
+          for (let i = 0; i < parsedHands.length; i++) {
+            const h = parsedHands[i];
+            const id = String(h.handId || '').trim();
+            if (!id || localKnownIds.has(id)) {
+              preSkipped++;
+            } else {
+              localKnownIds.add(id);
+              uniqueNewHands.push(h);
+            }
+          }
+
+          if (!uniqueNewHands.length) {
+            progressBanner.classList.remove('show');
+            clearAllBtn.disabled = false;
+            if (syncNowBtn) syncNowBtn.disabled = false;
+            showToast(`ข้อมูลทั้งหมด ${parsedHands.length.toLocaleString()} hands มีอยู่ในระบบแล้ว (ข้ามรายการซ้ำ 100%)`);
+            return;
+          }
+
+          let totalInserted = 0;
+          let totalServerSkipped = 0;
+          const totalBatches = Math.ceil(uniqueNewHands.length / BATCH_SIZE);
+
+          let emaBatchMs = 2800;
+          startEtaCountdown(
+            Math.ceil((totalBatches * emaBatchMs) / 1000),
+            `เตรียมส่ง ${uniqueNewHands.length.toLocaleString()} hands ใหม่ (${totalBatches} ชุด)`
+          );
+
+          let latestVer = null;
+          const newlyAddedHands = [];
+
+          for (let i = 0; i < totalBatches; i++) {
+            const batch = uniqueNewHands.slice(i * BATCH_SIZE, (i + 1) * BATCH_SIZE);
+            const pct = Math.min(98, Math.round((i / totalBatches) * 90) + 6);
+            progressText.textContent = `กำลังบันทึกชุดที่ ${i + 1} / ${totalBatches} (${uniqueNewHands.length.toLocaleString()} hands ใหม่)...`;
+            progressFill.style.width = pct + '%';
+            progressPct.textContent = pct + '%';
+
+            const t0 = performance.now();
+            const res = await runGas('saveHandsBatch', batch);
+            const elapsedMs = Math.max(300, performance.now() - t0);
+
+            emaBatchMs = i === 0 ? elapsedMs : (emaBatchMs * 0.65 + elapsedMs * 0.35);
+            const remainingBatches = totalBatches - (i + 1);
+            const handsPerSec = Math.round((batch.length / elapsedMs) * 1000);
+
+            if (remainingBatches > 0) {
+              startEtaCountdown(
+                Math.ceil((remainingBatches * emaBatchMs) / 1000),
+                `ความเร็ว ~${handsPerSec.toLocaleString()} hands/วินาที • เหลือ ${remainingBatches} ชุด`
+              );
+            }
+
+            totalInserted += (res && res.inserted) || 0;
+            totalServerSkipped += (res && res.skipped) || 0;
+            if (res && res.mutateVersion) latestVer = String(res.mutateVersion);
+
+            for (let b = 0; b < batch.length; b++) {
+              const item = Object.assign({}, batch[b]);
+              try {
+                const st = JSON.parse(item.streetsJson || '{}');
+                item.auditFlags = st.auditFlags || [];
+                item.auditNotes = st.auditNotes || [];
+                item.auditVerified = Boolean(st.auditVerified);
+              } catch (_) {}
+              newlyAddedHands.push(item);
+            }
+          }
+
+          stopEtaCountdown();
+          progressFill.style.width = '100%';
+          progressPct.textContent = '100%';
+          progressText.textContent = 'กำลังอัปเดตฐานข้อมูลบนเครื่อง...';
+
+          allHands = allHands.concat(newlyAddedHands);
+          const finalVer = latestVer || String(Date.now());
+          await writeIdbCache({
+            hands: allHands,
+            totalHands: allHands.length,
+            mutateVersion: finalVer,
+            cachedAt: Date.now()
+          });
+          updateCacheStatusLabel(allHands.length);
+          populateStakeOptions();
+          applyFilters();
+
+          const totalSkippedAll = preSkipped + totalServerSkipped;
+          showToast(`นำเข้าสำเร็จ ${totalInserted.toLocaleString()} hands (ข้ามข้อมูลซ้ำ ${totalSkippedAll.toLocaleString()} hands)`);
+        } catch (err) {
+          console.error(err);
+          stopEtaCountdown();
+          showToast('เกิดข้อผิดพลาดในการอัปโหลด: ' + (err.message || err));
+        } finally {
+          stopEtaCountdown();
+          progressBanner.classList.remove('show');
+          clearAllBtn.disabled = false;
+          if (syncNowBtn) syncNowBtn.disabled = false;
+        }
+      });
+
+      // Clear All flow with DELETE confirmation
+      clearAllBtn.addEventListener('click', () => {
+        clearCountText.textContent = allHands.length.toLocaleString();
+        clearConfirmInput.value = '';
+        clearConfirmBtn.disabled = true;
+        clearModalBackdrop.classList.add('open');
+        setTimeout(() => clearConfirmInput.focus(), 50);
+      });
+
+      clearConfirmInput.addEventListener('input', () => {
+        clearConfirmBtn.disabled = clearConfirmInput.value.trim() !== 'DELETE';
+      });
+
+      function closeClearModal() {
+        clearModalBackdrop.classList.remove('open');
+      }
+      document.getElementById('clearModalClose').addEventListener('click', closeClearModal);
+      document.getElementById('clearCancelBtn').addEventListener('click', closeClearModal);
+
+      clearConfirmBtn.addEventListener('click', async () => {
+        clearConfirmBtn.disabled = true;
+        clearConfirmBtn.textContent = 'Deleting...';
+        try {
+          const res = await runGas('clearAllHands');
+          closeClearModal();
+          allHands = [];
+          const ver = (res && res.mutateVersion) ? String(res.mutateVersion) : String(Date.now());
+          await writeIdbCache({ hands: [], totalHands: 0, mutateVersion: ver, cachedAt: Date.now() });
+          updateCacheStatusLabel(0);
+          populateStakeOptions();
+          applyFilters();
+          showToast(`ลบข้อมูลทั้งหมด ${((res && res.deleted) || 0).toLocaleString()} hands เรียบร้อย`);
+        } catch (err) {
+          showToast('Clear failed: ' + (err.message || err));
+        } finally {
+          clearConfirmBtn.textContent = 'Delete All Hands';
+        }
+      });
+
+      // Hand Detail Modal
+      function closeHandModal() {
+        handModalBackdrop.classList.remove('open');
+      }
+      document.getElementById('handModalClose').addEventListener('click', closeHandModal);
+      document.getElementById('handModalDone').addEventListener('click', closeHandModal);
+      handModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === handModalBackdrop) closeHandModal();
+      });
+
+      function renderMiniCards(cardsStr, totalSlots) {
+        const list = cardsStr ? cardsStr.trim().split(/\s+/).filter(Boolean) : [];
+        let html = '<span class="cards-group">';
+        for (let i = 0; i < list.length; i++) {
+          const c = list[i];
+          const suit = c.slice(-1).toLowerCase();
+          const rank = c.slice(0, -1);
+          const sym = suit === 's' ? '♠' : suit === 'h' ? '♥' : suit === 'd' ? '♦' : suit === 'c' ? '♣' : suit;
+          html += `<span class="pcard suit-${suit}"><span class="pcard-rank">${escapeHtml(rank)}</span><span class="pcard-suit">${sym}</span></span>`;
+        }
+        if (totalSlots && list.length < totalSlots) {
+          for (let j = list.length; j < totalSlots; j++) {
+            html += '<span class="pcard-back"></span>';
+          }
+        }
+        html += '</span>';
+        return html;
+      }
+
+      function parseAmtWithBB(amtStr, cur, bbSize) {
+        if (!amtStr) return '';
+        const clean = String(amtStr).replace(/,/g, '');
+        const numMatch = clean.match(/([\d]+(?:\.[\d]+)?)/);
+        if (!numMatch) return escapeHtml(amtStr);
+        const val = parseFloat(numMatch[1]);
+        const bbTxt = bbSize > 0 ? ` (${(val / bbSize).toFixed(1)}BB)` : '';
+        return `${escapeHtml(cur)}${val % 1 === 0 ? val : val.toFixed(2)}${bbTxt}`;
+      }
+
+      function formatActionRow(line, playerPosMap, cur, bbSize) {
+        const trimmed = String(line || '').trim();
+        const colonIdx = trimmed.indexOf(': ');
+        if (colonIdx <= 0) {
+          let mapped = trimmed;
+          Object.keys(playerPosMap).forEach(name => {
+            if (name !== 'Hero' && mapped.includes(name)) {
+              mapped = mapped.split(name).join(`${name} (${playerPosMap[name]})`);
+            }
+          });
+          const isWin = /collected\b/i.test(trimmed);
+          return `
+            <div class="hd-act-row">
+              <div class="hd-player-col">
+                <span class="hd-player-name" style="font-size:12px; color:${isWin ? 'var(--green)' : 'var(--text-secondary)'};">${escapeHtml(mapped)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const rawName = trimmed.slice(0, colonIdx).trim();
+        const rest = trimmed.slice(colonIdx + 2).trim();
+        const isHero = rawName === 'Hero';
+        const pos = playerPosMap[rawName] || '';
+        const isAllIn = /all-in|allin/i.test(rest);
+
+        let verb = rest;
+        let vCls = 'hd-v-blind';
+        let amtText = '';
+
+        if (/^folds/i.test(rest)) {
+          verb = 'Fold';
+          vCls = 'hd-v-fold';
+        } else if (/^checks/i.test(rest)) {
+          verb = 'Check';
+          vCls = 'hd-v-check';
+        } else if (/^calls/i.test(rest)) {
+          verb = isAllIn ? 'All-In' : 'Call';
+          vCls = isAllIn ? 'hd-v-allin' : 'hd-v-call';
+          const m = rest.match(/calls\s+([^\s]+)/i);
+          if (m) amtText = parseAmtWithBB(m[1], cur, bbSize);
+        } else if (/^bets/i.test(rest)) {
+          verb = isAllIn ? 'All-In' : 'Bet';
+          vCls = isAllIn ? 'hd-v-allin' : 'hd-v-bet';
+          const m = rest.match(/bets\s+([^\s]+)/i);
+          if (m) amtText = parseAmtWithBB(m[1], cur, bbSize);
+        } else if (/^raises/i.test(rest)) {
+          verb = isAllIn ? 'All-In' : 'Raise';
+          vCls = isAllIn ? 'hd-v-allin' : 'hd-v-raise';
+          const mTo = rest.match(/to\s+([^\s]+)/i);
+          const mRaw = rest.match(/raises\s+([^\s]+)/i);
+          amtText = parseAmtWithBB(mTo ? mTo[1] : (mRaw ? mRaw[1] : ''), cur, bbSize);
+        } else if (/^posts\b/i.test(rest)) {
+          if (/small blind/i.test(rest)) verb = 'SB';
+          else if (/big blind/i.test(rest)) verb = 'BB';
+          else if (/ante/i.test(rest)) verb = 'Ante';
+          else if (/straddle/i.test(rest)) verb = 'Straddle';
+          else verb = 'Post';
+          vCls = 'hd-v-blind';
+          const m = rest.match(/([^\s]+)$/);
+          if (m) amtText = parseAmtWithBB(m[1], cur, bbSize);
+        } else if (/^straddle\b/i.test(rest)) {
+          verb = 'Straddle';
+          vCls = 'hd-v-blind';
+          const m = rest.match(/straddle\s+([^\s]+)/i);
+          if (m) amtText = parseAmtWithBB(m[1], cur, bbSize);
+        } else if (/^shows\b/i.test(rest)) {
+          verb = 'Shows';
+          vCls = 'hd-v-check';
+        }
+
+        return `
+          <div class="hd-act-row ${isHero ? 'is-hero' : ''}">
+            <div class="hd-player-col">
+              <div class="hd-player-badges">
+                ${pos ? `<span class="hd-pos-pill ${isHero ? 'hero' : ''}">${escapeHtml(pos)}</span>` : ''}
+                ${isHero ? '<span class="audit-badge audit-info" style="margin:0;">HERO</span>' : ''}
+              </div>
+              <div class="hd-player-name">${escapeHtml(rawName)}</div>
+            </div>
+            <div class="hd-action-col">
+              <span class="hd-verb-pill ${vCls}">${escapeHtml(verb)}</span>
+              ${amtText ? `<span class="hd-amt-line">${amtText}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      async function openHandModal(hand) {
+        if (!hand.streetsJson && !hand.streets && hasRemoteBackend) {
+          handModalTitle.textContent = `Hand #${hand.handId}`;
+          handModalBody.innerHTML = '<div class="empty-state">Loading hand actions...</div>';
+          handModalBackdrop.classList.add('open');
+          try {
+            hand.streetsJson = await runGas('getHandDetail', hand.handId);
+          } catch (err) {
+            handModalBody.innerHTML = `<div class="empty-state">Failed to load hand details: ${escapeHtml(err && err.message ? err.message : String(err))}</div>`;
+            return;
+          }
+        }
+
+        let streets = {};
+        try {
+          streets = hand.streets || JSON.parse(hand.streetsJson || '{}');
+        } catch (_) {
+          streets = {};
+        }
+
+        const playerPosMap = streets.playerPosMap || {};
+        const cur = hand.currency || '₮';
+        const bbSize = Number(hand.bbSize) || 0;
+        const splashAmt = Number(streets.splash || hand.splash || 0);
+        const splashDropped = Number(streets.splashDropped || 0);
+        const evPL = getHandEvPL(hand);
+
+        handModalTitle.innerHTML = `Hand #${escapeHtml(hand.handId)} <span style="font-size:12px; color:var(--text-secondary); font-weight:500; margin-left:6px;">${escapeHtml(hand.stakes)} · ${escapeHtml(hand.timestamp || (hand.date + ' ' + hand.time))}</span>`;
+
+        const plClass = hand.netPL > 0 ? 'pos-val' : hand.netPL < 0 ? 'neg-val' : 'zero-val';
+        const plSign = hand.netPL > 0 ? '+' : hand.netPL < 0 ? '-' : '';
+        const bbSign = hand.netBB > 0 ? '+' : '';
+
+        const sections = [
+          { key: 'preflop', label: 'Pre-Flop', cards: '', slots: 0 },
+          { key: 'flop', label: 'Flop', cards: streets.flopBoard || '', slots: 5 },
+          { key: 'turn', label: 'Turn', cards: streets.turnBoard || '', slots: 5 },
+          { key: 'river', label: 'River', cards: streets.riverBoard || '', slots: 5 }
+        ].filter(sec => streets[sec.key] && streets[sec.key].length > 0);
+
+        let html = `
+          <div class="hd-tags-row">
+            <span style="color:var(--text-muted); font-weight:700;">Hero:</span>
+            ${renderMiniCards(hand.heroCards, 0)}
+            <span class="hd-tag-pill">Net: <strong class="${plClass}">${plSign}${cur}${Math.abs(hand.netPL).toFixed(2)} (${bbSign}${hand.netBB.toFixed(1)}BB)</strong></span>
+            ${Math.abs(evPL - hand.netPL) >= 0.01 ? `<span class="hd-tag-pill">EV: <strong>${formatMoney(evPL, cur)}</strong></span>` : ''}
+            ${splashDropped > 0 || splashAmt > 0 ? `<span class="splash-badge">Mega Splash ${cur}${(splashDropped || splashAmt).toFixed(2)}</span>` : ''}
+          </div>
+
+          <div class="hd-tabs" id="hdStreetTabs">
+            ${sections.map(sec => `<button class="hd-tab-btn" data-hd-target="hd-sec-${sec.key}" type="button">${sec.label}</button>`).join('')}
+            <button class="hd-tab-btn active" data-hd-target="hd-sec-overview" type="button">Overview</button>
+            <button class="hd-tab-btn" data-hd-target="ALL" type="button">All Streets</button>
+          </div>
+        `;
+
+        sections.forEach(sec => {
+          const lines = (streets[sec.key] || []).filter(line => !/^Dealt to\s+/i.test(String(line || '').trim()));
+          html += `
+            <div class="hd-street-card hd-sec-block" id="hd-sec-${sec.key}">
+              <div class="hd-street-head">
+                <span class="hd-street-title">${sec.label}</span>
+                ${sec.cards ? renderMiniCards(sec.cards, sec.slots) : ''}
+              </div>
+              <div>
+                ${lines.map(line => formatActionRow(line, playerPosMap, cur, bbSize)).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        const ovPlayers = Array.isArray(streets.overviewPlayers) ? streets.overviewPlayers : [];
+        const totalPot = Number(streets.totalPot || 0);
+        const totalPotBB = bbSize > 0 ? ` (${(totalPot / bbSize).toFixed(1)}BB)` : '';
+        const boardStr = hand.board || streets.riverBoard || streets.turnBoard || streets.flopBoard || '';
+
+        html += `
+          <div class="hd-street-card hd-sec-block" id="hd-sec-overview">
+            <div class="hd-street-head">
+              <span class="hd-street-title">Overview</span>
+              ${boardStr ? renderMiniCards(boardStr, 5) : '<span style="font-size:12px; color:var(--text-muted);">Preflop End</span>'}
+            </div>
+            ${totalPot > 0 ? `
+              <div class="hd-overview-pot">
+                <span style="color:var(--text-secondary); font-weight:600;">Total Pot</span>
+                <span style="font-weight:700; color:var(--text-primary);">${escapeHtml(cur)}${totalPot.toFixed(2)}${totalPotBB}</span>
+              </div>
+            ` : ''}
+            <div>
+              ${ovPlayers.length ? ovPlayers.map(p => {
+                const isH = p.name === 'Hero';
+                const pNet = Number(p.netPL) || 0;
+                const pBB = bbSize > 0 ? (pNet / bbSize) : 0;
+                const pCls = pNet > 0 ? 'pos-val' : pNet < 0 ? 'neg-val' : 'zero-val';
+                const pSign = pNet > 0 ? '+' : pNet < 0 ? '-' : '';
+                const pCardsHtml = p.cards ? renderMiniCards(p.cards, 2) : renderMiniCards('', 2);
+                const statusLabel = p.folded ? 'Fold' : (p.collected > 0 ? 'Winner' : 'Showdown');
+                return `
+                  <div class="hd-ov-player ${isH ? 'is-hero' : ''}">
+                    <div class="hd-player-col" style="gap:6px;">
+                      <div class="hd-player-badges">
+                        ${p.pos ? `<span class="hd-pos-pill ${isH ? 'hero' : ''}">${escapeHtml(p.pos)}</span>` : ''}
+                        ${p.cashout ? '<span class="audit-badge audit-info" style="margin:0;">EV Cashout</span>' : ''}
+                        ${isH && splashAmt > 0 ? `<span class="splash-badge">Splash +${escapeHtml(cur)}${splashAmt.toFixed(2)}</span>` : ''}
+                      </div>
+                      <div class="hd-player-name">${escapeHtml(p.name)}</div>
+                      <div>${pCardsHtml}</div>
+                    </div>
+                    <div class="hd-action-col">
+                      <span class="hd-verb-pill ${p.folded ? 'hd-v-fold' : 'hd-v-check'}">${statusLabel}</span>
+                      <span class="hd-amt-line ${pCls}">${pSign}${escapeHtml(cur)}${Math.abs(pNet).toFixed(2)} (${pNet > 0 ? '+' : ''}${pBB.toFixed(1)}BB)</span>
+                    </div>
+                  </div>
+                `;
+              }).join('') : (streets.summary || []).filter(line => !/^(?:Total pot|Hand was run|Board \[|Game ended)/i.test(String(line || '').trim())).map(line => {
+                const isH = /\bHero\b/.test(line);
+                return `<div class="hd-ov-player ${isH ? 'is-hero' : ''}" style="padding:8px 14px;"><span style="font-size:12px; font-weight:${isH ? '700' : '500'}; color:${isH ? '#7dd3fc' : 'var(--text-secondary)'};">${escapeHtml(line)}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+
+        if (splashAmt > 0 || splashDropped > 0) {
+          html += `
+            <div class="hd-street-card" style="padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div style="font-size:12px; color:var(--text-secondary);">
+                <strong style="color:#fbbf24;">Splash Share</strong> (Dropped: ${escapeHtml(cur)}${(splashDropped || splashAmt).toFixed(2)})
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input class="input" type="number" step="0.01" id="editSplashInput" value="${splashAmt.toFixed(2)}" style="width:100px; height:34px;" />
+                <button class="btn btn-sm btn-primary" id="saveSplashBtn" type="button">Update</button>
+              </div>
+            </div>
+          `;
+        }
+
+        handModalBody.innerHTML = html;
+
+        const tabBtns = handModalBody.querySelectorAll('#hdStreetTabs .hd-tab-btn');
+        const secBlocks = handModalBody.querySelectorAll('.hd-sec-block');
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const target = btn.dataset.hdTarget;
+            if (target === 'ALL') {
+              secBlocks.forEach(el => { el.style.display = ''; });
+            } else {
+              secBlocks.forEach(el => { el.style.display = ''; });
+              const targetEl = document.getElementById(target);
+              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        const saveSplashBtn = document.getElementById('saveSplashBtn');
+        if (saveSplashBtn) {
+          saveSplashBtn.addEventListener('click', async () => {
+            saveSplashBtn.disabled = true;
+            try {
+              const newVal = document.getElementById('editSplashInput').value;
+              await updateSplashForHand(hand, newVal);
+              applyFilters();
+              openHandModal(hand);
+              showToast(`Updated Splash to ${cur}${Number(hand.splash).toFixed(2)}`);
+            } catch (err) {
+              showToast('Save failed: ' + (err.message || err));
+              saveSplashBtn.disabled = false;
+            }
+          });
+        }
+
+        handModalBackdrop.classList.add('open');
+      }
+
+      // Fast Texas Hold'em Equity Engine
+      const CARD_RANKS = '23456789TJQKA';
+      const CARD_SUITS = 'shdc';
+      const STRAIGHT_HIGH_TABLE = (() => {
+        const tbl = new Int32Array(8192);
+        tbl.fill(-1);
+        for (let m = 0; m < 8192; m++) {
+          let high = -1;
+          for (let h = 12; h >= 4; h--) {
+            const seq = 0x1F << (h - 4);
+            if ((m & seq) === seq) { high = h; break; }
+          }
+          if (high === -1 && (m & 0x100F) === 0x100F) high = 3;
+          tbl[m] = high;
+        }
+        return tbl;
+      })();
+
+      function parseCardInt(cardStr) {
+        if (!cardStr || cardStr.length < 2) return -1;
+        const s = cardStr.trim();
+        const rChar = s[0].toUpperCase();
+        const sChar = s[s.length - 1].toLowerCase();
+        const r = CARD_RANKS.indexOf(rChar);
+        const suit = CARD_SUITS.indexOf(sChar);
+        if (r === -1 || suit === -1) return -1;
+        return (r << 2) | suit;
+      }
+
+      function evaluate7Cards(cards) {
+        let rankMask = 0;
+        const suitMasks = [0, 0, 0, 0];
+        const counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        for (let i = 0; i < cards.length; i++) {
+          const c = cards[i];
+          const r = c >> 2;
+          const s = c & 3;
+          const bit = 1 << r;
+          rankMask |= bit;
+          suitMasks[s] |= bit;
+          counts[r]++;
+        }
+
+        let flushSuit = -1;
+        for (let s = 0; s < 4; s++) {
+          const sm = suitMasks[s];
+          let cnt = 0, tmp = sm;
+          while (tmp) { tmp &= (tmp - 1); cnt++; }
+          if (cnt >= 5) {
+            flushSuit = s;
+            const sfHigh = STRAIGHT_HIGH_TABLE[sm];
+            if (sfHigh >= 0) return (8 << 20) | sfHigh;
+            break;
+          }
+        }
+
+        let quad = -1, trip1 = -1, trip2 = -1, pair1 = -1, pair2 = -1;
+        for (let r = 12; r >= 0; r--) {
+          const c = counts[r];
+          if (c === 4) { quad = r; }
+          else if (c === 3) {
+            if (trip1 === -1) trip1 = r;
+            else if (trip2 === -1) trip2 = r;
+          } else if (c === 2) {
+            if (pair1 === -1) pair1 = r;
+            else if (pair2 === -1) pair2 = r;
+          }
+        }
+
+        if (quad !== -1) {
+          let k = -1;
+          for (let r = 12; r >= 0; r--) {
+            if (r !== quad && counts[r] > 0) { k = r; break; }
+          }
+          return (7 << 20) | (quad << 16) | (k << 12);
+        }
+
+        if (trip1 !== -1 && (trip2 !== -1 || pair1 !== -1)) {
+          const fhPair = trip2 !== -1 ? trip2 : pair1;
+          return (6 << 20) | (trip1 << 16) | (fhPair << 12);
+        }
+
+        if (flushSuit !== -1) {
+          const sm = suitMasks[flushSuit];
+          let score = 5 << 20, shift = 16, picked = 0;
+          for (let r = 12; r >= 0 && picked < 5; r--) {
+            if (sm & (1 << r)) {
+              score |= (r << shift);
+              shift -= 4;
+              picked++;
+            }
+          }
+          return score;
+        }
+
+        const stHigh = STRAIGHT_HIGH_TABLE[rankMask];
+        if (stHigh >= 0) return (4 << 20) | stHigh;
+
+        if (trip1 !== -1) {
+          let k1 = -1, k2 = -1;
+          for (let r = 12; r >= 0; r--) {
+            if (r !== trip1 && counts[r] > 0) {
+              if (k1 === -1) k1 = r;
+              else { k2 = r; break; }
+            }
+          }
+          return (3 << 20) | (trip1 << 16) | (k1 << 12) | (k2 << 8);
+        }
+
+        if (pair1 !== -1 && pair2 !== -1) {
+          let k = -1;
+          for (let r = 12; r >= 0; r--) {
+            if (r !== pair1 && r !== pair2 && counts[r] > 0) { k = r; break; }
+          }
+          return (2 << 20) | (pair1 << 16) | (pair2 << 12) | (k << 8);
+        }
+
+        if (pair1 !== -1) {
+          let k1 = -1, k2 = -1, k3 = -1;
+          for (let r = 12; r >= 0; r--) {
+            if (r !== pair1 && counts[r] > 0) {
+              if (k1 === -1) k1 = r;
+              else if (k2 === -1) k2 = r;
+              else { k3 = r; break; }
+            }
+          }
+          return (1 << 20) | (pair1 << 16) | (k1 << 12) | (k2 << 8) | (k3 << 4);
+        }
+
+        let score = 0, shift = 16, picked = 0;
+        for (let r = 12; r >= 0 && picked < 5; r--) {
+          if (counts[r] > 0) {
+            score |= (r << shift);
+            shift -= 4;
+            picked++;
+          }
+        }
+        return score;
+      }
+
+      function computeHoldemEquity(contenderHandsInt, heroIdx, boardInt) {
+        const used = new Uint8Array(52);
+        for (let i = 0; i < contenderHandsInt.length; i++) {
+          used[contenderHandsInt[i][0]] = 1;
+          used[contenderHandsInt[i][1]] = 1;
+        }
+        for (let i = 0; i < boardInt.length; i++) {
+          used[boardInt[i]] = 1;
+        }
+
+        const deck = [];
+        for (let c = 0; c < 52; c++) {
+          if (!used[c]) deck.push(c);
+        }
+
+        const needed = 5 - boardInt.length;
+        const nPlayers = contenderHandsInt.length;
+        const work7 = new Int32Array(7);
+        for (let i = 0; i < boardInt.length; i++) work7[2 + i] = boardInt[i];
+
+        let heroWins = 0;
+        let totalTrials = 0;
+
+        const scoreBoard = () => {
+          let best = -1;
+          let winners = 0;
+          let heroWon = false;
+          for (let p = 0; p < nPlayers; p++) {
+            work7[0] = contenderHandsInt[p][0];
+            work7[1] = contenderHandsInt[p][1];
+            const sc = evaluate7Cards(work7);
+            if (sc > best) {
+              best = sc;
+              winners = 1;
+              heroWon = (p === heroIdx);
+            } else if (sc === best) {
+              winners++;
+              if (p === heroIdx) heroWon = true;
+            }
+          }
+          if (heroWon) heroWins += (1 / winners);
+          totalTrials++;
+        };
+
+        if (needed === 0) {
+          scoreBoard();
+        } else if (needed === 1) {
+          for (let i = 0; i < deck.length; i++) {
+            work7[6] = deck[i];
+            scoreBoard();
+          }
+        } else if (needed === 2) {
+          for (let i = 0; i < deck.length; i++) {
+            work7[5] = deck[i];
+            for (let j = i + 1; j < deck.length; j++) {
+              work7[6] = deck[j];
+              scoreBoard();
+            }
+          }
+        } else {
+          let seed = 0x9e3779b9;
+          for (let i = 0; i < contenderHandsInt.length; i++) {
+            seed = (seed * 31 + contenderHandsInt[i][0] + 1) >>> 0;
+            seed = (seed * 31 + contenderHandsInt[i][1] + 1) >>> 0;
+          }
+          for (let i = 0; i < boardInt.length; i++) {
+            seed = (seed * 31 + boardInt[i] + 1) >>> 0;
+          }
+          const nextRand = () => {
+            seed = (seed + 0x6D2B79F5) >>> 0;
+            let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+          const TRIALS = 16000;
+          const len = deck.length;
+          for (let t = 0; t < TRIALS; t++) {
+            for (let k = 0; k < needed; k++) {
+              const r = k + Math.floor(nextRand() * (len - k));
+              const tmp = deck[k];
+              deck[k] = deck[r];
+              deck[r] = tmp;
+              work7[2 + boardInt.length + k] = deck[k];
+            }
+            scoreBoard();
+          }
+        }
+
+        return totalTrials > 0 ? (heroWins / totalTrials) : 0;
+      }
+
+      // CoinPoker Parser
+      function parseCoinPokerText(rawText) {
+        const chunks = rawText.split(/(?=CoinPoker Hand #)/g);
+        const results = [];
+
+        for (let c = 0; c < chunks.length; c++) {
+          const block = chunks[c].trim();
+          if (!block.startsWith('CoinPoker Hand #')) continue;
+
+          const lines = block.split(/\r?\n/);
+          const header = lines[0] || '';
+          const hdrMatch = header.match(/CoinPoker Hand #(\d+):\s+([^\(]+)\(([^\/\)]+)\/([^\)]+)\)\s+(\d{4}\/\d{2}\/\d{2})\s+(\d{2}:\d{2}:\d{2})/);
+          if (!hdrMatch) continue;
+
+          const handId = hdrMatch[1];
+          const sbStr = hdrMatch[3].trim();
+          const bbStr = hdrMatch[4].trim();
+          const currencyMatch = bbStr.match(/^([^\d\.\-]+)/);
+          const currency = currencyMatch ? currencyMatch[1] : '₮';
+          const bbSize = parseFloat(bbStr.replace(/,/g, '').replace(/[^\d\.]/g, '')) || 0;
+          const stakes = `${sbStr}/${bbStr}`;
+          const date = hdrMatch[5].replace(/\//g, '-');
+          const time = hdrMatch[6];
+          const timestamp = `${date} ${time}`;
+
+          let table = '';
+          let btnSeat = 0;
+          const seats = [];
+          let heroSeat = 0;
+          let heroStartingStack = 0;
+          let heroReturned = 0;
+          let heroCards = '';
+          let totalPot = 0;
+          let tableRake = 0;
+          let splashTotal = 0;
+          let hadAllIn = false;
+          let heroCollectedSplash = false;
+          let totalCollectedAll = 0;
+          const potWinners = new Set();
+          const seenShowdownLines = new Set();
+          const cashoutByPlayer = {};
+          const foldedPlayers = new Set();
+          const playerHoleCards = {};
+          let lastAllInStreet = 'preflop';
+          let flopBoard = '';
+          let turnBoard = '';
+          let riverBoard = '';
+
+          const auditFlags = [];
+          const auditNotes = [];
+          const addAudit = (code, label, note) => {
+            if (!auditFlags.some(f => f.code === code)) {
+              auditFlags.push({ code, label });
+            }
+            if (note && auditNotes.length < 4 && !auditNotes.includes(note)) {
+              auditNotes.push(note);
+            }
+          };
+
+          const streets = {
+            preflop: [],
+            flop: [],
+            turn: [],
+            river: [],
+            showdown: [],
+            summary: [],
+            flopBoard: '',
+            turnBoard: '',
+            riverBoard: '',
+            playerPosMap: {},
+            splash: 0,
+            splashDropped: 0,
+            auditFlags: [],
+            auditNotes: []
+          };
+
+          let currentStreet = 'blinds';
+          let heroPutInStreet = 0;
+          let heroAnteInStreet = 0;
+          let heroTotalInvested = 0;
+          let heroCollected = 0;
+
+          const parseAmt = (str) => parseFloat(String(str || '0').replace(/,/g, '')) || 0;
+
+          const flushStreetHero = () => {
+            heroTotalInvested += heroPutInStreet + heroAnteInStreet;
+            heroPutInStreet = 0;
+            heroAnteInStreet = 0;
+          };
+
+          for (let i = 1; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) continue;
+
+            if (line.startsWith('Table ')) {
+              const tMatch = line.match(/Table '([^']+)'\s+\d+-max\s+Seat #(\d+)/);
+              if (tMatch) {
+                table = tMatch[1];
+                btnSeat = parseInt(tMatch[2], 10);
+              }
+              continue;
+            }
+
+            if (line.startsWith('Seat ') && currentStreet === 'blinds') {
+              const sMatch = line.match(/^Seat (\d+):\s+(.+?)\s+\([^\d,\.]*([\d,]+(?:\.[\d]+)?)\s+in chips/i);
+              if (sMatch) {
+                const sNum = parseInt(sMatch[1], 10);
+                const pName = sMatch[2].trim();
+                seats.push({ seat: sNum, name: pName });
+                if (pName === 'Hero') {
+                  heroSeat = sNum;
+                  heroStartingStack = parseAmt(sMatch[3]);
+                }
+              } else {
+                const sFallback = line.match(/^Seat (\d+):\s+(.+?)\s+\(/);
+                if (sFallback) {
+                  const sNum = parseInt(sFallback[1], 10);
+                  const pName = sFallback[2].trim();
+                  seats.push({ seat: sNum, name: pName });
+                  if (pName === 'Hero') heroSeat = sNum;
+                }
+              }
+              continue;
+            }
+
+            if (line.startsWith('*** HOLE CARDS ***')) {
+              currentStreet = 'preflop';
+              continue;
+            }
+            if (line.startsWith('*** FLOP ***') || line.startsWith('*** FIRST FLOP ***')) {
+              flushStreetHero();
+              currentStreet = 'flop';
+              const bMatch = line.match(/\[([^\]]+)\]/);
+              if (bMatch) {
+                flopBoard = bMatch[1].trim();
+                streets.flopBoard = flopBoard;
+              }
+              continue;
+            }
+            if (line.startsWith('*** TURN ***') || line.startsWith('*** FIRST TURN ***')) {
+              flushStreetHero();
+              currentStreet = 'turn';
+              const bMatches = [...line.matchAll(/\[([^\]]+)\]/g)];
+              if (bMatches.length) {
+                turnBoard = bMatches.map(m => m[1].trim()).join(' ');
+                streets.turnBoard = turnBoard;
+              }
+              continue;
+            }
+            if (line.startsWith('*** RIVER ***') || line.startsWith('*** FIRST RIVER ***')) {
+              flushStreetHero();
+              currentStreet = 'river';
+              const bMatches = [...line.matchAll(/\[([^\]]+)\]/g)];
+              if (bMatches.length) {
+                riverBoard = bMatches.map(m => m[1].trim()).join(' ');
+                streets.riverBoard = riverBoard;
+              }
+              continue;
+            }
+            if (line.startsWith('*** SECOND FLOP ***') || line.startsWith('*** SECOND TURN ***') || line.startsWith('*** SECOND RIVER ***')) {
+              if (streets[currentStreet]) streets[currentStreet].push(line);
+              continue;
+            }
+            if (line.startsWith('*** SHOWDOWN ***') || line.startsWith('*** SHOW DOWN ***') || line.startsWith('*** FIRST SHOWDOWN ***') || line.startsWith('*** SECOND SHOWDOWN ***')) {
+              flushStreetHero();
+              seenShowdownLines.clear();
+              currentStreet = 'showdown';
+              if (line.startsWith('*** SECOND SHOWDOWN ***')) {
+                streets.showdown.push(line);
+              }
+              continue;
+            }
+            if (line.startsWith('*** SUMMARY ***')) {
+              flushStreetHero();
+              currentStreet = 'summary';
+              continue;
+            }
+
+            if (line.startsWith('Dealt to ')) {
+              if (line.startsWith('Dealt to Hero ')) {
+                const dMatch = line.match(/\[([^\]]+)\]/);
+                if (dMatch) {
+                  heroCards = dMatch[1].trim();
+                  playerHoleCards['Hero'] = heroCards.split(/\s+/);
+                }
+              }
+              continue;
+            }
+
+            if (/(?:mega\s+splash|splash)/i.test(line) && !/collected\b/i.test(line)) {
+              const spMatch = line.match(/(?:mega\s+splash|splash)(?:\s+(?:dropped|pot))?\s*[:\-]?\s*[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+              if (spMatch) {
+                const spVal = parseAmt(spMatch[1]);
+                if (spVal > splashTotal) splashTotal = spVal;
+              }
+            }
+
+            if (currentStreet !== 'showdown' && currentStreet !== 'summary') {
+              const foldMatch = line.match(/^(.+?):?\s+folds\b/i);
+              if (foldMatch) {
+                foldedPlayers.add(foldMatch[1].trim());
+              }
+              if (/(?:\bALLIN\b|\ball-in\b)/i.test(line)) {
+                hadAllIn = true;
+                lastAllInStreet = (currentStreet === 'blinds') ? 'preflop' : currentStreet;
+              }
+            }
+
+            if (currentStreet === 'showdown') {
+              const showMatch = line.match(/^(.+?):\s+shows\s+\[([^\]]+)\]/i);
+              if (showMatch) {
+                playerHoleCards[showMatch[1].trim()] = showMatch[2].trim().split(/\s+/);
+              }
+            }
+            if (currentStreet === 'summary') {
+              const sumShowMatch = line.match(/^Seat \d+:\s+(.+?)\s+(?:\([^)]+\)\s+)*showed\s+\[([^\]]+)\]/i);
+              if (sumShowMatch) {
+                playerHoleCards[sumShowMatch[1].trim()] = sumShowMatch[2].trim().split(/\s+/);
+              }
+            }
+
+            if (currentStreet !== 'summary' && currentStreet !== 'showdown' && /^Hero(?::|\s)/i.test(line)) {
+              if (/^Hero:?\s+(?:posts\b|straddle\b)/i.test(line)) {
+                const amtMatch = line.match(/([\d,]+\.\d+|[\d,]+)\s*(?:and is all-in|ALLIN)?$/i);
+                if (amtMatch) {
+                  const amt = parseAmt(amtMatch[1]);
+                  if (/ante/i.test(line)) {
+                    heroAnteInStreet += amt;
+                  } else {
+                    heroPutInStreet += amt;
+                  }
+                }
+              } else if (/^Hero:?\s+(?:calls|bets)\b/i.test(line)) {
+                const amtMatch = line.match(/(?:calls|bets)\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                if (amtMatch) {
+                  heroPutInStreet += parseAmt(amtMatch[1]);
+                }
+              } else if (/^Hero:?\s+raises\b/i.test(line)) {
+                const toMatch = line.match(/\bto\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                if (toMatch) {
+                  heroPutInStreet = parseAmt(toMatch[1]);
+                } else {
+                  const rawRaise = line.match(/raises\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                  if (rawRaise) heroPutInStreet += parseAmt(rawRaise[1]);
+                }
+              } else if (/^Hero:?\s+(?:all-in|allin)\b/i.test(line)) {
+                const allinMatch = line.match(/(?:all-in|allin)\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                if (allinMatch) {
+                  heroPutInStreet += parseAmt(allinMatch[1]);
+                }
+              }
+            }
+
+            if (/returned to Hero\b/i.test(line) || (/\bRETURN\b/i.test(line) && /^Hero(?::|\s)/i.test(line))) {
+              const retMatch = line.match(/([\d,]+(?:\.[\d]+)?)/);
+              if (retMatch) {
+                heroReturned += parseAmt(retMatch[1]);
+              }
+            }
+
+            if (currentStreet === 'showdown') {
+              if (seenShowdownLines.has(line)) {
+                continue;
+              }
+              seenShowdownLines.add(line);
+
+              const cashMatch = line.match(/^(.+?)\s+cashed out the hand for\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)(?:\s*\|\s*Cash Out Fee\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?))?/i);
+              if (cashMatch) {
+                const pName = cashMatch[1].trim();
+                const cashAmt = parseAmt(cashMatch[2]);
+                const feeAmt = parseAmt(cashMatch[3] || 0);
+                if (!cashoutByPlayer[pName]) {
+                  cashoutByPlayer[pName] = { amount: cashAmt, fee: feeAmt };
+                }
+              }
+            }
+
+            const anyColMatch = line.match(/^(.+?)\s+collected\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)\s+from\s+(.*)/i);
+            if (anyColMatch) {
+              const winnerName = anyColMatch[1].trim();
+              const colAmt = parseAmt(anyColMatch[2]);
+              const fromWhere = anyColMatch[3] || '';
+              totalCollectedAll += colAmt;
+              if (!/splash/i.test(fromWhere)) {
+                potWinners.add(winnerName);
+              }
+              if (winnerName === 'Hero' && !cashoutByPlayer['Hero']) {
+                heroCollected += colAmt;
+                if (/splash/i.test(fromWhere)) {
+                  heroCollectedSplash = true;
+                }
+              }
+            }
+
+            if (currentStreet === 'summary') {
+              if (/Total pot\b/i.test(line)) {
+                const tpMatch = line.match(/Total pot\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                if (tpMatch) totalPot = parseAmt(tpMatch[1]);
+              }
+              if (/\bRake\b/i.test(line)) {
+                const rMatch = line.match(/Rake\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                if (rMatch) tableRake = parseAmt(rMatch[1]);
+              }
+            }
+
+            if (currentStreet === 'blinds') {
+              streets.preflop.push(line);
+            } else if (streets[currentStreet]) {
+              streets[currentStreet].push(line);
+            }
+          }
+
+          flushStreetHero();
+          if (heroStartingStack > 0 && heroTotalInvested > heroStartingStack) {
+            heroTotalInvested = heroStartingStack;
+          }
+          heroTotalInvested = Math.max(0, heroTotalInvested - heroReturned);
+
+          const heroCashout = cashoutByPlayer['Hero'];
+          if (heroCashout) {
+            heroCollected = heroCashout.amount;
+          }
+
+          const nonSplashPot = Math.max(0, totalPot - tableRake - splashTotal);
+          const isImplicitCashout = Boolean(
+            !heroCashout &&
+            hadAllIn &&
+            splashTotal > 0 &&
+            heroCollected > 0 &&
+            !heroCollectedSplash &&
+            totalPot > 0 &&
+            totalCollectedAll < (nonSplashPot - 0.05)
+          );
+
+          const computeMainPotHeroEquity = () => {
+            const contenders = seats.filter(st => !foldedPlayers.has(st.name));
+            const heroIdx = contenders.findIndex(st => st.name === 'Hero');
+            let boardStr = '';
+            if (lastAllInStreet === 'flop') boardStr = flopBoard;
+            else if (lastAllInStreet === 'turn') boardStr = turnBoard;
+            else if (lastAllInStreet === 'river') boardStr = riverBoard;
+
+            const boardInt = boardStr ? boardStr.split(/\s+/).map(parseCardInt).filter(x => x >= 0) : [];
+            const expectedBoardLen = lastAllInStreet === 'flop' ? 3 : lastAllInStreet === 'turn' ? 4 : lastAllInStreet === 'river' ? 5 : 0;
+
+            if (heroIdx !== -1 && contenders.length >= 2 && boardInt.length === expectedBoardLen) {
+              const contenderHandsInt = [];
+              let allValid = true;
+              for (let k = 0; k < contenders.length; k++) {
+                const cards = playerHoleCards[contenders[k].name];
+                if (!cards || cards.length !== 2) { allValid = false; break; }
+                const c0 = parseCardInt(cards[0]);
+                const c1 = parseCardInt(cards[1]);
+                if (c0 < 0 || c1 < 0) { allValid = false; break; }
+                contenderHandsInt.push([c0, c1]);
+              }
+              if (allValid) {
+                return computeHoldemEquity(contenderHandsInt, heroIdx, boardInt);
+              }
+            }
+            return null;
+          };
+
+          let splashAwarded = 0;
+          if (splashTotal > 0) {
+            if (heroCollectedSplash) {
+              splashAwarded = splashTotal;
+            } else if (heroCashout || isImplicitCashout) {
+              const heroEquity = computeMainPotHeroEquity();
+              const fee = heroCashout ? (heroCashout.fee || 0) : 0;
+              const feeRate = heroCashout
+                ? ((heroCashout.amount + fee) > 0 ? (fee / (heroCashout.amount + fee)) : 0)
+                : 0.03;
+
+              if (heroEquity !== null) {
+                splashAwarded = feeRate > 0
+                  ? round2(splashTotal * heroEquity * (1 - feeRate))
+                  : round2(splashTotal * heroEquity);
+                heroCollected = round2(heroCollected + splashAwarded);
+                addAudit(
+                  'SPLASH_EST',
+                  isImplicitCashout ? 'Implicit Cashout Splash' : 'Splash Equity',
+                  `${lastAllInStreet.toUpperCase()} Eq ${(heroEquity * 100).toFixed(2)}% × ${currency}${splashTotal.toFixed(2)}${feeRate > 0 ? ` × (1 - ${(feeRate * 100).toFixed(2)}% fee)` : ''}`
+                );
+              } else {
+                const basePot = Math.max(0.01, totalPot - splashTotal - tableRake);
+                const fallbackRatio = Math.min(1, heroCollected / basePot);
+                splashAwarded = round2(splashTotal * fallbackRatio);
+                heroCollected = round2(heroCollected + splashAwarded);
+                addAudit('SPLASH_EST', 'Splash Fallback', `Missing hole cards; approx ${(fallbackRatio * 100).toFixed(2)}%`);
+              }
+            } else if (heroCollected > 0) {
+              const splitCount = Math.max(1, potWinners.size);
+              splashAwarded = round2(splashTotal / splitCount);
+              heroCollected = round2(heroCollected + splashAwarded);
+              if (splitCount > 1) {
+                addAudit('SPLASH_EST', 'Split Pot Splash', `Splash ${currency}${splashTotal.toFixed(2)} ÷ ${splitCount}`);
+              }
+            }
+          }
+
+          const heroRake = (heroCollected > 0) ? tableRake : 0;
+          const netPL = round2(heroCollected - heroTotalInvested);
+          const netBB = bbSize > 0 ? round2(netPL / bbSize) : 0;
+
+          let evPL = netPL;
+          let evBB = netBB;
+          if (hadAllIn && !heroCashout && !isImplicitCashout && !foldedPlayers.has('Hero')) {
+            const evEq = computeMainPotHeroEquity();
+            if (evEq !== null && totalPot > 0) {
+              const contestedPot = Math.max(0, totalPot - tableRake);
+              const evCollected = round2(contestedPot * evEq);
+              evPL = round2(evCollected - heroTotalInvested);
+              evBB = bbSize > 0 ? round2(evPL / bbSize) : 0;
+            }
+          }
+
+          const playerPosMap = buildPositionMap(seats, btnSeat);
+          streets.playerPosMap = playerPosMap;
+          streets.totalPot = round2(totalPot);
+          streets.tableRake = round2(tableRake);
+          streets.splash = round2(splashAwarded);
+          streets.splashDropped = round2(splashTotal);
+          streets.auditFlags = auditFlags;
+          streets.auditNotes = auditNotes;
+
+          const position = playerPosMap['Hero'] || '';
+          const board = riverBoard || turnBoard || flopBoard || '';
+
+          results.push({
+            handId,
+            date,
+            time,
+            timestamp,
+            stakes,
+            currency,
+            bbSize,
+            table,
+            heroCards,
+            position,
+            invested: round2(heroTotalInvested),
+            collected: round2(heroCollected),
+            netPL,
+            netBB,
+            evPL,
+            evBB,
+            rake: round2(heroRake),
+            splash: round2(splashAwarded),
+            board,
+            streetsJson: JSON.stringify(streets)
+          });
+        }
+
+        return results;
+      }
+
+      function buildPositionMap(seats, btnSeat) {
+        const map = {};
+        if (!seats.length || !btnSeat) return map;
+        const idxBtn = seats.findIndex(s => s.seat === btnSeat);
+        if (idxBtn === -1) return map;
+        const n = seats.length;
+
+        seats.forEach((s, idx) => {
+          const offset = (idx - idxBtn + n) % n;
+          let pos = '';
+          if (n === 2) {
+            pos = offset === 0 ? 'BTN/SB' : 'BB';
+          } else if (offset === 0) {
+            pos = 'BTN';
+          } else if (offset === 1) {
+            pos = 'SB';
+          } else if (offset === 2) {
+            pos = 'BB';
+          } else if (offset === n - 1) {
+            pos = 'CO';
+          } else if (offset === 3 && n >= 5) {
+            pos = 'UTG';
+          } else if (offset === 4 && n >= 6) {
+            pos = 'MP';
+          } else {
+            pos = `UTG+${offset - 2}`;
+          }
+          map[s.name] = pos;
+        });
+        return map;
+      }
+
+      function round2(n) {
+        return Math.round((Number(n) || 0) * 100) / 100;
+      }
+
+      function populateStakeOptions() {
+        const currentVal = stakeFilterEl.value;
+        const dashVal = dashStakeFilterEl ? dashStakeFilterEl.value : 'ALL';
+        const stakesSet = new Set(allHands.map(h => h.stakes).filter(Boolean));
+        const sorted = Array.from(stakesSet).sort();
+        const optsHtml = '<option value="ALL">All Stakes</option>' +
+          sorted.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
+        stakeFilterEl.innerHTML = optsHtml;
+        if (sorted.includes(currentVal)) stakeFilterEl.value = currentVal;
+        if (dashStakeFilterEl) {
+          dashStakeFilterEl.innerHTML = optsHtml;
+          if (sorted.includes(dashVal)) dashStakeFilterEl.value = dashVal;
+        }
+      }
+
+      function applyFilters() {
+        const from = dateFromEl.value;
+        const to = dateToEl.value || (from ? from : '');
+        const stake = stakeFilterEl.value;
+        const query = searchInputEl.value.trim().toLowerCase();
+
+        filteredHands = allHands.filter(h => {
+          if (from && h.date < from) return false;
+          if (to && h.date > to) return false;
+          if (stake !== 'ALL' && h.stakes !== stake) return false;
+          const toIdRaw = searchIdToEl ? searchIdToEl.value.trim() : '';
+          const isNumericQuery = /^\d+$/.test(query);
+
+          if (isNumericQuery && toIdRaw.length >= 3) {
+            if (query.length < 3) return true;
+            const suffixLen = Math.max(query.length, toIdRaw.length);
+            try {
+              const hVal = BigInt(String(h.handId || '').slice(-suffixLen));
+              const fromVal = BigInt(query);
+              const toVal = BigInt(toIdRaw);
+              const lo = fromVal <= toVal ? fromVal : toVal;
+              const hi = fromVal <= toVal ? toVal : fromVal;
+              if (hVal < lo || hVal > hi) return false;
+            } catch (_) {
+              return false;
+            }
+          } else if (isNumericQuery) {
+            if (query.length >= 3) {
+              if (!String(h.handId || '').includes(query)) return false;
+            }
+          } else if (query) {
+            const hay = `${h.handId} ${h.heroCards} ${h.table} ${h.position}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        filteredHands.sort((a, b) => {
+          const dir = handsSort.dir === 'asc' ? 1 : -1;
+          const k = handsSort.key;
+          if (k === 'position') {
+            const pa = POS_ORDER[a.position] || 99;
+            const pb = POS_ORDER[b.position] || 99;
+            return (pa - pb) * dir;
+          }
+          if (k === 'netPL' || k === 'netBB' || k === 'rake' || k === 'splash') {
+            return ((Number(a[k]) || 0) - (Number(b[k]) || 0)) * dir;
+          }
+          const sa = String(a[k] || '');
+          const sb = String(b[k] || '');
+          return sa.localeCompare(sb) * dir;
+        });
+
+        updateKPIs();
+        renderActiveTab();
+        applyDashFilters();
+      }
+
+      function updateKPIs() {
+        const total = filteredHands.length;
+        let netPL = 0;
+        let netBB = 0;
+        let rake = 0;
+        let wins = 0;
+        const daysSet = new Set();
+        let currency = '₮';
+
+        for (let i = 0; i < total; i++) {
+          const h = filteredHands[i];
+          if (i === 0 && h.currency) currency = h.currency;
+          netPL += (Number(h.netPL) || 0);
+          netBB += (Number(h.netBB) || 0);
+          rake += (Number(h.rake) || 0);
+          if (h.netPL > 0) wins++;
+          if (h.date) daysSet.add(h.date);
+        }
+
+        const bb100 = total > 0 ? (netBB / total) * 100 : 0;
+        const winRate = total > 0 ? (wins / total) * 100 : 0;
+
+        document.getElementById('kpiHands').textContent = total.toLocaleString();
+        document.getElementById('kpiDays').textContent = `${daysSet.size} ${daysSet.size === 1 ? 'day' : 'days'}`;
+
+        const plEl = document.getElementById('kpiNetPL');
+        plEl.textContent = formatMoney(netPL, currency);
+        plEl.className = 'kpi-value ' + (netPL > 0 ? 'pos-val' : netPL < 0 ? 'neg-val' : '');
+
+        document.getElementById('kpiNetBB').textContent = `${netBB > 0 ? '+' : ''}${netBB.toFixed(1)} BB`;
+
+        const bb100El = document.getElementById('kpiBB100');
+        bb100El.textContent = `${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}`;
+        bb100El.className = 'kpi-value ' + (bb100 > 0 ? 'pos-val' : bb100 < 0 ? 'neg-val' : '');
+
+        document.getElementById('kpiWinRate').textContent = `Win Rate: ${winRate.toFixed(1)}%`;
+        document.getElementById('kpiRake').textContent = `${currency}${rake.toFixed(2)}`;
+      }
+
+      function getHandAudit(h) {
+        if (h._auditCache) return h._auditCache;
+        let flags = Array.isArray(h.auditFlags) ? h.auditFlags : [];
+        let notes = Array.isArray(h.auditNotes) ? h.auditNotes : [];
+        let verified = Boolean(h.auditVerified);
+        if ((!flags.length || !verified) && (h.streets || h.streetsJson)) {
+          try {
+            const st = h.streets || JSON.parse(h.streetsJson || '{}');
+            if (!flags.length && Array.isArray(st.auditFlags)) flags = st.auditFlags;
+            if (!notes.length && Array.isArray(st.auditNotes)) notes = st.auditNotes;
+            if (!verified && st.auditVerified) verified = true;
+          } catch (_) {}
+        }
+        h._auditCache = { flags, notes, verified };
+        return h._auditCache;
+      }
+
+      function renderActiveTab() {
+        const flaggedAll = filteredHands.filter(h => getHandAudit(h).flags.length > 0);
+        const pendingCount = flaggedAll.filter(h => !getHandAudit(h).verified).length;
+        if (auditTabCount) auditTabCount.textContent = pendingCount;
+
+        if (currentTab === 'daily') {
+          renderDailyLog();
+        } else if (currentTab === 'sessions') {
+          renderSessions();
+        } else if (currentTab === 'hands') {
+          renderAllHands();
+        } else {
+          renderAuditTab(flaggedAll);
+        }
+      }
+
+      async function updateSplashForHand(hand, newSplashVal) {
+        if (!hand.streetsJson && !hand.streets && hasRemoteBackend) {
+          hand.streetsJson = await runGas('getHandDetail', hand.handId);
+        }
+        let streets = {};
+        try {
+          streets = hand.streets || JSON.parse(hand.streetsJson || '{}');
+        } catch (_) {
+          streets = {};
+        }
+
+        const newSplash = round2(parseFloat(newSplashVal) || 0);
+        const oldSplash = Number(hand.splash) || 0;
+        const diff = round2(newSplash - oldSplash);
+
+        hand.splash = newSplash;
+        hand.collected = round2((Number(hand.collected) || 0) + diff);
+        hand.netPL = round2(hand.collected - (Number(hand.invested) || 0));
+        hand.netBB = hand.bbSize > 0 ? round2(hand.netPL / hand.bbSize) : 0;
+        streets.splash = newSplash;
+        streets.auditVerified = true;
+        streets.auditVerifiedAt = new Date().toISOString();
+        hand.auditVerified = true;
+        hand.auditVerifiedAt = streets.auditVerifiedAt;
+        hand._auditCache = null;
+        hand.streetsJson = JSON.stringify(streets);
+
+        if (!hasRemoteBackend) {
+          saveLocalDb(allHands);
+        } else {
+          await runGas('updateHandRecord', hand);
+          const curCache = await readIdbCache();
+          const newMeta = await runGas('getHandsMeta');
+          await writeIdbCache({
+            hands: allHands,
+            totalHands: allHands.length,
+            mutateVersion: (newMeta && newMeta.mutateVersion) ? String(newMeta.mutateVersion) : (curCache ? curCache.mutateVersion : '1'),
+            cachedAt: Date.now()
+          });
+        }
+      }
+
+      function renderAuditTab(flaggedAll) {
+        const typeFilter = auditTypeFilterEl ? auditTypeFilterEl.value : 'ALL';
+        const verifiedTotal = flaggedAll.filter(h => getHandAudit(h).verified).length;
+        const rows = flaggedAll.filter(h => {
+          const audit = getHandAudit(h);
+          if (typeFilter === 'ALL') return true;
+          if (typeFilter === 'PENDING') return !audit.verified;
+          if (typeFilter === 'VERIFIED') return audit.verified;
+          return audit.flags.some(f => f.code === typeFilter);
+        });
+
+        tabSummaryCount.textContent = `${rows.length} flagged`;
+        if (auditSummaryText) auditSummaryText.textContent = `Showing ${rows.length} of ${flaggedAll.length} flagged hands (${verifiedTotal} verified)`;
+
+        if (!rows.length) {
+          auditTableBody.innerHTML = '<tr><td colspan="8" class="empty-state">No hands flagged for calculation risk.</td></tr>';
+          return;
+        }
+
+        auditTableBody.innerHTML = rows.slice(0, 200).map((h) => {
+          const { flags, notes, verified } = getHandAudit(h);
+          const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
+          const statusHtml = verified
+            ? '<span class="audit-badge audit-verified">✓ Verified</span>'
+            : '<span class="audit-badge audit-pending">Pending</span>';
+          const flagHtml = flags.map(f => {
+            const cls = f.code === 'HERO_UNMATCHED' || f.code === 'UNUSUAL' ? 'audit-danger'
+                      : f.code === 'SPLASH_EST' ? 'audit-warn' : 'audit-info';
+            return `<span class="audit-badge ${cls}">${escapeHtml(f.label)}</span>`;
+          }).join('');
+
+          const cur = escapeHtml(h.currency || '₮');
+          const splashVal = (Number(h.splash) || 0).toFixed(2);
+
+          return `
+            <tr data-audit-id="${escapeHtml(h.handId)}">
+              <td>${escapeHtml(h.timestamp.slice(0, 16))}</td>
+              <td style="color:var(--text-secondary);">#${escapeHtml(h.handId)}</td>
+              <td>${statusHtml}</td>
+              <td>${flagHtml}</td>
+              <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; color:var(--text-secondary); font-size:12px;">${escapeHtml(notes.join(' | ') || '-')}</td>
+              <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <span style="color:var(--text-muted); font-size:12px;">${cur}</span>
+                  <input class="input audit-splash-input" type="number" step="0.01" value="${splashVal}" style="width:78px; height:32px; padding:0 6px; text-align:right;" />
+                  <button class="btn btn-sm btn-primary audit-save-btn" type="button">Save</button>
+                </div>
+              </td>
+              <td style="text-align:center;"><button class="btn btn-sm audit-view-btn" type="button">View</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        auditTableBody.querySelectorAll('tr[data-audit-id]').forEach(tr => {
+          const hid = tr.dataset.auditId;
+          const hand = filteredHands.find(x => String(x.handId) === hid);
+          if (!hand) return;
+
+          const saveBtn = tr.querySelector('.audit-save-btn');
+          const inp = tr.querySelector('.audit-splash-input');
+          const viewBtn = tr.querySelector('.audit-view-btn');
+
+          if (saveBtn && inp) {
+            saveBtn.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              saveBtn.disabled = true;
+              saveBtn.textContent = '...';
+              try {
+                await updateSplashForHand(hand, inp.value);
+                applyFilters();
+                showToast(`Saved Splash for #${hand.handId}`);
+              } catch (err) {
+                showToast('Save failed: ' + (err.message || err));
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save';
+              }
+            });
+          }
+
+          if (viewBtn) {
+            viewBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openHandModal(hand);
+            });
+          }
+        });
+      }
+
+      function buildSessions(handsList) {
+        if (!handsList.length) return [];
+        const sorted = handsList.slice().sort((a, b) => {
+          try {
+            const ba = BigInt(a.handId);
+            const bb = BigInt(b.handId);
+            return ba < bb ? -1 : ba > bb ? 1 : 0;
+          } catch (_) {
+            return String(a.handId).localeCompare(String(b.handId));
+          }
+        });
+
+        const sessions = [];
+        let cur = null;
+        let prevId = null;
+
+        for (let i = 0; i < sorted.length; i++) {
+          const h = sorted[i];
+          let curId = null;
+          try { curId = BigInt(h.handId); } catch (_) { curId = null; }
+
+          const isConsecutive = (cur && prevId !== null && curId !== null && curId === prevId + 1n);
+
+          if (!isConsecutive) {
+            if (cur) sessions.push(cur);
+            cur = {
+              firstId: h.handId,
+              lastId: h.handId,
+              startTime: h.timestamp,
+              endTime: h.timestamp,
+              stakes: h.stakes,
+              table: h.table,
+              currency: h.currency || '₮',
+              hands: 0,
+              netPL: 0,
+              netBB: 0,
+              rake: 0,
+              splash: 0,
+              handIds: new Set()
+            };
+          }
+
+          cur.lastId = h.handId;
+          if (h.timestamp < cur.startTime) cur.startTime = h.timestamp;
+          if (h.timestamp > cur.endTime) cur.endTime = h.timestamp;
+          cur.hands++;
+          cur.netPL += (Number(h.netPL) || 0);
+          cur.netBB += (Number(h.netBB) || 0);
+          cur.rake += (Number(h.rake) || 0);
+          cur.splash += (Number(h.splash) || 0);
+          cur.handIds.add(String(h.handId));
+          prevId = curId;
+        }
+        if (cur) sessions.push(cur);
+
+        return sessions.map(s => ({
+          ...s,
+          bb100: s.hands > 0 ? (s.netBB / s.hands) * 100 : 0
+        }));
+      }
+
+      function renderSessions() {
+        const sessions = buildSessions(filteredHands);
+        sessions.sort((a, b) => {
+          const dir = sessionsSort.dir === 'asc' ? 1 : -1;
+          const k = sessionsSort.key;
+          if (k === 'startTime' || k === 'stakes') {
+            return String(a[k] || '').localeCompare(String(b[k] || '')) * dir;
+          }
+          if (k === 'firstId') {
+            try {
+              const ba = BigInt(a.firstId);
+              const bb = BigInt(b.firstId);
+              return (ba < bb ? -1 : ba > bb ? 1 : 0) * dir;
+            } catch (_) {
+              return String(a.firstId).localeCompare(String(b.firstId)) * dir;
+            }
+          }
+          return ((a[k] || 0) - (b[k] || 0)) * dir;
+        });
+
+        tabSummaryCount.textContent = `${sessions.length} ${sessions.length === 1 ? 'session' : 'sessions'}`;
+
+        if (!sessions.length) {
+          sessionsTableBody.innerHTML = '<tr><td colspan="9" class="empty-state">No sessions found.</td></tr>';
+          return;
+        }
+
+        sessionsTableBody.innerHTML = sessions.map((s, idx) => {
+          const plCls = s.netPL > 0 ? 'pos-val' : s.netPL < 0 ? 'neg-val' : 'zero-val';
+          const bbCls = s.netBB > 0 ? 'pos-val' : s.netBB < 0 ? 'neg-val' : 'zero-val';
+          const timeLabel = s.startTime.slice(0, 16) + (s.endTime !== s.startTime ? ` – ${s.endTime.slice(11, 16)}` : '');
+          const idLabel = s.firstId === s.lastId ? `#${s.firstId}` : `#${s.firstId} – #${s.lastId}`;
+          return `
+            <tr class="clickable" data-sidx="${idx}" title="Click to view hands in this session">
+              <td>${escapeHtml(timeLabel)}</td>
+              <td>${escapeHtml(s.stakes)}</td>
+              <td style="color:var(--text-secondary); font-size:12px;">${escapeHtml(idLabel)}</td>
+              <td class="num">${s.hands.toLocaleString()}</td>
+              <td class="num ${plCls}">${formatMoney(s.netPL, s.currency)}</td>
+              <td class="num ${bbCls}">${s.netBB > 0 ? '+' : ''}${s.netBB.toFixed(1)}</td>
+              <td class="num ${bbCls}">${s.bb100 > 0 ? '+' : ''}${s.bb100.toFixed(1)}</td>
+              <td class="num ${s.rake > 0 ? 'rake-val' : 'zero-val'}">${s.currency}${s.rake.toFixed(2)}</td>
+              <td class="num">${s.splash > 0 ? `<span class="splash-badge">+${escapeHtml(s.currency)}${s.splash.toFixed(2)}</span>` : '<span style="color:var(--text-muted);">-</span>'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        sessionsTableBody.querySelectorAll('tr[data-sidx]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const s = sessions[parseInt(tr.dataset.sidx, 10)];
+            if (!s) return;
+            activeSessionHandIds = s.handIds;
+            if (sessionFilterLabel) {
+              sessionFilterLabel.textContent = `Session: #${s.firstId}–#${s.lastId} (${s.hands} hands)`;
+            }
+            currentPage = 1;
+            document.querySelector('.tab-btn[data-tab="hands"]').click();
+          });
+        });
+      }
+
+      function renderDailyLog() {
+        const byDate = {};
+        for (let i = 0; i < filteredHands.length; i++) {
+          const h = filteredHands[i];
+          const d = h.date || 'Unknown';
+          if (!byDate[d]) {
+            byDate[d] = { date: d, hands: 0, netPL: 0, netBB: 0, rake: 0, currency: h.currency || '₮' };
+          }
+          byDate[d].hands++;
+          byDate[d].netPL += (Number(h.netPL) || 0);
+          byDate[d].netBB += (Number(h.netBB) || 0);
+          byDate[d].rake += (Number(h.rake) || 0);
+        }
+
+        const rows = Object.values(byDate).map(r => ({
+          ...r,
+          bb100: r.hands > 0 ? (r.netBB / r.hands) * 100 : 0
+        })).sort((a, b) => {
+          const dir = dailySort.dir === 'asc' ? 1 : -1;
+          if (dailySort.key === 'date') return a.date.localeCompare(b.date) * dir;
+          return ((a[dailySort.key] || 0) - (b[dailySort.key] || 0)) * dir;
+        });
+        tabSummaryCount.textContent = `${rows.length} ${rows.length === 1 ? 'day' : 'days'}`;
+
+        if (!rows.length) {
+          dailyTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">No hands found. Click "Upload" to import CoinPoker hand histories.</td></tr>';
+          return;
+        }
+
+        dailyTableBody.innerHTML = rows.map(r => {
+          const bb100 = r.hands > 0 ? (r.netBB / r.hands) * 100 : 0;
+          const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
+          const bbCls = r.netBB > 0 ? 'pos-val' : r.netBB < 0 ? 'neg-val' : 'zero-val';
+          return `
+            <tr class="clickable" data-date="${escapeHtml(r.date)}" title="Click to view hands for ${escapeHtml(r.date)}">
+              <td>${escapeHtml(r.date)}</td>
+              <td class="num">${r.hands.toLocaleString()}</td>
+              <td class="num ${plCls}">${formatMoney(r.netPL, r.currency)}</td>
+              <td class="num ${bbCls}">${r.netBB > 0 ? '+' : ''}${r.netBB.toFixed(1)}</td>
+              <td class="num ${bbCls}">${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}</td>
+              <td class="num rake-val">${r.currency}${r.rake.toFixed(2)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        dailyTableBody.querySelectorAll('tr[data-date]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            dateFromEl.value = tr.dataset.date;
+            dateToEl.value = '';
+            currentPage = 1;
+            document.querySelector('.tab-btn[data-tab="hands"]').click();
+            applyFilters();
+          });
+        });
+      }
+
+      function renderAllHands() {
+        const sourceHands = activeSessionHandIds
+          ? filteredHands.filter(h => activeSessionHandIds.has(String(h.handId)))
+          : filteredHands;
+        if (sessionFilterPill) {
+          sessionFilterPill.style.display = activeSessionHandIds ? 'inline-flex' : 'none';
+        }
+        const total = sourceHands.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        tabSummaryCount.textContent = `${total.toLocaleString()} hands`;
+        pageInfoEl.textContent = `Page ${currentPage}/${totalPages} (${total.toLocaleString()} hands)`;
+        prevPageBtn.disabled = currentPage <= 1;
+        nextPageBtn.disabled = currentPage >= totalPages;
+
+        if (!total) {
+          handsTableBody.innerHTML = '<tr><td colspan="10" class="empty-state">No hands match your filters.</td></tr>';
+          return;
+        }
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const slice = sourceHands.slice(start, start + PAGE_SIZE);
+
+        handsTableBody.innerHTML = slice.map((h, idx) => {
+          const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
+          return `
+            <tr class="clickable" data-idx="${start + idx}">
+              <td>${escapeHtml(h.timestamp.slice(0, 16))}</td>
+              <td style="color:var(--text-secondary);">#${escapeHtml(h.handId)}</td>
+              <td>${escapeHtml(h.stakes)}</td>
+              <td>${h.position ? `<span class="pos-badge">${escapeHtml(h.position)}</span>` : '-'}</td>
+              <td>${renderCardsHtml(h.heroCards)}</td>
+              <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
+              <td class="num ${plCls}">${h.netBB > 0 ? '+' : ''}${h.netBB.toFixed(1)}</td>
+              <td class="num ${(Number(h.rake) || 0) > 0 ? 'rake-val' : 'zero-val'}">${escapeHtml(h.currency || '₮')}${(Number(h.rake) || 0).toFixed(2)}</td>
+              <td class="num">${(Number(h.splash) || 0) > 0 ? `<span class="splash-badge">+${escapeHtml(h.currency || '₮')}${Number(h.splash).toFixed(2)}</span>` : '<span style="color:var(--text-muted);">-</span>'}</td>
+              <td style="text-align:center;">
+                <button class="btn btn-sm btn-primary view-hand-btn" type="button">View</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        handsTableBody.querySelectorAll('tr[data-idx]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const hand = sourceHands[parseInt(tr.dataset.idx, 10)];
+            if (hand) openHandModal(hand);
+          });
+        });
+      }
+
+      function renderCardsHtml(cardsStr) {
+        if (!cardsStr) return '-';
+        const parts = cardsStr.trim().split(/\s+/);
+        return `<span class="cards-group">${parts.map(c => {
+          const suit = c.slice(-1).toLowerCase();
+          const rank = c.slice(0, -1);
+          const sym = suit === 's' ? '♠' : suit === 'h' ? '♥' : suit === 'd' ? '♦' : suit === 'c' ? '♣' : suit;
+          return `<span class="card-pill suit-${suit}">${escapeHtml(rank)}${sym}</span>`;
+        }).join('')}</span>`;
+      }
+
+      function formatMoney(val, cur) {
+        const num = Number(val) || 0;
+        const sign = num > 0 ? '+' : num < 0 ? '-' : '';
+        return `${sign}${cur}${Math.abs(num).toFixed(2)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&')
+          .replace(/</g, '<')
+          .replace(/>/g, '>')
+          .replace(/"/g, '"');
+      }
+
+      const isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+      const isApiEnv = (!isGasEnv && Boolean(GAS_API_URL) && GAS_API_URL.startsWith('https://'));
+      const hasRemoteBackend = isGasEnv || isApiEnv;
+
+      const LOCAL_DB_KEY = 'coinpoker_history_preview_v1';
+      let localHandsMemory = null;
+
+      function loadLocalDb() {
+        if (Array.isArray(localHandsMemory)) return localHandsMemory;
+        try {
+          const raw = localStorage.getItem(LOCAL_DB_KEY);
+          localHandsMemory = raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          localHandsMemory = [];
+        }
+        return localHandsMemory;
+      }
+
+      function saveLocalDb(arr) {
+        localHandsMemory = arr;
+        try {
+          localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(arr));
+        } catch (_) {}
+      }
+
+      async function runGas(fnName, arg) {
+        if (isGasEnv) {
+          return new Promise((resolve, reject) => {
+            const runner = google.script.run
+              .withSuccessHandler(resolve)
+              .withFailureHandler(reject);
+            if (fnName === 'getHandsChunk' && Array.isArray(arg)) {
+              runner[fnName](arg[0], arg[1]);
+            } else if (arg !== undefined) {
+              runner[fnName](arg);
+            } else {
+              runner[fnName]();
+            }
+          });
+        }
+
+        if (isApiEnv) {
+          const bodyObj = { action: fnName };
+          if (fnName === 'getHandsChunk' && Array.isArray(arg)) {
+            bodyObj.offset = arg[0];
+            bodyObj.limit = arg[1];
+          } else if (fnName === 'getHandDetail') {
+            bodyObj.handId = arg;
+          } else if (fnName === 'saveHandsBatch') {
+            bodyObj.batch = arg;
+          } else if (fnName === 'updateHandRecord') {
+            bodyObj.hand = arg;
+          }
+
+          const resp = await fetch(GAS_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(bodyObj)
+          });
+          const json = await resp.json();
+          if (!json || !json.ok) {
+            throw new Error((json && json.error) || 'API Error');
+          }
+          return json.data;
+        }
+
+        const db = loadLocalDb();
+        if (fnName === 'getHandsData') {
+          return db.slice();
+        } else if (fnName === 'saveHandsBatch') {
+          const existingIds = new Set(db.map(h => String(h.handId)));
+          let inserted = 0;
+          let skipped = 0;
+          const batch = Array.isArray(arg) ? arg : [];
+          for (let i = 0; i < batch.length; i++) {
+            const h = batch[i];
+            const id = String(h.handId || '').trim();
+            if (!id || existingIds.has(id)) {
+              skipped++;
+            } else {
+              existingIds.add(id);
+              db.push(h);
+              inserted++;
+            }
+          }
+          saveLocalDb(db);
+          return { inserted, skipped, totalHands: db.length, mutateVersion: String(Date.now()) };
+        } else if (fnName === 'clearAllHands') {
+          const deleted = db.length;
+          saveLocalDb([]);
+          return { deleted, totalHands: 0, mutateVersion: String(Date.now()) };
+        }
+        return null;
+      }
+
+      const IDB_NAME = 'NP_Poker_Cache_v1';
+      const IDB_STORE = 'hands_cache';
+
+      function openIdb() {
+        return new Promise((resolve) => {
+          if (!window.indexedDB) return resolve(null);
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function readIdbCache() {
+        const db = await openIdb();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get('snapshot');
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function writeIdbCache(snapshot) {
+        const db = await openIdb();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(snapshot, 'snapshot');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      function updateCacheStatusLabel(count) {
+        if (cacheInfoText) {
+          cacheInfoText.textContent = `Local DB: ${Number(count || 0).toLocaleString()} hands`;
+        }
+      }
+
+      async function loadHandsFromSheet(forceFullReload) {
+        try {
+          if (!hasRemoteBackend) {
+            const data = await runGas('getHandsData');
+            allHands = Array.isArray(data) ? data : [];
+            updateCacheStatusLabel(allHands.length);
+            setSyncStatus('ok', '⚡ Local Ready');
+            populateStakeOptions();
+            applyFilters();
+            return;
+          }
+
+          const cache = await readIdbCache();
+          if (!forceFullReload && cache && Array.isArray(cache.hands) && cache.hands.length > 0) {
+            allHands = cache.hands;
+            updateCacheStatusLabel(allHands.length);
+            setSyncStatus('syncing', '🔄 Checking...');
+            populateStakeOptions();
+            applyFilters();
+          } else {
+            setSyncStatus('syncing', '🔄 Syncing...');
+          }
+
+          const meta = await runGas('getHandsMeta');
+          const total = (meta && meta.totalHands) ? meta.totalHands : 0;
+          const mutateVer = (meta && meta.mutateVersion) ? String(meta.mutateVersion) : '1';
+
+          if (total === 0) {
+            allHands = [];
+            await writeIdbCache({ hands: [], totalHands: 0, mutateVersion: mutateVer, cachedAt: Date.now() });
+            updateCacheStatusLabel(0);
+            setSyncStatus('ok', '⚡ Up to date');
+            populateStakeOptions();
+            applyFilters();
+            return;
+          }
+
+          const hasValidCache = !forceFullReload && cache && Array.isArray(cache.hands) && cache.mutateVersion === mutateVer;
+
+          if (hasValidCache && cache.hands.length === total) {
+            setSyncStatus('ok', '⚡ Up to date');
+            return;
+          }
+
+          let startOffset = 0;
+          let baseHands = [];
+          if (!forceFullReload && cache && Array.isArray(cache.hands) && cache.hands.length > 0 && total > cache.hands.length) {
+            startOffset = cache.hands.length;
+            baseHands = cache.hands.slice();
+          }
+
+          const CHUNK_SIZE = 6000;
+          const totalToFetch = total - startOffset;
+          const totalChunks = Math.ceil(totalToFetch / CHUNK_SIZE);
+          let emaChunkMs = 1800;
+
+          progressBanner.classList.add('show');
+          startEtaCountdown(
+            Math.ceil((totalChunks * emaChunkMs) / 1000),
+            `กำลังซิงก์ ${totalToFetch.toLocaleString()} hands ลงเครื่อง`
+          );
+
+          let chunkIdx = 0;
+          for (let offset = startOffset; offset < total; offset += CHUNK_SIZE) {
+            const pct = Math.min(99, Math.round(((offset - startOffset) / Math.max(1, totalToFetch)) * 100));
+            progressText.textContent = startOffset > 0
+              ? `กำลังอัปเดตข้อมูลใหม่ ${(totalToFetch).toLocaleString()} hands ลงเครื่อง...`
+              : `กำลังโหลดข้อมูลลงเครื่อง (${offset.toLocaleString()} / ${total.toLocaleString()})...`;
+            progressFill.style.width = pct + '%';
+            progressPct.textContent = pct + '%';
+
+            const t0 = performance.now();
+            const res = await runGas('getHandsChunk', [offset, CHUNK_SIZE]);
+            const elapsedMs = Math.max(250, performance.now() - t0);
+            emaChunkMs = chunkIdx === 0 ? elapsedMs : (emaChunkMs * 0.65 + elapsedMs * 0.35);
+            chunkIdx++;
+
+            const remChunks = totalChunks - chunkIdx;
+            if (remChunks > 0) {
+              startEtaCountdown(
+                Math.ceil((remChunks * emaChunkMs) / 1000),
+                `กำลังดาวน์โหลดลงแคชเครื่อง (เหลือ ${remChunks} รอบ)`
+              );
+            }
+
+            if (res && Array.isArray(res.hands)) {
+              for (let j = 0; j < res.hands.length; j++) {
+                baseHands.push(res.hands[j]);
+              }
+            }
+          }
+
+          stopEtaCountdown();
+          progressFill.style.width = '100%';
+          progressPct.textContent = '100%';
+          progressBanner.classList.remove('show');
+
+          allHands = baseHands;
+          await writeIdbCache({ hands: allHands, totalHands: allHands.length, mutateVersion: mutateVer, cachedAt: Date.now() });
+          updateCacheStatusLabel(allHands.length);
+          setSyncStatus('ok', '⚡ Up to date');
+          populateStakeOptions();
+          applyFilters();
+        } catch (err) {
+          console.error(err);
+          stopEtaCountdown();
+          progressBanner.classList.remove('show');
+          setSyncStatus('ok', '⚡ Offline Cache');
+          if (!allHands.length) {
+            dailyTableBody.innerHTML = `<tr><td colspan="6" class="empty-state">Failed to load hands from Google Sheets: ${escapeHtml(err && err.message ? err.message : String(err))}</td></tr>`;
+          }
+        }
+      }
+
+      // ==================== DASHBOARD MODULE ====================
+      function getHandEvPL(h) {
+        return (h.evPL !== undefined && h.evPL !== null && !Number.isNaN(Number(h.evPL)))
+          ? Number(h.evPL)
+          : (Number(h.netPL) || 0);
+      }
+
+      function getHandEvBB(h) {
+        return (h.evBB !== undefined && h.evBB !== null && !Number.isNaN(Number(h.evBB)))
+          ? Number(h.evBB)
+          : (Number(h.netBB) || 0);
+      }
+
+      document.querySelectorAll('.chip-btn[data-dash-range]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chip-btn[data-dash-range]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const range = btn.dataset.dashRange;
+          const now = new Date();
+          if (range === 'ALL') {
+            dashDateFromEl.value = '';
+            dashDateToEl.value = '';
+          } else if (range === 'TODAY') {
+            const t = fmtLocalDate(now);
+            dashDateFromEl.value = t;
+            dashDateToEl.value = t;
+          } else if (range === 'THIS_WEEK') {
+            const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const dow = start.getDay();
+            start.setDate(start.getDate() - (dow === 0 ? 6 : dow - 1));
+            dashDateFromEl.value = fmtLocalDate(start);
+            dashDateToEl.value = fmtLocalDate(now);
+          } else if (range === 'THIS_MONTH') {
+            const start = new Date(now.getFullYear(), now.getMonth(), 1);
+            dashDateFromEl.value = fmtLocalDate(start);
+            dashDateToEl.value = fmtLocalDate(now);
+          }
+          calMonthInitialized = false;
+          applyDashFilters();
+        });
+      });
+
+      if (dashResetFilterBtn) {
+        dashResetFilterBtn.addEventListener('click', () => {
+          dashDateFromEl.value = '';
+          dashDateToEl.value = '';
+          dashStakeFilterEl.value = 'ALL';
+          document.querySelectorAll('.chip-btn[data-dash-range]').forEach(b => b.classList.remove('active'));
+          const allChip = document.querySelector('.chip-btn[data-dash-range="ALL"]');
+          if (allChip) allChip.classList.add('active');
+          calMonthInitialized = false;
+          applyDashFilters();
+        });
+      }
+
+      [dashDateFromEl, dashDateToEl].forEach(el => {
+        if (!el) return;
+        el.addEventListener('change', () => {
+          document.querySelectorAll('.chip-btn[data-dash-range]').forEach(b => b.classList.remove('active'));
+          calMonthInitialized = false;
+          applyDashFilters();
+        });
+      });
+
+      if (dashStakeFilterEl) {
+        dashStakeFilterEl.addEventListener('change', () => {
+          calMonthInitialized = false;
+          applyDashFilters();
+        });
+      }
+
+      document.querySelectorAll('#cumUnitGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#cumUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          cumUnit = btn.dataset.cumUnit;
+          renderCumChart();
+        });
+      });
+
+      document.querySelectorAll('#cumAxisGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#cumAxisGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          cumAxis = btn.dataset.cumAxis;
+          renderCumChart();
+        });
+      });
+
+      const toggleEvLineBtn = document.getElementById('toggleEvLineBtn');
+      if (toggleEvLineBtn) {
+        toggleEvLineBtn.addEventListener('click', () => {
+          showEvLine = !showEvLine;
+          toggleEvLineBtn.classList.toggle('active', showEvLine);
+          toggleEvLineBtn.textContent = showEvLine ? 'All-in EV: ON' : 'All-in EV: OFF';
+          renderCumChart();
+        });
+      }
+
+      document.querySelectorAll('#timeBarModeGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#timeBarModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          timeBarMode = btn.dataset.timeMode;
+          renderTimeBarChart();
+        });
+      });
+
+      document.querySelectorAll('#evCompModeGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#evCompModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          evCompMode = btn.dataset.evMode;
+          renderEvCompChart();
+        });
+      });
+
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderDashCalendar();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderDashCalendar();
+      });
+      document.getElementById('calLatestBtn').addEventListener('click', () => {
+        syncCalendarToLatestHand();
+        renderDashCalendar();
+      });
+
+      document.querySelectorAll('#dashPosHeadRow th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.psort;
+          if (dashPosSort.key === key) {
+            dashPosSort.dir = dashPosSort.dir === 'desc' ? 'asc' : 'desc';
+          } else {
+            dashPosSort.key = key;
+            dashPosSort.dir = key === 'position' ? 'asc' : 'desc';
+          }
+          updateSortIndicators('dashPosHeadRow', 'psort', dashPosSort);
+          renderDashBreakdowns();
+        });
+      });
+
+      document.querySelectorAll('#dashStakesHeadRow th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.ksort;
+          if (dashStakesSort.key === key) {
+            dashStakesSort.dir = dashStakesSort.dir === 'desc' ? 'asc' : 'desc';
+          } else {
+            dashStakesSort.key = key;
+            dashStakesSort.dir = key === 'stakes' ? 'asc' : 'desc';
+          }
+          updateSortIndicators('dashStakesHeadRow', 'ksort', dashStakesSort);
+          renderDashBreakdowns();
+        });
+      });
+
+      function syncCalendarToLatestHand() {
+        const src = dashFilteredHands.length ? dashFilteredHands : allHands;
+        if (!src.length) {
+          const now = new Date();
+          calYear = now.getFullYear();
+          calMonth = now.getMonth();
+          return;
+        }
+        let maxDate = '';
+        for (let i = 0; i < src.length; i++) {
+          if (src[i].date && src[i].date > maxDate) maxDate = src[i].date;
+        }
+        if (maxDate && /^\d{4}-\d{2}-\d{2}$/.test(maxDate)) {
+          const [y, m] = maxDate.split('-').map(Number);
+          calYear = y;
+          calMonth = m - 1;
+        }
+      }
+
+      function applyDashFilters() {
+        const from = dashDateFromEl ? dashDateFromEl.value : '';
+        const to = (dashDateToEl && dashDateToEl.value) ? dashDateToEl.value : (from ? from : '');
+        const stake = dashStakeFilterEl ? dashStakeFilterEl.value : 'ALL';
+
+        dashFilteredHands = allHands.filter(h => {
+          if (from && h.date < from) return false;
+          if (to && h.date > to) return false;
+          if (stake !== 'ALL' && h.stakes !== stake) return false;
+          return true;
+        });
+
+        dashFilteredHands.sort((a, b) => {
+          const tsCmp = String(a.timestamp || '').localeCompare(String(b.timestamp || ''));
+          if (tsCmp !== 0) return tsCmp;
+          try {
+            const ba = BigInt(a.handId);
+            const bb = BigInt(b.handId);
+            return ba < bb ? -1 : ba > bb ? 1 : 0;
+          } catch (_) {
+            return String(a.handId).localeCompare(String(b.handId));
+          }
+        });
+
+        if (!calMonthInitialized) {
+          syncCalendarToLatestHand();
+          if (dashFilteredHands.length > 0) calMonthInitialized = true;
+        }
+
+        if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
+          renderDashboard();
+        }
+      }
+
+      function renderDashboard() {
+        updateDashKPIs();
+        renderCumChart();
+        renderTimeBarChart();
+        renderEvCompChart();
+        renderDashCalendar();
+        renderDashBreakdowns();
+      }
+
+      function updateDashKPIs() {
+        const total = dashFilteredHands.length;
+        let netPL = 0, netBB = 0, evPL = 0, evBB = 0, rake = 0, splash = 0;
+        const daysSet = new Set();
+        let cur = '₮';
+
+        for (let i = 0; i < total; i++) {
+          const h = dashFilteredHands[i];
+          if (i === 0 && h.currency) cur = h.currency;
+          netPL += (Number(h.netPL) || 0);
+          netBB += (Number(h.netBB) || 0);
+          evPL += getHandEvPL(h);
+          evBB += getHandEvBB(h);
+          rake += (Number(h.rake) || 0);
+          splash += (Number(h.splash) || 0);
+          if (h.date) daysSet.add(h.date);
+        }
+
+        const evDiff = round2(netPL - evPL);
+        const bb100 = total > 0 ? (netBB / total) * 100 : 0;
+        const evBB100 = total > 0 ? (evBB / total) * 100 : 0;
+
+        document.getElementById('dashKpiHands').textContent = total.toLocaleString();
+        document.getElementById('dashKpiDays').textContent = `${daysSet.size} ${daysSet.size === 1 ? 'day' : 'days'}`;
+
+        const plEl = document.getElementById('dashKpiNetPL');
+        plEl.textContent = formatMoney(netPL, cur);
+        plEl.className = 'kpi-value ' + (netPL > 0 ? 'pos-val' : netPL < 0 ? 'neg-val' : '');
+        document.getElementById('dashKpiNetBB').textContent = `${netBB > 0 ? '+' : ''}${netBB.toFixed(1)} BB`;
+
+        const evEl = document.getElementById('dashKpiEvPL');
+        evEl.textContent = formatMoney(evPL, cur);
+        evEl.className = 'kpi-value ' + (evPL > 0 ? 'pos-val' : evPL < 0 ? 'neg-val' : '');
+        const diffEl = document.getElementById('dashKpiEvDiff');
+        diffEl.textContent = `Actual vs EV: ${formatMoney(evDiff, cur)}`;
+        diffEl.style.color = evDiff > 0 ? 'var(--green)' : evDiff < 0 ? 'var(--red)' : 'var(--text-muted)';
+
+        const bbEl = document.getElementById('dashKpiBB100');
+        bbEl.textContent = `${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}`;
+        bbEl.className = 'kpi-value ' + (bb100 > 0 ? 'pos-val' : bb100 < 0 ? 'neg-val' : '');
+        document.getElementById('dashKpiEvBB100').textContent = `EV: ${evBB100 > 0 ? '+' : ''}${evBB100.toFixed(1)} BB/100`;
+
+        document.getElementById('dashKpiRake').textContent = `${cur}${rake.toFixed(2)}`;
+        document.getElementById('dashKpiSplash').textContent = `Splash: +${cur}${splash.toFixed(2)}`;
+      }
+
+      function renderCumChart() {
+        const canvas = document.getElementById('cumChartCanvas');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (cumChartInst) { cumChartInst.destroy(); cumChartInst = null; }
+
+        const labels = [];
+        const actualPts = [];
+        const evPts = [];
+        const cur = (dashFilteredHands[0] && dashFilteredHands[0].currency) || '₮';
+        const isBB = cumUnit === 'BB';
+
+        if (cumAxis === 'DATE') {
+          const byDate = {};
+          for (let i = 0; i < dashFilteredHands.length; i++) {
+            const h = dashFilteredHands[i];
+            const d = h.date || 'Unknown';
+            if (!byDate[d]) byDate[d] = { pl: 0, ev: 0 };
+            byDate[d].pl += isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
+            byDate[d].ev += isBB ? getHandEvBB(h) : getHandEvPL(h);
+          }
+          const dates = Object.keys(byDate).sort();
+          let runA = 0, runE = 0;
+          dates.forEach(d => {
+            runA += byDate[d].pl;
+            runE += byDate[d].ev;
+            labels.push(d);
+            actualPts.push(round2(runA));
+            evPts.push(round2(runE));
+          });
+        } else {
+          const n = dashFilteredHands.length;
+          const maxPts = 260;
+          const step = n > maxPts ? Math.ceil(n / maxPts) : 1;
+          let runA = 0, runE = 0;
+          if (n > 0) {
+            labels.push('0');
+            actualPts.push(0);
+            evPts.push(0);
+          }
+          for (let i = 0; i < n; i++) {
+            const h = dashFilteredHands[i];
+            runA += isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
+            runE += isBB ? getHandEvBB(h) : getHandEvPL(h);
+            if ((i + 1) % step === 0 || i === n - 1) {
+              labels.push(`#${i + 1}`);
+              actualPts.push(round2(runA));
+              evPts.push(round2(runE));
+            }
+          }
+        }
+
+        const datasets = [{
+          label: isBB ? 'Actual (BB)' : `Actual (${cur})`,
+          data: actualPts,
+          borderColor: '#38bdf8',
+          backgroundColor: 'rgba(56, 189, 248, 0.12)',
+          borderWidth: 2.2,
+          pointRadius: cumAxis === 'DATE' && labels.length <= 35 ? 3 : 0,
+          pointHoverRadius: 5,
+          fill: true,
+          tension: 0.15
+        }];
+
+        if (showEvLine) {
+          datasets.push({
+            label: isBB ? 'All-in EV (BB)' : `All-in EV (${cur})`,
+            data: evPts,
+            borderColor: '#f59e0b',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: cumAxis === 'DATE' && labels.length <= 35 ? 2.5 : 0,
+            pointHoverRadius: 5,
+            fill: false,
+            tension: 0.15
+          });
+        }
+
+        cumChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { labels: { color: '#cbd5e1', boxWidth: 14, font: { size: 12 } } },
+              tooltip: {
+                backgroundColor: '#091821',
+                borderColor: 'rgba(91, 180, 229, 0.35)',
+                borderWidth: 1,
+                titleColor: '#eef6fa',
+                bodyColor: '#cbd5e1',
+                callbacks: {
+                  label: (ctx) => {
+                    const v = ctx.parsed.y;
+                    return `${ctx.dataset.label}: ${isBB ? (v > 0 ? '+' : '') + v.toFixed(1) + ' BB' : formatMoney(v, cur)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { color: 'rgba(91, 180, 229, 0.08)' } },
+              y: {
+                ticks: {
+                  color: '#8faab9',
+                  callback: (v) => isBB ? `${v} BB` : `${cur}${v}`
+                },
+                grid: { color: 'rgba(91, 180, 229, 0.08)' }
+              }
+            }
+          }
+        });
+      }
+
+      function renderTimeBarChart() {
+        const canvas = document.getElementById('timeBarCanvas');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (timeBarChartInst) { timeBarChartInst.destroy(); timeBarChartInst = null; }
+
+        const cur = (dashFilteredHands[0] && dashFilteredHands[0].currency) || '₮';
+        let labels = [];
+        let vals = [];
+        let counts = [];
+
+        if (timeBarMode === 'HOURLY') {
+          const hrs = Array.from({ length: 24 }, () => ({ pl: 0, hands: 0 }));
+          for (let i = 0; i < dashFilteredHands.length; i++) {
+            const h = dashFilteredHands[i];
+            const hr = parseInt(String(h.time || '').slice(0, 2), 10);
+            if (!Number.isNaN(hr) && hr >= 0 && hr <= 23) {
+              hrs[hr].pl += (Number(h.netPL) || 0);
+              hrs[hr].hands++;
+            }
+          }
+          labels = hrs.map((_, i) => String(i).padStart(2, '0') + ':00');
+          vals = hrs.map(x => round2(x.pl));
+          counts = hrs.map(x => x.hands);
+        } else {
+          const byDate = {};
+          for (let i = 0; i < dashFilteredHands.length; i++) {
+            const h = dashFilteredHands[i];
+            const d = h.date || 'Unknown';
+            if (!byDate[d]) byDate[d] = { pl: 0, hands: 0 };
+            byDate[d].pl += (Number(h.netPL) || 0);
+            byDate[d].hands++;
+          }
+          labels = Object.keys(byDate).sort();
+          vals = labels.map(d => round2(byDate[d].pl));
+          counts = labels.map(d => byDate[d].hands);
+        }
+
+        const bgColors = vals.map(v => v >= 0 ? 'rgba(34, 197, 94, 0.72)' : 'rgba(244, 63, 94, 0.72)');
+        const bdColors = vals.map(v => v >= 0 ? '#22c55e' : '#f43f5e');
+
+        timeBarChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: `Net P/L (${cur})`,
+              data: vals,
+              backgroundColor: bgColors,
+              borderColor: bdColors,
+              borderWidth: 1,
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#091821',
+                borderColor: 'rgba(91, 180, 229, 0.35)',
+                borderWidth: 1,
+                callbacks: {
+                  label: (ctx) => `${formatMoney(ctx.parsed.y, cur)} (${counts[ctx.dataIndex]} hands)`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: '#8faab9', maxTicksLimit: 12 }, grid: { display: false } },
+              y: {
+                ticks: { color: '#8faab9', callback: (v) => `${cur}${v}` },
+                grid: { color: 'rgba(91, 180, 229, 0.08)' }
+              }
+            }
+          }
+        });
+      }
+
+      function renderEvCompChart() {
+        const canvas = document.getElementById('evCompCanvas');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (evCompChartInst) { evCompChartInst.destroy(); evCompChartInst = null; }
+
+        const cur = (dashFilteredHands[0] && dashFilteredHands[0].currency) || '₮';
+        let labels = [];
+        let actualArr = [];
+        let evArr = [];
+        let diffArr = [];
+
+        if (evCompMode === 'OVERALL') {
+          let totA = 0, totE = 0;
+          for (let i = 0; i < dashFilteredHands.length; i++) {
+            totA += (Number(dashFilteredHands[i].netPL) || 0);
+            totE += getHandEvPL(dashFilteredHands[i]);
+          }
+          labels = ['Selected Period'];
+          actualArr = [round2(totA)];
+          evArr = [round2(totE)];
+          diffArr = [round2(totA - totE)];
+        } else {
+          const map = {};
+          for (let i = 0; i < dashFilteredHands.length; i++) {
+            const h = dashFilteredHands[i];
+            const key = evCompMode === 'STAKES' ? (h.stakes || 'Unknown') : (h.date || 'Unknown');
+            if (!map[key]) map[key] = { a: 0, e: 0 };
+            map[key].a += (Number(h.netPL) || 0);
+            map[key].e += getHandEvPL(h);
+          }
+          labels = Object.keys(map).sort();
+          actualArr = labels.map(k => round2(map[k].a));
+          evArr = labels.map(k => round2(map[k].e));
+          diffArr = labels.map(k => round2(map[k].a - map[k].e));
+        }
+
+        evCompChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Actual P/L',
+                data: actualArr,
+                backgroundColor: 'rgba(56, 189, 248, 0.78)',
+                borderColor: '#38bdf8',
+                borderWidth: 1,
+                borderRadius: 4
+              },
+              {
+                label: 'All-in EV',
+                data: evArr,
+                backgroundColor: 'rgba(245, 158, 11, 0.78)',
+                borderColor: '#f59e0b',
+                borderWidth: 1,
+                borderRadius: 4
+              },
+              {
+                label: 'EV Diff (Actual - EV)',
+                data: diffArr,
+                backgroundColor: diffArr.map(v => v >= 0 ? 'rgba(34, 197, 94, 0.7)' : 'rgba(244, 63, 94, 0.7)'),
+                borderColor: diffArr.map(v => v >= 0 ? '#22c55e' : '#f43f5e'),
+                borderWidth: 1,
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                backgroundColor: '#091821',
+                borderColor: 'rgba(91, 180, 229, 0.35)',
+                borderWidth: 1,
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${formatMoney(ctx.parsed.y, cur)}`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { display: false } },
+              y: {
+                ticks: { color: '#8faab9', callback: (v) => `${cur}${v}` },
+                grid: { color: 'rgba(91, 180, 229, 0.08)' }
+              }
+            }
+          }
+        });
+      }
+
+      function renderDashCalendar() {
+        const gridEl = document.getElementById('dashCalendarGrid');
+        const titleEl = document.getElementById('calMonthTitle');
+        const summaryEl = document.getElementById('calMonthSummary');
+        if (!gridEl) return;
+
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'];
+        titleEl.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+        const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+        const byDay = {};
+        let monthPL = 0;
+        let activeDays = 0;
+        let cur = '₮';
+
+        for (let i = 0; i < dashFilteredHands.length; i++) {
+          const h = dashFilteredHands[i];
+          if (i === 0 && h.currency) cur = h.currency;
+          if (!h.date || !h.date.startsWith(prefix)) continue;
+          const dayNum = parseInt(h.date.slice(8, 10), 10);
+          if (!byDay[dayNum]) {
+            byDay[dayNum] = { pl: 0, hands: 0, date: h.date };
+            activeDays++;
+          }
+          byDay[dayNum].pl += (Number(h.netPL) || 0);
+          byDay[dayNum].hands++;
+          monthPL += (Number(h.netPL) || 0);
+        }
+
+        const plSignColor = monthPL > 0 ? 'var(--green)' : monthPL < 0 ? 'var(--red)' : 'var(--text-secondary)';
+        summaryEl.innerHTML = `<span style="color:${plSignColor}; font-weight:700;">${formatMoney(monthPL, cur)}</span> · ${activeDays} ${activeDays === 1 ? 'day' : 'days'}`;
+
+        const firstDay = new Date(calYear, calMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        let html = '';
+        for (let e = 0; e < startOffset; e++) {
+          html += '<div class="cal-cell empty"></div>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const info = byDay[d];
+          if (!info) {
+            html += `<div class="cal-cell"><div class="cal-day-num"><span>${d}</span></div></div>`;
+          } else {
+            const cls = info.pl > 0 ? 'win' : info.pl < 0 ? 'loss' : 'even';
+            const txtCls = info.pl > 0 ? 'pos-val' : info.pl < 0 ? 'neg-val' : 'zero-val';
+            html += `
+              <div class="cal-cell played ${cls}" data-cal-date="${escapeHtml(info.date)}" title="Click to view ${escapeHtml(info.date)} in History">
+                <div class="cal-day-num">
+                  <span>${d}</span>
+                  <span class="cal-hands">${info.hands}h</span>
+                </div>
+                <div class="cal-pl ${txtCls}">${formatMoney(info.pl, cur)}</div>
+              </div>
+            `;
+          }
+        }
+        gridEl.innerHTML = html;
+
+        gridEl.querySelectorAll('.cal-cell.played').forEach(cell => {
+          cell.addEventListener('click', () => {
+            const targetDate = cell.dataset.calDate;
+            if (!targetDate) return;
+            dateFromEl.value = targetDate;
+            dateToEl.value = targetDate;
+            document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
+            currentPage = 1;
+            switchPage('history');
+            applyFilters();
+          });
+        });
+      }
+
+      function renderDashBreakdowns() {
+        const posBody = document.getElementById('dashPosTableBody');
+        const stakesBody = document.getElementById('dashStakesTableBody');
+        if (!posBody || !stakesBody) return;
+
+        const cur = (dashFilteredHands[0] && dashFilteredHands[0].currency) || '₮';
+        const byPos = {};
+        const byStakes = {};
+
+        for (let i = 0; i < dashFilteredHands.length; i++) {
+          const h = dashFilteredHands[i];
+          const pos = h.position || 'Unknown';
+          if (!byPos[pos]) byPos[pos] = { position: pos, hands: 0, netPL: 0, evPL: 0, netBB: 0, rake: 0 };
+          byPos[pos].hands++;
+          byPos[pos].netPL += (Number(h.netPL) || 0);
+          byPos[pos].evPL += getHandEvPL(h);
+          byPos[pos].netBB += (Number(h.netBB) || 0);
+          byPos[pos].rake += (Number(h.rake) || 0);
+
+          const st = h.stakes || 'Unknown';
+          if (!byStakes[st]) byStakes[st] = { stakes: st, hands: 0, netPL: 0, evPL: 0, netBB: 0, rake: 0, splash: 0 };
+          byStakes[st].hands++;
+          byStakes[st].netPL += (Number(h.netPL) || 0);
+          byStakes[st].evPL += getHandEvPL(h);
+          byStakes[st].netBB += (Number(h.netBB) || 0);
+          byStakes[st].rake += (Number(h.rake) || 0);
+          byStakes[st].splash += (Number(h.splash) || 0);
+        }
+
+        const posRows = Object.values(byPos).map(r => ({
+          ...r,
+          bb100: r.hands > 0 ? (r.netBB / r.hands) * 100 : 0
+        })).sort((a, b) => {
+          const dir = dashPosSort.dir === 'asc' ? 1 : -1;
+          if (dashPosSort.key === 'position') {
+            return ((POS_ORDER[a.position] || 99) - (POS_ORDER[b.position] || 99)) * dir;
+          }
+          return ((a[dashPosSort.key] || 0) - (b[dashPosSort.key] || 0)) * dir;
+        });
+
+        if (!posRows.length) {
+          posBody.innerHTML = '<tr><td colspan="6" class="empty-state">No hands loaded.</td></tr>';
+        } else {
+          posBody.innerHTML = posRows.map(r => {
+            const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
+            const evCls = r.evPL > 0 ? 'pos-val' : r.evPL < 0 ? 'neg-val' : 'zero-val';
+            const bbCls = r.bb100 > 0 ? 'pos-val' : r.bb100 < 0 ? 'neg-val' : 'zero-val';
+            return `
+              <tr>
+                <td><span class="pos-badge">${escapeHtml(r.position)}</span></td>
+                <td class="num">${r.hands.toLocaleString()}</td>
+                <td class="num ${plCls}">${formatMoney(r.netPL, cur)}</td>
+                <td class="num ${evCls}">${formatMoney(r.evPL, cur)}</td>
+                <td class="num ${bbCls}">${r.bb100 > 0 ? '+' : ''}${r.bb100.toFixed(1)}</td>
+                <td class="num rake-val">${cur}${r.rake.toFixed(2)}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        const stakesRows = Object.values(byStakes).map(r => ({
+          ...r,
+          bb100: r.hands > 0 ? (r.netBB / r.hands) * 100 : 0
+        })).sort((a, b) => {
+          const dir = dashStakesSort.dir === 'asc' ? 1 : -1;
+          if (dashStakesSort.key === 'stakes') return a.stakes.localeCompare(b.stakes) * dir;
+          return ((a[dashStakesSort.key] || 0) - (b[dashStakesSort.key] || 0)) * dir;
+        });
+
+        if (!stakesRows.length) {
+          stakesBody.innerHTML = '<tr><td colspan="7" class="empty-state">No hands loaded.</td></tr>';
+        } else {
+          stakesBody.innerHTML = stakesRows.map(r => {
+            const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
+            const evCls = r.evPL > 0 ? 'pos-val' : r.evPL < 0 ? 'neg-val' : 'zero-val';
+            const bbCls = r.bb100 > 0 ? 'pos-val' : r.bb100 < 0 ? 'neg-val' : 'zero-val';
+            return `
+              <tr>
+                <td>${escapeHtml(r.stakes)}</td>
+                <td class="num">${r.hands.toLocaleString()}</td>
+                <td class="num ${plCls}">${formatMoney(r.netPL, cur)}</td>
+                <td class="num ${evCls}">${formatMoney(r.evPL, cur)}</td>
+                <td class="num ${bbCls}">${r.bb100 > 0 ? '+' : ''}${r.bb100.toFixed(1)}</td>
+                <td class="num rake-val">${cur}${r.rake.toFixed(2)}</td>
+                <td class="num">${r.splash > 0 ? `<span class="splash-badge">+${escapeHtml(cur)}${r.splash.toFixed(2)}</span>` : '<span style="color:var(--text-muted);">-</span>'}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      const envBadge = document.getElementById('envBadge');
+      if (envBadge) envBadge.textContent = isGasEnv ? '· Google Sheets' : isApiEnv ? '· GitHub + Sheets API' : '· Preview Mode';
+
+      window._onChartJsReady = function () {
+        if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
+          renderCumChart();
+          renderTimeBarChart();
+          renderEvCompChart();
+        }
+      };
+
+      loadHandsFromSheet(false);
+    })();
+  </script>
+</body>
+</html>

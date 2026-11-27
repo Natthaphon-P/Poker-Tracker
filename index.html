@@ -442,7 +442,7 @@
       gap: 14px;
     }
 
-    /* Upload & Sync Progress Banner with Live ETA Countdown */
+    /* Upload & Sync Progress Banner with Live Countdown */
     .progress-banner {
       display: none;
       background: linear-gradient(135deg, #0f2735 0%, #102a38 100%);
@@ -1328,7 +1328,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Responsive Breakpoints (Tablet & Mobile iOS/Android) */
     @media (max-width: 960px) {
       .dash-grid-2 {
         grid-template-columns: 1fr;
@@ -1377,44 +1376,34 @@
         gap: 10px;
       }
 
-      /* From Date & To Date side-by-side on mobile */
+      /* เรียงช่องกรองทั้งหมดเป็น 1 คอลัมน์บนมือถือ เพื่อไม่ให้ช่องวันที่เบียดหรือทับกัน */
       .filter-grid,
       #dashboardPage .filter-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px;
-      }
-      .filter-grid > .field:nth-child(3),
-      .filter-grid > .field:nth-child(4),
-      #dashboardPage .filter-grid > .field:nth-child(3) {
-        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 10px;
       }
 
-      /* Prevent iOS Safari input zoom */
       .input, .select {
         font-size: 16px;
-        height: 40px;
-        padding: 0 8px;
+        height: 42px;
+        padding: 0 10px;
+        max-width: 100%;
+        min-width: 0;
+        -webkit-appearance: none;
       }
 
-      /* Single-row horizontal scrollable date chips */
+      /* จัดปุ่มช่วงเวลาให้ห่อบรรทัดสวยงาม ปุ่ม Reset ไม่โดนตัด */
       .quick-dates {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-      }
-      .quick-dates::-webkit-scrollbar {
-        display: none;
+        flex-wrap: wrap;
+        gap: 6px;
       }
       .chip-btn {
-        flex-shrink: 0;
-        padding: 5px 10px;
+        padding: 6px 10px;
         font-size: 11px;
       }
       #resetFilterBtn,
       #dashResetFilterBtn {
-        margin-left: 4px !important;
+        margin-left: auto !important;
       }
 
       /* Compact tables with sticky first column */
@@ -1965,7 +1954,7 @@
 
       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycby_EftsgatFzGuxAO-B5OB-RryiDJwF5l7zU3PrODyX7vOCkduIX_Pi24oeER28UAqX9g/exec';
       const PAGE_SIZE = 50;
-      const BATCH_SIZE = 1500;
+      const BATCH_SIZE = 350;
 
       let allHands = [];
       let filteredHands = [];
@@ -2439,7 +2428,7 @@
           let totalServerSkipped = 0;
           const totalBatches = Math.ceil(uniqueNewHands.length / BATCH_SIZE);
 
-          let emaBatchMs = 2800;
+          let emaBatchMs = 2200;
           startEtaCountdown(
             Math.ceil((totalBatches * emaBatchMs) / 1000),
             `เตรียมส่ง ${uniqueNewHands.length.toLocaleString()} hands ใหม่ (${totalBatches} ชุด)`
@@ -2508,6 +2497,8 @@
         } catch (err) {
           console.error(err);
           stopEtaCountdown();
+          populateStakeOptions();
+          applyFilters();
           showToast('เกิดข้อผิดพลาดในการอัปโหลด: ' + (err.message || err));
         } finally {
           stopEtaCountdown();
@@ -4167,12 +4158,24 @@
             bodyObj.hand = arg;
           }
 
-          const resp = await fetch(GAS_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(bodyObj)
-          });
-          const json = await resp.json();
+          let resp;
+          try {
+            resp = await fetch(GAS_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(bodyObj)
+            });
+          } catch (netErr) {
+            throw new Error('เชื่อมต่อ API ไม่สำเร็จ (ตรวจสิทธิ์ Anyone หรือลดขนาดไฟล์)');
+          }
+
+          const text = await resp.text();
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch (_) {
+            throw new Error('API ตอบกลับไม่ใช่ JSON (อาจติดหน้าล็อกอิน Google หรือสิทธิ์ไม่พอ)');
+          }
           if (!json || !json.ok) {
             throw new Error((json && json.error) || 'API Error');
           }
@@ -4317,7 +4320,7 @@
             baseHands = cache.hands.slice();
           }
 
-          const CHUNK_SIZE = 6000;
+          const CHUNK_SIZE = 5000;
           const totalToFetch = total - startOffset;
           const totalChunks = Math.ceil(totalToFetch / CHUNK_SIZE);
           let emaChunkMs = 1800;
@@ -4377,6 +4380,7 @@
           if (!allHands.length) {
             dailyTableBody.innerHTML = `<tr><td colspan="6" class="empty-state">Failed to load hands from Google Sheets: ${escapeHtml(err && err.message ? err.message : String(err))}</td></tr>`;
           }
+          if (forceFullReload) throw err;
         }
       }
 

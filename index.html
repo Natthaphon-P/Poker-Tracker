@@ -1826,10 +1826,149 @@
       font-weight: 700;
       color: var(--text-primary);
     }
+    .leak-card-fix {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+    .leak-card-study {
+      font-size: 11.5px;
+      color: #7dd3fc;
+      margin-top: 1px;
+    }
+    .leak-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      margin-right: 6px;
+    }
     .leak-card-desc {
       font-size: 12.5px;
       color: var(--text-secondary);
       line-height: 1.45;
+    }
+
+    /* Leak Tracker (Stat Benchmarks) */
+    .lt-pos-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .lt-pos-pills::-webkit-scrollbar { display: none; }
+    .lt-warn-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .lt-group {
+      margin-bottom: 14px;
+      background: #091720;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .lt-group-title {
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: rgba(16, 38, 51, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .lt-row {
+      border-bottom: 1px solid rgba(91, 180, 229, 0.08);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .lt-row:last-child { border-bottom: none; }
+    .lt-row:hover { background: rgba(56, 189, 248, 0.05); }
+    .lt-row-main {
+      display: grid;
+      grid-template-columns: minmax(115px, 1.2fr) 68px minmax(110px, 2fr);
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+    .lt-stat-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .lt-stat-val {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .lt-bar-track {
+      position: relative;
+      height: 14px;
+      border-radius: 4px;
+      background: #061017;
+      border: 1px solid rgba(91, 180, 229, 0.18);
+      overflow: hidden;
+    }
+    .lt-zone-border {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(250, 204, 21, 0.25);
+    }
+    .lt-zone-opt {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: rgba(34, 197, 94, 0.78);
+    }
+    .lt-marker {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 3px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    .lt-acc {
+      display: none;
+      padding: 10px 14px 12px 14px;
+      background: rgba(7, 19, 26, 0.85);
+      border-top: 1px dashed rgba(91, 180, 229, 0.16);
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .lt-row.open .lt-acc {
+      display: block;
+    }
+    .lt-acc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
   </style>
 </head>
@@ -2273,9 +2412,11 @@
     <section class="card" style="padding-top:8px;">
       <div class="leak-tabs-scroll" id="leakSubTabs">
         <button class="leak-tab-btn active" data-leak-tab="pos" type="button">Position &amp; Stakes</button>
+        <button class="leak-tab-btn" data-leak-tab="tracker" type="button">Leak Tracker</button>
         <button class="leak-tab-btn" data-leak-tab="matrix" type="button">13&times;13 Heatmap</button>
         <button class="leak-tab-btn" data-leak-tab="redblue" type="button">Red / Blue Line</button>
         <button class="leak-tab-btn" data-leak-tab="tilt" type="button">Leak Finder &amp; Tilt</button>
+        <button class="leak-tab-btn" data-leak-tab="summary" type="button">Leak Summary</button>
       </div>
 
       <!-- Sub-tab 1: Position & Stakes Breakdown -->
@@ -2309,6 +2450,30 @@
           </table>
         </div>
         <div class="leak-cards-grid" id="leakPosAlerts" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Sub-tab 2: Leak Tracker (Stat Benchmarks) -->
+      <div id="leakPanelTracker" style="display:none;">
+        <div class="lt-pos-pills" id="ltPosPills">
+          <button class="chip-btn active" data-lt-pos="OVERALL" type="button">Overall</button>
+          <button class="chip-btn" data-lt-pos="UTG" type="button">UTG</button>
+          <button class="chip-btn" data-lt-pos="MP" type="button">MP</button>
+          <button class="chip-btn" data-lt-pos="CO" type="button">CO</button>
+          <button class="chip-btn" data-lt-pos="BTN" type="button">BTN</button>
+          <button class="chip-btn" data-lt-pos="SB" type="button">SB</button>
+          <button class="chip-btn" data-lt-pos="BB" type="button">BB</button>
+        </div>
+        <div class="card-header-row" style="margin-bottom:8px;">
+          <div class="card-title">
+            <span>Stat Benchmarks</span>
+            <span id="ltSampleNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);"></span>
+          </div>
+          <span style="font-size:11px; color:var(--text-muted);">Tap any stat for details</span>
+        </div>
+        <div class="lt-warn-banner" id="ltLowSampleWarn" style="display:none;">
+          &#9888; Low sample size (n &lt; 500 hands) — more hands required for accurate postflop stats.
+        </div>
+        <div id="ltGroupsContainer"></div>
       </div>
 
       <!-- Sub-tab 2: 13x13 Hand Matrix -->
@@ -2405,6 +2570,15 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Sub-tab 6: Prioritized Leak Summary -->
+      <div id="leakPanelSummary" style="display:none;">
+        <div class="card-header-row">
+          <div class="card-title">Prioritized Leak Summary</div>
+          <span id="leakSummaryNote" style="font-size:12px; color:var(--text-secondary);"></span>
+        </div>
+        <div class="leak-cards-grid" id="leakSummaryCards"></div>
       </div>
     </section>
   </main>
@@ -5258,7 +5432,7 @@
             const runner = google.script.run
               .withSuccessHandler(resolve)
               .withFailureHandler(reject);
-            if (fnName === 'getHandsChunk' && Array.isArray(arg)) {
+            if ((fnName === 'getHandsChunk' || fnName === 'getTrackerChunk') && Array.isArray(arg)) {
               runner[fnName](arg[0], arg[1]);
             } else if (arg !== undefined) {
               runner[fnName](arg);
@@ -5270,7 +5444,7 @@
 
         if (isApiEnv) {
           const bodyObj = { action: fnName };
-          if (fnName === 'getHandsChunk' && Array.isArray(arg)) {
+          if ((fnName === 'getHandsChunk' || fnName === 'getTrackerChunk') && Array.isArray(arg)) {
             bodyObj.offset = arg[0];
             bodyObj.limit = arg[1];
           } else if (fnName === 'getHandDetail') {
@@ -5429,7 +5603,8 @@
             return;
           }
 
-          const hasValidCache = !forceFullReload && cache && Array.isArray(cache.hands) && cache.mutateVersion === mutateVer;
+          const cacheHasTk = cache && Array.isArray(cache.hands) && (cache.hands.length === 0 || cache.hands.some(h => Array.isArray(h.tk) || Boolean(h.streetsJson) || Boolean(h.streets)));
+          const hasValidCache = !forceFullReload && cacheHasTk && cache.mutateVersion === mutateVer;
 
           if (hasValidCache && cache.hands.length === total) {
             setSyncStatus('ok', '⚡ Up to date');
@@ -5438,7 +5613,7 @@
 
           let startOffset = 0;
           let baseHands = [];
-          if (!forceFullReload && cache && Array.isArray(cache.hands) && cache.hands.length > 0 && total > cache.hands.length) {
+          if (!forceFullReload && cacheHasTk && cache.hands.length > 0 && total > cache.hands.length) {
             startOffset = cache.hands.length;
             baseHands = cache.hands.slice();
           }
@@ -6553,10 +6728,407 @@
 
       function renderLeakAnalysis() {
         if (currentLeakTab === 'pos') renderLeakPosBreakdown();
+        else if (currentLeakTab === 'tracker') renderLeakTracker();
         else if (currentLeakTab === 'matrix') renderLeakHandMatrix();
         else if (currentLeakTab === 'redblue') renderLeakRedBlue();
         else if (currentLeakTab === 'tilt') renderLeakFinderTilt();
+        else if (currentLeakTab === 'summary') renderLeakSummary();
       }
+
+
+      let currentLtPos = 'OVERALL';
+
+      const LT_BENCHMARKS = {
+        vpip: {
+          OVERALL: [16, 20, 27, 32], UTG: [11, 14, 19, 23], MP: [14, 17, 23, 27],
+          CO: [20, 24, 31, 36], BTN: [28, 35, 48, 55], SB: [20, 26, 36, 44], BB: [24, 30, 42, 50]
+        },
+        pfr: {
+          OVERALL: [13, 17, 23, 28], UTG: [10, 13, 18, 22], MP: [12, 15, 20, 25],
+          CO: [17, 21, 28, 33], BTN: [24, 30, 42, 50], SB: [16, 22, 32, 40], BB: [8, 12, 18, 24]
+        },
+        pfrVpip: { OVERALL: [65, 75, 90, 96] },
+        threeBet: {
+          OVERALL: [5, 7, 11, 14], UTG: [3, 4.5, 7.5, 10], MP: [4, 5.5, 9, 12],
+          CO: [5, 7, 11, 14], BTN: [6, 8, 13, 16], SB: [6, 9, 14, 18], BB: [6, 9, 14, 18]
+        },
+        cbetFlop: { OVERALL: [48, 55, 72, 80] },
+        foldFlopCbet: { OVERALL: [35, 40, 52, 60] },
+        flopAF: { OVERALL: [2.0, 2.5, 4.2, 5.5] },
+        flopAFq: { OVERALL: [35, 42, 56, 64] },
+        cbetTurn: { OVERALL: [38, 46, 62, 70] },
+        foldTurnBet: { OVERALL: [35, 42, 55, 65] },
+        turnAF: { OVERALL: [1.8, 2.2, 3.8, 5.0] },
+        turnAFq: { OVERALL: [30, 38, 52, 60] },
+        foldRiverBet: { OVERALL: [40, 46, 60, 70] },
+        riverAF: { OVERALL: [1.4, 1.8, 3.2, 4.5] },
+        riverAFq: { OVERALL: [24, 30, 44, 52] },
+        attSteal: {
+          OVERALL: [25, 32, 46, 55], CO: [22, 28, 38, 46], BTN: [32, 40, 56, 65], SB: [28, 36, 52, 62]
+        },
+        foldBlindSteal: {
+          OVERALL: [50, 56, 68, 76], SB: [58, 65, 78, 85], BB: [42, 48, 60, 68]
+        },
+        sb3BetSteal: { OVERALL: [8, 11, 17, 22], SB: [8, 11, 17, 22] },
+        bb3BetSteal: { OVERALL: [8, 11, 17, 22], BB: [8, 11, 17, 22] },
+        wtsd: { OVERALL: [22, 25, 31, 35] },
+        wsd: { OVERALL: [46, 49, 56, 60] },
+        wwsf: { OVERALL: [42, 46, 54, 58] },
+        totalAF: { OVERALL: [1.8, 2.2, 3.6, 4.8] }
+      };
+
+      function normalizePosForTracker(pos) {
+        if (!pos) return 'OTHER';
+        if (pos === 'UTG+1' || pos === 'UTG+2') return 'UTG';
+        if (pos === 'BTN/SB') return 'SB';
+        return pos;
+      }
+
+      function computeTrackerMetrics(hands) {
+        let n = 0, vpipCnt = 0, sawFlop = 0, sdCnt = 0, sdWon = 0, wwsfWon = 0;
+        let streetHands = 0, pfrCnt = 0, threeBetOpp = 0, threeBetCnt = 0;
+        let cbetFlopOpp = 0, cbetFlopCnt = 0, foldFCbetOpp = 0, foldFCbetCnt = 0;
+        let fAggr = 0, fCalls = 0, fChecksFolds = 0;
+        let cbetTurnOpp = 0, cbetTurnCnt = 0, foldTBetOpp = 0, foldTBetCnt = 0;
+        let tAggr = 0, tCalls = 0, tChecksFolds = 0;
+        let foldRBetOpp = 0, foldRBetCnt = 0, rAggr = 0, rCalls = 0, rChecksFolds = 0;
+        let stealOpp = 0, stealCnt = 0, foldStealOpp = 0, foldStealCnt = 0;
+        let sb3bStealOpp = 0, sb3bStealCnt = 0, bb3bStealOpp = 0, bb3bStealCnt = 0;
+
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          n++;
+          if (isHandVpip(h)) vpipCnt++;
+          if (Array.isArray(h.tk) && h.tk.length >= 34) {
+            const k = h.tk;
+            streetHands++;
+            pfrCnt += k[0]; threeBetOpp += k[1]; threeBetCnt += k[2];
+            cbetFlopOpp += k[3]; cbetFlopCnt += k[4]; foldFCbetOpp += k[5]; foldFCbetCnt += k[6];
+            fAggr += k[7]; fCalls += k[8]; fChecksFolds += k[9];
+            cbetTurnOpp += k[10]; cbetTurnCnt += k[11]; foldTBetOpp += k[12]; foldTBetCnt += k[13];
+            tAggr += k[14]; tCalls += k[15]; tChecksFolds += k[16];
+            foldRBetOpp += k[17]; foldRBetCnt += k[18]; rAggr += k[19]; rCalls += k[20]; rChecksFolds += k[21];
+            stealOpp += k[22]; stealCnt += k[23]; foldStealOpp += k[24]; foldStealCnt += k[25];
+            sb3bStealOpp += k[26]; sb3bStealCnt += k[27]; bb3bStealOpp += k[28]; bb3bStealCnt += k[29];
+            sawFlop += k[30]; sdCnt += k[31]; sdWon += k[32]; wwsfWon += k[33];
+            continue;
+          }
+
+          const boardCards = h.board ? String(h.board).trim().split(/\s+/).filter(Boolean) : [];
+          const hasFlop = boardCards.length >= 3;
+          const isSD = isShowdownHand(h);
+          if (hasFlop) {
+            sawFlop++;
+            if ((Number(h.collected) || 0) > 0) wwsfWon++;
+          }
+          if (isSD) {
+            sdCnt++;
+            if ((Number(h.collected) || 0) > 0) sdWon++;
+          }
+
+          let st = h.streets;
+          if (!st && h.streetsJson) {
+            try { st = JSON.parse(h.streetsJson); } catch (_) { st = null; }
+          }
+          if (st && Array.isArray(st.preflop)) {
+            streetHands++;
+            const pf = st.preflop;
+            let raisesBeforeHero = 0;
+            let heroRaisedPf = false;
+            let heroFacedSteal = false;
+            let heroCanSteal = true;
+            let lastPfRaiser = '';
+
+            for (let j = 0; j < pf.length; j++) {
+              const ln = String(pf[j] || '').trim();
+              const isHero = /^Hero(?::|\s)/i.test(ln);
+              const isRaise = /: raises\b/i.test(ln);
+              const isCall = /: calls\b/i.test(ln);
+              const isFold = /: folds\b/i.test(ln);
+
+              if (!isHero) {
+                if (isRaise) {
+                  raisesBeforeHero++;
+                  lastPfRaiser = ln.split(':')[0].trim();
+                  heroCanSteal = false;
+                } else if (isCall) {
+                  heroCanSteal = false;
+                }
+              } else {
+                if (raisesBeforeHero === 1) threeBetOpp++;
+                if (isRaise) {
+                  pfrCnt++;
+                  heroRaisedPf = true;
+                  lastPfRaiser = 'Hero';
+                  if (raisesBeforeHero === 1) threeBetCnt++;
+                  if (heroCanSteal && (h.position === 'CO' || h.position === 'BTN' || h.position === 'SB' || h.position === 'BTN/SB')) {
+                    stealOpp++;
+                    stealCnt++;
+                  }
+                } else if ((isCall || isFold) && heroCanSteal && (h.position === 'CO' || h.position === 'BTN' || h.position === 'SB' || h.position === 'BTN/SB')) {
+                  stealOpp++;
+                }
+
+                if ((h.position === 'SB' || h.position === 'BTN/SB' || h.position === 'BB') && raisesBeforeHero === 1) {
+                  const raiserPos = (st.playerPosMap && st.playerPosMap[lastPfRaiser]) || '';
+                  if (raiserPos === 'CO' || raiserPos === 'BTN' || raiserPos === 'SB') {
+                    heroFacedSteal = true;
+                    foldStealOpp++;
+                    if (isFold) foldStealCnt++;
+                    if (h.position === 'SB' || h.position === 'BTN/SB') {
+                      sb3bStealOpp++;
+                      if (isRaise) sb3bStealCnt++;
+                    } else if (h.position === 'BB') {
+                      bb3bStealOpp++;
+                      if (isRaise) bb3bStealCnt++;
+                    }
+                  }
+                }
+              }
+            }
+
+            const parsePostflop = (lines, isFlop, isTurn, isRiver) => {
+              if (!Array.isArray(lines) || !lines.length) return;
+              let facedBet = false;
+              let firstBetSeen = false;
+              for (let j = 0; j < lines.length; j++) {
+                const ln = String(lines[j] || '').trim();
+                const isHero = /^Hero(?::|\s)/i.test(ln);
+                const isBet = /: bets\b/i.test(ln);
+                const isRaise = /: raises\b/i.test(ln);
+                const isCall = /: calls\b/i.test(ln);
+                const isCheck = /: checks\b/i.test(ln);
+                const isFold = /: folds\b/i.test(ln);
+                if (!isHero) {
+                  if (isBet || isRaise) { facedBet = true; firstBetSeen = true; }
+                } else {
+                  if (isFlop) {
+                    if (lastPfRaiser === 'Hero' && !firstBetSeen) {
+                      cbetFlopOpp++;
+                      if (isBet) cbetFlopCnt++;
+                    }
+                    if (facedBet) { foldFCbetOpp++; if (isFold) foldFCbetCnt++; }
+                    if (isBet || isRaise) fAggr++; else if (isCall) fCalls++; else if (isCheck || isFold) fChecksFolds++;
+                  } else if (isTurn) {
+                    if (lastPfRaiser === 'Hero' && !firstBetSeen) {
+                      cbetTurnOpp++;
+                      if (isBet) cbetTurnCnt++;
+                    }
+                    if (facedBet) { foldTBetOpp++; if (isFold) foldTBetCnt++; }
+                    if (isBet || isRaise) tAggr++; else if (isCall) tCalls++; else if (isCheck || isFold) tChecksFolds++;
+                  } else if (isRiver) {
+                    if (facedBet) { foldRBetOpp++; if (isFold) foldRBetCnt++; }
+                    if (isBet || isRaise) rAggr++; else if (isCall) rCalls++; else if (isCheck || isFold) rChecksFolds++;
+                  }
+                }
+              }
+            };
+            parsePostflop(st.flop, true, false, false);
+            parsePostflop(st.turn, false, true, false);
+            parsePostflop(st.river, false, false, true);
+          }
+        }
+
+        const pct = (a, b) => (b > 0 ? (a / b) * 100 : null);
+        const ratio = (a, b) => (b > 0 ? a / b : null);
+        const afq = (ag, ca, cf) => ((ag + ca + cf) > 0 ? (ag / (ag + ca + cf)) * 100 : null);
+
+        const vpip = pct(vpipCnt, n);
+        const pfr = streetHands > 0 ? pct(pfrCnt, streetHands) : null;
+        const totAggr = fAggr + tAggr + rAggr;
+        const totCalls = fCalls + tCalls + rCalls;
+
+        return {
+          n,
+          streetHands,
+          vpip,
+          pfr,
+          pfrVpip: (pfr !== null && vpip > 0) ? (pfr / vpip) * 100 : null,
+          threeBet: pct(threeBetCnt, threeBetOpp),
+          cbetFlop: pct(cbetFlopCnt, cbetFlopOpp),
+          foldFlopCbet: pct(foldFCbetCnt, foldFCbetOpp),
+          flopAF: ratio(fAggr, fCalls),
+          flopAFq: afq(fAggr, fCalls, fChecksFolds),
+          cbetTurn: pct(cbetTurnCnt, cbetTurnOpp),
+          foldTurnBet: pct(foldTBetCnt, foldTBetOpp),
+          turnAF: ratio(tAggr, tCalls),
+          turnAFq: afq(tAggr, tCalls, tChecksFolds),
+          foldRiverBet: pct(foldRBetCnt, foldRBetOpp),
+          riverAF: ratio(rAggr, rCalls),
+          riverAFq: afq(rAggr, rCalls, rChecksFolds),
+          attSteal: pct(stealCnt, stealOpp),
+          foldBlindSteal: pct(foldStealCnt, foldStealOpp),
+          sb3BetSteal: pct(sb3bStealCnt, sb3bStealOpp),
+          bb3BetSteal: pct(bb3bStealCnt, bb3bStealOpp),
+          wtsd: pct(sdCnt, sawFlop),
+          wsd: pct(sdWon, sdCnt),
+          wwsf: pct(wwsfWon, sawFlop),
+          totalAF: ratio(totAggr, totCalls)
+        };
+      }
+
+      function renderLeakTracker() {
+        const base = dashFilteredHands.length ? dashFilteredHands : allHands;
+        const filtered = currentLtPos === 'OVERALL'
+          ? base
+          : base.filter(h => normalizePosForTracker(h.position) === currentLtPos);
+
+        const noteEl = document.getElementById('ltSampleNote');
+        const warnEl = document.getElementById('ltLowSampleWarn');
+        const container = document.getElementById('ltGroupsContainer');
+        if (!container) return;
+
+        noteEl.textContent = `n = ${filtered.length.toLocaleString()} hands`;
+        warnEl.style.display = filtered.length < 500 ? 'flex' : 'none';
+
+        const m = computeTrackerMetrics(filtered);
+
+        const groups = [
+          {
+            title: 'Preflop',
+            stats: [
+              { id: 'vpip', name: 'VPIP %', val: m.vpip, max: 70, unit: '%', desc: 'Percentage of hands where you voluntarily put money into the pot preflop (excluding forced blinds/antes).', formula: 'Voluntary Preflop Hands / Total Hands' },
+              { id: 'pfr', name: 'PFR %', val: m.pfr, max: 55, unit: '%', desc: 'Percentage of hands where you raised preflop.', formula: 'Preflop Raises / Total Hands' },
+              { id: 'pfrVpip', name: 'PFR / VPIP Ratio', val: m.pfrVpip, max: 100, unit: '%', desc: 'Measures how aggressively you enter pots (raising vs cold-calling).', formula: '(PFR / VPIP) × 100' },
+              { id: 'threeBet', name: '3-Bet %', val: m.threeBet, max: 25, unit: '%', desc: 'Frequency of re-raising an open-raise preflop.', formula: '3-Bets / 3-Bet Opportunities' }
+            ]
+          },
+          {
+            title: 'Flop',
+            stats: [
+              { id: 'cbetFlop', name: 'C-Bet Flop %', val: m.cbetFlop, max: 100, unit: '%', desc: 'Continuation bet frequency on the flop as the preflop aggressor.', formula: 'Flop C-Bets / Flop C-Bet Opportunities' },
+              { id: 'foldFlopCbet', name: 'Fold to Flop C-Bet %', val: m.foldFlopCbet, max: 100, unit: '%', desc: 'How often you fold to a continuation bet on the flop.', formula: 'Folds to Flop C-Bet / Times Faced Flop Bet' },
+              { id: 'flopAF', name: 'Flop AF', val: m.flopAF, max: 8, unit: '', desc: 'Aggression Factor on the flop.', formula: '(Flop Bets + Raises) / Flop Calls' },
+              { id: 'flopAFq', name: 'Flop AFq %', val: m.flopAFq, max: 100, unit: '%', desc: 'Percentage of aggressive actions on the flop.', formula: '(Bets + Raises) / Total Flop Actions' }
+            ]
+          },
+          {
+            title: 'Turn',
+            stats: [
+              { id: 'cbetTurn', name: 'C-Bet Turn %', val: m.cbetTurn, max: 100, unit: '%', desc: 'Double-barrel continuation bet frequency on the turn.', formula: 'Turn C-Bets / Turn C-Bet Opportunities' },
+              { id: 'foldTurnBet', name: 'Fold to Turn Bet %', val: m.foldTurnBet, max: 100, unit: '%', desc: 'How often you fold facing a bet on the turn.', formula: 'Folds on Turn / Times Faced Turn Bet' },
+              { id: 'turnAF', name: 'Turn AF', val: m.turnAF, max: 8, unit: '', desc: 'Aggression Factor on the turn.', formula: '(Turn Bets + Raises) / Turn Calls' },
+              { id: 'turnAFq', name: 'Turn AFq %', val: m.turnAFq, max: 100, unit: '%', desc: 'Percentage of aggressive actions on the turn.', formula: '(Bets + Raises) / Total Turn Actions' }
+            ]
+          },
+          {
+            title: 'River',
+            stats: [
+              { id: 'foldRiverBet', name: 'Fold to River Bet %', val: m.foldRiverBet, max: 100, unit: '%', desc: 'How often you fold facing a bet on the river.', formula: 'Folds on River / Times Faced River Bet' },
+              { id: 'riverAF', name: 'River AF', val: m.riverAF, max: 8, unit: '', desc: 'Aggression Factor on the river.', formula: '(River Bets + Raises) / River Calls' },
+              { id: 'riverAFq', name: 'River AFq %', val: m.riverAFq, max: 100, unit: '%', desc: 'Percentage of aggressive actions on the river.', formula: '(Bets + Raises) / Total River Actions' }
+            ]
+          },
+          {
+            title: 'Blinds',
+            stats: [
+              { id: 'attSteal', name: 'Att To Steal %', val: m.attSteal, max: 80, unit: '%', onlyPos: ['OVERALL', 'CO', 'BTN', 'SB'], desc: 'Frequency of open-raising from CO, BTN, or SB when folded to you.', formula: 'Steal Attempts / Steal Opportunities' },
+              { id: 'foldBlindSteal', name: 'Fold Blind to Steal %', val: m.foldBlindSteal, max: 100, unit: '%', onlyPos: ['OVERALL', 'SB', 'BB'], desc: 'How often you fold in the blinds facing a late-position steal.', formula: 'Blind Folds to Steal / Times Faced Steal' },
+              { id: 'sb3BetSteal', name: 'SB 3-Bet vs Steal %', val: m.sb3BetSteal, max: 35, unit: '%', onlyPos: ['OVERALL', 'SB'], desc: '3-Bet frequency from Small Blind against a steal open.', formula: 'SB 3-Bets vs Steal / Opportunities' },
+              { id: 'bb3BetSteal', name: 'BB 3-Bet vs Steal %', val: m.bb3BetSteal, max: 35, unit: '%', onlyPos: ['OVERALL', 'BB'], desc: '3-Bet frequency from Big Blind against a steal open.', formula: 'BB 3-Bets vs Steal / Opportunities' }
+            ]
+          },
+          {
+            title: 'Showdown & Aggression',
+            stats: [
+              { id: 'wtsd', name: 'WTSD %', val: m.wtsd, max: 50, unit: '%', desc: 'Went to Showdown % after seeing the flop.', formula: 'Showdowns / Times Saw Flop' },
+              { id: 'wsd', name: 'W$SD %', val: m.wsd, max: 80, unit: '%', desc: 'Won Money at Showdown %.', formula: 'Showdowns Won / Total Showdowns' },
+              { id: 'wwsf', name: 'WWSF %', val: m.wwsf, max: 80, unit: '%', desc: 'Won When Saw Flop %.', formula: 'Pots Won After Flop / Times Saw Flop' },
+              { id: 'totalAF', name: 'Total AF', val: m.totalAF, max: 8, unit: '', desc: 'Overall postflop Aggression Factor.', formula: '(Postflop Bets + Raises) / Postflop Calls' }
+            ]
+          }
+        ];
+
+        container.innerHTML = groups.map(grp => `
+          <div class="lt-group">
+            <div class="lt-group-title">${escapeHtml(grp.title)}</div>
+            ${grp.stats.map(st => {
+              const isRelevant = !st.onlyPos || st.onlyPos.includes(currentLtPos);
+              const rangeSet = LT_BENCHMARKS[st.id] || {};
+              const rng = rangeSet[currentLtPos] || rangeSet.OVERALL || [0, 20, 40, 60];
+              const [bMin, oMin, oMax, bMax] = rng;
+
+              const bLeft = Math.max(0, Math.min(100, (bMin / st.max) * 100));
+              const bWidth = Math.max(2, Math.min(100 - bLeft, ((bMax - bMin) / st.max) * 100));
+              const oLeft = Math.max(0, Math.min(100, (oMin / st.max) * 100));
+              const oWidth = Math.max(2, Math.min(100 - oLeft, ((oMax - oMin) / st.max) * 100));
+
+              let valText = 'N/A';
+              let statusCls = 'zero-val';
+              let detBadge = '<span class="audit-badge audit-pending">N/A</span>';
+              let advice = isRelevant
+                ? 'Full street action logs (from uploaded .txt files) are required to calculate this stat.'
+                : `Not applicable for ${currentLtPos} position.`;
+              let markerHtml = '';
+
+              if (isRelevant && st.val !== null && !Number.isNaN(st.val)) {
+                const v = st.val;
+                valText = st.unit === '%' ? `${v.toFixed(1)}%` : v.toFixed(2);
+                const mLeft = Math.max(1, Math.min(99, (v / st.max) * 100));
+                markerHtml = `<div class="lt-marker" style="left:${mLeft}%;"></div>`;
+
+                if (v >= oMin && v <= oMax) {
+                  statusCls = 'pos-val';
+                  detBadge = '<span class="audit-badge audit-verified">Optimal</span>';
+                  advice = `Your ${st.name} (${valText}) is inside the winning player range (${oMin}–${oMax}${st.unit}) for ${currentLtPos}.`;
+                } else if (v >= bMin && v <= bMax) {
+                  statusCls = 'rake-val';
+                  detBadge = '<span class="audit-badge audit-warn">Borderline</span>';
+                  advice = v < oMin
+                    ? `Slightly low (${valText} vs ${oMin}–${oMax}${st.unit}). Look for spots to increase this frequency in ${currentLtPos}.`
+                    : `Slightly high (${valText} vs ${oMin}–${oMax}${st.unit}). Consider tightening slightly in ${currentLtPos}.`;
+                } else {
+                  statusCls = 'neg-val';
+                  detBadge = '<span class="audit-badge audit-danger">Potential Leak</span>';
+                  advice = v < bMin
+                    ? `Too low (${valText} vs optimal ${oMin}–${oMax}${st.unit}). You may be playing too passively or folding too often here.`
+                    : `Too high (${valText} vs optimal ${oMin}–${oMax}${st.unit}). Consider tightening your range or reducing over-aggression here.`;
+                }
+              }
+
+              return `
+                <div class="lt-row">
+                  <div class="lt-row-main">
+                    <span class="lt-stat-name">${escapeHtml(st.name)}</span>
+                    <span class="lt-stat-val ${statusCls}">${valText}</span>
+                    <div class="lt-bar-track">
+                      ${isRelevant ? `
+                        <div class="lt-zone-border" style="left:${bLeft}%; width:${bWidth}%;"></div>
+                        <div class="lt-zone-opt" style="left:${oLeft}%; width:${oWidth}%;"></div>
+                        ${markerHtml}
+                      ` : ''}
+                    </div>
+                  </div>
+                  <div class="lt-acc">
+                    <div class="lt-acc-meta">
+                      <span><strong>Optimal (${escapeHtml(currentLtPos)}):</strong> ${isRelevant ? `${oMin}–${oMax}${st.unit}` : 'N/A'}</span>
+                      ${detBadge}
+                    </div>
+                    <div>${escapeHtml(st.desc)}</div>
+                    <div style="margin-top:4px; color:var(--text-muted);"><strong>Formula:</strong> ${escapeHtml(st.formula)}</div>
+                    <div style="margin-top:4px; color:var(--text-primary);">${escapeHtml(advice)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.lt-row').forEach(row => {
+          row.addEventListener('click', () => {
+            row.classList.toggle('open');
+          });
+        });
+      }
+
+      document.querySelectorAll('#ltPosPills .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#ltPosPills .chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLtPos = btn.dataset.ltPos || 'OVERALL';
+          renderLeakTracker();
+        });
+      });
 
       function renderLeakPosBreakdown() {
         const hands = getLeakSourceHands();
@@ -6876,7 +7448,7 @@
         const noteEl = document.getElementById('leakTiltNote');
         if (!cardsEl) return;
 
-        noteEl.textContent = `n = ${hands.length.toLocaleString()} hands`;
+        noteEl.textContent = `Comprehensive Summary · n = ${hands.length.toLocaleString()} hands`;
         if (!hands.length) {
           cardsEl.innerHTML = '<div class="empty-state">No hands loaded.</div>';
           fatBody.innerHTML = '';
@@ -6886,7 +7458,7 @@
 
         const cur = (hands[0] && hands[0].currency) || '₮';
 
-        // 1. Session Fatigue (1-100, 101-300, 301+)
+        // 1. Session Fatigue (30-min time gap)
         const buckets = [
           { label: 'Hands 1–100', n: 0, vpip: 0, netPL: 0, netBB: 0 },
           { label: 'Hands 101–300', n: 0, vpip: 0, netPL: 0, netBB: 0 },
@@ -6894,8 +7466,7 @@
         ];
         const parseTsMs = (ts) => {
           if (!ts) return NaN;
-          const d = new Date(String(ts).trim().replace(' ', 'T'));
-          return d.getTime();
+          return new Date(String(ts).trim().replace(' ', 'T')).getTime();
         };
         let sessIdx = 0;
         let prevTsMs = NaN;
@@ -6934,30 +7505,19 @@
         const baseStats = { n: 0, vpip: 0, invBB: 0, netBB: 0 };
         const postStats = { n: 0, vpip: 0, invBB: 0, netBB: 0 };
         let tiltWindow = 0;
-
         for (let i = 0; i < hands.length; i++) {
           const h = hands[i];
           const bbSize = Number(h.bbSize) || 0.05;
           const invBB = bbSize > 0 ? (Number(h.invested) || 0) / bbSize : 0;
           const netBB = Number(h.netBB) || 0;
           const vpip = isHandVpip(h) ? 1 : 0;
-
           if (tiltWindow > 0) {
-            postStats.n++;
-            postStats.vpip += vpip;
-            postStats.invBB += invBB;
-            postStats.netBB += netBB;
+            postStats.n++; postStats.vpip += vpip; postStats.invBB += invBB; postStats.netBB += netBB;
             tiltWindow--;
           } else {
-            baseStats.n++;
-            baseStats.vpip += vpip;
-            baseStats.invBB += invBB;
-            baseStats.netBB += netBB;
+            baseStats.n++; baseStats.vpip += vpip; baseStats.invBB += invBB; baseStats.netBB += netBB;
           }
-
-          if (netBB <= -25) {
-            tiltWindow = 15;
-          }
+          if (netBB <= -25) tiltWindow = 15;
         }
 
         const renderTiltRow = (label, st) => {
@@ -6976,38 +7536,34 @@
         };
         tiltBody.innerHTML = renderTiltRow('Baseline (Normal)', baseStats) + renderTiltRow('Post-Loss (15h)', postStats);
 
-        // 3. Prioritized Leak Cards sorted by Estimated BB Lost
-        const leaks = [];
+        // 3. Tilt, Session Fatigue & Time-of-Day Cards ONLY
+        const tiltLeaks = [];
         if (postStats.n >= 30) {
           const baseVpip = (baseStats.vpip / Math.max(1, baseStats.n)) * 100;
           const postVpip = (postStats.vpip / postStats.n) * 100;
           const baseBb100 = (baseStats.netBB / Math.max(1, baseStats.n)) * 100;
           const postBb100 = (postStats.netBB / postStats.n) * 100;
           if (postBb100 < baseBb100 - 5 || postVpip > baseVpip + 3) {
-            const estLost = Math.min(0, postStats.netBB);
-            leaks.push({
-              lostBB: Math.abs(estLost),
+            tiltLeaks.push({
+              lostBB: Math.abs(Math.min(0, postStats.netBB)),
               sev: 'high',
               title: `Post-Loss Tilt Detected (n = ${postStats.n.toLocaleString()} hands)`,
-              desc: `VPIP shifts from ${baseVpip.toFixed(1)}% → ${postVpip.toFixed(1)}% after a 25+ BB loss, with winrate dropping to ${postBb100.toFixed(1)} BB/100 (vs ${baseBb100.toFixed(1)} baseline).`
+              desc: `VPIP shifts from ${baseVpip.toFixed(1)}% → ${postVpip.toFixed(1)}% after a 25+ BB loss, dropping winrate to ${postBb100.toFixed(1)} BB/100 (vs ${baseBb100.toFixed(1)} baseline).`
             });
           }
         }
-
         if (buckets[2].n >= 50) {
           const b0Wr = (buckets[0].netBB / Math.max(1, buckets[0].n)) * 100;
           const b2Wr = (buckets[2].netBB / buckets[2].n) * 100;
           if (b2Wr < b0Wr - 5) {
-            leaks.push({
+            tiltLeaks.push({
               lostBB: Math.max(0, ((b0Wr - b2Wr) / 100) * buckets[2].n),
               sev: 'med',
               title: `Session Fatigue After 300+ Hands (n = ${buckets[2].n.toLocaleString()})`,
-              desc: `Winrate drops from ${b0Wr >= 0 ? '+' : ''}${b0Wr.toFixed(1)} BB/100 (hands 1–100) to ${b2Wr >= 0 ? '+' : ''}${b2Wr.toFixed(1)} BB/100 after hand 301. Consider shorter sessions or a 5-min break.`
+              desc: `Winrate drops from ${b0Wr >= 0 ? '+' : ''}${b0Wr.toFixed(1)} BB/100 (hands 1–100) to ${b2Wr >= 0 ? '+' : ''}${b2Wr.toFixed(1)} BB/100 after hand 301.`
             });
           }
         }
-
-        // Worst 4-hour time block
         const timeBlocks = Array.from({ length: 6 }, (_, idx) => ({ label: `${String(idx * 4).padStart(2, '0')}:00–${String(idx * 4 + 4).padStart(2, '0')}:00`, n: 0, netBB: 0 }));
         for (let i = 0; i < hands.length; i++) {
           const hr = parseInt(String(hands[i].time || '').slice(0, 2), 10);
@@ -7019,16 +7575,15 @@
         }
         const worstTime = timeBlocks.filter(t => t.n >= 50).sort((a, b) => a.netBB - b.netBB)[0];
         if (worstTime && worstTime.netBB < -20) {
-          leaks.push({
+          tiltLeaks.push({
             lostBB: Math.abs(worstTime.netBB),
             sev: 'med',
             title: `Weakest Time Window: ${worstTime.label} (n = ${worstTime.n.toLocaleString()})`,
             desc: `Lost ${worstTime.netBB.toFixed(1)} BB (${((worstTime.netBB / worstTime.n) * 100).toFixed(1)} BB/100) during ${worstTime.label}.`
           });
         }
-
-        leaks.sort((a, b) => b.lostBB - a.lostBB);
-        cardsEl.innerHTML = leaks.length ? leaks.map(l => `
+        tiltLeaks.sort((a, b) => b.lostBB - a.lostBB);
+        cardsEl.innerHTML = tiltLeaks.length ? tiltLeaks.map(l => `
           <div class="leak-card sev-${l.sev}">
             <div class="leak-card-top">
               <span class="leak-card-title">${escapeHtml(l.title)}</span>
@@ -7039,15 +7594,171 @@
         `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">No Major Tilt or Fatigue Leaks Detected (n = ${hands.length.toLocaleString()})</div><div class="leak-card-desc">Your post-loss VPIP, late-session winrate, and time-of-day results remain steady.</div></div>`;
       }
 
+      function renderLeakSummary() {
+        const hands = (dashFilteredHands.length ? dashFilteredHands : allHands).slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+        const cardsEl = document.getElementById('leakSummaryCards');
+        const noteEl = document.getElementById('leakSummaryNote');
+        if (!cardsEl) return;
+
+        noteEl.textContent = `Prioritized Action Plan · n = ${hands.length.toLocaleString()} hands`;
+        if (!hands.length) {
+          cardsEl.innerHTML = '<div class="empty-state">No hands loaded.</div>';
+          return;
+        }
+
+        const leaks = [];
+
+        // A. Positional Leaks
+        const posAgg = {};
+        for (let i = 0; i < hands.length; i++) {
+          const p = hands[i].position || 'Unknown';
+          if (!posAgg[p]) posAgg[p] = { n: 0, netBB: 0, vpip: 0 };
+          posAgg[p].n++;
+          posAgg[p].netBB += (Number(hands[i].netBB) || 0);
+          if (isHandVpip(hands[i])) posAgg[p].vpip++;
+        }
+        if (posAgg.BB && posAgg.BB.n >= 50) {
+          const bb100 = (posAgg.BB.netBB / posAgg.BB.n) * 100;
+          if (bb100 < -40) {
+            const excessLost = Math.abs((bb100 - (-35)) / 100 * posAgg.BB.n);
+            leaks.push({
+              score: 1000 + excessLost, lostBB: excessLost, sev: 'high', priority: 'CRITICAL',
+              title: `Big Blind (BB) Bleeding (${bb100.toFixed(1)} BB/100, n = ${posAgg.BB.n.toLocaleString()})`,
+              desc: `Losing faster than the -35 BB/100 benchmark in BB (VPIP ${(posAgg.BB.vpip / posAgg.BB.n * 100).toFixed(1)}%).`,
+              fix: 'Fold dominated offsuit hands (KTo, QTo, J9o, A8o) vs early-position opens and stop flat-calling 3-bets OOP.',
+              study: 'BB Defense Ranges vs EP/MP/LP Opens & Minimum Defense Frequency (MDF) OOP'
+            });
+          }
+        }
+        if (posAgg.SB && posAgg.SB.n >= 50) {
+          const bb100 = (posAgg.SB.netBB / posAgg.SB.n) * 100;
+          if (bb100 < -20) {
+            const excessLost = Math.abs((bb100 - (-15)) / 100 * posAgg.SB.n);
+            leaks.push({
+              score: 900 + excessLost, lostBB: excessLost, sev: 'high', priority: 'CRITICAL',
+              title: `Small Blind (SB) Bleeding (${bb100.toFixed(1)} BB/100, n = ${posAgg.SB.n.toLocaleString()})`,
+              desc: `Winrate in SB is below -20 BB/100 (VPIP ${(posAgg.SB.vpip / posAgg.SB.n * 100).toFixed(1)}%).`,
+              fix: 'Switch to a 3-bet-or-fold strategy in SB against opens instead of cold-calling OOP.',
+              study: 'SB 3-Bet-or-Fold Strategy & Polarized vs Linear 3-Betting'
+            });
+          }
+        }
+        if (posAgg.BTN && posAgg.BTN.n >= 50) {
+          const bb100 = (posAgg.BTN.netBB / posAgg.BTN.n) * 100;
+          if (bb100 < 15) {
+            const estMissed = Math.max(20, ((20 - bb100) / 100) * posAgg.BTN.n);
+            leaks.push({
+              score: 750 + estMissed, lostBB: estMissed, sev: 'med', priority: 'HIGH',
+              title: `BTN Under-Winrate (${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)} BB/100, n = ${posAgg.BTN.n.toLocaleString()})`,
+              desc: `BTN is your highest-EV seat (+20 to +35 BB/100 target), but current winrate is below optimal.`,
+              fix: 'Open wider when folded to you (35–48%+) and apply more pressure IP with C-bets and delayed turns.',
+              study: 'In-Position (IP) Steal Ranges, Float Bets & Delayed C-Betting'
+            });
+          }
+        }
+
+        // B. Leak Tracker Stat Benchmarks
+        const m = computeTrackerMetrics(hands);
+        const checkStatLeak = (id, name, val, unit, fixLow, fixHigh, study, baseScore) => {
+          if (val === null || Number.isNaN(val)) return;
+          const rng = (LT_BENCHMARKS[id] && LT_BENCHMARKS[id].OVERALL) || [0, 20, 40, 60];
+          const [bMin, oMin, oMax, bMax] = rng;
+          if (val >= oMin && val <= oMax) return;
+          const isExtreme = val < bMin || val > bMax;
+          const sev = isExtreme ? 'high' : 'med';
+          const priority = isExtreme ? 'HIGH' : 'MEDIUM';
+          const dev = val < oMin ? (oMin - val) : (val - oMax);
+          const valStr = unit === '%' ? `${val.toFixed(1)}%` : val.toFixed(2);
+          leaks.push({
+            score: baseScore + (isExtreme ? 300 : 100) + dev * 5,
+            lostBB: Math.round(dev * Math.max(5, hands.length / 500)),
+            sev, priority,
+            title: `${name} Out of Range (${valStr} vs ${oMin}–${oMax}${unit})`,
+            desc: val < oMin
+              ? `Your ${name} (${valStr}) is below the winning player range (${oMin}–${oMax}${unit}).`
+              : `Your ${name} (${valStr}) is above the winning player range (${oMin}–${oMax}${unit}).`,
+            fix: val < oMin ? fixLow : fixHigh,
+            study
+          });
+        };
+
+        checkStatLeak('pfrVpip', 'PFR / VPIP Ratio', m.pfrVpip, '%',
+          'Stop limping or cold-calling too often; enter pots with a raise.',
+          'Add selective flat-calls in position (BTN/BB) with suited connectors & pocket pairs.',
+          'Preflop Initiative: Raising vs Cold-Calling (Gap Concept)', 550);
+        checkStatLeak('threeBet', '3-Bet %', m.threeBet, '%',
+          '3-bet more light/polarized hands (suited wheel aces, KQo, suited broadways) in position and blinds.',
+          'Tighten your 3-bet bluff frequency vs early-position opens.',
+          '3-Betting Strategy: Linear (IP) vs Polarized (OOP)', 520);
+        checkStatLeak('cbetFlop', 'C-Bet Flop %', m.cbetFlop, '%',
+          'Increase range C-bets (small sizing 25–33% pot) on dry/high-card boards as the preflop aggressor.',
+          'Check back more medium-strength hands and air on wet, low-connected boards OOP.',
+          'Flop C-Betting: Board Texture (Dry vs Wet) & Sizing Theory', 480);
+        checkStatLeak('foldFlopCbet', 'Fold to Flop C-Bet %', m.foldFlopCbet, '%',
+          'Fold weak gutshots and dominated overcards instead of calling flop bets too wide.',
+          'Defend more backdoor equity (BDFD/BDSD) and float IP against small flop C-bets.',
+          'Floating & Defending vs Flop C-Bets (MDF & Equity Realization)', 460);
+        checkStatLeak('foldBlindSteal', 'Fold Blind to Steal %', m.foldBlindSteal, '%',
+          'Stop defending trash offsuit hands in SB/BB vs late-position steals.',
+          'Defend wider in BB (especially suited hands & connected cards) and 3-bet more vs BTN/CO opens.',
+          'Blind Defense vs Late-Position Steals (CO/BTN/SB)', 500);
+        checkStatLeak('wtsd', 'WTSD %', m.wtsd, '%',
+          'Value bet thinner and call down more medium bluff-catchers on safe runouts.',
+          'Stop hero-calling river bets with weak 1-pair hands when draws complete.',
+          'Showdown Value & River Bluff-Catching (Blockers & Pot Odds)', 440);
+        checkStatLeak('wwsf', 'WWSF %', m.wwsf, '%',
+          'Fight harder for uncontested pots with turn barrels, probes, and check-raises.',
+          'Reduce low-equity multi-street bluffs when opponents rarely fold.',
+          'Red Line Optimization: Probe Bets, Check-Raises & Turn Barrels', 430);
+
+        // C. Top Hand Matrix Leaks
+        const hmMap = {};
+        for (let i = 0; i < hands.length; i++) {
+          const k = getCanonicalHand(hands[i].heroCards);
+          if (!k) continue;
+          if (!hmMap[k]) hmMap[k] = { key: k, n: 0, netBB: 0 };
+          hmMap[k].n++;
+          hmMap[k].netBB += (Number(hands[i].netBB) || 0);
+        }
+        Object.values(hmMap).filter(x => x.n >= 20 && x.netBB < -20).sort((a, b) => a.netBB - b.netBB).slice(0, 2).forEach(wh => {
+          const bb100 = (wh.netBB / wh.n) * 100;
+          leaks.push({
+            score: 400 + Math.abs(wh.netBB), lostBB: Math.abs(wh.netBB), sev: 'med', priority: 'MEDIUM',
+            title: `Losing Hand Combo: ${wh.key} (${wh.netBB.toFixed(1)} BB, n = ${wh.n})`,
+            desc: `Averaging ${bb100.toFixed(1)} BB/100 across ${wh.n} hands dealt.`,
+            fix: `Fold ${wh.key} from early/middle positions and avoid calling 3-bets or big pots when dominated.`,
+            study: 'Preflop Hand Selection & Avoiding Reverse Implied Odds (Domination)'
+          });
+        });
+
+        leaks.sort((a, b) => b.score - a.score);
+        cardsEl.innerHTML = leaks.length ? leaks.map((l, idx) => `
+          <div class="leak-card sev-${l.sev}">
+            <div class="leak-card-top">
+              <div>
+                <span class="leak-rank-pill">#${idx + 1} ${l.priority}</span>
+                <span class="leak-card-title">${escapeHtml(l.title)}</span>
+              </div>
+              <span class="audit-badge ${l.sev === 'high' ? 'audit-danger' : 'audit-warn'}">Est. -${l.lostBB.toFixed(0)} BB</span>
+            </div>
+            <div class="leak-card-desc">${escapeHtml(l.desc)}</div>
+            <div class="leak-card-fix"><strong>Fix:</strong> ${escapeHtml(l.fix)}</div>
+            <div class="leak-card-study"><strong>Study:</strong> ${escapeHtml(l.study)}</div>
+          </div>
+        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">No Major Leaks Detected (n = ${hands.length.toLocaleString()})</div><div class="leak-card-desc">Your positional winrates and Leak Tracker stats all look solid.</div></div>`;
+      }
+
       document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           currentLeakTab = btn.dataset.leakTab;
           document.getElementById('leakPanelPos').style.display = currentLeakTab === 'pos' ? '' : 'none';
+          document.getElementById('leakPanelTracker').style.display = currentLeakTab === 'tracker' ? '' : 'none';
           document.getElementById('leakPanelMatrix').style.display = currentLeakTab === 'matrix' ? '' : 'none';
           document.getElementById('leakPanelRedBlue').style.display = currentLeakTab === 'redblue' ? '' : 'none';
           document.getElementById('leakPanelTilt').style.display = currentLeakTab === 'tilt' ? '' : 'none';
+          document.getElementById('leakPanelSummary').style.display = currentLeakTab === 'summary' ? '' : 'none';
           renderLeakAnalysis();
         });
       });

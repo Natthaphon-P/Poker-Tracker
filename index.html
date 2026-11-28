@@ -1367,9 +1367,12 @@
         gap: 6px;
       }
       .brand-version,
-      .brand-page-tag,
-      .sync-pill {
+      .brand-page-tag {
         display: none !important;
+      }
+      .sync-pill {
+        font-size: 10px;
+        padding: 2px 6px;
       }
       .brand-name {
         font-size: 15px;
@@ -1394,7 +1397,7 @@
         gap: 10px;
       }
 
-      /* เรียงช่องกรองทั้งหมดเป็น 1 คอลัมน์บนมือถือ เพื่อไม่ให้ช่องวันที่เบียดหรือทับกัน */
+      /* Stack filter inputs in 1 column on mobile */
       .filter-grid,
       #dashboardPage .filter-grid {
         grid-template-columns: minmax(0, 1fr) !important;
@@ -1410,7 +1413,7 @@
         -webkit-appearance: none;
       }
 
-      /* จัดปุ่มช่วงเวลาให้ห่อบรรทัดสวยงาม ปุ่ม Reset ไม่โดนตัด */
+      /* Wrap quick date chips cleanly on mobile */
       .quick-dates {
         flex-wrap: wrap;
         gap: 6px;
@@ -1462,9 +1465,144 @@
         display: none;
       }
     }
+
+    body.page-dashboard .history-only-ctrl {
+      display: none !important;
+    }
+
+    /* Filter Drawer (Right) */
+    .filter-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 12, 0.68);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .filter-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .filter-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 360px;
+      max-width: 92vw;
+      background: #0a1b24;
+      border-left: 1px solid var(--border);
+      z-index: 75;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-right: var(--safe-right);
+    }
+    .filter-drawer.open {
+      transform: translateX(0);
+    }
+    .filter-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-drawer-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #091720;
+    }
+    .flt-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flt-sec-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .flt-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .date-dmy-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .date-dmy-wrap .input {
+      padding-right: 34px;
+    }
+    .date-pick-btn {
+      position: absolute;
+      right: 4px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+    .date-pick-btn:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .date-native-hidden {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+    .pos-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .filter-badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--accent);
+      color: #041e2b;
+    }
   </style>
 </head>
-<body>
+<body class="page-dashboard">
 
   <!-- Top Bar -->
   <header class="topbar">
@@ -1478,14 +1616,14 @@
         <span class="brand-name">NP_Poker</span>
         <span class="brand-version">V 1.2</span>
         <span class="brand-page-tag" id="pageSubTag">Dashboard</span>
-        <span class="sync-pill" id="syncStatusPill" title="Local cache status">&#9889; Cached</span>
+        <span class="sync-pill history-only-ctrl" id="syncStatusPill" title="Local cache status">&#9889; Cached</span>
       </div>
     </div>
 
     <div class="topbar-actions">
-      <button class="btn btn-sm" id="syncNowBtn" type="button" title="Sync latest data from Google Sheets">&#8635; Sync</button>
-      <input type="file" id="fileInput" accept=".txt,text/plain" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
-      <label class="btn btn-upload" id="uploadBtn" for="fileInput" style="cursor:pointer;">
+      <button class="btn btn-sm history-only-ctrl" id="syncNowBtn" type="button" title="Sync latest data from Google Sheets">&#8635; Sync</button>
+      <input type="file" id="fileInput" class="history-only-ctrl" accept=".txt,text/plain" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
+      <label class="btn btn-upload history-only-ctrl" id="uploadBtn" for="fileInput" style="cursor:pointer;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="17 8 12 3 7 8"></polyline>
@@ -1493,7 +1631,19 @@
         </svg>
         <span>Upload</span>
       </label>
-      <button class="btn btn-danger" id="clearAllBtn" type="button">Clear All</button>
+      <button class="btn btn-danger history-only-ctrl" id="clearAllBtn" type="button">Clear All</button>
+      <button class="btn btn-sm" id="filterToggleBtn" type="button" title="Open Filters" aria-label="Open Filters">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+          <circle cx="9" cy="6" r="2" fill="currentColor"></circle>
+          <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
+          <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
+        </svg>
+        <span>Filter</span>
+        <span class="filter-badge-count" id="filterActiveBadge" style="display:none;">0</span>
+      </button>
     </div>
   </header>
 
@@ -1523,6 +1673,124 @@
     </div>
   </aside>
 
+  <!-- Slide-out Filter Drawer -->
+  <div class="filter-drawer-backdrop" id="filterDrawerBackdrop"></div>
+  <aside class="filter-drawer" id="filterDrawer" aria-label="Filter panel">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <span>Filters</span>
+        <span class="brand-page-tag" id="filterDrawerPageTag">Dashboard</span>
+      </div>
+      <button class="drawer-close" id="filterDrawerCloseBtn" type="button" aria-label="Close filters">&times;</button>
+    </div>
+    <div class="filter-drawer-body">
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Quick Range</span></div>
+        <div class="pos-chips" id="fltQuickRangeGroup">
+          <button class="chip-btn active" data-flt-range="ALL" type="button">All</button>
+          <button class="chip-btn" data-flt-range="TODAY" type="button">Today</button>
+          <button class="chip-btn" data-flt-range="THIS_WEEK" type="button">This Week</button>
+          <button class="chip-btn" data-flt-range="THIS_MONTH" type="button">This Month</button>
+        </div>
+      </div>
+
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Date (dd/mm/yy)</span></div>
+        <div class="flt-row-2">
+          <div class="field">
+            <label for="fltDateFrom">From</label>
+            <div class="date-dmy-wrap">
+              <input class="input" type="text" id="fltDateFrom" placeholder="dd/mm/yy" maxlength="8" inputmode="numeric" />
+              <input class="date-native-hidden" type="date" id="fltDateFromNative" tabindex="-1" />
+              <button class="date-pick-btn" type="button" data-pick-for="fltDateFromNative" title="Pick date">&#128197;</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fltDateTo">To</label>
+            <div class="date-dmy-wrap">
+              <input class="input" type="text" id="fltDateTo" placeholder="dd/mm/yy" maxlength="8" inputmode="numeric" />
+              <input class="date-native-hidden" type="date" id="fltDateToNative" tabindex="-1" />
+              <button class="date-pick-btn" type="button" data-pick-for="fltDateToNative" title="Pick date">&#128197;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Last X Days</span></div>
+        <div class="field">
+          <input class="input" type="number" id="fltLastDays" min="1" placeholder="Number of days (e.g. 7)" />
+        </div>
+      </div>
+
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Start Time (Hours 00–23)</span></div>
+        <div class="flt-row-2">
+          <div class="field">
+            <label for="fltHourFrom">From</label>
+            <input class="input" type="number" id="fltHourFrom" min="0" max="23" placeholder="00" />
+          </div>
+          <div class="field">
+            <label for="fltHourTo">To</label>
+            <input class="input" type="number" id="fltHourTo" min="0" max="23" placeholder="23" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Stakes</span></div>
+        <select class="select" id="fltStakeSelect">
+          <option value="ALL">All Stakes</option>
+        </select>
+      </div>
+
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Position</span></div>
+        <div class="pos-chips" id="fltPosGroup">
+          <button class="chip-btn active" data-flt-pos="ALL" type="button">All</button>
+          <button class="chip-btn" data-flt-pos="UTG" type="button">UTG</button>
+          <button class="chip-btn" data-flt-pos="UTG+1" type="button">UTG+1</button>
+          <button class="chip-btn" data-flt-pos="UTG+2" type="button">UTG+2</button>
+          <button class="chip-btn" data-flt-pos="MP" type="button">MP</button>
+          <button class="chip-btn" data-flt-pos="CO" type="button">CO</button>
+          <button class="chip-btn" data-flt-pos="BTN" type="button">BTN</button>
+          <button class="chip-btn" data-flt-pos="SB" type="button">SB</button>
+          <button class="chip-btn" data-flt-pos="BB" type="button">BB</button>
+        </div>
+      </div>
+
+      <div class="flt-section">
+        <div class="flt-sec-title"><span>Profit / Loss</span></div>
+        <div class="flt-row-2">
+          <div class="field">
+            <label for="fltProfitFrom">From</label>
+            <input class="input" type="number" step="0.01" id="fltProfitFrom" placeholder="Min P/L" />
+          </div>
+          <div class="field">
+            <label for="fltProfitTo">To</label>
+            <input class="input" type="number" step="0.01" id="fltProfitTo" placeholder="Max P/L" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flt-section" id="fltHandIdSection">
+        <div class="flt-sec-title"><span>Hand ID / Cards (From ID – To ID)</span></div>
+        <div class="field">
+          <label for="fltSearchInput">From ID (3+ digits) / Cards</label>
+          <input class="input" type="text" id="fltSearchInput" placeholder="Hand ID or cards (e.g. AhKs)" />
+        </div>
+        <div class="field">
+          <label for="fltSearchIdTo">To Hand ID (3+ digits)</label>
+          <input class="input" type="text" id="fltSearchIdTo" inputmode="numeric" placeholder="To Hand ID" />
+        </div>
+      </div>
+    </div>
+    <div class="filter-drawer-footer">
+      <button class="btn" id="fltResetBtn" type="button">Reset</button>
+      <button class="btn btn-primary" id="fltApplyBtn" type="button" style="flex:1;">&#10003; Apply Filter</button>
+    </div>
+  </aside>
+
   <!-- Shared Upload / Sync Progress with Live Countdown -->
   <div class="container" style="padding-bottom:0;">
     <div class="progress-banner" id="progressBanner">
@@ -1542,34 +1810,6 @@
 
   <!-- Main Content: Dashboard Page (Default) -->
   <main class="container" id="dashboardPage">
-    <section class="card" aria-label="Dashboard Filters">
-      <div class="filter-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-        <div class="field">
-          <label for="dashDateFrom">From Date</label>
-          <input class="input" type="date" id="dashDateFrom" />
-        </div>
-        <div class="field">
-          <label for="dashDateTo">To Date</label>
-          <input class="input" type="date" id="dashDateTo" />
-        </div>
-        <div class="field">
-          <label for="dashStakeFilter">Stakes</label>
-          <select class="select" id="dashStakeFilter">
-            <option value="ALL">All Stakes</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="quick-dates">
-        <span class="quick-label">Range:</span>
-        <button class="chip-btn active" data-dash-range="ALL" type="button">All</button>
-        <button class="chip-btn" data-dash-range="TODAY" type="button">Today</button>
-        <button class="chip-btn" data-dash-range="THIS_WEEK" type="button">This Week</button>
-        <button class="chip-btn" data-dash-range="THIS_MONTH" type="button">This Month</button>
-        <button class="chip-btn" id="dashResetFilterBtn" type="button" style="margin-left:auto;">Reset</button>
-      </div>
-    </section>
-
     <section class="kpi-grid-5" aria-label="Dashboard KPIs">
       <div class="kpi-card">
         <span class="kpi-label">Total Hands</span>
@@ -1724,44 +1964,6 @@
 
   <!-- Main Content: History Page -->
   <main class="container" id="historyPage" style="display:none;">
-    <section class="card" aria-label="Filters">
-      <div class="filter-grid">
-        <div class="field">
-          <label for="dateFrom">From Date</label>
-          <input class="input" type="date" id="dateFrom" />
-        </div>
-        <div class="field">
-          <label for="dateTo">To Date</label>
-          <input class="input" type="date" id="dateTo" />
-        </div>
-        <div class="field">
-          <label for="stakeFilter">Stakes</label>
-          <select class="select" id="stakeFilter">
-            <option value="ALL">All Stakes</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="searchInput">Search ID / Cards</label>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <input class="input" type="text" id="searchInput" placeholder="ID (3+ digits) or cards" style="min-width:0; flex:1;" />
-            <button class="btn btn-sm" id="toggleToIdBtn" type="button" title="Filter up to ending Hand ID" style="height:38px; flex-shrink:0;">+ To ID</button>
-          </div>
-          <div id="toIdWrap" style="display:none; margin-top:6px;">
-            <input class="input" type="text" id="searchIdTo" inputmode="numeric" placeholder="To Hand ID (3+ digits)" />
-          </div>
-        </div>
-      </div>
-
-      <div class="quick-dates">
-        <span class="quick-label">Range:</span>
-        <button class="chip-btn active" data-range="ALL" type="button">All</button>
-        <button class="chip-btn" data-range="TODAY" type="button">Today</button>
-        <button class="chip-btn" data-range="THIS_WEEK" type="button">This Week</button>
-        <button class="chip-btn" data-range="THIS_MONTH" type="button">This Month</button>
-        <button class="chip-btn" id="resetFilterBtn" type="button" style="margin-left:auto;">Reset</button>
-      </div>
-    </section>
-
     <section class="kpi-grid" aria-label="Summary metrics">
       <div class="kpi-card">
         <span class="kpi-label">Total Hands</span>
@@ -1983,11 +2185,48 @@
       let activeSessionHandIds = null;
       let handsSort = { key: 'timestamp', dir: 'desc' };
 
-      // Dashboard State & DOM refs
-      const dashDateFromEl = document.getElementById('dashDateFrom');
-      const dashDateToEl = document.getElementById('dashDateTo');
-      const dashStakeFilterEl = document.getElementById('dashStakeFilter');
-      const dashResetFilterBtn = document.getElementById('dashResetFilterBtn');
+      // Filter State (separate per page)
+      let activePage = 'dashboard';
+      function createDefaultFilter() {
+        return {
+          quickRange: 'ALL',
+          dateFrom: '',
+          dateTo: '',
+          lastDays: '',
+          hourFrom: '',
+          hourTo: '',
+          stake: 'ALL',
+          positions: [],
+          profitFrom: '',
+          profitTo: '',
+          searchQuery: '',
+          searchIdTo: ''
+        };
+      }
+      let dashFilter = createDefaultFilter();
+      let histFilter = createDefaultFilter();
+
+      const filterToggleBtn = document.getElementById('filterToggleBtn');
+      const filterActiveBadge = document.getElementById('filterActiveBadge');
+      const filterDrawer = document.getElementById('filterDrawer');
+      const filterDrawerBackdrop = document.getElementById('filterDrawerBackdrop');
+      const filterDrawerCloseBtn = document.getElementById('filterDrawerCloseBtn');
+      const filterDrawerPageTag = document.getElementById('filterDrawerPageTag');
+
+      const fltDateFromEl = document.getElementById('fltDateFrom');
+      const fltDateToEl = document.getElementById('fltDateTo');
+      const fltDateFromNative = document.getElementById('fltDateFromNative');
+      const fltDateToNative = document.getElementById('fltDateToNative');
+      const fltLastDaysEl = document.getElementById('fltLastDays');
+      const fltHourFromEl = document.getElementById('fltHourFrom');
+      const fltHourToEl = document.getElementById('fltHourTo');
+      const fltStakeSelectEl = document.getElementById('fltStakeSelect');
+      const fltProfitFromEl = document.getElementById('fltProfitFrom');
+      const fltProfitToEl = document.getElementById('fltProfitTo');
+      const fltSearchInputEl = document.getElementById('fltSearchInput');
+      const fltSearchIdToEl = document.getElementById('fltSearchIdTo');
+      const fltResetBtn = document.getElementById('fltResetBtn');
+      const fltApplyBtn = document.getElementById('fltApplyBtn');
 
       let dashFilteredHands = [];
       let cumUnit = 'MONEY';
@@ -2025,15 +2264,7 @@
       const progressSpeedText = document.getElementById('progressSpeedText');
       const progressEtaText = document.getElementById('progressEtaText');
 
-      const dateFromEl = document.getElementById('dateFrom');
-      const dateToEl = document.getElementById('dateTo');
-      const stakeFilterEl = document.getElementById('stakeFilter');
-      const searchInputEl = document.getElementById('searchInput');
       const sortSelectEl = document.getElementById('sortSelect');
-      const toggleToIdBtn = document.getElementById('toggleToIdBtn');
-      const toIdWrapEl = document.getElementById('toIdWrap');
-      const searchIdToEl = document.getElementById('searchIdTo');
-      const resetFilterBtn = document.getElementById('resetFilterBtn');
 
       const dailyTabPanel = document.getElementById('dailyTabPanel');
       const sessionsTabPanel = document.getElementById('sessionsTabPanel');
@@ -2077,30 +2308,30 @@
       let etaTimer = null;
       let etaRemainingSec = 0;
 
-      function formatDurationThai(sec) {
+      function formatDurationEn(sec) {
         const s = Math.max(0, Math.ceil(sec));
-        if (s < 60) return `${s} วินาที`;
+        if (s < 60) return `${s}s`;
         const m = Math.floor(s / 60);
         const remS = s % 60;
-        if (m < 60) return `${m} นาที ${remS} วินาที`;
+        if (m < 60) return `${m}m ${remS}s`;
         const h = Math.floor(m / 60);
         const remM = m % 60;
-        return `${h} ชม. ${remM} นาที`;
+        return `${h}h ${remM}m`;
       }
 
       function startEtaCountdown(initialSec, speedLabel) {
         etaRemainingSec = Math.max(1, initialSec);
         progressEtaRow.style.display = 'flex';
         if (speedLabel) progressSpeedText.textContent = speedLabel;
-        progressEtaText.textContent = `⏱ เหลือเวลาอีก ~${formatDurationThai(etaRemainingSec)}`;
+        progressEtaText.textContent = `⏱ ~${formatDurationEn(etaRemainingSec)} remaining`;
 
         if (etaTimer) clearInterval(etaTimer);
         etaTimer = setInterval(() => {
           if (etaRemainingSec > 1) {
             etaRemainingSec -= 1;
-            progressEtaText.textContent = `⏱ เหลือเวลาอีก ~${formatDurationThai(etaRemainingSec)}`;
+            progressEtaText.textContent = `⏱ ~${formatDurationEn(etaRemainingSec)} remaining`;
           } else {
-            progressEtaText.textContent = '⏱ กำลังบันทึกชุดสุดท้าย...';
+            progressEtaText.textContent = '⏱ Saving final batch...';
           }
         }, 1000);
       }
@@ -2136,9 +2367,13 @@
       const pageSubTagEl = document.getElementById('pageSubTag');
 
       function switchPage(page) {
+        activePage = page;
+        document.body.classList.toggle('page-dashboard', page === 'dashboard');
+        document.body.classList.toggle('page-history', page === 'history');
         document.querySelectorAll('.nav-item').forEach(b => {
           b.classList.toggle('active', b.dataset.page === page);
         });
+        updateFilterBadge();
         if (page === 'dashboard') {
           dashboardPageEl.style.display = '';
           historyPageEl.style.display = 'none';
@@ -2180,61 +2415,216 @@
         return `${y}-${m}-${day}`;
       }
 
-      document.querySelectorAll('.chip-btn[data-range]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const range = btn.dataset.range;
-          const now = new Date();
+      function isoToDmy2(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+        return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}`;
+      }
 
-          if (range === 'ALL') {
-            dateFromEl.value = '';
-            dateToEl.value = '';
-          } else if (range === 'TODAY') {
-            const today = fmtLocalDate(now);
-            dateFromEl.value = today;
-            dateToEl.value = today;
+      function dmy2ToIso(dmy) {
+        const m = String(dmy || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{2})$/);
+        if (!m) return '';
+        const dd = parseInt(m[1], 10);
+        const mm = parseInt(m[2], 10);
+        const yy = parseInt(m[3], 10);
+        if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return '';
+        return `20${String(yy).padStart(2, '0')}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      }
+
+      function autoSlashDmy(el) {
+        const digits = el.value.replace(/\D/g, '').slice(0, 6);
+        let out = digits;
+        if (digits.length > 4) out = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+        else if (digits.length > 2) out = digits.slice(0, 2) + '/' + digits.slice(2);
+        el.value = out;
+      }
+
+      [fltDateFromEl, fltDateToEl].forEach((el, idx) => {
+        const nativeEl = idx === 0 ? fltDateFromNative : fltDateToNative;
+        el.addEventListener('input', () => {
+          autoSlashDmy(el);
+          const iso = dmy2ToIso(el.value);
+          if (iso) nativeEl.value = iso;
+          document.querySelectorAll('#fltQuickRangeGroup .chip-btn').forEach(b => b.classList.remove('active'));
+        });
+        nativeEl.addEventListener('change', () => {
+          el.value = isoToDmy2(nativeEl.value);
+          document.querySelectorAll('#fltQuickRangeGroup .chip-btn').forEach(b => b.classList.remove('active'));
+        });
+      });
+
+      document.querySelectorAll('.date-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.pickFor);
+          if (!target) return;
+          if (typeof target.showPicker === 'function') target.showPicker();
+          else target.click();
+        });
+      });
+
+      fltSearchIdToEl.addEventListener('input', () => {
+        fltSearchIdToEl.value = fltSearchIdToEl.value.replace(/\D/g, '');
+      });
+
+      function countActiveFilters(st) {
+        let c = 0;
+        if (st.dateFrom || st.dateTo) c++;
+        if (st.lastDays) c++;
+        if (st.hourFrom !== '' || st.hourTo !== '') c++;
+        if (st.stake && st.stake !== 'ALL') c++;
+        if (st.positions && st.positions.length > 0) c++;
+        if (st.profitFrom !== '' || st.profitTo !== '') c++;
+        if (st.searchQuery || st.searchIdTo) c++;
+        return c;
+      }
+
+      function updateFilterBadge() {
+        const st = activePage === 'dashboard' ? dashFilter : histFilter;
+        const cnt = countActiveFilters(st);
+        if (filterActiveBadge) {
+          filterActiveBadge.textContent = String(cnt);
+          filterActiveBadge.style.display = cnt > 0 ? 'inline-flex' : 'none';
+        }
+      }
+
+      function syncDrawerFromState(st) {
+        fltDateFromEl.value = isoToDmy2(st.dateFrom);
+        fltDateToEl.value = isoToDmy2(st.dateTo);
+        fltDateFromNative.value = st.dateFrom || '';
+        fltDateToNative.value = st.dateTo || '';
+        fltLastDaysEl.value = st.lastDays || '';
+        fltHourFromEl.value = st.hourFrom !== '' ? st.hourFrom : '';
+        fltHourToEl.value = st.hourTo !== '' ? st.hourTo : '';
+        fltStakeSelectEl.value = st.stake || 'ALL';
+        fltProfitFromEl.value = st.profitFrom !== '' ? st.profitFrom : '';
+        fltProfitToEl.value = st.profitTo !== '' ? st.profitTo : '';
+        fltSearchInputEl.value = st.searchQuery || '';
+        fltSearchIdToEl.value = st.searchIdTo || '';
+
+        document.querySelectorAll('#fltQuickRangeGroup .chip-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.fltRange === (st.quickRange || ''));
+        });
+
+        const posList = st.positions || [];
+        document.querySelectorAll('#fltPosGroup .chip-btn').forEach(b => {
+          const p = b.dataset.fltPos;
+          if (p === 'ALL') b.classList.toggle('active', posList.length === 0);
+          else b.classList.toggle('active', posList.includes(p));
+        });
+      }
+
+      function readStateFromDrawer() {
+        const activeRangeBtn = document.querySelector('#fltQuickRangeGroup .chip-btn.active');
+        const positions = [];
+        document.querySelectorAll('#fltPosGroup .chip-btn.active').forEach(b => {
+          if (b.dataset.fltPos && b.dataset.fltPos !== 'ALL') positions.push(b.dataset.fltPos);
+        });
+        return {
+          quickRange: activeRangeBtn ? activeRangeBtn.dataset.fltRange : '',
+          dateFrom: dmy2ToIso(fltDateFromEl.value) || fltDateFromNative.value || '',
+          dateTo: dmy2ToIso(fltDateToEl.value) || fltDateToNative.value || '',
+          lastDays: fltLastDaysEl.value.trim(),
+          hourFrom: fltHourFromEl.value.trim(),
+          hourTo: fltHourToEl.value.trim(),
+          stake: fltStakeSelectEl.value || 'ALL',
+          positions,
+          profitFrom: fltProfitFromEl.value.trim(),
+          profitTo: fltProfitToEl.value.trim(),
+          searchQuery: fltSearchInputEl.value.trim(),
+          searchIdTo: fltSearchIdToEl.value.trim()
+        };
+      }
+
+      function openFilterDrawer() {
+        const st = activePage === 'dashboard' ? dashFilter : histFilter;
+        if (filterDrawerPageTag) filterDrawerPageTag.textContent = activePage === 'dashboard' ? 'Dashboard' : 'History';
+        syncDrawerFromState(st);
+        filterDrawer.classList.add('open');
+        filterDrawerBackdrop.classList.add('open');
+      }
+
+      function closeFilterDrawer() {
+        filterDrawer.classList.remove('open');
+        filterDrawerBackdrop.classList.remove('open');
+      }
+
+      filterToggleBtn.addEventListener('click', openFilterDrawer);
+      filterDrawerCloseBtn.addEventListener('click', closeFilterDrawer);
+      filterDrawerBackdrop.addEventListener('click', closeFilterDrawer);
+
+      document.querySelectorAll('#fltQuickRangeGroup .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#fltQuickRangeGroup .chip-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const range = btn.dataset.fltRange;
+          const now = new Date();
+          let fromIso = '', toIso = '';
+          if (range === 'TODAY') {
+            fromIso = fmtLocalDate(now);
+            toIso = fromIso;
           } else if (range === 'THIS_WEEK') {
             const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const dayOfWeek = start.getDay();
-            const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-            start.setDate(start.getDate() - diffToMon);
-            dateFromEl.value = fmtLocalDate(start);
-            dateToEl.value = fmtLocalDate(now);
+            const dow = start.getDay();
+            start.setDate(start.getDate() - (dow === 0 ? 6 : dow - 1));
+            fromIso = fmtLocalDate(start);
+            toIso = fmtLocalDate(now);
           } else if (range === 'THIS_MONTH') {
             const start = new Date(now.getFullYear(), now.getMonth(), 1);
-            dateFromEl.value = fmtLocalDate(start);
-            dateToEl.value = fmtLocalDate(now);
+            fromIso = fmtLocalDate(start);
+            toIso = fmtLocalDate(now);
           }
-          currentPage = 1;
-          applyFilters();
+          fltDateFromNative.value = fromIso;
+          fltDateToNative.value = toIso;
+          fltDateFromEl.value = isoToDmy2(fromIso);
+          fltDateToEl.value = isoToDmy2(toIso);
+          fltLastDaysEl.value = '';
         });
       });
 
-      resetFilterBtn.addEventListener('click', () => {
-        activeSessionHandIds = null;
-        dateFromEl.value = '';
-        dateToEl.value = '';
-        stakeFilterEl.value = 'ALL';
-        searchInputEl.value = '';
-        if (searchIdToEl) searchIdToEl.value = '';
-        if (toIdWrapEl) toIdWrapEl.style.display = 'none';
-        if (toggleToIdBtn) {
-          toggleToIdBtn.textContent = '+ To ID';
-          toggleToIdBtn.classList.remove('btn-primary');
+      document.querySelectorAll('#fltPosGroup .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pos = btn.dataset.fltPos;
+          if (pos === 'ALL') {
+            document.querySelectorAll('#fltPosGroup .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.fltPos === 'ALL'));
+          } else {
+            btn.classList.toggle('active');
+            const anySelected = Array.from(document.querySelectorAll('#fltPosGroup .chip-btn.active')).some(b => b.dataset.fltPos !== 'ALL');
+            const allBtn = document.querySelector('#fltPosGroup .chip-btn[data-flt-pos="ALL"]');
+            if (allBtn) allBtn.classList.toggle('active', !anySelected);
+          }
+        });
+      });
+
+      fltApplyBtn.addEventListener('click', () => {
+        const nextState = readStateFromDrawer();
+        if (activePage === 'dashboard') {
+          dashFilter = nextState;
+          calMonthInitialized = false;
+          applyDashFilters();
+        } else {
+          histFilter = nextState;
+          activeSessionHandIds = null;
+          currentPage = 1;
+          applyFilters();
         }
-        document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
-        document.querySelector('.chip-btn[data-range="ALL"]').classList.add('active');
-        currentPage = 1;
-        applyFilters();
+        updateFilterBadge();
+        closeFilterDrawer();
       });
 
-      [dateFromEl, dateToEl].forEach(el => {
-        el.addEventListener('change', () => {
-          document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
+      fltResetBtn.addEventListener('click', () => {
+        const fresh = createDefaultFilter();
+        if (activePage === 'dashboard') {
+          dashFilter = fresh;
+          calMonthInitialized = false;
+          applyDashFilters();
+        } else {
+          histFilter = fresh;
+          activeSessionHandIds = null;
           currentPage = 1;
           applyFilters();
-        });
+        }
+        syncDrawerFromState(fresh);
+        updateFilterBadge();
+        closeFilterDrawer();
       });
 
       if (clearSessionFilterBtn) {
@@ -2262,43 +2652,6 @@
       if (auditTypeFilterEl) {
         auditTypeFilterEl.addEventListener('change', () => renderActiveTab());
       }
-
-      stakeFilterEl.addEventListener('change', () => {
-        currentPage = 1;
-        applyFilters();
-      });
-
-      if (toggleToIdBtn && toIdWrapEl) {
-        toggleToIdBtn.addEventListener('click', () => {
-          const isOpen = toIdWrapEl.style.display !== 'none';
-          if (isOpen) {
-            toIdWrapEl.style.display = 'none';
-            searchIdToEl.value = '';
-            toggleToIdBtn.textContent = '+ To ID';
-            toggleToIdBtn.classList.remove('btn-primary');
-            currentPage = 1;
-            applyFilters();
-          } else {
-            toIdWrapEl.style.display = '';
-            toggleToIdBtn.textContent = '× To ID';
-            toggleToIdBtn.classList.add('btn-primary');
-            searchIdToEl.focus();
-          }
-        });
-      }
-
-      if (searchIdToEl) {
-        searchIdToEl.addEventListener('input', () => {
-          searchIdToEl.value = searchIdToEl.value.replace(/\D/g, '');
-          currentPage = 1;
-          applyFilters();
-        });
-      }
-
-      searchInputEl.addEventListener('input', () => {
-        currentPage = 1;
-        applyFilters();
-      });
 
       const POS_ORDER = {
         'UTG': 1, 'UTG+1': 2, 'UTG+2': 3, 'MP': 4, 'CO': 5, 'BTN': 6, 'BTN/SB': 7, 'SB': 8, 'BB': 9
@@ -2380,7 +2733,7 @@
           syncNowBtn.disabled = true;
           try {
             await loadHandsFromSheet(true);
-            showToast('ซิงก์ข้อมูลล่าสุดกับ Google Sheets เรียบร้อยแล้ว');
+            showToast('Synced latest data with Google Sheets');
           } finally {
             syncNowBtn.disabled = false;
           }
@@ -2398,21 +2751,21 @@
         progressBanner.classList.add('show');
         progressFill.style.width = '4%';
         progressPct.textContent = '4%';
-        progressText.textContent = `กำลังอ่านไฟล์ ${files.length} ไฟล์...`;
+        progressText.textContent = `Reading ${files.length} file(s)...`;
         stopEtaCountdown();
 
         try {
           let parsedHands = [];
           for (let fIdx = 0; fIdx < files.length; fIdx++) {
             const file = files[fIdx];
-            progressText.textContent = `กำลังประมวลผลไฟล์ ${fIdx + 1}/${files.length}: ${file.name}`;
+            progressText.textContent = `Parsing file ${fIdx + 1}/${files.length}: ${file.name}`;
             const text = await file.text();
             const hands = parseCoinPokerText(text);
             parsedHands = parsedHands.concat(hands);
           }
 
           if (!parsedHands.length) {
-            showToast('ไม่พบข้อมูล Hand History ของ CoinPoker ในไฟล์ที่เลือก');
+            showToast('No CoinPoker Hand History found in the selected file(s)');
             progressBanner.classList.remove('show');
             clearAllBtn.disabled = false;
             if (syncNowBtn) syncNowBtn.disabled = false;
@@ -2438,7 +2791,7 @@
             progressBanner.classList.remove('show');
             clearAllBtn.disabled = false;
             if (syncNowBtn) syncNowBtn.disabled = false;
-            showToast(`ข้อมูลทั้งหมด ${parsedHands.length.toLocaleString()} hands มีอยู่ในระบบแล้ว (ข้ามรายการซ้ำ 100%)`);
+            showToast(`All ${parsedHands.length.toLocaleString()} hands already exist (100% duplicates skipped)`);
             return;
           }
 
@@ -2449,7 +2802,7 @@
           let emaBatchMs = 2200;
           startEtaCountdown(
             Math.ceil((totalBatches * emaBatchMs) / 1000),
-            `เตรียมส่ง ${uniqueNewHands.length.toLocaleString()} hands ใหม่ (${totalBatches} ชุด)`
+            `Preparing ${uniqueNewHands.length.toLocaleString()} new hands (${totalBatches} batches)`
           );
 
           let latestVer = null;
@@ -2458,7 +2811,7 @@
           for (let i = 0; i < totalBatches; i++) {
             const batch = uniqueNewHands.slice(i * BATCH_SIZE, (i + 1) * BATCH_SIZE);
             const pct = Math.min(98, Math.round((i / totalBatches) * 90) + 6);
-            progressText.textContent = `กำลังบันทึกชุดที่ ${i + 1} / ${totalBatches} (${uniqueNewHands.length.toLocaleString()} hands ใหม่)...`;
+            progressText.textContent = `Saving batch ${i + 1} / ${totalBatches} (${uniqueNewHands.length.toLocaleString()} new hands)...`;
             progressFill.style.width = pct + '%';
             progressPct.textContent = pct + '%';
 
@@ -2473,7 +2826,7 @@
             if (remainingBatches > 0) {
               startEtaCountdown(
                 Math.ceil((remainingBatches * emaBatchMs) / 1000),
-                `ความเร็ว ~${handsPerSec.toLocaleString()} hands/วินาที • เหลือ ${remainingBatches} ชุด`
+                `Speed ~${handsPerSec.toLocaleString()} hands/sec • ${remainingBatches} batches left`
               );
             }
 
@@ -2496,7 +2849,7 @@
           stopEtaCountdown();
           progressFill.style.width = '100%';
           progressPct.textContent = '100%';
-          progressText.textContent = 'กำลังอัปเดตฐานข้อมูลบนเครื่อง...';
+          progressText.textContent = 'Updating local cache...';
 
           allHands = allHands.concat(newlyAddedHands);
           const finalVer = latestVer || String(Date.now());
@@ -2511,13 +2864,13 @@
           applyFilters();
 
           const totalSkippedAll = preSkipped + totalServerSkipped;
-          showToast(`นำเข้าสำเร็จ ${totalInserted.toLocaleString()} hands (ข้ามข้อมูลซ้ำ ${totalSkippedAll.toLocaleString()} hands)`);
+          showToast(`Imported ${totalInserted.toLocaleString()} hands (${totalSkippedAll.toLocaleString()} duplicates skipped)`);
         } catch (err) {
           console.error(err);
           stopEtaCountdown();
           populateStakeOptions();
           applyFilters();
-          showToast('เกิดข้อผิดพลาดในการอัปโหลด: ' + (err.message || err));
+          showToast('Upload failed: ' + (err.message || err));
         } finally {
           stopEtaCountdown();
           progressBanner.classList.remove('show');
@@ -2557,7 +2910,7 @@
           updateCacheStatusLabel(0);
           populateStakeOptions();
           applyFilters();
-          showToast(`ลบข้อมูลทั้งหมด ${((res && res.deleted) || 0).toLocaleString()} hands เรียบร้อย`);
+          showToast(`Deleted ${((res && res.deleted) || 0).toLocaleString()} hands`);
         } catch (err) {
           showToast('Clear failed: ' + (err.message || err));
         } finally {
@@ -3592,56 +3945,91 @@
       }
 
       function populateStakeOptions() {
-        const currentVal = stakeFilterEl.value;
-        const dashVal = dashStakeFilterEl ? dashStakeFilterEl.value : 'ALL';
+        const currentVal = fltStakeSelectEl ? fltStakeSelectEl.value : 'ALL';
         const stakesSet = new Set(allHands.map(h => h.stakes).filter(Boolean));
         const sorted = Array.from(stakesSet).sort();
         const optsHtml = '<option value="ALL">All Stakes</option>' +
           sorted.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
-        stakeFilterEl.innerHTML = optsHtml;
-        if (sorted.includes(currentVal)) stakeFilterEl.value = currentVal;
-        if (dashStakeFilterEl) {
-          dashStakeFilterEl.innerHTML = optsHtml;
-          if (sorted.includes(dashVal)) dashStakeFilterEl.value = dashVal;
+        if (fltStakeSelectEl) {
+          fltStakeSelectEl.innerHTML = optsHtml;
+          if (sorted.includes(currentVal)) fltStakeSelectEl.value = currentVal;
         }
       }
 
-      function applyFilters() {
-        const from = dateFromEl.value;
-        const to = dateToEl.value || (from ? from : '');
-        const stake = stakeFilterEl.value;
-        const query = searchInputEl.value.trim().toLowerCase();
+      function matchesFilterState(h, st) {
+        let from = st.dateFrom || '';
+        let to = st.dateTo || (from ? from : '');
 
-        filteredHands = allHands.filter(h => {
-          if (from && h.date < from) return false;
-          if (to && h.date > to) return false;
-          if (stake !== 'ALL' && h.stakes !== stake) return false;
-          const toIdRaw = searchIdToEl ? searchIdToEl.value.trim() : '';
-          const isNumericQuery = /^\d+$/.test(query);
+        if (st.lastDays && parseInt(st.lastDays, 10) > 0) {
+          const days = parseInt(st.lastDays, 10);
+          const now = new Date();
+          const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          start.setDate(start.getDate() - (days - 1));
+          const ldFrom = fmtLocalDate(start);
+          const ldTo = fmtLocalDate(now);
+          if (!from || ldFrom > from) from = ldFrom;
+          if (!to || ldTo < to) to = ldTo;
+        }
 
-          if (isNumericQuery && toIdRaw.length >= 3) {
-            if (query.length < 3) return true;
-            const suffixLen = Math.max(query.length, toIdRaw.length);
-            try {
-              const hVal = BigInt(String(h.handId || '').slice(-suffixLen));
-              const fromVal = BigInt(query);
-              const toVal = BigInt(toIdRaw);
-              const lo = fromVal <= toVal ? fromVal : toVal;
-              const hi = fromVal <= toVal ? toVal : fromVal;
-              if (hVal < lo || hVal > hi) return false;
-            } catch (_) {
-              return false;
-            }
-          } else if (isNumericQuery) {
-            if (query.length >= 3) {
-              if (!String(h.handId || '').includes(query)) return false;
-            }
-          } else if (query) {
-            const hay = `${h.handId} ${h.heroCards} ${h.table} ${h.position}`.toLowerCase();
-            if (!hay.includes(query)) return false;
+        if (from && h.date < from) return false;
+        if (to && h.date > to) return false;
+
+        if (st.hourFrom !== '' || st.hourTo !== '') {
+          const hr = parseInt(String(h.time || '').slice(0, 2), 10);
+          if (Number.isNaN(hr)) return false;
+          const hFrom = st.hourFrom !== '' ? parseInt(st.hourFrom, 10) : 0;
+          const hTo = st.hourTo !== '' ? parseInt(st.hourTo, 10) : 23;
+          if (hFrom <= hTo) {
+            if (hr < hFrom || hr > hTo) return false;
+          } else {
+            if (hr < hFrom && hr > hTo) return false;
           }
-          return true;
-        });
+        }
+
+        if (st.stake && st.stake !== 'ALL' && h.stakes !== st.stake) return false;
+
+        if (st.positions && st.positions.length > 0) {
+          if (!st.positions.includes(h.position)) return false;
+        }
+
+        if (st.profitFrom !== '' && !Number.isNaN(parseFloat(st.profitFrom))) {
+          if ((Number(h.netPL) || 0) < parseFloat(st.profitFrom)) return false;
+        }
+        if (st.profitTo !== '' && !Number.isNaN(parseFloat(st.profitTo))) {
+          if ((Number(h.netPL) || 0) > parseFloat(st.profitTo)) return false;
+        }
+
+        const query = (st.searchQuery || '').trim().toLowerCase();
+        const toIdRaw = (st.searchIdTo || '').trim();
+        const isNumericQuery = /^\d+$/.test(query);
+
+        if (isNumericQuery && toIdRaw.length >= 3) {
+          if (query.length < 3) return true;
+          const suffixLen = Math.max(query.length, toIdRaw.length);
+          try {
+            const hVal = BigInt(String(h.handId || '').slice(-suffixLen));
+            const fromVal = BigInt(query);
+            const toVal = BigInt(toIdRaw);
+            const lo = fromVal <= toVal ? fromVal : toVal;
+            const hi = fromVal <= toVal ? toVal : fromVal;
+            if (hVal < lo || hVal > hi) return false;
+          } catch (_) {
+            return false;
+          }
+        } else if (isNumericQuery) {
+          if (query.length >= 3) {
+            if (!String(h.handId || '').includes(query)) return false;
+          }
+        } else if (query) {
+          const hay = `${h.handId} ${h.heroCards} ${h.table} ${h.position}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+
+        return true;
+      }
+
+      function applyFilters() {
+        filteredHands = allHands.filter(h => matchesFilterState(h, histFilter));
 
         filteredHands.sort((a, b) => {
           const dir = handsSort.dir === 'asc' ? 1 : -1;
@@ -4036,9 +4424,11 @@
 
         dailyTableBody.querySelectorAll('tr[data-date]').forEach(tr => {
           tr.addEventListener('click', () => {
-            dateFromEl.value = tr.dataset.date;
-            dateToEl.value = '';
+            histFilter.dateFrom = tr.dataset.date;
+            histFilter.dateTo = tr.dataset.date;
+            histFilter.quickRange = '';
             currentPage = 1;
+            updateFilterBadge();
             document.querySelector('.tab-btn[data-tab="hands"]').click();
             applyFilters();
           });
@@ -4184,7 +4574,7 @@
               body: JSON.stringify(bodyObj)
             });
           } catch (netErr) {
-            throw new Error('เชื่อมต่อ API ไม่สำเร็จ (ตรวจสิทธิ์ Anyone หรือลดขนาดไฟล์)');
+            throw new Error('API connection failed (check "Anyone" access or reduce file size)');
           }
 
           const text = await resp.text();
@@ -4192,7 +4582,7 @@
           try {
             json = JSON.parse(text);
           } catch (_) {
-            throw new Error('API ตอบกลับไม่ใช่ JSON (อาจติดหน้าล็อกอิน Google หรือสิทธิ์ไม่พอ)');
+            throw new Error('Invalid JSON response from API (check Google login/permissions)');
           }
           if (!json || !json.ok) {
             throw new Error((json && json.error) || 'API Error');
@@ -4346,15 +4736,15 @@
           progressBanner.classList.add('show');
           startEtaCountdown(
             Math.ceil((totalChunks * emaChunkMs) / 1000),
-            `กำลังซิงก์ ${totalToFetch.toLocaleString()} hands ลงเครื่อง`
+            `Syncing ${totalToFetch.toLocaleString()} hands to local cache`
           );
 
           let chunkIdx = 0;
           for (let offset = startOffset; offset < total; offset += CHUNK_SIZE) {
             const pct = Math.min(99, Math.round(((offset - startOffset) / Math.max(1, totalToFetch)) * 100));
             progressText.textContent = startOffset > 0
-              ? `กำลังอัปเดตข้อมูลใหม่ ${(totalToFetch).toLocaleString()} hands ลงเครื่อง...`
-              : `กำลังโหลดข้อมูลลงเครื่อง (${offset.toLocaleString()} / ${total.toLocaleString()})...`;
+              ? `Updating ${totalToFetch.toLocaleString()} new hands to local cache...`
+              : `Loading hands to local cache (${offset.toLocaleString()} / ${total.toLocaleString()})...`;
             progressFill.style.width = pct + '%';
             progressPct.textContent = pct + '%';
 
@@ -4368,7 +4758,7 @@
             if (remChunks > 0) {
               startEtaCountdown(
                 Math.ceil((remChunks * emaChunkMs) / 1000),
-                `กำลังดาวน์โหลดลงแคชเครื่อง (เหลือ ${remChunks} รอบ)`
+                `Downloading to local cache (${remChunks} chunks left)`
               );
             }
 
@@ -4415,63 +4805,7 @@
           : (Number(h.netBB) || 0);
       }
 
-      document.querySelectorAll('.chip-btn[data-dash-range]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.chip-btn[data-dash-range]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const range = btn.dataset.dashRange;
-          const now = new Date();
-          if (range === 'ALL') {
-            dashDateFromEl.value = '';
-            dashDateToEl.value = '';
-          } else if (range === 'TODAY') {
-            const t = fmtLocalDate(now);
-            dashDateFromEl.value = t;
-            dashDateToEl.value = t;
-          } else if (range === 'THIS_WEEK') {
-            const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const dow = start.getDay();
-            start.setDate(start.getDate() - (dow === 0 ? 6 : dow - 1));
-            dashDateFromEl.value = fmtLocalDate(start);
-            dashDateToEl.value = fmtLocalDate(now);
-          } else if (range === 'THIS_MONTH') {
-            const start = new Date(now.getFullYear(), now.getMonth(), 1);
-            dashDateFromEl.value = fmtLocalDate(start);
-            dashDateToEl.value = fmtLocalDate(now);
-          }
-          calMonthInitialized = false;
-          applyDashFilters();
-        });
-      });
 
-      if (dashResetFilterBtn) {
-        dashResetFilterBtn.addEventListener('click', () => {
-          dashDateFromEl.value = '';
-          dashDateToEl.value = '';
-          dashStakeFilterEl.value = 'ALL';
-          document.querySelectorAll('.chip-btn[data-dash-range]').forEach(b => b.classList.remove('active'));
-          const allChip = document.querySelector('.chip-btn[data-dash-range="ALL"]');
-          if (allChip) allChip.classList.add('active');
-          calMonthInitialized = false;
-          applyDashFilters();
-        });
-      }
-
-      [dashDateFromEl, dashDateToEl].forEach(el => {
-        if (!el) return;
-        el.addEventListener('change', () => {
-          document.querySelectorAll('.chip-btn[data-dash-range]').forEach(b => b.classList.remove('active'));
-          calMonthInitialized = false;
-          applyDashFilters();
-        });
-      });
-
-      if (dashStakeFilterEl) {
-        dashStakeFilterEl.addEventListener('change', () => {
-          calMonthInitialized = false;
-          applyDashFilters();
-        });
-      }
 
       document.querySelectorAll('#cumUnitGroup .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4582,16 +4916,7 @@
       }
 
       function applyDashFilters() {
-        const from = dashDateFromEl ? dashDateFromEl.value : '';
-        const to = (dashDateToEl && dashDateToEl.value) ? dashDateToEl.value : (from ? from : '');
-        const stake = dashStakeFilterEl ? dashStakeFilterEl.value : 'ALL';
-
-        dashFilteredHands = allHands.filter(h => {
-          if (from && h.date < from) return false;
-          if (to && h.date > to) return false;
-          if (stake !== 'ALL' && h.stakes !== stake) return false;
-          return true;
-        });
+        dashFilteredHands = allHands.filter(h => matchesFilterState(h, dashFilter));
 
         dashFilteredHands.sort((a, b) => {
           const tsCmp = String(a.timestamp || '').localeCompare(String(b.timestamp || ''));
@@ -5020,9 +5345,9 @@
           cell.addEventListener('click', () => {
             const targetDate = cell.dataset.calDate;
             if (!targetDate) return;
-            dateFromEl.value = targetDate;
-            dateToEl.value = targetDate;
-            document.querySelectorAll('.chip-btn[data-range]').forEach(b => b.classList.remove('active'));
+            histFilter.dateFrom = targetDate;
+            histFilter.dateTo = targetDate;
+            histFilter.quickRange = '';
             currentPage = 1;
             switchPage('history');
             applyFilters();

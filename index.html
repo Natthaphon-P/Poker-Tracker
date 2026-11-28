@@ -1973,6 +1973,143 @@
       flex-wrap: wrap;
       margin-bottom: 6px;
     }
+
+    /* Light Theme Overrides */
+    body.theme-light {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #f8fafc;
+      --border: rgba(15, 23, 42, 0.13);
+      --border-strong: rgba(2, 132, 199, 0.4);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.1);
+      --amber: #d97706;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      background: #f1f5f9;
+      background-image: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+      color-scheme: light;
+    }
+    body.theme-light .topbar {
+      background: rgba(255, 255, 255, 0.94);
+    }
+    body.theme-light .brand-name {
+      background: linear-gradient(90deg, #0f172a 0%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.theme-light .brand-version {
+      background: rgba(2, 132, 199, 0.12);
+      color: #0369a1;
+    }
+    body.theme-light .brand-page-tag {
+      background: rgba(15, 23, 42, 0.06);
+      color: #475569;
+    }
+    body.theme-light .btn-primary {
+      background: rgba(2, 132, 199, 0.12);
+      border-color: rgba(2, 132, 199, 0.4);
+      color: #0369a1;
+    }
+    body.theme-light .btn-primary:hover:not(:disabled) {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    body.theme-light .btn-danger {
+      color: #be123c;
+    }
+    body.theme-light .drawer,
+    body.theme-light .filter-drawer,
+    body.theme-light .modal {
+      background: #ffffff;
+    }
+    body.theme-light .modal-header,
+    body.theme-light .modal-footer,
+    body.theme-light .filter-drawer-footer {
+      background: #f8fafc;
+    }
+    body.theme-light .input,
+    body.theme-light .select {
+      color-scheme: light;
+    }
+    body.theme-light thead th {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    body.theme-light .sticky-col-table th:first-child,
+    body.theme-light .sticky-col-table td:first-child {
+      background: #ffffff;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+    }
+    body.theme-light .sticky-col-table thead th:first-child {
+      background: #f1f5f9;
+    }
+    body.theme-light .cal-cell {
+      background: #f8fafc;
+    }
+    body.theme-light .cal-cell.empty {
+      background: transparent;
+    }
+    .sub-card {
+      background: #091720;
+    }
+    body.theme-light .sub-card,
+    body.theme-light .lt-group,
+    body.theme-light .leak-card,
+    body.theme-light .hd-street-card,
+    body.theme-light .hd-tags-row {
+      background: #f8fafc;
+    }
+    body.theme-light .lt-group-title,
+    body.theme-light .hd-street-head {
+      background: #e2e8f0;
+    }
+    body.theme-light .lt-acc {
+      background: #ffffff;
+    }
+    body.theme-light .lt-bar-track {
+      background: #e2e8f0;
+    }
+    body.theme-light .lt-marker {
+      background: #0f172a;
+      box-shadow: 0 0 4px rgba(15, 23, 42, 0.5);
+    }
+    body.theme-light .hm-cell {
+      background: #f1f5f9;
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    body.theme-light .hm-hand {
+      color: #0f172a;
+    }
+    body.theme-light .hm-cnt {
+      color: #475569;
+    }
+    body.theme-light .toast {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    body.theme-light .progress-banner {
+      background: #ffffff;
+    }
+    body.theme-light .ev-pos { color: #0284c7; }
+    body.theme-light .ev-neg { color: #e11d48; }
+    body.theme-light .splash-val { color: #ca8a04; }
+    body.theme-light .splash-badge {
+      background: rgba(234, 179, 8, 0.16);
+      color: #a16207;
+      border-color: rgba(202, 138, 4, 0.45);
+    }
+    body.theme-light .leak-card-fix { color: #1e293b; }
+    body.theme-light .leak-card-study { color: #0369a1; }
+    body.theme-light .leak-rank-pill { background: rgba(15, 23, 42, 0.08); color: #0f172a; }
   </style>
 </head>
 <body class="page-dashboard">
@@ -2002,9 +2139,9 @@
           <polyline points="17 8 12 3 7 8"></polyline>
           <line x1="12" y1="3" x2="12" y2="15"></line>
         </svg>
-        <span>Upload</span>
+        <span data-i18n="btn_upload">Upload</span>
       </label>
-      <button class="btn btn-danger history-only-ctrl" id="clearAllBtn" type="button">Clear All</button>
+      <button class="btn btn-danger history-only-ctrl" id="clearAllBtn" type="button" data-i18n="btn_clear_all">Clear All</button>
       <button class="btn btn-sm" id="filterToggleBtn" type="button" title="Open Filters" aria-label="Open Filters">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -2014,7 +2151,7 @@
           <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
           <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
         </svg>
-        <span>Filter</span>
+        <span data-i18n="btn_filter">Filter</span>
         <span class="filter-badge-count" id="filterActiveBadge" style="display:none;">0</span>
       </button>
     </div>
@@ -2033,19 +2170,23 @@
     <nav class="drawer-nav">
       <button class="nav-item active" data-page="dashboard" type="button">
         <span>&#128200;</span>
-        <span>Dashboard</span>
+        <span data-i18n="nav_dashboard">Dashboard</span>
       </button>
       <button class="nav-item" data-page="trend" type="button">
         <span>&#128302;</span>
-        <span>Trend &amp; Variance</span>
+        <span data-i18n="nav_trend">Trend &amp; Variance</span>
       </button>
       <button class="nav-item" data-page="leak" type="button">
         <span>&#128269;</span>
-        <span>Leak Analysis</span>
+        <span data-i18n="nav_leak">Leak Analysis</span>
       </button>
       <button class="nav-item" data-page="history" type="button">
         <span>&#128202;</span>
-        <span>History</span>
+        <span data-i18n="nav_history">History</span>
+      </button>
+      <button class="nav-item" id="openSettingsBtn" type="button" style="margin-top:8px; border-top:1px solid var(--border);">
+        <span>&#9881;&#65039;</span>
+        <span data-i18n="nav_settings">Settings</span>
       </button>
     </nav>
     <div class="drawer-footer">
@@ -2059,19 +2200,19 @@
   <aside class="filter-drawer" id="filterDrawer" aria-label="Filter panel">
     <div class="drawer-header">
       <div class="drawer-brand">
-        <span>Filters</span>
+        <span data-i18n="btn_filter">Filters</span>
         <span class="brand-page-tag" id="filterDrawerPageTag">Dashboard</span>
       </div>
       <button class="drawer-close" id="filterDrawerCloseBtn" type="button" aria-label="Close filters">&times;</button>
     </div>
     <div class="filter-drawer-body">
       <div class="flt-section">
-        <div class="flt-sec-title"><span>Quick Range</span></div>
+        <div class="flt-sec-title"><span data-i18n="flt_quick">Quick Range</span></div>
         <div class="pos-chips" id="fltQuickRangeGroup">
-          <button class="chip-btn active" data-flt-range="ALL" type="button">All</button>
-          <button class="chip-btn" data-flt-range="TODAY" type="button">Today</button>
-          <button class="chip-btn" data-flt-range="THIS_WEEK" type="button">This Week</button>
-          <button class="chip-btn" data-flt-range="THIS_MONTH" type="button">This Month</button>
+          <button class="chip-btn active" data-flt-range="ALL" type="button" data-i18n="flt_all">All</button>
+          <button class="chip-btn" data-flt-range="TODAY" type="button" data-i18n="flt_today">Today</button>
+          <button class="chip-btn" data-flt-range="THIS_WEEK" type="button" data-i18n="flt_week">This Week</button>
+          <button class="chip-btn" data-flt-range="THIS_MONTH" type="button" data-i18n="flt_month">This Month</button>
         </div>
       </div>
 
@@ -2096,8 +2237,8 @@
           </div>
         </div>
         <div class="day-step-row">
-          <button class="btn btn-sm" id="fltPrevDayBtn" type="button">&lsaquo; Prev Day</button>
-          <button class="btn btn-sm" id="fltNextDayBtn" type="button">Next Day &rsaquo;</button>
+          <button class="btn btn-sm" id="fltPrevDayBtn" type="button" data-i18n="flt_prev_day">&lsaquo; Prev Day</button>
+          <button class="btn btn-sm" id="fltNextDayBtn" type="button" data-i18n="flt_next_day">Next Day &rsaquo;</button>
         </div>
       </div>
 
@@ -2171,8 +2312,8 @@
       </div>
     </div>
     <div class="filter-drawer-footer">
-      <button class="btn" id="fltResetBtn" type="button">Reset</button>
-      <button class="btn btn-primary" id="fltApplyBtn" type="button" style="flex:1;">&#10003; Apply Filter</button>
+      <button class="btn" id="fltResetBtn" type="button" data-i18n="flt_reset">Reset</button>
+      <button class="btn btn-primary" id="fltApplyBtn" type="button" style="flex:1;" data-i18n="flt_apply">&#10003; Apply Filter</button>
     </div>
   </aside>
 
@@ -2230,7 +2371,7 @@
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title">Cumulative Winloss &amp; EV</div>
+        <div class="card-title" data-i18n="chart_cum">Cumulative Winloss &amp; EV</div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div class="seg-group" id="cumUnitGroup">
             <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ USDT</button>
@@ -2251,7 +2392,7 @@
     <section class="dash-grid-2">
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title">Winloss by Time</div>
+          <div class="card-title" data-i18n="chart_time">Winloss by Time</div>
           <div class="seg-group" id="timeBarModeGroup">
             <button class="seg-btn active" data-time-mode="DAILY" type="button">Daily</button>
             <button class="seg-btn" data-time-mode="HOURLY" type="button">Hourly (00–23)</button>
@@ -2264,7 +2405,7 @@
 
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title">Winloss vs EV</div>
+          <div class="card-title" data-i18n="chart_ev">Winloss vs EV</div>
           <div class="seg-group" id="evCompModeGroup">
             <button class="seg-btn active" data-ev-mode="OVERALL" type="button">Overall</button>
             <button class="seg-btn" data-ev-mode="STAKES" type="button">By Stakes</button>
@@ -2280,7 +2421,7 @@
     <section class="card">
       <div class="card-header-row">
         <div class="card-title">
-          <span>Winloss Calendar</span>
+          <span data-i18n="chart_cal">Winloss Calendar</span>
           <span id="calMonthSummary" style="font-size:12px; font-weight:600; color:var(--text-secondary);"></span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
@@ -2305,7 +2446,7 @@
     <section class="dash-grid-2">
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title">Breakdown by Position</div>
+          <div class="card-title" data-i18n="tbl_pos">Breakdown by Position</div>
         </div>
         <div class="table-wrap">
           <table style="min-width:520px;">
@@ -2328,7 +2469,7 @@
 
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title">Breakdown by Stakes</div>
+          <div class="card-title" data-i18n="tbl_stakes">Breakdown by Stakes</div>
         </div>
         <div class="table-wrap">
           <table style="min-width:540px;">
@@ -2414,12 +2555,12 @@
   <main class="container" id="leakPage" style="display:none;">
     <section class="card" style="padding-top:8px;">
       <div class="leak-tabs-scroll" id="leakSubTabs">
-        <button class="leak-tab-btn active" data-leak-tab="pos" type="button">Position &amp; Stakes</button>
-        <button class="leak-tab-btn" data-leak-tab="tracker" type="button">Leak Tracker</button>
-        <button class="leak-tab-btn" data-leak-tab="matrix" type="button">13&times;13 Heatmap</button>
-        <button class="leak-tab-btn" data-leak-tab="redblue" type="button">Red / Blue Line</button>
-        <button class="leak-tab-btn" data-leak-tab="tilt" type="button">Leak Finder &amp; Tilt</button>
-        <button class="leak-tab-btn" data-leak-tab="summary" type="button">Leak Summary</button>
+        <button class="leak-tab-btn active" data-leak-tab="pos" type="button" data-i18n="ltab_pos">Position &amp; Stakes</button>
+        <button class="leak-tab-btn" data-leak-tab="tracker" type="button" data-i18n="ltab_tracker">Leak Tracker</button>
+        <button class="leak-tab-btn" data-leak-tab="matrix" type="button" data-i18n="ltab_matrix">13&times;13 Heatmap</button>
+        <button class="leak-tab-btn" data-leak-tab="redblue" type="button" data-i18n="ltab_rb">Red / Blue Line</button>
+        <button class="leak-tab-btn" data-leak-tab="tilt" type="button" data-i18n="ltab_tilt">Leak Finder &amp; Tilt</button>
+        <button class="leak-tab-btn" data-leak-tab="summary" type="button" data-i18n="ltab_summary">Leak Summary</button>
       </div>
 
       <!-- Sub-tab 1: Position & Stakes Breakdown -->
@@ -2468,13 +2609,13 @@
         </div>
         <div class="card-header-row" style="margin-bottom:8px;">
           <div class="card-title">
-            <span>Stat Benchmarks</span>
+            <span data-i18n="lt_title">Stat Benchmarks</span>
             <span id="ltSampleNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);"></span>
           </div>
-          <span style="font-size:11px; color:var(--text-muted);">Tap any stat for details</span>
+          <span style="font-size:11px; color:var(--text-muted);" data-i18n="lt_tap">Tap any stat for details</span>
         </div>
         <div class="lt-warn-banner" id="ltLowSampleWarn" style="display:none;">
-          &#9888; Low sample size (n &lt; 500 hands) — more hands required for accurate postflop stats.
+          <span data-i18n="lt_low_warn">&#9888; Low sample size (n &lt; 500 hands) — more hands required for accurate postflop stats.</span>
         </div>
         <div id="ltGroupsContainer"></div>
       </div>
@@ -2532,14 +2673,14 @@
       <!-- Sub-tab 4: Leak Finder & Tilt Detector -->
       <div id="leakPanelTilt" style="display:none;">
         <div class="card-header-row">
-          <div class="card-title">Prioritized Leak Finder &amp; Tilt Detector</div>
+          <div class="card-title" data-i18n="ltilt_title">Prioritized Leak Finder &amp; Tilt Detector</div>
           <span id="leakTiltNote" style="font-size:12px; color:var(--text-secondary);"></span>
         </div>
         <div class="leak-cards-grid" id="leakFinderCards"></div>
 
         <div class="dash-grid-2" style="margin-top:14px;">
-          <div class="card" style="background:#091720;">
-            <div class="card-header-row"><div class="card-title">Session Fatigue (Hand # in Session)</div></div>
+          <div class="card sub-card">
+            <div class="card-header-row"><div class="card-title" data-i18n="ltilt_fatigue">Session Fatigue (Hand # in Session)</div></div>
             <div class="table-wrap">
               <table class="sticky-col-table" style="min-width:0;">
                 <thead>
@@ -2555,8 +2696,8 @@
               </table>
             </div>
           </div>
-          <div class="card" style="background:#091720;">
-            <div class="card-header-row"><div class="card-title">Post-Loss Behavior (15 Hands After &le; -25 BB)</div></div>
+          <div class="card sub-card">
+            <div class="card-header-row"><div class="card-title" data-i18n="ltilt_postloss">Post-Loss Behavior (15 Hands After &le; -25 BB)</div></div>
             <div class="table-wrap">
               <table class="sticky-col-table" style="min-width:0;">
                 <thead>
@@ -2578,7 +2719,7 @@
       <!-- Sub-tab 6: Prioritized Leak Summary -->
       <div id="leakPanelSummary" style="display:none;">
         <div class="card-header-row">
-          <div class="card-title">Prioritized Leak Summary</div>
+          <div class="card-title" data-i18n="ls_title">Prioritized Leak Summary</div>
           <span id="leakSummaryNote" style="font-size:12px; color:var(--text-secondary);"></span>
         </div>
         <div class="leak-cards-grid" id="leakSummaryCards"></div>
@@ -2624,9 +2765,9 @@
     <section class="card">
       <div class="tabs-bar">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="daily" type="button">Daily Log</button>
-          <button class="tab-btn" data-tab="sessions" type="button">Sessions</button>
-          <button class="tab-btn" data-tab="hands" type="button">All Hands</button>
+          <button class="tab-btn active" data-tab="daily" type="button" data-i18n="tab_daily">Daily Log</button>
+          <button class="tab-btn" data-tab="sessions" type="button" data-i18n="tab_sessions">Sessions</button>
+          <button class="tab-btn" data-tab="hands" type="button" data-i18n="tab_hands">All Hands</button>
           <button class="tab-btn" data-tab="audit" type="button">Audit <span class="tab-count-pill" id="auditTabCount">0</span></button>
         </div>
         <span id="tabSummaryCount" style="font-size:12px; color:var(--text-secondary);"></span>
@@ -2796,6 +2937,36 @@
     </div>
   </div>
 
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModalBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="settingsModalTitle" data-i18n="settings_title">App Settings</div>
+        <button class="drawer-close" id="settingsModalClose" type="button" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="flt-section">
+          <div class="flt-sec-title"><span data-i18n="settings_lang">Language</span></div>
+          <div class="seg-group" id="langSelectGroup" style="width:100%;">
+            <button class="seg-btn active" data-lang="en" type="button" style="flex:1;">English</button>
+            <button class="seg-btn" data-lang="th" type="button" style="flex:1;">ภาษาไทย</button>
+          </div>
+        </div>
+        <div class="flt-section">
+          <div class="flt-sec-title"><span data-i18n="settings_theme">Theme</span></div>
+          <div class="seg-group" id="themeSelectGroup" style="width:100%;">
+            <button class="seg-btn active" data-theme="dark" type="button" style="flex:1;" data-i18n="theme_dark">Dark</button>
+            <button class="seg-btn" data-theme="light" type="button" style="flex:1;" data-i18n="theme_light">Light</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="settingsModalDone" type="button" data-i18n="close_btn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -2815,6 +2986,20 @@
       const BATCH_SIZE = 350;
 
       let allHands = [];
+      let currentLang = (typeof localStorage !== 'undefined' && localStorage.getItem('np_poker_lang')) || 'en';
+      let currentTheme = (typeof localStorage !== 'undefined' && localStorage.getItem('np_poker_theme')) || 'dark';
+
+      function getChartColors() {
+        const isLight = currentTheme === 'light';
+        return {
+          tick: isLight ? '#475569' : '#8faab9',
+          legend: isLight ? '#1e293b' : '#cbd5e1',
+          grid: isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(91, 180, 229, 0.08)',
+          tipBg: isLight ? '#ffffff' : '#091821',
+          tipText: isLight ? '#0f172a' : '#eef6fa',
+          meanLine: isLight ? '#0f172a' : '#f8fafc'
+        };
+      }
       let filteredHands = [];
       let currentTab = 'daily';
       let currentPage = 1;
@@ -5982,7 +6167,7 @@
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { labels: { color: '#cbd5e1', boxWidth: 14, font: { size: 12 } } },
+              legend: { labels: { color: getChartColors().legend, boxWidth: 14, font: { size: 12 } } },
               tooltip: {
                 backgroundColor: '#091821',
                 borderColor: 'rgba(91, 180, 229, 0.35)',
@@ -5998,13 +6183,13 @@
               }
             },
             scales: {
-              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { color: 'rgba(91, 180, 229, 0.08)' } },
+              x: { ticks: { color: getChartColors().tick, maxTicksLimit: 10 }, grid: { color: getChartColors().grid } },
               y: {
                 ticks: {
-                  color: '#8faab9',
+                  color: getChartColors().tick,
                   callback: (v) => isBB ? `${v} BB` : `${cur}${v}`
                 },
-                grid: { color: 'rgba(91, 180, 229, 0.08)' }
+                grid: { color: getChartColors().grid }
               }
             }
           }
@@ -6079,10 +6264,10 @@
               }
             },
             scales: {
-              x: { ticks: { color: '#8faab9', maxTicksLimit: 12 }, grid: { display: false } },
+              x: { ticks: { color: getChartColors().tick, maxTicksLimit: 12 }, grid: { display: false } },
               y: {
-                ticks: { color: '#8faab9', callback: (v) => `${cur}${v}` },
-                grid: { color: 'rgba(91, 180, 229, 0.08)' }
+                ticks: { color: getChartColors().tick, callback: (v) => `${cur}${v}` },
+                grid: { color: getChartColors().grid }
               }
             }
           }
@@ -6160,7 +6345,7 @@
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: { labels: { color: '#cbd5e1', boxWidth: 12, font: { size: 11 } } },
+              legend: { labels: { color: getChartColors().legend, boxWidth: 12, font: { size: 11 } } },
               tooltip: {
                 backgroundColor: '#091821',
                 borderColor: 'rgba(91, 180, 229, 0.35)',
@@ -6171,10 +6356,10 @@
               }
             },
             scales: {
-              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { display: false } },
+              x: { ticks: { color: getChartColors().tick, maxTicksLimit: 10 }, grid: { display: false } },
               y: {
-                ticks: { color: '#8faab9', callback: (v) => `${cur}${v}` },
-                grid: { color: 'rgba(91, 180, 229, 0.08)' }
+                ticks: { color: getChartColors().tick, callback: (v) => `${cur}${v}` },
+                grid: { color: getChartColors().grid }
               }
             }
           }
@@ -6565,7 +6750,7 @@
           {
             label: 'Expected Winnings',
             data: meanArr,
-            borderColor: '#f8fafc',
+            borderColor: getChartColors().meanLine,
             borderWidth: 2.6,
             pointRadius: 0,
             fill: false,
@@ -6609,7 +6794,7 @@
             plugins: {
               legend: {
                 labels: {
-                  color: '#cbd5e1',
+                  color: getChartColors().legend,
                   boxWidth: 14,
                   font: { size: 12 },
                   filter: (item) => !item.text.startsWith('Sim #')
@@ -6626,13 +6811,13 @@
               }
             },
             scales: {
-              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { color: 'rgba(91, 180, 229, 0.08)' } },
+              x: { ticks: { color: getChartColors().tick, maxTicksLimit: 10 }, grid: { color: getChartColors().grid } },
               y: {
                 ticks: {
-                  color: '#8faab9',
+                  color: getChartColors().tick,
                   callback: (v) => formatChartVal(v)
                 },
-                grid: { color: 'rgba(91, 180, 229, 0.1)' }
+                grid: { color: getChartColors().grid }
               }
             }
           }
@@ -6986,58 +7171,105 @@
 
         const m = computeTrackerMetrics(filtered);
 
+        const isTh = currentLang === 'th';
         const groups = [
           {
-            title: 'Preflop',
+            title: isTh ? 'ก่อนเปิดฟล็อป (Preflop)' : 'Preflop',
             stats: [
-              { id: 'vpip', name: 'VPIP %', val: m.vpip, max: 70, unit: '%', desc: 'Percentage of hands where you voluntarily put money into the pot preflop (excluding forced blinds/antes).', formula: 'Voluntary Preflop Hands / Total Hands' },
-              { id: 'pfr', name: 'PFR %', val: m.pfr, max: 55, unit: '%', desc: 'Percentage of hands where you raised preflop.', formula: 'Preflop Raises / Total Hands' },
-              { id: 'pfrVpip', name: 'PFR / VPIP Ratio', val: m.pfrVpip, max: 100, unit: '%', desc: 'Measures how aggressively you enter pots (raising vs cold-calling).', formula: '(PFR / VPIP) × 100' },
-              { id: 'threeBet', name: '3-Bet %', val: m.threeBet, max: 25, unit: '%', desc: 'Frequency of re-raising an open-raise preflop.', formula: '3-Bets / 3-Bet Opportunities' }
+              { id: 'vpip', name: 'VPIP %', val: m.vpip, max: 70, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์มือที่คุณสมัครใจลงเงินเข้าเล่นก่อนเปิดฟล็อป (ไม่นับการลง Blind/Ante บังคับ)' : 'Percentage of hands where you voluntarily put money into the pot preflop (excluding forced blinds/antes).',
+                formula: isTh ? 'มือที่สมัครใจเข้าเล่น ÷ มือทั้งหมด' : 'Voluntary Preflop Hands / Total Hands' },
+              { id: 'pfr', name: 'PFR %', val: m.pfr, max: 55, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์มือที่คุณ Raise ก่อนเปิดฟล็อป (แสดงถึงการเป็นฝ่ายรุก)' : 'Percentage of hands where you raised preflop.',
+                formula: isTh ? 'มือที่ Raise ก่อนฟล็อป ÷ มือทั้งหมด' : 'Preflop Raises / Total Hands' },
+              { id: 'pfrVpip', name: 'PFR / VPIP Ratio', val: m.pfrVpip, max: 100, unit: '%',
+                desc: isTh ? 'สัดส่วนการเข้าเล่นด้วยการ Raise เทียบกับ Call (ยิ่งสูงยิ่งเล่นเชิงรุก ไม่ค่อย Limp/Call)' : 'Measures how aggressively you enter pots (raising vs cold-calling).',
+                formula: '(PFR / VPIP) × 100' },
+              { id: 'threeBet', name: '3-Bet %', val: m.threeBet, max: 25, unit: '%',
+                desc: isTh ? 'ความถี่ในการ Raise สวนเมื่อมีคนเปิด Open-Raise มาก่อนหน้า' : 'Frequency of re-raising an open-raise preflop.',
+                formula: isTh ? 'จำนวนครั้งที่ 3-Bet ÷ โอกาสที่เจอ Open-Raise' : '3-Bets / 3-Bet Opportunities' }
             ]
           },
           {
-            title: 'Flop',
+            title: isTh ? 'ฟล็อป (Flop)' : 'Flop',
             stats: [
-              { id: 'cbetFlop', name: 'C-Bet Flop %', val: m.cbetFlop, max: 100, unit: '%', desc: 'Continuation bet frequency on the flop as the preflop aggressor.', formula: 'Flop C-Bets / Flop C-Bet Opportunities' },
-              { id: 'foldFlopCbet', name: 'Fold to Flop C-Bet %', val: m.foldFlopCbet, max: 100, unit: '%', desc: 'How often you fold to a continuation bet on the flop.', formula: 'Folds to Flop C-Bet / Times Faced Flop Bet' },
-              { id: 'flopAF', name: 'Flop AF', val: m.flopAF, max: 8, unit: '', desc: 'Aggression Factor on the flop.', formula: '(Flop Bets + Raises) / Flop Calls' },
-              { id: 'flopAFq', name: 'Flop AFq %', val: m.flopAFq, max: 100, unit: '%', desc: 'Percentage of aggressive actions on the flop.', formula: '(Bets + Raises) / Total Flop Actions' }
+              { id: 'cbetFlop', name: 'C-Bet Flop %', val: m.cbetFlop, max: 100, unit: '%',
+                desc: isTh ? 'ความถี่ในการ Bet ต่อเนื่องบน Flop เมื่อคุณเป็นคน Raise ก่อนฟล็อป' : 'Continuation bet frequency on the flop as the preflop aggressor.',
+                formula: isTh ? 'จำนวนครั้งที่ C-Bet Flop ÷ โอกาสทั้งหมด' : 'Flop C-Bets / Flop C-Bet Opportunities' },
+              { id: 'foldFlopCbet', name: 'Fold to Flop C-Bet %', val: m.foldFlopCbet, max: 100, unit: '%',
+                desc: isTh ? 'ความถี่ในการหมอบเมื่อโดนคู่แข่ง C-Bet บน Flop' : 'How often you fold to a continuation bet on the flop.',
+                formula: isTh ? 'หมอบบน Flop ÷ จำนวนครั้งที่โดน Bet' : 'Folds to Flop C-Bet / Times Faced Flop Bet' },
+              { id: 'flopAF', name: 'Flop AF', val: m.flopAF, max: 8, unit: '',
+                desc: isTh ? 'ดัชนีความดุดันบน Flop (ยิ่งสูงยิ่งชอบ Bet/Raise มากกว่า Call)' : 'Aggression Factor on the flop.',
+                formula: '(Flop Bets + Raises) / Flop Calls' },
+              { id: 'flopAFq', name: 'Flop AFq %', val: m.flopAFq, max: 100, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์การตัดสินใจเชิงรุก (Bet/Raise) เทียบกับการกระทำทั้งหมดบน Flop' : 'Percentage of aggressive actions on the flop.',
+                formula: '(Bets + Raises) / Total Flop Actions' }
             ]
           },
           {
-            title: 'Turn',
+            title: isTh ? 'เทิร์น (Turn)' : 'Turn',
             stats: [
-              { id: 'cbetTurn', name: 'C-Bet Turn %', val: m.cbetTurn, max: 100, unit: '%', desc: 'Double-barrel continuation bet frequency on the turn.', formula: 'Turn C-Bets / Turn C-Bet Opportunities' },
-              { id: 'foldTurnBet', name: 'Fold to Turn Bet %', val: m.foldTurnBet, max: 100, unit: '%', desc: 'How often you fold facing a bet on the turn.', formula: 'Folds on Turn / Times Faced Turn Bet' },
-              { id: 'turnAF', name: 'Turn AF', val: m.turnAF, max: 8, unit: '', desc: 'Aggression Factor on the turn.', formula: '(Turn Bets + Raises) / Turn Calls' },
-              { id: 'turnAFq', name: 'Turn AFq %', val: m.turnAFq, max: 100, unit: '%', desc: 'Percentage of aggressive actions on the turn.', formula: '(Bets + Raises) / Total Turn Actions' }
+              { id: 'cbetTurn', name: 'C-Bet Turn %', val: m.cbetTurn, max: 100, unit: '%',
+                desc: isTh ? 'ความถี่ในการยิง Bet ต่อเนื่องในรอบ Turn (Double Barrel)' : 'Double-barrel continuation bet frequency on the turn.',
+                formula: isTh ? 'จำนวนครั้งที่ C-Bet Turn ÷ โอกาสทั้งหมด' : 'Turn C-Bets / Turn C-Bet Opportunities' },
+              { id: 'foldTurnBet', name: 'Fold to Turn Bet %', val: m.foldTurnBet, max: 100, unit: '%',
+                desc: isTh ? 'ความถี่ในการหมอบเมื่อโดน Bet ในรอบ Turn' : 'How often you fold facing a bet on the turn.',
+                formula: isTh ? 'หมอบบน Turn ÷ จำนวนครั้งที่โดน Bet' : 'Folds on Turn / Times Faced Turn Bet' },
+              { id: 'turnAF', name: 'Turn AF', val: m.turnAF, max: 8, unit: '',
+                desc: isTh ? 'ดัชนีความดุดันในรอบ Turn' : 'Aggression Factor on the turn.',
+                formula: '(Turn Bets + Raises) / Turn Calls' },
+              { id: 'turnAFq', name: 'Turn AFq %', val: m.turnAFq, max: 100, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์การตัดสินใจเชิงรุกในรอบ Turn' : 'Percentage of aggressive actions on the turn.',
+                formula: '(Bets + Raises) / Total Turn Actions' }
             ]
           },
           {
-            title: 'River',
+            title: isTh ? 'ริเวอร์ (River)' : 'River',
             stats: [
-              { id: 'foldRiverBet', name: 'Fold to River Bet %', val: m.foldRiverBet, max: 100, unit: '%', desc: 'How often you fold facing a bet on the river.', formula: 'Folds on River / Times Faced River Bet' },
-              { id: 'riverAF', name: 'River AF', val: m.riverAF, max: 8, unit: '', desc: 'Aggression Factor on the river.', formula: '(River Bets + Raises) / River Calls' },
-              { id: 'riverAFq', name: 'River AFq %', val: m.riverAFq, max: 100, unit: '%', desc: 'Percentage of aggressive actions on the river.', formula: '(Bets + Raises) / Total River Actions' }
+              { id: 'foldRiverBet', name: 'Fold to River Bet %', val: m.foldRiverBet, max: 100, unit: '%',
+                desc: isTh ? 'ความถี่ในการหมอบเมื่อโดน Bet ในรอบ River' : 'How often you fold facing a bet on the river.',
+                formula: isTh ? 'หมอบบน River ÷ จำนวนครั้งที่โดน Bet' : 'Folds on River / Times Faced River Bet' },
+              { id: 'riverAF', name: 'River AF', val: m.riverAF, max: 8, unit: '',
+                desc: isTh ? 'ดัชนีความดุดันในรอบ River' : 'Aggression Factor on the river.',
+                formula: '(River Bets + Raises) / River Calls' },
+              { id: 'riverAFq', name: 'River AFq %', val: m.riverAFq, max: 100, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์การตัดสินใจเชิงรุกในรอบ River' : 'Percentage of aggressive actions on the river.',
+                formula: '(Bets + Raises) / Total River Actions' }
             ]
           },
           {
-            title: 'Blinds',
+            title: isTh ? 'บลายด์ (Blinds)' : 'Blinds',
             stats: [
-              { id: 'attSteal', name: 'Att To Steal %', val: m.attSteal, max: 80, unit: '%', onlyPos: ['OVERALL', 'CO', 'BTN', 'SB'], desc: 'Frequency of open-raising from CO, BTN, or SB when folded to you.', formula: 'Steal Attempts / Steal Opportunities' },
-              { id: 'foldBlindSteal', name: 'Fold Blind to Steal %', val: m.foldBlindSteal, max: 100, unit: '%', onlyPos: ['OVERALL', 'SB', 'BB'], desc: 'How often you fold in the blinds facing a late-position steal.', formula: 'Blind Folds to Steal / Times Faced Steal' },
-              { id: 'sb3BetSteal', name: 'SB 3-Bet vs Steal %', val: m.sb3BetSteal, max: 35, unit: '%', onlyPos: ['OVERALL', 'SB'], desc: '3-Bet frequency from Small Blind against a steal open.', formula: 'SB 3-Bets vs Steal / Opportunities' },
-              { id: 'bb3BetSteal', name: 'BB 3-Bet vs Steal %', val: m.bb3BetSteal, max: 35, unit: '%', onlyPos: ['OVERALL', 'BB'], desc: '3-Bet frequency from Big Blind against a steal open.', formula: 'BB 3-Bets vs Steal / Opportunities' }
+              { id: 'attSteal', name: 'Att To Steal %', val: m.attSteal, max: 80, unit: '%', onlyPos: ['OVERALL', 'CO', 'BTN', 'SB'],
+                desc: isTh ? 'ความถี่ในการ Raise ขโมย Blind จากตำแหน่ง CO, BTN, SB เมื่อคนก่อนหน้าหมอบหมด' : 'Frequency of open-raising from CO, BTN, or SB when folded to you.',
+                formula: isTh ? 'จำนวนครั้งที่ขโมย Blind ÷ โอกาสทั้งหมด' : 'Steal Attempts / Steal Opportunities' },
+              { id: 'foldBlindSteal', name: 'Fold Blind to Steal %', val: m.foldBlindSteal, max: 100, unit: '%', onlyPos: ['OVERALL', 'SB', 'BB'],
+                desc: isTh ? 'ความถี่ในการหมอบ Blind เมื่อโดนตำแหน่งท้ายโต๊ะ (CO/BTN/SB) เปิด Raise ขโมย' : 'How often you fold in the blinds facing a late-position steal.',
+                formula: isTh ? 'หมอบ Blind ÷ โอกาสที่โดนขโมย' : 'Blind Folds to Steal / Times Faced Steal' },
+              { id: 'sb3BetSteal', name: 'SB 3-Bet vs Steal %', val: m.sb3BetSteal, max: 35, unit: '%', onlyPos: ['OVERALL', 'SB'],
+                desc: isTh ? 'ความถี่ในการ 3-Bet สวนจาก Small Blind เมื่อโดนเปิดขโมย' : '3-Bet frequency from Small Blind against a steal open.',
+                formula: 'SB 3-Bets vs Steal / Opportunities' },
+              { id: 'bb3BetSteal', name: 'BB 3-Bet vs Steal %', val: m.bb3BetSteal, max: 35, unit: '%', onlyPos: ['OVERALL', 'BB'],
+                desc: isTh ? 'ความถี่ในการ 3-Bet สวนจาก Big Blind เมื่อโดนเปิดขโมย' : '3-Bet frequency from Big Blind against a steal open.',
+                formula: 'BB 3-Bets vs Steal / Opportunities' }
             ]
           },
           {
-            title: 'Showdown & Aggression',
+            title: isTh ? 'โชว์ดาวน์ & ความดุดัน (Showdown & AF)' : 'Showdown & Aggression',
             stats: [
-              { id: 'wtsd', name: 'WTSD %', val: m.wtsd, max: 50, unit: '%', desc: 'Went to Showdown % after seeing the flop.', formula: 'Showdowns / Times Saw Flop' },
-              { id: 'wsd', name: 'W$SD %', val: m.wsd, max: 80, unit: '%', desc: 'Won Money at Showdown %.', formula: 'Showdowns Won / Total Showdowns' },
-              { id: 'wwsf', name: 'WWSF %', val: m.wwsf, max: 80, unit: '%', desc: 'Won When Saw Flop %.', formula: 'Pots Won After Flop / Times Saw Flop' },
-              { id: 'totalAF', name: 'Total AF', val: m.totalAF, max: 8, unit: '', desc: 'Overall postflop Aggression Factor.', formula: '(Postflop Bets + Raises) / Postflop Calls' }
+              { id: 'wtsd', name: 'WTSD %', val: m.wtsd, max: 50, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์ที่เล่นจนไปถึงขั้นเปิดไพ่ตัดสิน (Showdown) หลังจากเห็น Flop แล้ว' : 'Went to Showdown % after seeing the flop.',
+                formula: isTh ? 'จำนวนครั้งที่ถึง Showdown ÷ จำนวนครั้งที่เห็น Flop' : 'Showdowns / Times Saw Flop' },
+              { id: 'wsd', name: 'W$SD %', val: m.wsd, max: 80, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์ที่ชนะเงินรางวัลเมื่อไปถึงขั้น Showdown' : 'Won Money at Showdown %.',
+                formula: isTh ? 'ชนะที่ Showdown ÷ Showdown ทั้งหมด' : 'Showdowns Won / Total Showdowns' },
+              { id: 'wwsf', name: 'WWSF %', val: m.wwsf, max: 80, unit: '%',
+                desc: isTh ? 'เปอร์เซ็นต์ที่ชนะพ็อตหลังจากได้เห็น Flop (รวมทั้งแบบ Showdown และคู่แข่งหมอบ)' : 'Won When Saw Flop %.',
+                formula: isTh ? 'ชนะพ็อตหลังเห็น Flop ÷ จำนวนครั้งที่เห็น Flop' : 'Pots Won After Flop / Times Saw Flop' },
+              { id: 'totalAF', name: 'Total AF', val: m.totalAF, max: 8, unit: '',
+                desc: isTh ? 'ค่าความดุดันรวมหลังเปิด Flop ทุกสตรีท' : 'Overall postflop Aggression Factor.',
+                formula: '(Postflop Bets + Raises) / Postflop Calls' }
             ]
           }
         ];
@@ -7058,10 +7290,10 @@
 
               let valText = 'N/A';
               let statusCls = 'zero-val';
-              let detBadge = '<span class="audit-badge audit-pending">N/A</span>';
+              let detBadge = `<span class="audit-badge audit-pending">${isTh ? 'ไม่เกี่ยวข้อง' : 'N/A'}</span>`;
               let advice = isRelevant
-                ? 'Full street action logs (from uploaded .txt files) are required to calculate this stat.'
-                : `Not applicable for ${currentLtPos} position.`;
+                ? (isTh ? 'กำลังรอข้อมูล Action จาก Google Sheets' : 'Full street action logs are required to calculate this stat.')
+                : (isTh ? `Stat นี้ไม่ได้ใช้กับตำแหน่ง ${currentLtPos}` : `Not applicable for ${currentLtPos} position.`);
               let markerHtml = '';
 
               if (isRelevant && st.val !== null && !Number.isNaN(st.val)) {
@@ -7072,20 +7304,22 @@
 
                 if (v >= oMin && v <= oMax) {
                   statusCls = 'pos-val';
-                  detBadge = '<span class="audit-badge audit-verified">Optimal</span>';
-                  advice = `Your ${st.name} (${valText}) is inside the winning player range (${oMin}–${oMax}${st.unit}) for ${currentLtPos}.`;
+                  detBadge = `<span class="audit-badge audit-verified">${isTh ? 'เหมาะสม (Optimal)' : 'Optimal'}</span>`;
+                  advice = isTh
+                    ? `ค่า ${st.name} (${valText}) อยู่ในเกณฑ์ผู้เล่นทำกำไร (${oMin}–${oMax}${st.unit}) สำหรับตำแหน่ง ${currentLtPos} แล้ว`
+                    : `Your ${st.name} (${valText}) is inside the winning player range (${oMin}–${oMax}${st.unit}) for ${currentLtPos}.`;
                 } else if (v >= bMin && v <= bMax) {
                   statusCls = 'rake-val';
-                  detBadge = '<span class="audit-badge audit-warn">Borderline</span>';
+                  detBadge = `<span class="audit-badge audit-warn">${isTh ? 'ก้ำกึ่ง (Borderline)' : 'Borderline'}</span>`;
                   advice = v < oMin
-                    ? `Slightly low (${valText} vs ${oMin}–${oMax}${st.unit}). Look for spots to increase this frequency in ${currentLtPos}.`
-                    : `Slightly high (${valText} vs ${oMin}–${oMax}${st.unit}). Consider tightening slightly in ${currentLtPos}.`;
+                    ? (isTh ? `ต่ำกว่าเกณฑ์เล็กน้อย (${valText} เทียบกับ ${oMin}–${oMax}${st.unit}) ลองหาจังหวะเล่นเชิงรุกเพิ่มขึ้นในตำแหน่ง ${currentLtPos}` : `Slightly low (${valText} vs ${oMin}–${oMax}${st.unit}). Look for spots to increase this frequency in ${currentLtPos}.`)
+                    : (isTh ? `สูงกว่าเกณฑ์เล็กน้อย (${valText} เทียบกับ ${oMin}–${oMax}${st.unit}) ควรคัดไพ่ให้แน่นขึ้นเล็กน้อยในตำแหน่ง ${currentLtPos}` : `Slightly high (${valText} vs ${oMin}–${oMax}${st.unit}). Consider tightening slightly in ${currentLtPos}.`);
                 } else {
                   statusCls = 'neg-val';
-                  detBadge = '<span class="audit-badge audit-danger">Potential Leak</span>';
+                  detBadge = `<span class="audit-badge audit-danger">${isTh ? 'จุดรั่ว (Potential Leak)' : 'Potential Leak'}</span>`;
                   advice = v < bMin
-                    ? `Too low (${valText} vs optimal ${oMin}–${oMax}${st.unit}). You may be playing too passively or folding too often here.`
-                    : `Too high (${valText} vs optimal ${oMin}–${oMax}${st.unit}). Consider tightening your range or reducing over-aggression here.`;
+                    ? (isTh ? `ต่ำเกินไป (${valText} เทียบเกณฑ์ ${oMin}–${oMax}${st.unit}) อาจเล่นแบบตั้งรับหรือหมอบบ่อยเกินไปในจุดนี้` : `Too low (${valText} vs optimal ${oMin}–${oMax}${st.unit}). You may be playing too passively or folding too often here.`)
+                    : (isTh ? `สูงเกินไป (${valText} เทียบเกณฑ์ ${oMin}–${oMax}${st.unit}) ควรลดความถี่หรือคัดไพ่ให้รัดกุมขึ้น` : `Too high (${valText} vs optimal ${oMin}–${oMax}${st.unit}). Consider tightening your range or reducing over-aggression here.`);
                 }
               }
 
@@ -7104,11 +7338,11 @@
                   </div>
                   <div class="lt-acc">
                     <div class="lt-acc-meta">
-                      <span><strong>Optimal (${escapeHtml(currentLtPos)}):</strong> ${isRelevant ? `${oMin}–${oMax}${st.unit}` : 'N/A'}</span>
+                      <span><strong>${isTh ? 'เกณฑ์มาตรฐาน' : 'Optimal'} (${escapeHtml(currentLtPos)}):</strong> ${isRelevant ? `${oMin}–${oMax}${st.unit}` : 'N/A'}</span>
                       ${detBadge}
                     </div>
                     <div>${escapeHtml(st.desc)}</div>
-                    <div style="margin-top:4px; color:var(--text-muted);"><strong>Formula:</strong> ${escapeHtml(st.formula)}</div>
+                    <div style="margin-top:4px; color:var(--text-muted);"><strong>${isTh ? 'สูตรคำนวณ:' : 'Formula:'}</strong> ${escapeHtml(st.formula)}</div>
                     <div style="margin-top:4px; color:var(--text-primary);">${escapeHtml(advice)}</div>
                   </div>
                 </div>
@@ -7199,21 +7433,38 @@
           `;
         }).join('');
 
+        const isTh = currentLang === 'th';
         const alerts = [];
         const sb = rows.find(r => r.pos === 'SB');
         const bb = rows.find(r => r.pos === 'BB');
         const btn = rows.find(r => r.pos === 'BTN');
         if (sb && sb.n >= 50 && sb.bb100 < -20) {
-          alerts.push({ sev: 'high', title: `SB Bleeding (${sb.bb100.toFixed(1)} BB/100, n = ${sb.n.toLocaleString()})`, desc: `VPIP in SB is ${sb.vpipPct.toFixed(1)}%. Consider tightening flat-calls OOP and using a 3-bet-or-fold strategy.` });
+          alerts.push({
+            sev: 'high',
+            title: isTh ? `เสียในตำแหน่ง SB หนักเกินไป (${sb.bb100.toFixed(1)} BB/100, n = ${sb.n.toLocaleString()})` : `SB Bleeding (${sb.bb100.toFixed(1)} BB/100, n = ${sb.n.toLocaleString()})`,
+            desc: isTh ? `VPIP ใน SB อยู่ที่ ${sb.vpipPct.toFixed(1)}% ควรลดการ Call นอกตำแหน่ง แล้วใช้แผน 3-Bet หรือหมอบแทน` : `VPIP in SB is ${sb.vpipPct.toFixed(1)}%. Consider tightening flat-calls OOP and using a 3-bet-or-fold strategy.`
+          });
         }
         if (bb && bb.n >= 50 && bb.bb100 < -40) {
-          alerts.push({ sev: 'high', title: `BB Bleeding (${bb.bb100.toFixed(1)} BB/100, n = ${bb.n.toLocaleString()})`, desc: `Losing heavily in BB (VPIP ${bb.vpipPct.toFixed(1)}%). Review defending weak offsuit hands vs late-position opens and 3-bets.` });
+          alerts.push({
+            sev: 'high',
+            title: isTh ? `เสียในตำแหน่ง BB หนักเกินไป (${bb.bb100.toFixed(1)} BB/100, n = ${bb.n.toLocaleString()})` : `BB Bleeding (${bb.bb100.toFixed(1)} BB/100, n = ${bb.n.toLocaleString()})`,
+            desc: isTh ? `เสียสะสมใน BB สูง (VPIP ${bb.vpipPct.toFixed(1)}%) ควรทบทวนการ Call ไพ่ Offsuit อ่อนๆ เวลาเจอคนเปิดจากท้ายโต๊ะ` : `Losing heavily in BB (VPIP ${bb.vpipPct.toFixed(1)}%). Review defending weak offsuit hands vs late-position opens and 3-bets.`
+          });
         }
         if (btn && btn.n >= 50 && btn.bb100 < 10) {
-          alerts.push({ sev: 'med', title: `BTN Under-winrate (${btn.bb100 >= 0 ? '+' : ''}${btn.bb100.toFixed(1)} BB/100, n = ${btn.n.toLocaleString()})`, desc: `BTN is the most profitable seat on the table. VPIP is ${btn.vpipPct.toFixed(1)}% — check if you are stealing enough or c-betting too passively.` });
+          alerts.push({
+            sev: 'med',
+            title: isTh ? `ทำกำไรในตำแหน่ง BTN ได้น้อยกว่าเกณฑ์ (${btn.bb100 >= 0 ? '+' : ''}${btn.bb100.toFixed(1)} BB/100, n = ${btn.n.toLocaleString()})` : `BTN Under-winrate (${btn.bb100 >= 0 ? '+' : ''}${btn.bb100.toFixed(1)} BB/100, n = ${btn.n.toLocaleString()})`,
+            desc: isTh ? `BTN เป็นตำแหน่งที่ได้เปรียบที่สุดบนโต๊ะ (VPIP ${btn.vpipPct.toFixed(1)}%) ลองเพิ่มการขโมย Blind และ C-Bet กดดันมากขึ้น` : `BTN is the most profitable seat on the table. VPIP is ${btn.vpipPct.toFixed(1)}% — check if you are stealing enough or c-betting too passively.`
+          });
         }
         if (!alerts.length) {
-          alerts.push({ sev: 'ok', title: 'Position Winrates Look Balanced', desc: `No major positional bleeding detected across n = ${hands.length.toLocaleString()} hands.` });
+          alerts.push({
+            sev: 'ok',
+            title: isTh ? 'อัตราชนะแยกตามตำแหน่งสมดุลดีแล้ว' : 'Position Winrates Look Balanced',
+            desc: isTh ? `ไม่พบจุดเสียหนักผิดปกติตามตำแหน่ง จากข้อมูลทั้งหมด n = ${hands.length.toLocaleString()} มือ` : `No major positional bleeding detected across n = ${hands.length.toLocaleString()} hands.`
+          });
         }
         alertsEl.innerHTML = alerts.map(a => `
           <div class="leak-card sev-${a.sev}">
@@ -7336,14 +7587,15 @@
           .filter(s => s.dealt >= 15 && s.netBB < -5)
           .sort((a, b) => a.netBB - b.netBB)
           .slice(0, 3);
+        const isTh = currentLang === 'th';
         alertsEl.innerHTML = losers.length ? losers.map(s => `
           <div class="leak-card sev-high">
             <div class="leak-card-top">
-              <span class="leak-card-title">Top Losing Hand: ${escapeHtml(s.key)} (${s.netBB.toFixed(1)} BB, n = ${s.dealt})</span>
+              <span class="leak-card-title">${isTh ? 'ไพ่ที่ขาดทุนสูงสุด' : 'Top Losing Hand'}: ${escapeHtml(s.key)} (${s.netBB.toFixed(1)} BB, n = ${s.dealt})</span>
             </div>
-            <div class="leak-card-desc">Played ${(s.vpip / s.dealt * 100).toFixed(1)}% of the time (${((s.netBB / s.dealt) * 100).toFixed(1)} BB/100). Click ${escapeHtml(s.key)} in the matrix above to inspect individual hands.</div>
+            <div class="leak-card-desc">${isTh ? `เข้าเล่น ${(s.vpip / s.dealt * 100).toFixed(1)}% (${((s.netBB / s.dealt) * 100).toFixed(1)} BB/100) แตะที่ช่อง ${escapeHtml(s.key)} ด้านบนเพื่อดูประวัติแต่ละมือ` : `Played ${(s.vpip / s.dealt * 100).toFixed(1)}% of the time (${((s.netBB / s.dealt) * 100).toFixed(1)} BB/100). Click ${escapeHtml(s.key)} in the matrix above to inspect individual hands.`}</div>
           </div>
-        `).join('') : '<div class="leak-card sev-ok"><div class="leak-card-title">No major single-hand leaks (min n = 15)</div></div>';
+        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">${isTh ? 'ไม่พบไพ่ที่ขาดทุนหนักผิดปกติ (ขั้นต่ำ n = 15)' : 'No major single-hand leaks (min n = 15)'}</div></div>`;
       }
 
       function renderLeakRedBlue() {
@@ -7395,17 +7647,18 @@
 
         const alertsEl = document.getElementById('leakRbAlerts');
         if (hands.length > 0) {
-          let diagTitle = 'Balanced Showdown & Non-Showdown Profile';
-          let diagDesc = 'Both lines are tracking reasonably relative to your total winrate.';
+          const isTh = currentLang === 'th';
+          let diagTitle = isTh ? 'สมดุลระหว่าง Showdown และ Non-Showdown ดีแล้ว' : 'Balanced Showdown & Non-Showdown Profile';
+          let diagDesc = isTh ? 'เส้นทั้งสองฝั่งเคลื่อนไหวสอดคล้องกับ Winloss รวมของคุณได้ดี' : 'Both lines are tracking reasonably relative to your total winrate.';
           let sev = 'ok';
           if (red < 0 && blue > 0 && Math.abs(red) > blue * 0.85) {
             sev = 'med';
-            diagTitle = 'Steep Red Line Drop vs Positive Blue Line';
-            diagDesc = 'You are winning at Showdown but losing heavily without Showdown. Look for spots to c-bet, steal blinds, or barrel turn/river more aggressively instead of folding.';
+            diagTitle = isTh ? 'เส้นแดง (Non-Showdown) ตกหนัก แต่เส้นน้ำเงิน (Showdown) บวก' : 'Steep Red Line Drop vs Positive Blue Line';
+            diagDesc = isTh ? 'คุณชนะตอนเปิดไพ่ตัดสิน แต่เสียเยอะเวลาพ็อตจบก่อนเปิดไพ่ ลองหาจังหวะ C-Bet, ขโมย Blind หรือยิง Turn/River กดดันมากขึ้นแทนการหมอบง่ายเกินไป' : 'You are winning at Showdown but losing heavily without Showdown. Look for spots to c-bet, steal blinds, or barrel turn/river more aggressively instead of folding.';
           } else if (red > 0 && tot < 0) {
             sev = 'high';
-            diagTitle = 'High Red Line but Losing Overall';
-            diagDesc = 'Winning small pots without showdown, but losing large pots at showdown. Reduce thin bluffs against calling stations and tighten value-betting/hero-calling.';
+            diagTitle = isTh ? 'เส้นแดงสูง แต่รวมแล้วขาดทุน' : 'High Red Line but Losing Overall';
+            diagDesc = isTh ? 'ชนะพ็อตเล็กแบบไม่ต้องเปิดไพ่ได้บ่อย แต่ไปเสียพ็อตใหญ่ตอนเปิดไพ่ ควรลดการ Bluff ใส่คู่แข่งที่ไม่ค่อยหมอบ และระวังการ Hero-Call' : 'Winning small pots without showdown, but losing large pots at showdown. Reduce thin bluffs against calling stations and tighten value-betting/hero-calling.';
           }
           alertsEl.innerHTML = `<div class="leak-card sev-${sev}"><div class="leak-card-top"><span class="leak-card-title">${diagTitle}</span></div><div class="leak-card-desc">${diagDesc}</div></div>`;
         } else {
@@ -7427,7 +7680,7 @@
             maintainAspectRatio: false,
             interaction: { mode: 'index', intersect: false },
             plugins: {
-              legend: { labels: { color: '#cbd5e1', boxWidth: 14, font: { size: 12 } } },
+              legend: { labels: { color: getChartColors().legend, boxWidth: 14, font: { size: 12 } } },
               tooltip: {
                 backgroundColor: '#091821',
                 borderColor: 'rgba(91, 180, 229, 0.35)',
@@ -7436,8 +7689,8 @@
               }
             },
             scales: {
-              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { color: 'rgba(91, 180, 229, 0.08)' } },
-              y: { ticks: { color: '#8faab9', callback: (v) => fmt(v) }, grid: { color: 'rgba(91, 180, 229, 0.08)' } }
+              x: { ticks: { color: getChartColors().tick, maxTicksLimit: 10 }, grid: { color: getChartColors().grid } },
+              y: { ticks: { color: getChartColors().tick, callback: (v) => fmt(v) }, grid: { color: getChartColors().grid } }
             }
           }
         });
@@ -7550,8 +7803,8 @@
             tiltLeaks.push({
               lostBB: Math.abs(Math.min(0, postStats.netBB)),
               sev: 'high',
-              title: `Post-Loss Tilt Detected (n = ${postStats.n.toLocaleString()} hands)`,
-              desc: `VPIP shifts from ${baseVpip.toFixed(1)}% → ${postVpip.toFixed(1)}% after a 25+ BB loss, dropping winrate to ${postBb100.toFixed(1)} BB/100 (vs ${baseBb100.toFixed(1)} baseline).`
+              title: currentLang === 'th' ? `ตรวจพบอาการ Tilt หลังเสียพ็อตใหญ่ (n = ${postStats.n.toLocaleString()} มือ)` : `Post-Loss Tilt Detected (n = ${postStats.n.toLocaleString()} hands)`,
+              desc: currentLang === 'th' ? `ค่า VPIP เปลี่ยนจาก ${baseVpip.toFixed(1)}% → ${postVpip.toFixed(1)}% หลังเสีย 25+ BB ทำให้อัตราชนะตกลงมาที่ ${postBb100.toFixed(1)} BB/100 (เทียบกับปกติ ${baseBb100.toFixed(1)})` : `VPIP shifts from ${baseVpip.toFixed(1)}% → ${postVpip.toFixed(1)}% after a 25+ BB loss, dropping winrate to ${postBb100.toFixed(1)} BB/100 (vs ${baseBb100.toFixed(1)} baseline).`
             });
           }
         }
@@ -7562,8 +7815,8 @@
             tiltLeaks.push({
               lostBB: Math.max(0, ((b0Wr - b2Wr) / 100) * buckets[2].n),
               sev: 'med',
-              title: `Session Fatigue After 300+ Hands (n = ${buckets[2].n.toLocaleString()})`,
-              desc: `Winrate drops from ${b0Wr >= 0 ? '+' : ''}${b0Wr.toFixed(1)} BB/100 (hands 1–100) to ${b2Wr >= 0 ? '+' : ''}${b2Wr.toFixed(1)} BB/100 after hand 301.`
+              title: currentLang === 'th' ? `ความล้าหลังเล่นเกิน 300 มือ (n = ${buckets[2].n.toLocaleString()})` : `Session Fatigue After 300+ Hands (n = ${buckets[2].n.toLocaleString()})`,
+              desc: currentLang === 'th' ? `อัตราชนะตกลงจาก ${b0Wr >= 0 ? '+' : ''}${b0Wr.toFixed(1)} BB/100 (มือที่ 1–100) เหลือ ${b2Wr >= 0 ? '+' : ''}${b2Wr.toFixed(1)} BB/100 หลังมือที่ 301` : `Winrate drops from ${b0Wr >= 0 ? '+' : ''}${b0Wr.toFixed(1)} BB/100 (hands 1–100) to ${b2Wr >= 0 ? '+' : ''}${b2Wr.toFixed(1)} BB/100 after hand 301.`
             });
           }
         }
@@ -7581,31 +7834,35 @@
           tiltLeaks.push({
             lostBB: Math.abs(worstTime.netBB),
             sev: 'med',
-            title: `Weakest Time Window: ${worstTime.label} (n = ${worstTime.n.toLocaleString()})`,
-            desc: `Lost ${worstTime.netBB.toFixed(1)} BB (${((worstTime.netBB / worstTime.n) * 100).toFixed(1)} BB/100) during ${worstTime.label}.`
+            title: currentLang === 'th' ? `ช่วงเวลาที่ผลงานแย่ที่สุด: ${worstTime.label} (n = ${worstTime.n.toLocaleString()} มือ)` : `Weakest Time Window: ${worstTime.label} (n = ${worstTime.n.toLocaleString()})`,
+            desc: currentLang === 'th' ? `เสียไป ${worstTime.netBB.toFixed(1)} BB (${((worstTime.netBB / worstTime.n) * 100).toFixed(1)} BB/100) ในช่วงเวลา ${worstTime.label}` : `Lost ${worstTime.netBB.toFixed(1)} BB (${((worstTime.netBB / worstTime.n) * 100).toFixed(1)} BB/100) during ${worstTime.label}.`
           });
         }
+        const isTh = currentLang === 'th';
         tiltLeaks.sort((a, b) => b.lostBB - a.lostBB);
         cardsEl.innerHTML = tiltLeaks.length ? tiltLeaks.map(l => `
           <div class="leak-card sev-${l.sev}">
             <div class="leak-card-top">
               <span class="leak-card-title">${escapeHtml(l.title)}</span>
-              <span class="audit-badge audit-danger">Est. -${l.lostBB.toFixed(0)} BB</span>
+              <span class="audit-badge audit-danger">${isTh ? 'เสียหายประมาณ' : 'Est.'} -${l.lostBB.toFixed(0)} BB</span>
             </div>
             <div class="leak-card-desc">${escapeHtml(l.desc)}</div>
           </div>
-        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">No Major Tilt or Fatigue Leaks Detected (n = ${hands.length.toLocaleString()})</div><div class="leak-card-desc">Your post-loss VPIP, late-session winrate, and time-of-day results remain steady.</div></div>`;
+        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">${isTh ? `ไม่พบอาการ Tilt หรือความล้าที่ผิดปกติ (n = ${hands.length.toLocaleString()} มือ)` : `No Major Tilt or Fatigue Leaks Detected (n = ${hands.length.toLocaleString()})`}</div><div class="leak-card-desc">${isTh ? 'ค่า VPIP หลังเสียพ็อตใหญ่ อัตราชนะช่วงท้ายเซสชัน และผลตามช่วงเวลาของคุณยังสม่ำเสมอดี' : 'Your post-loss VPIP, late-session winrate, and time-of-day results remain steady.'}</div></div>`;
       }
 
       function renderLeakSummary() {
+        const isTh = currentLang === 'th';
         const hands = (dashFilteredHands.length ? dashFilteredHands : allHands).slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
         const cardsEl = document.getElementById('leakSummaryCards');
         const noteEl = document.getElementById('leakSummaryNote');
         if (!cardsEl) return;
 
-        noteEl.textContent = `Prioritized Action Plan · n = ${hands.length.toLocaleString()} hands`;
+        noteEl.textContent = isTh
+          ? `แผนแก้ไขเรียงตามความสำคัญ · n = ${hands.length.toLocaleString()} มือ`
+          : `Prioritized Action Plan · n = ${hands.length.toLocaleString()} hands`;
         if (!hands.length) {
-          cardsEl.innerHTML = '<div class="empty-state">No hands loaded.</div>';
+          cardsEl.innerHTML = `<div class="empty-state">${isTh ? 'ยังไม่มีข้อมูลแฮนด์' : 'No hands loaded.'}</div>`;
           return;
         }
 
@@ -7625,11 +7882,11 @@
           if (bb100 < -40) {
             const excessLost = Math.abs((bb100 - (-35)) / 100 * posAgg.BB.n);
             leaks.push({
-              score: 1000 + excessLost, lostBB: excessLost, sev: 'high', priority: 'CRITICAL',
-              title: `Big Blind (BB) Bleeding (${bb100.toFixed(1)} BB/100, n = ${posAgg.BB.n.toLocaleString()})`,
-              desc: `Losing faster than the -35 BB/100 benchmark in BB (VPIP ${(posAgg.BB.vpip / posAgg.BB.n * 100).toFixed(1)}%).`,
-              fix: 'Fold dominated offsuit hands (KTo, QTo, J9o, A8o) vs early-position opens and stop flat-calling 3-bets OOP.',
-              study: 'BB Defense Ranges vs EP/MP/LP Opens & Minimum Defense Frequency (MDF) OOP'
+              score: 1000 + excessLost, lostBB: excessLost, sev: 'high', priority: isTh ? 'สำคัญมาก' : 'CRITICAL',
+              title: isTh ? `เสียใน Big Blind (BB) หนักเกินไป (${bb100.toFixed(1)} BB/100, n = ${posAgg.BB.n.toLocaleString()})` : `Big Blind (BB) Bleeding (${bb100.toFixed(1)} BB/100, n = ${posAgg.BB.n.toLocaleString()})`,
+              desc: isTh ? `คุณเสียใน BB มากกว่าเกณฑ์มาตรฐาน -35 BB/100 (VPIP ${(posAgg.BB.vpip / posAgg.BB.n * 100).toFixed(1)}%)` : `Losing faster than the -35 BB/100 benchmark in BB (VPIP ${(posAgg.BB.vpip / posAgg.BB.n * 100).toFixed(1)}%).`,
+              fix: isTh ? 'หมอบไพ่ Offsuit ที่โดนไพ่เหนือกว่าข่มได้ง่าย (เช่น KTo, QTo, J9o, A8o) เวลาเจอคนเปิดจากตำแหน่งต้นโต๊ะ และลดการ Call 3-Bet นอกตำแหน่ง' : 'Fold dominated offsuit hands (KTo, QTo, J9o, A8o) vs early-position opens and stop flat-calling 3-bets OOP.',
+              study: isTh ? 'ตารางไพ่ป้องกัน Big Blind (BB Defense vs EP/MP/LP) และหลักการเล่นนอกตำแหน่ง' : 'BB Defense Ranges vs EP/MP/LP Opens & Minimum Defense Frequency (MDF) OOP'
             });
           }
         }
@@ -7638,11 +7895,11 @@
           if (bb100 < -20) {
             const excessLost = Math.abs((bb100 - (-15)) / 100 * posAgg.SB.n);
             leaks.push({
-              score: 900 + excessLost, lostBB: excessLost, sev: 'high', priority: 'CRITICAL',
-              title: `Small Blind (SB) Bleeding (${bb100.toFixed(1)} BB/100, n = ${posAgg.SB.n.toLocaleString()})`,
-              desc: `Winrate in SB is below -20 BB/100 (VPIP ${(posAgg.SB.vpip / posAgg.SB.n * 100).toFixed(1)}%).`,
-              fix: 'Switch to a 3-bet-or-fold strategy in SB against opens instead of cold-calling OOP.',
-              study: 'SB 3-Bet-or-Fold Strategy & Polarized vs Linear 3-Betting'
+              score: 900 + excessLost, lostBB: excessLost, sev: 'high', priority: isTh ? 'สำคัญมาก' : 'CRITICAL',
+              title: isTh ? `เสียใน Small Blind (SB) หนักเกินไป (${bb100.toFixed(1)} BB/100, n = ${posAgg.SB.n.toLocaleString()})` : `Small Blind (SB) Bleeding (${bb100.toFixed(1)} BB/100, n = ${posAgg.SB.n.toLocaleString()})`,
+              desc: isTh ? `อัตราชนะใน SB ต่ำกว่า -20 BB/100 (VPIP ${(posAgg.SB.vpip / posAgg.SB.n * 100).toFixed(1)}%) การ Call นอกตำแหน่งทำให้เสียเปรียบหลังฟล็อป` : `Winrate in SB is below -20 BB/100 (VPIP ${(posAgg.SB.vpip / posAgg.SB.n * 100).toFixed(1)}%).`,
+              fix: isTh ? 'เปลี่ยนมาใช้แผน 3-Bet หรือหมอบ (3-Bet-or-Fold) ในตำแหน่ง SB แทนการ Call ตามน้ำ' : 'Switch to a 3-bet-or-fold strategy in SB against opens instead of cold-calling OOP.',
+              study: isTh ? 'กลยุทธ์ 3-Bet-or-Fold ในตำแหน่ง Small Blind' : 'SB 3-Bet-or-Fold Strategy & Polarized vs Linear 3-Betting'
             });
           }
         }
@@ -7651,68 +7908,89 @@
           if (bb100 < 15) {
             const estMissed = Math.max(20, ((20 - bb100) / 100) * posAgg.BTN.n);
             leaks.push({
-              score: 750 + estMissed, lostBB: estMissed, sev: 'med', priority: 'HIGH',
-              title: `BTN Under-Winrate (${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)} BB/100, n = ${posAgg.BTN.n.toLocaleString()})`,
-              desc: `BTN is your highest-EV seat (+20 to +35 BB/100 target), but current winrate is below optimal.`,
-              fix: 'Open wider when folded to you (35–48%+) and apply more pressure IP with C-bets and delayed turns.',
-              study: 'In-Position (IP) Steal Ranges, Float Bets & Delayed C-Betting'
+              score: 750 + estMissed, lostBB: estMissed, sev: 'med', priority: isTh ? 'สำคัญสูง' : 'HIGH',
+              title: isTh ? `ทำกำไรใน BTN น้อยกว่าเกณฑ์ (${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)} BB/100, n = ${posAgg.BTN.n.toLocaleString()})` : `BTN Under-Winrate (${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)} BB/100, n = ${posAgg.BTN.n.toLocaleString()})`,
+              desc: isTh ? 'BTN เป็นตำแหน่งทำเงินสูงสุดบนโต๊ะ (เป้า +20 ถึง +35 BB/100) แต่ตอนนี้ยังทำได้ต่ำกว่าเกณฑ์' : 'BTN is your highest-EV seat (+20 to +35 BB/100 target), but current winrate is below optimal.',
+              fix: isTh ? 'เปิด Raise ขโมย Blind ให้กว้างขึ้น (35–48%+) เมื่อคนก่อนหน้าหมอบหมด และใช้ความได้เปรียบตำแหน่ง C-Bet กดดันมากขึ้น' : 'Open wider when folded to you (35–48%+) and apply more pressure IP with C-bets and delayed turns.',
+              study: isTh ? 'การขโมย Blind จาก BTN และการเล่นเชิงรุกเมื่อได้เปรียบตำแหน่ง (In Position)' : 'In-Position (IP) Steal Ranges, Float Bets & Delayed C-Betting'
             });
           }
         }
 
         // B. Leak Tracker Stat Benchmarks
         const m = computeTrackerMetrics(hands);
-        const checkStatLeak = (id, name, val, unit, fixLow, fixHigh, study, baseScore) => {
+        const checkStatLeak = (id, name, val, unit, fixLowEn, fixHighEn, studyEn, fixLowTh, fixHighTh, studyTh, baseScore) => {
           if (val === null || Number.isNaN(val)) return;
           const rng = (LT_BENCHMARKS[id] && LT_BENCHMARKS[id].OVERALL) || [0, 20, 40, 60];
           const [bMin, oMin, oMax, bMax] = rng;
           if (val >= oMin && val <= oMax) return;
           const isExtreme = val < bMin || val > bMax;
           const sev = isExtreme ? 'high' : 'med';
-          const priority = isExtreme ? 'HIGH' : 'MEDIUM';
+          const priority = isTh ? (isExtreme ? 'สำคัญสูง' : 'ปานกลาง') : (isExtreme ? 'HIGH' : 'MEDIUM');
           const dev = val < oMin ? (oMin - val) : (val - oMax);
           const valStr = unit === '%' ? `${val.toFixed(1)}%` : val.toFixed(2);
           leaks.push({
             score: baseScore + (isExtreme ? 300 : 100) + dev * 5,
             lostBB: Math.round(dev * Math.max(5, hands.length / 500)),
             sev, priority,
-            title: `${name} Out of Range (${valStr} vs ${oMin}–${oMax}${unit})`,
-            desc: val < oMin
-              ? `Your ${name} (${valStr}) is below the winning player range (${oMin}–${oMax}${unit}).`
-              : `Your ${name} (${valStr}) is above the winning player range (${oMin}–${oMax}${unit}).`,
-            fix: val < oMin ? fixLow : fixHigh,
-            study
+            title: isTh ? `${name} หลุดเกณฑ์มาตรฐาน (${valStr} เทียบ ${oMin}–${oMax}${unit})` : `${name} Out of Range (${valStr} vs ${oMin}–${oMax}${unit})`,
+            desc: isTh
+              ? (val < oMin ? `ค่า ${name} ของคุณ (${valStr}) ต่ำกว่าเกณฑ์ผู้เล่นทำกำไร (${oMin}–${oMax}${unit})` : `ค่า ${name} ของคุณ (${valStr}) สูงกว่าเกณฑ์ผู้เล่นทำกำไร (${oMin}–${oMax}${unit})`)
+              : (val < oMin ? `Your ${name} (${valStr}) is below the winning player range (${oMin}–${oMax}${unit}).` : `Your ${name} (${valStr}) is above the winning player range (${oMin}–${oMax}${unit}).`),
+            fix: isTh ? (val < oMin ? fixLowTh : fixHighTh) : (val < oMin ? fixLowEn : fixHighEn),
+            study: isTh ? studyTh : studyEn
           });
         };
 
         checkStatLeak('pfrVpip', 'PFR / VPIP Ratio', m.pfrVpip, '%',
           'Stop limping or cold-calling too often; enter pots with a raise.',
           'Add selective flat-calls in position (BTN/BB) with suited connectors & pocket pairs.',
-          'Preflop Initiative: Raising vs Cold-Calling (Gap Concept)', 550);
+          'Preflop Initiative: Raising vs Cold-Calling (Gap Concept)',
+          'ลดการ Limp หรือ Call ตามน้ำ เปลี่ยนมาเข้าเล่นด้วยการ Raise ให้มากขึ้น',
+          'เพิ่มการ Call ในตำแหน่งที่ได้เปรียบ (BTN/BB) ด้วยไพ่ Suited Connectors หรือคู่เล็กบ้าง',
+          'หลักการเป็นฝ่ายรุกก่อนฟล็อป (Preflop Initiative & Gap Concept)', 550);
         checkStatLeak('threeBet', '3-Bet %', m.threeBet, '%',
           '3-bet more light/polarized hands (suited wheel aces, KQo, suited broadways) in position and blinds.',
           'Tighten your 3-bet bluff frequency vs early-position opens.',
-          '3-Betting Strategy: Linear (IP) vs Polarized (OOP)', 520);
+          '3-Betting Strategy: Linear (IP) vs Polarized (OOP)',
+          'เพิ่มการ 3-Bet สวนด้วยไพ่กลุ่ม Axs, KQo หรือ Broadways เข้าชุดมากขึ้นเวลาได้เปรียบตำแหน่ง',
+          'ลดความถี่การ 3-Bet Bluff เวลาเจอคนเปิดจากตำแหน่งต้นโต๊ะ (UTG/MP)',
+          'กลยุทธ์การ 3-Bet แบบ Linear (ในตำแหน่ง) และ Polarized (นอกตำแหน่ง)', 520);
         checkStatLeak('cbetFlop', 'C-Bet Flop %', m.cbetFlop, '%',
           'Increase range C-bets (small sizing 25–33% pot) on dry/high-card boards as the preflop aggressor.',
           'Check back more medium-strength hands and air on wet, low-connected boards OOP.',
-          'Flop C-Betting: Board Texture (Dry vs Wet) & Sizing Theory', 480);
+          'Flop C-Betting: Board Texture (Dry vs Wet) & Sizing Theory',
+          'เพิ่มการ C-Bet ก้อนเล็ก (25–33% ของ Pot) บนบอร์ดแห้งหรือมีไพ่สูง เวลาคุณเป็นคน Raise ก่อนฟล็อป',
+          'Check มากขึ้นบนบอร์ดที่เชื่อมกันเยอะ (Wet Board) เมื่อถือไพ่กลางๆ หรือไม่มีอะไรเลย',
+          'การอ่านหน้าไพ่ Flop (Dry vs Wet Board) และการเลือกขนาด C-Bet', 480);
         checkStatLeak('foldFlopCbet', 'Fold to Flop C-Bet %', m.foldFlopCbet, '%',
           'Fold weak gutshots and dominated overcards instead of calling flop bets too wide.',
           'Defend more backdoor equity (BDFD/BDSD) and float IP against small flop C-bets.',
-          'Floating & Defending vs Flop C-Bets (MDF & Equity Realization)', 460);
+          'Floating & Defending vs Flop C-Bets (MDF & Equity Realization)',
+          'หมอบไพ่ที่ติดแค่ Gutshot อ่อนๆ หรือไพ่สูงที่โดนข่ม อย่า Call ตาม Flop กว้างเกินไป',
+          'สู้ต่อมากขึ้นเมื่อมี Backdoor Flush/Straight Draw เวลาเจอ C-Bet ก้อนเล็กในตำแหน่งที่ได้เปรียบ',
+          'การป้องกันและ Float สู้ Flop C-Bet (MDF & Equity Realization)', 460);
         checkStatLeak('foldBlindSteal', 'Fold Blind to Steal %', m.foldBlindSteal, '%',
           'Stop defending trash offsuit hands in SB/BB vs late-position steals.',
           'Defend wider in BB (especially suited hands & connected cards) and 3-bet more vs BTN/CO opens.',
-          'Blind Defense vs Late-Position Steals (CO/BTN/SB)', 500);
+          'Blind Defense vs Late-Position Steals (CO/BTN/SB)',
+          'หยุดป้องกัน Blind ด้วยไพ่ Offsuit ขยะเวลาเจอขโมยจากท้ายโต๊ะ',
+          'ป้องกัน BB ให้กว้างขึ้น (โดยเฉพาะไพ่ Suited และไพ่เรียง) และ 3-Bet สู้ CO/BTN/SB ให้มากขึ้น',
+          'การป้องกัน Blind เมื่อโดนขโมยจากตำแหน่งท้ายโต๊ะ (CO/BTN/SB)', 500);
         checkStatLeak('wtsd', 'WTSD %', m.wtsd, '%',
           'Value bet thinner and call down more medium bluff-catchers on safe runouts.',
           'Stop hero-calling river bets with weak 1-pair hands when draws complete.',
-          'Showdown Value & River Bluff-Catching (Blockers & Pot Odds)', 440);
+          'Showdown Value & River Bluff-Catching (Blockers & Pot Odds)',
+          'กล้า Value Bet ไพ่กลางๆ และ Call จับ Bluff บนบอร์ดที่ปลอดภัยมากขึ้น',
+          'ลดการ Hero-Call ในรอบ River ด้วยไพ่ 1 คู่อ่อนๆ เวลาบอร์ดมีโอกาสติด Flush/Straight',
+          'การประเมิน Showdown Value และการจับ Bluff ในรอบ River (Blockers & Pot Odds)', 440);
         checkStatLeak('wwsf', 'WWSF %', m.wwsf, '%',
           'Fight harder for uncontested pots with turn barrels, probes, and check-raises.',
           'Reduce low-equity multi-street bluffs when opponents rarely fold.',
-          'Red Line Optimization: Probe Bets, Check-Raises & Turn Barrels', 430);
+          'Red Line Optimization: Probe Bets, Check-Raises & Turn Barrels',
+          'สู้เพื่อแย่งพ็อตที่ไม่มีเจ้าของมากขึ้นด้วย Turn Barrel, Probe Bet และ Check-Raise',
+          'ลดการ Bluff ต่อเนื่องหลายสตรีทใส่คู่แข่งที่ชอบ Call ไม่ยอมหมอบ',
+          'การเพิ่มเส้นแดง (Red Line): Probe Bet, Check-Raise และ Turn Barrel', 430);
 
         // C. Top Hand Matrix Leaks
         const hmMap = {};
@@ -7726,11 +8004,11 @@
         Object.values(hmMap).filter(x => x.n >= 20 && x.netBB < -20).sort((a, b) => a.netBB - b.netBB).slice(0, 2).forEach(wh => {
           const bb100 = (wh.netBB / wh.n) * 100;
           leaks.push({
-            score: 400 + Math.abs(wh.netBB), lostBB: Math.abs(wh.netBB), sev: 'med', priority: 'MEDIUM',
-            title: `Losing Hand Combo: ${wh.key} (${wh.netBB.toFixed(1)} BB, n = ${wh.n})`,
-            desc: `Averaging ${bb100.toFixed(1)} BB/100 across ${wh.n} hands dealt.`,
-            fix: `Fold ${wh.key} from early/middle positions and avoid calling 3-bets or big pots when dominated.`,
-            study: 'Preflop Hand Selection & Avoiding Reverse Implied Odds (Domination)'
+            score: 400 + Math.abs(wh.netBB), lostBB: Math.abs(wh.netBB), sev: 'med', priority: isTh ? 'ปานกลาง' : 'MEDIUM',
+            title: isTh ? `ไพ่ที่ขาดทุนหนัก: ${wh.key} (${wh.netBB.toFixed(1)} BB, n = ${wh.n})` : `Losing Hand Combo: ${wh.key} (${wh.netBB.toFixed(1)} BB, n = ${wh.n})`,
+            desc: isTh ? `ขาดทุนเฉลี่ย ${bb100.toFixed(1)} BB/100 จากทั้งหมด ${wh.n} มือที่จั่วได้` : `Averaging ${bb100.toFixed(1)} BB/100 across ${wh.n} hands dealt.`,
+            fix: isTh ? `ระวังการเล่น ${wh.key} จากตำแหน่งต้น/กลางโต๊ะ และหลีกเลี่ยงการ Call 3-Bet หรือเล่นพ็อตใหญ่เมื่อมีโอกาสโดน Dominate` : `Fold ${wh.key} from early/middle positions and avoid calling 3-bets or big pots when dominated.`,
+            study: isTh ? 'การคัดเลือกไพ่ก่อนฟล็อป และการหลีกเลี่ยงภาวะโดน Dominate (Reverse Implied Odds)' : 'Preflop Hand Selection & Avoiding Reverse Implied Odds (Domination)'
           });
         });
 
@@ -7742,13 +8020,13 @@
                 <span class="leak-rank-pill">#${idx + 1} ${l.priority}</span>
                 <span class="leak-card-title">${escapeHtml(l.title)}</span>
               </div>
-              <span class="audit-badge ${l.sev === 'high' ? 'audit-danger' : 'audit-warn'}">Est. -${l.lostBB.toFixed(0)} BB</span>
+              <span class="audit-badge ${l.sev === 'high' ? 'audit-danger' : 'audit-warn'}">${isTh ? 'เสียหายประมาณ' : 'Est.'} -${l.lostBB.toFixed(0)} BB</span>
             </div>
             <div class="leak-card-desc">${escapeHtml(l.desc)}</div>
-            <div class="leak-card-fix"><strong>Fix:</strong> ${escapeHtml(l.fix)}</div>
-            <div class="leak-card-study"><strong>Study:</strong> ${escapeHtml(l.study)}</div>
+            <div class="leak-card-fix"><strong>${isTh ? 'วิธีแก้:' : 'Fix:'}</strong> ${escapeHtml(l.fix)}</div>
+            <div class="leak-card-study"><strong>${isTh ? 'ควรศึกษาเพิ่ม:' : 'Study:'}</strong> ${escapeHtml(l.study)}</div>
           </div>
-        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">No Major Leaks Detected (n = ${hands.length.toLocaleString()})</div><div class="leak-card-desc">Your positional winrates and Leak Tracker stats all look solid.</div></div>`;
+        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">${isTh ? `ไม่พบจุดรั่วสำคัญ (n = ${hands.length.toLocaleString()} มือ)` : `No Major Leaks Detected (n = ${hands.length.toLocaleString()})`}</div><div class="leak-card-desc">${isTh ? 'อัตราชนะตามตำแหน่งและค่าสถิติ Leak Tracker ของคุณอยู่ในเกณฑ์ดีทั้งหมด' : 'Your positional winrates and Leak Tracker stats all look solid.'}</div></div>`;
       }
 
       document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
@@ -7821,6 +8099,101 @@
           setTimeout(() => waitForChartJs(attempts + 1), 200);
         }
       })(0);
+
+
+      // ==================== SETTINGS: LANGUAGE & THEME ====================
+      const I18N = {
+        en: {
+          nav_dashboard: 'Dashboard', nav_trend: 'Trend & Variance', nav_leak: 'Leak Analysis',
+          nav_history: 'History', nav_settings: 'Settings',
+          settings_title: 'App Settings', settings_lang: 'Language', settings_theme: 'Theme',
+          theme_dark: 'Dark', theme_light: 'Light', close_btn: 'Close',
+          btn_filter: 'Filter', btn_upload: 'Upload', btn_clear_all: 'Clear All',
+          flt_quick: 'Quick Range', flt_all: 'All', flt_today: 'Today', flt_week: 'This Week', flt_month: 'This Month',
+          flt_prev_day: '‹ Prev Day', flt_next_day: 'Next Day ›', flt_reset: 'Reset', flt_apply: '✓ Apply Filter',
+          chart_cum: 'Cumulative Winloss & EV', chart_time: 'Winloss by Time', chart_ev: 'Winloss vs EV',
+          chart_cal: 'Winloss Calendar', tbl_pos: 'Breakdown by Position', tbl_stakes: 'Breakdown by Stakes',
+          tab_daily: 'Daily Log', tab_sessions: 'Sessions', tab_hands: 'All Hands',
+          ltab_pos: 'Position & Stakes', ltab_tracker: 'Leak Tracker', ltab_matrix: '13×13 Heatmap',
+          ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
+          lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
+          lt_low_warn: '⚠ Low sample size (n < 500 hands) — more hands required for accurate postflop stats.',
+          ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)',
+          ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
+        },
+        th: {
+          nav_dashboard: 'แดชบอร์ด', nav_trend: 'แนวโน้ม & ความผันผวน', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า',
+          settings_title: 'ตั้งค่าแอป', settings_lang: 'ภาษา', settings_theme: 'ธีมสี',
+          theme_dark: 'โหมดมืด (Dark)', theme_light: 'โหมดสว่าง (Light)', close_btn: 'ปิด',
+          btn_filter: 'ตัวกรอง', btn_upload: 'อัปโหลด', btn_clear_all: 'ลบทั้งหมด',
+          flt_quick: 'ช่วงเวลาด่วน', flt_all: 'ทั้งหมด', flt_today: 'วันนี้', flt_week: 'สัปดาห์นี้', flt_month: 'เดือนนี้',
+          flt_prev_day: '‹ วันก่อนหน้า', flt_next_day: 'วันถัดไป ›', flt_reset: 'รีเซ็ต', flt_apply: '✓ ใช้ตัวกรอง',
+          chart_cum: 'กราฟ Winloss & EV สะสม', chart_time: 'Winloss ตามช่วงเวลา', chart_ev: 'เปรียบเทียบ Winloss กับ EV',
+          chart_cal: 'ปฏิทิน Winloss', tbl_pos: 'สรุปตามตำแหน่ง (Position)', tbl_stakes: 'สรุปตามระดับ Stake',
+          tab_daily: 'รายวัน', tab_sessions: 'เซสชัน', tab_hands: 'ทุกแฮนด์',
+          ltab_pos: 'ตำแหน่ง & Stake', ltab_tracker: 'เทียบเกณฑ์มาตรฐาน', ltab_matrix: 'ตารางไพ่ 13×13',
+          ltab_rb: 'เส้นแดง / เส้นน้ำเงิน', ltab_tilt: 'จับอาการ Tilt & ล้า', ltab_summary: 'สรุปจุดที่ต้องแก้',
+          lt_title: 'เกณฑ์มาตรฐาน Stat', lt_tap: 'แตะที่แถวเพื่อดูคำอธิบาย',
+          lt_low_warn: '⚠ จำนวนมือยังน้อย (ต่ำกว่า 500 มือ) — ควรมีข้อมูลมากกว่านี้เพื่อความแม่นยำ',
+          ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)',
+          ls_title: 'สรุปจุดรั่วเรียงตามความสำคัญ', ltilt_title: 'ตรวจจับอาการ Tilt และความล้า'
+        }
+      };
+
+
+
+      function applyLanguage(lang) {
+        currentLang = (lang === 'th') ? 'th' : 'en';
+        localStorage.setItem('np_poker_lang', currentLang);
+        const dict = I18N[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll('#langSelectGroup .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === currentLang);
+        });
+        if (leakPageEl && leakPageEl.style.display !== 'none') renderLeakAnalysis();
+        if (trendPageEl && trendPageEl.style.display !== 'none') runTrendSimulation();
+      }
+
+      function applyTheme(theme) {
+        currentTheme = (theme === 'light') ? 'light' : 'dark';
+        localStorage.setItem('np_poker_theme', currentTheme);
+        document.body.classList.toggle('theme-light', currentTheme === 'light');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : '#07131a');
+        document.querySelectorAll('#themeSelectGroup .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.theme === currentTheme);
+        });
+        if (typeof Chart !== 'undefined') {
+          if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
+            renderCumChart(); renderTimeBarChart(); renderEvCompChart();
+          }
+          if (trendPageEl && trendPageEl.style.display !== 'none') runTrendSimulation();
+          if (leakPageEl && leakPageEl.style.display !== 'none' && currentLeakTab === 'redblue') renderLeakRedBlue();
+        }
+      }
+
+      const settingsBackdrop = document.getElementById('settingsModalBackdrop');
+      const openSettingsBtn = document.getElementById('openSettingsBtn');
+      const openSettings = () => { closeDrawer(); settingsBackdrop.classList.add('open'); };
+      const closeSettings = () => { settingsBackdrop.classList.remove('open'); };
+      if (openSettingsBtn) openSettingsBtn.addEventListener('click', openSettings);
+      document.getElementById('settingsModalClose').addEventListener('click', closeSettings);
+      document.getElementById('settingsModalDone').addEventListener('click', closeSettings);
+      settingsBackdrop.addEventListener('click', (e) => { if (e.target === settingsBackdrop) closeSettings(); });
+
+      document.querySelectorAll('#langSelectGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+      document.querySelectorAll('#themeSelectGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+
+      applyLanguage(currentLang);
+      applyTheme(currentTheme);
 
       loadHandsFromSheet(false);
     })();

@@ -137,9 +137,9 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fde047;
     }
 
     .audit-badge {
@@ -1191,11 +1191,14 @@
       gap: 14px;
     }
 
-    .kpi-grid-5 {
+    .kpi-grid-6 {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
     }
+    .ev-pos { color: #38bdf8; font-weight: 600; }
+    .ev-neg { color: #fb7185; font-weight: 600; }
+    .splash-val { color: #facc15; font-weight: 600; }
 
     .card-header-row {
       display: flex;
@@ -1352,8 +1355,8 @@
       .dash-grid-2 {
         grid-template-columns: minmax(0, 1fr);
       }
-      .kpi-grid-5 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .kpi-grid-6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .filter-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1455,6 +1458,9 @@
         font-size: 12px;
       }
 
+      .kpi-grid-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .kpi-value {
         font-size: 18px;
       }
@@ -1770,15 +1776,15 @@
       </div>
 
       <div class="flt-section">
-        <div class="flt-sec-title"><span>Profit / Loss</span></div>
+        <div class="flt-sec-title"><span>Winloss</span></div>
         <div class="flt-row-2">
           <div class="field">
             <label for="fltProfitFrom">From</label>
-            <input class="input" type="number" step="0.01" id="fltProfitFrom" placeholder="Min P/L" />
+            <input class="input" type="number" step="0.01" id="fltProfitFrom" placeholder="Min Winloss" />
           </div>
           <div class="field">
             <label for="fltProfitTo">To</label>
-            <input class="input" type="number" step="0.01" id="fltProfitTo" placeholder="Max P/L" />
+            <input class="input" type="number" step="0.01" id="fltProfitTo" placeholder="Max Winloss" />
           </div>
         </div>
       </div>
@@ -1820,21 +1826,21 @@
 
   <!-- Main Content: Dashboard Page (Default) -->
   <main class="container" id="dashboardPage">
-    <section class="kpi-grid-5" aria-label="Dashboard KPIs">
+    <section class="kpi-grid-6" aria-label="Dashboard KPIs">
       <div class="kpi-card">
         <span class="kpi-label">Total Hands</span>
         <span class="kpi-value" id="dashKpiHands">0</span>
         <span class="kpi-sub" id="dashKpiDays">0 days</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Net P/L</span>
+        <span class="kpi-label">Winloss</span>
         <span class="kpi-value" id="dashKpiNetPL">₮0.00</span>
         <span class="kpi-sub" id="dashKpiNetBB">+0.0 BB</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">All-in EV P/L</span>
+        <span class="kpi-label">EV</span>
         <span class="kpi-value" id="dashKpiEvPL">₮0.00</span>
-        <span class="kpi-sub" id="dashKpiEvDiff">Diff: ₮0.00</span>
+        <span class="kpi-sub" id="dashKpiEvDiff">Winloss vs EV: ₮0.00</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">BB / 100</span>
@@ -1844,13 +1850,18 @@
       <div class="kpi-card">
         <span class="kpi-label">Total Rake</span>
         <span class="kpi-value rake-val" id="dashKpiRake">₮0.00</span>
-        <span class="kpi-sub" id="dashKpiSplash">Splash: ₮0.00</span>
+        <span class="kpi-sub">Filtered selection</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Splash</span>
+        <span class="kpi-value splash-val" id="dashKpiSplash">+₮0.00</span>
+        <span class="kpi-sub">Mega Splash</span>
       </div>
     </section>
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title">Cumulative P/L &amp; All-in EV</div>
+        <div class="card-title">Cumulative Winloss &amp; EV</div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div class="seg-group" id="cumUnitGroup">
             <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ Money</button>
@@ -1860,7 +1871,7 @@
             <button class="seg-btn active" data-cum-axis="HAND" type="button">By Hand</button>
             <button class="seg-btn" data-cum-axis="DATE" type="button">By Date</button>
           </div>
-          <button class="chip-btn active" id="toggleEvLineBtn" type="button">All-in EV: ON</button>
+          <button class="chip-btn active" id="toggleEvLineBtn" type="button">EV: ON</button>
         </div>
       </div>
       <div class="chart-box-tall">
@@ -1871,7 +1882,7 @@
     <section class="dash-grid-2">
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title">P/L by Time</div>
+          <div class="card-title">Winloss by Time</div>
           <div class="seg-group" id="timeBarModeGroup">
             <button class="seg-btn active" data-time-mode="DAILY" type="button">Daily</button>
             <button class="seg-btn" data-time-mode="HOURLY" type="button">Hourly (00–23)</button>
@@ -1884,7 +1895,7 @@
 
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title">Actual P/L vs All-in EV</div>
+          <div class="card-title">Winloss vs EV</div>
           <div class="seg-group" id="evCompModeGroup">
             <button class="seg-btn active" data-ev-mode="OVERALL" type="button">Overall</button>
             <button class="seg-btn" data-ev-mode="STAKES" type="button">By Stakes</button>
@@ -1900,7 +1911,7 @@
     <section class="card">
       <div class="card-header-row">
         <div class="card-title">
-          <span>P/L Calendar</span>
+          <span>Winloss Calendar</span>
           <span id="calMonthSummary" style="font-size:12px; font-weight:600; color:var(--text-secondary);"></span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
@@ -1933,8 +1944,8 @@
               <tr id="dashPosHeadRow">
                 <th class="sortable" data-psort="position">Pos <span class="sort-ind"></span></th>
                 <th class="num sortable" data-psort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable active-sort" data-psort="netPL">Net P/L <span class="sort-ind">▼</span></th>
-                <th class="num sortable" data-psort="evPL">EV P/L <span class="sort-ind"></span></th>
+                <th class="num sortable active-sort" data-psort="netPL">Winloss <span class="sort-ind">▼</span></th>
+                <th class="num sortable" data-psort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-psort="bb100">BB/100 <span class="sort-ind"></span></th>
                 <th class="num sortable" data-psort="rake">Rake <span class="sort-ind"></span></th>
               </tr>
@@ -1956,8 +1967,8 @@
               <tr id="dashStakesHeadRow">
                 <th class="sortable" data-ksort="stakes">Stakes <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable active-sort" data-ksort="netPL">Net P/L <span class="sort-ind">▼</span></th>
-                <th class="num sortable" data-ksort="evPL">EV P/L <span class="sort-ind"></span></th>
+                <th class="num sortable active-sort" data-ksort="netPL">Winloss <span class="sort-ind">▼</span></th>
+                <th class="num sortable" data-ksort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="bb100">BB/100 <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="rake">Rake <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="splash">Splash <span class="sort-ind"></span></th>
@@ -1974,26 +1985,36 @@
 
   <!-- Main Content: History Page -->
   <main class="container" id="historyPage" style="display:none;">
-    <section class="kpi-grid" aria-label="Summary metrics">
+    <section class="kpi-grid-6" aria-label="Summary metrics">
       <div class="kpi-card">
         <span class="kpi-label">Total Hands</span>
         <span class="kpi-value" id="kpiHands">0</span>
         <span class="kpi-sub" id="kpiDays">0 days</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Net P/L</span>
+        <span class="kpi-label">Winloss</span>
         <span class="kpi-value" id="kpiNetPL">₮0.00</span>
         <span class="kpi-sub" id="kpiNetBB">+0.0 BB</span>
       </div>
       <div class="kpi-card">
+        <span class="kpi-label">EV</span>
+        <span class="kpi-value" id="kpiEvPL">₮0.00</span>
+        <span class="kpi-sub" id="kpiEvDiff">Winloss vs EV: ₮0.00</span>
+      </div>
+      <div class="kpi-card">
         <span class="kpi-label">BB / 100</span>
         <span class="kpi-value" id="kpiBB100">0.0</span>
-        <span class="kpi-sub" id="kpiWinRate">Win Rate: 0.0%</span>
+        <span class="kpi-sub" id="kpiEvBB100">EV: 0.0 BB/100</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">Total Rake</span>
         <span class="kpi-value rake-val" id="kpiRake">₮0.00</span>
-        <span class="kpi-sub">Filtered selection</span>
+        <span class="kpi-sub" id="kpiWinRate">Win Rate: 0.0%</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Splash</span>
+        <span class="kpi-value splash-val" id="kpiSplash">+₮0.00</span>
+        <span class="kpi-sub">Mega Splash</span>
       </div>
     </section>
 
@@ -2015,14 +2036,15 @@
               <tr id="dailyHeadRow">
                 <th class="sortable active-sort" data-dsort="date">Date <span class="sort-ind">▼</span></th>
                 <th class="num sortable" data-dsort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable" data-dsort="netPL">Net P/L <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="netPL">Winloss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-dsort="netBB">BB <span class="sort-ind"></span></th>
                 <th class="num sortable" data-dsort="bb100">BB/100 <span class="sort-ind"></span></th>
                 <th class="num sortable" data-dsort="rake">Rake <span class="sort-ind"></span></th>
               </tr>
             </thead>
             <tbody id="dailyTableBody">
-              <tr><td colspan="6" class="empty-state">Loading hands...</td></tr>
+              <tr><td colspan="7" class="empty-state">Loading hands...</td></tr>
             </tbody>
           </table>
         </div>
@@ -2037,7 +2059,8 @@
                 <th class="sortable" data-ssort="stakes">Stakes <span class="sort-ind"></span></th>
                 <th class="sortable" data-ssort="firstId">Hand ID Range <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable" data-ssort="netPL">Net P/L <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="netPL">Winloss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="netBB">BB <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="bb100">BB/100 <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="rake">Rake <span class="sort-ind"></span></th>
@@ -2045,7 +2068,7 @@
               </tr>
             </thead>
             <tbody id="sessionsTableBody">
-              <tr><td colspan="9" class="empty-state">No sessions loaded.</td></tr>
+              <tr><td colspan="10" class="empty-state">No sessions loaded.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2081,7 +2104,8 @@
                 <th class="sortable" data-hsort="stakes">Stakes <span class="sort-ind"></span></th>
                 <th class="sortable" data-hsort="position">Pos <span class="sort-ind"></span></th>
                 <th class="sortable" data-hsort="heroCards">Hero Cards <span class="sort-ind"></span></th>
-                <th class="num sortable" data-hsort="netPL">Win / Loss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="netPL">Winloss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-hsort="netBB">BB <span class="sort-ind"></span></th>
                 <th class="num sortable" data-hsort="rake">Rake <span class="sort-ind"></span></th>
                 <th class="num sortable" data-hsort="splash">Splash <span class="sort-ind"></span></th>
@@ -2089,7 +2113,7 @@
               </tr>
             </thead>
             <tbody id="handsTableBody">
-              <tr><td colspan="10" class="empty-state">No hands loaded.</td></tr>
+              <tr><td colspan="11" class="empty-state">No hands loaded.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2117,13 +2141,14 @@
                 <th>Status</th>
                 <th>Risk Flags</th>
                 <th>Details / Trigger Line</th>
-                <th class="num">Net P/L</th>
+                <th class="num">Winloss</th>
+                <th class="num">EV</th>
                 <th class="num">Splash</th>
                 <th style="text-align:center;">Action</th>
               </tr>
             </thead>
             <tbody id="auditTableBody">
-              <tr><td colspan="8" class="empty-state">No flagged hands found.</td></tr>
+              <tr><td colspan="9" class="empty-state">No flagged hands found.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2213,8 +2238,7 @@
           searchIdTo: ''
         };
       }
-      let dashFilter = createDefaultFilter();
-      let histFilter = createDefaultFilter();
+      let sharedFilter = createDefaultFilter();
 
       const filterToggleBtn = document.getElementById('filterToggleBtn');
       const filterActiveBadge = document.getElementById('filterActiveBadge');
@@ -2488,8 +2512,7 @@
       }
 
       function updateFilterBadge() {
-        const st = activePage === 'dashboard' ? dashFilter : histFilter;
-        const cnt = countActiveFilters(st);
+        const cnt = countActiveFilters(sharedFilter);
         if (filterActiveBadge) {
           filterActiveBadge.textContent = String(cnt);
           filterActiveBadge.style.display = cnt > 0 ? 'inline-flex' : 'none';
@@ -2545,9 +2568,8 @@
       }
 
       function openFilterDrawer() {
-        const st = activePage === 'dashboard' ? dashFilter : histFilter;
-        if (filterDrawerPageTag) filterDrawerPageTag.textContent = activePage === 'dashboard' ? 'Dashboard' : 'History';
-        syncDrawerFromState(st);
+        if (filterDrawerPageTag) filterDrawerPageTag.textContent = 'All Pages';
+        syncDrawerFromState(sharedFilter);
         filterDrawer.classList.add('open');
         filterDrawerBackdrop.classList.add('open');
       }
@@ -2605,34 +2627,22 @@
       });
 
       fltApplyBtn.addEventListener('click', () => {
-        const nextState = readStateFromDrawer();
-        if (activePage === 'dashboard') {
-          dashFilter = nextState;
-          calMonthInitialized = false;
-          applyDashFilters();
-        } else {
-          histFilter = nextState;
-          activeSessionHandIds = null;
-          currentPage = 1;
-          applyFilters();
-        }
+        sharedFilter = readStateFromDrawer();
+        calMonthInitialized = false;
+        activeSessionHandIds = null;
+        currentPage = 1;
+        applyFilters();
         updateFilterBadge();
         closeFilterDrawer();
       });
 
       fltResetBtn.addEventListener('click', () => {
-        const fresh = createDefaultFilter();
-        if (activePage === 'dashboard') {
-          dashFilter = fresh;
-          calMonthInitialized = false;
-          applyDashFilters();
-        } else {
-          histFilter = fresh;
-          activeSessionHandIds = null;
-          currentPage = 1;
-          applyFilters();
-        }
-        syncDrawerFromState(fresh);
+        sharedFilter = createDefaultFilter();
+        calMonthInitialized = false;
+        activeSessionHandIds = null;
+        currentPage = 1;
+        applyFilters();
+        syncDrawerFromState(sharedFilter);
         updateFilterBadge();
         closeFilterDrawer();
       });
@@ -3099,7 +3109,7 @@
           <div class="hd-tags-row">
             <span style="color:var(--text-muted); font-weight:700;">Hero:</span>
             ${renderMiniCards(hand.heroCards, 0)}
-            <span class="hd-tag-pill">Net: <strong class="${plClass}">${plSign}${cur}${Math.abs(hand.netPL).toFixed(2)} (${bbSign}${hand.netBB.toFixed(1)}BB)</strong></span>
+            <span class="hd-tag-pill">Winloss: <strong class="${plClass}">${plSign}${cur}${Math.abs(hand.netPL).toFixed(2)} (${bbSign}${hand.netBB.toFixed(1)}BB)</strong></span>
             ${Math.abs(evPL - hand.netPL) >= 0.01 ? `<span class="hd-tag-pill">EV: <strong>${formatMoney(evPL, cur)}</strong></span>` : ''}
             ${splashDropped > 0 || splashAmt > 0 ? `<span class="splash-badge">Mega Splash ${cur}${(splashDropped || splashAmt).toFixed(2)}</span>` : ''}
           </div>
@@ -3505,6 +3515,11 @@
           const cashoutByPlayer = {};
           const foldedPlayers = new Set();
           const playerHoleCards = {};
+          const playerStartingStack = {};
+          const playerPutInStreet = {};
+          const playerAnteInStreet = {};
+          const playerTotalInvested = {};
+          const playerReturned = {};
           let lastAllInStreet = 'preflop';
           let flopBoard = '';
           let turnBoard = '';
@@ -3550,6 +3565,14 @@
             heroTotalInvested += heroPutInStreet + heroAnteInStreet;
             heroPutInStreet = 0;
             heroAnteInStreet = 0;
+            Object.keys(playerPutInStreet).forEach(pn => {
+              playerTotalInvested[pn] = (playerTotalInvested[pn] || 0) + (playerPutInStreet[pn] || 0);
+              playerPutInStreet[pn] = 0;
+            });
+            Object.keys(playerAnteInStreet).forEach(pn => {
+              playerTotalInvested[pn] = (playerTotalInvested[pn] || 0) + (playerAnteInStreet[pn] || 0);
+              playerAnteInStreet[pn] = 0;
+            });
           };
 
           for (let i = 1; i < lines.length; i++) {
@@ -3571,9 +3594,10 @@
                 const sNum = parseInt(sMatch[1], 10);
                 const pName = sMatch[2].trim();
                 seats.push({ seat: sNum, name: pName });
+                playerStartingStack[pName] = parseAmt(sMatch[3]);
                 if (pName === 'Hero') {
                   heroSeat = sNum;
-                  heroStartingStack = parseAmt(sMatch[3]);
+                  heroStartingStack = playerStartingStack[pName];
                 }
               } else {
                 const sFallback = line.match(/^Seat (\d+):\s+(.+?)\s+\(/);
@@ -3683,42 +3707,70 @@
               }
             }
 
-            if (currentStreet !== 'summary' && currentStreet !== 'showdown' && /^Hero(?::|\s)/i.test(line)) {
-              if (/^Hero:?\s+(?:posts\b|straddle\b)/i.test(line)) {
-                const amtMatch = line.match(/([\d,]+\.\d+|[\d,]+)\s*(?:and is all-in|ALLIN)?$/i);
-                if (amtMatch) {
-                  const amt = parseAmt(amtMatch[1]);
-                  if (/ante/i.test(line)) {
-                    heroAnteInStreet += amt;
-                  } else {
-                    heroPutInStreet += amt;
+            if (currentStreet !== 'summary' && currentStreet !== 'showdown') {
+              const actMatch = line.match(/^([^:]+):\s+(.+)$/);
+              if (actMatch) {
+                const pName = actMatch[1].trim();
+                const restAct = actMatch[2].trim();
+                if (/^(?:posts\b|straddle\b)/i.test(restAct)) {
+                  const amtMatch = restAct.match(/([\d,]+\.\d+|[\d,]+)\s*(?:and is all-in|ALLIN)?$/i);
+                  if (amtMatch) {
+                    const amt = parseAmt(amtMatch[1]);
+                    if (/ante/i.test(restAct)) {
+                      playerAnteInStreet[pName] = (playerAnteInStreet[pName] || 0) + amt;
+                      if (pName === 'Hero') heroAnteInStreet += amt;
+                    } else {
+                      playerPutInStreet[pName] = (playerPutInStreet[pName] || 0) + amt;
+                      if (pName === 'Hero') heroPutInStreet += amt;
+                    }
                   }
-                }
-              } else if (/^Hero:?\s+(?:calls|bets)\b/i.test(line)) {
-                const amtMatch = line.match(/(?:calls|bets)\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
-                if (amtMatch) {
-                  heroPutInStreet += parseAmt(amtMatch[1]);
-                }
-              } else if (/^Hero:?\s+raises\b/i.test(line)) {
-                const toMatch = line.match(/\bto\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
-                if (toMatch) {
-                  heroPutInStreet = parseAmt(toMatch[1]);
-                } else {
-                  const rawRaise = line.match(/raises\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
-                  if (rawRaise) heroPutInStreet += parseAmt(rawRaise[1]);
-                }
-              } else if (/^Hero:?\s+(?:all-in|allin)\b/i.test(line)) {
-                const allinMatch = line.match(/(?:all-in|allin)\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
-                if (allinMatch) {
-                  heroPutInStreet += parseAmt(allinMatch[1]);
+                } else if (/^(?:calls|bets)\b/i.test(restAct)) {
+                  const amtMatch = restAct.match(/(?:calls|bets)\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                  if (amtMatch) {
+                    const amt = parseAmt(amtMatch[1]);
+                    playerPutInStreet[pName] = (playerPutInStreet[pName] || 0) + amt;
+                    if (pName === 'Hero') heroPutInStreet += amt;
+                  }
+                } else if (/^raises\b/i.test(restAct)) {
+                  const toMatch = restAct.match(/\bto\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                  if (toMatch) {
+                    const amt = parseAmt(toMatch[1]);
+                    playerPutInStreet[pName] = amt;
+                    if (pName === 'Hero') heroPutInStreet = amt;
+                  } else {
+                    const rawRaise = restAct.match(/raises\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                    if (rawRaise) {
+                      const amt = parseAmt(rawRaise[1]);
+                      playerPutInStreet[pName] = (playerPutInStreet[pName] || 0) + amt;
+                      if (pName === 'Hero') heroPutInStreet += amt;
+                    }
+                  }
+                } else if (/^(?:all-in|allin)\b/i.test(restAct)) {
+                  const allinMatch = restAct.match(/(?:all-in|allin)\s+[^\d,\.\-]*([\d,]+(?:\.[\d]+)?)/i);
+                  if (allinMatch) {
+                    const amt = parseAmt(allinMatch[1]);
+                    playerPutInStreet[pName] = (playerPutInStreet[pName] || 0) + amt;
+                    if (pName === 'Hero') heroPutInStreet += amt;
+                  }
                 }
               }
             }
 
-            if (/returned to Hero\b/i.test(line) || (/\bRETURN\b/i.test(line) && /^Hero(?::|\s)/i.test(line))) {
+            const retToMatch = line.match(/returned to\s+(.+?)(?:\s|$)/i);
+            if (retToMatch) {
+              const rName = retToMatch[1].trim();
               const retMatch = line.match(/([\d,]+(?:\.[\d]+)?)/);
               if (retMatch) {
-                heroReturned += parseAmt(retMatch[1]);
+                const rAmt = parseAmt(retMatch[1]);
+                playerReturned[rName] = (playerReturned[rName] || 0) + rAmt;
+                if (rName === 'Hero') heroReturned += rAmt;
+              }
+            } else if (/\bRETURN\b/i.test(line) && /^Hero(?::|\s)/i.test(line)) {
+              const retMatch = line.match(/([\d,]+(?:\.[\d]+)?)/);
+              if (retMatch) {
+                const rAmt = parseAmt(retMatch[1]);
+                playerReturned['Hero'] = (playerReturned['Hero'] || 0) + rAmt;
+                heroReturned += rAmt;
               }
             }
 
@@ -3775,6 +3827,14 @@
           }
 
           flushStreetHero();
+          seats.forEach(st => {
+            const pn = st.name;
+            let inv = playerTotalInvested[pn] || 0;
+            const stk = playerStartingStack[pn] || 0;
+            if (stk > 0 && inv > stk) inv = stk;
+            inv = Math.max(0, inv - (playerReturned[pn] || 0));
+            playerTotalInvested[pn] = round2(inv);
+          });
           if (heroStartingStack > 0 && heroTotalInvested > heroStartingStack) {
             heroTotalInvested = heroStartingStack;
           }
@@ -3867,15 +3927,87 @@
           const netPL = round2(heroCollected - heroTotalInvested);
           const netBB = bbSize > 0 ? round2(netPL / bbSize) : 0;
 
+          const computeLayeredPotHeroEV = () => {
+            const contenders = seats.filter(st => !foldedPlayers.has(st.name));
+            if (contenders.length < 2 || foldedPlayers.has('Hero')) return null;
+
+            let boardStr = '';
+            if (lastAllInStreet === 'flop') boardStr = flopBoard;
+            else if (lastAllInStreet === 'turn') boardStr = turnBoard;
+            else if (lastAllInStreet === 'river') boardStr = riverBoard;
+
+            const boardInt = boardStr ? boardStr.split(/\s+/).map(parseCardInt).filter(x => x >= 0) : [];
+            const expectedBoardLen = lastAllInStreet === 'flop' ? 3 : lastAllInStreet === 'turn' ? 4 : lastAllInStreet === 'river' ? 5 : 0;
+            if (boardInt.length !== expectedBoardLen) return null;
+
+            const caps = Array.from(new Set(
+              contenders.map(st => playerTotalInvested[st.name] || 0).filter(v => v > 0)
+            )).sort((a, b) => a - b);
+
+            if (!caps.length) return null;
+
+            let prevCap = 0;
+            let rawHeroEvSum = 0;
+            let totalLayerPot = 0;
+
+            for (let li = 0; li < caps.length; li++) {
+              const cap = caps[li];
+              const eligible = contenders.filter(st => (playerTotalInvested[st.name] || 0) >= cap - 1e-6);
+              let layerAmt = 0;
+              seats.forEach(st => {
+                const inv = playerTotalInvested[st.name] || 0;
+                layerAmt += Math.max(0, Math.min(inv, cap) - prevCap);
+              });
+              prevCap = cap;
+
+              if (layerAmt <= 1e-6 || !eligible.length) continue;
+              totalLayerPot += layerAmt;
+
+              const heroInLayer = eligible.some(st => st.name === 'Hero');
+              if (!heroInLayer) continue;
+
+              if (eligible.length === 1) {
+                rawHeroEvSum += layerAmt;
+              } else {
+                const layerHandsInt = [];
+                let heroIdx = -1;
+                let allValid = true;
+                for (let k = 0; k < eligible.length; k++) {
+                  if (eligible[k].name === 'Hero') heroIdx = k;
+                  const cards = playerHoleCards[eligible[k].name];
+                  if (!cards || cards.length !== 2) { allValid = false; break; }
+                  const c0 = parseCardInt(cards[0]);
+                  const c1 = parseCardInt(cards[1]);
+                  if (c0 < 0 || c1 < 0) { allValid = false; break; }
+                  layerHandsInt.push([c0, c1]);
+                }
+                if (!allValid || heroIdx === -1) return null;
+                const layerEq = computeHoldemEquity(layerHandsInt, heroIdx, boardInt);
+                rawHeroEvSum += layerAmt * layerEq;
+              }
+            }
+
+            if (totalLayerPot <= 0) return null;
+            const netLayerPot = Math.max(0, totalLayerPot - tableRake);
+            const rakeFactor = netLayerPot / totalLayerPot;
+            return round2(rawHeroEvSum * rakeFactor);
+          };
+
           let evPL = netPL;
           let evBB = netBB;
-          if (hadAllIn && !heroCashout && !isImplicitCashout && !foldedPlayers.has('Hero')) {
-            const evEq = computeMainPotHeroEquity();
-            if (evEq !== null && totalPot > 0) {
-              const contestedPot = Math.max(0, totalPot - tableRake);
-              const evCollected = round2(contestedPot * evEq);
-              evPL = round2(evCollected - heroTotalInvested);
+          if (hadAllIn && !foldedPlayers.has('Hero')) {
+            const evCollectedLayered = computeLayeredPotHeroEV();
+            if (evCollectedLayered !== null) {
+              evPL = round2(evCollectedLayered - heroTotalInvested);
               evBB = bbSize > 0 ? round2(evPL / bbSize) : 0;
+            } else if (!heroCashout && !isImplicitCashout) {
+              const evEq = computeMainPotHeroEquity();
+              if (evEq !== null && totalPot > 0) {
+                const contestedPot = Math.max(0, totalPot - splashTotal - tableRake);
+                const evCollected = round2(contestedPot * evEq);
+                evPL = round2(evCollected - heroTotalInvested);
+                evBB = bbSize > 0 ? round2(evPL / bbSize) : 0;
+              }
             }
           }
 
@@ -4039,7 +4171,7 @@
       }
 
       function applyFilters() {
-        filteredHands = allHands.filter(h => matchesFilterState(h, histFilter));
+        filteredHands = allHands.filter(h => matchesFilterState(h, sharedFilter));
 
         filteredHands.sort((a, b) => {
           const dir = handsSort.dir === 'asc' ? 1 : -1;
@@ -4049,8 +4181,10 @@
             const pb = POS_ORDER[b.position] || 99;
             return (pa - pb) * dir;
           }
-          if (k === 'netPL' || k === 'netBB' || k === 'rake' || k === 'splash') {
-            return ((Number(a[k]) || 0) - (Number(b[k]) || 0)) * dir;
+          if (k === 'netPL' || k === 'evPL' || k === 'netBB' || k === 'rake' || k === 'splash') {
+            const va = k === 'evPL' ? getHandEvPL(a) : (Number(a[k]) || 0);
+            const vb = k === 'evPL' ? getHandEvPL(b) : (Number(b[k]) || 0);
+            return (va - vb) * dir;
           }
           const sa = String(a[k] || '');
           const sb = String(b[k] || '');
@@ -4064,10 +4198,7 @@
 
       function updateKPIs() {
         const total = filteredHands.length;
-        let netPL = 0;
-        let netBB = 0;
-        let rake = 0;
-        let wins = 0;
+        let netPL = 0, netBB = 0, evPL = 0, evBB = 0, rake = 0, splash = 0, wins = 0;
         const daysSet = new Set();
         let currency = '₮';
 
@@ -4076,12 +4207,17 @@
           if (i === 0 && h.currency) currency = h.currency;
           netPL += (Number(h.netPL) || 0);
           netBB += (Number(h.netBB) || 0);
+          evPL += getHandEvPL(h);
+          evBB += getHandEvBB(h);
           rake += (Number(h.rake) || 0);
+          splash += (Number(h.splash) || 0);
           if (h.netPL > 0) wins++;
           if (h.date) daysSet.add(h.date);
         }
 
+        const evDiff = round2(netPL - evPL);
         const bb100 = total > 0 ? (netBB / total) * 100 : 0;
+        const evBB100 = total > 0 ? (evBB / total) * 100 : 0;
         const winRate = total > 0 ? (wins / total) * 100 : 0;
 
         document.getElementById('kpiHands').textContent = total.toLocaleString();
@@ -4090,15 +4226,23 @@
         const plEl = document.getElementById('kpiNetPL');
         plEl.textContent = formatMoney(netPL, currency);
         plEl.className = 'kpi-value ' + (netPL > 0 ? 'pos-val' : netPL < 0 ? 'neg-val' : '');
-
         document.getElementById('kpiNetBB').textContent = `${netBB > 0 ? '+' : ''}${netBB.toFixed(1)} BB`;
+
+        const evEl = document.getElementById('kpiEvPL');
+        evEl.textContent = formatMoney(evPL, currency);
+        evEl.className = 'kpi-value ' + (evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : '');
+        const diffEl = document.getElementById('kpiEvDiff');
+        diffEl.textContent = `Winloss vs EV: ${formatMoney(evDiff, currency)}`;
+        diffEl.style.color = evDiff > 0 ? 'var(--green)' : evDiff < 0 ? 'var(--red)' : 'var(--text-muted)';
 
         const bb100El = document.getElementById('kpiBB100');
         bb100El.textContent = `${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}`;
         bb100El.className = 'kpi-value ' + (bb100 > 0 ? 'pos-val' : bb100 < 0 ? 'neg-val' : '');
+        document.getElementById('kpiEvBB100').textContent = `EV: ${evBB100 > 0 ? '+' : ''}${evBB100.toFixed(1)} BB/100`;
 
-        document.getElementById('kpiWinRate').textContent = `Win Rate: ${winRate.toFixed(1)}%`;
         document.getElementById('kpiRake').textContent = `${currency}${rake.toFixed(2)}`;
+        document.getElementById('kpiWinRate').textContent = `Win Rate: ${winRate.toFixed(1)}%`;
+        document.getElementById('kpiSplash').textContent = `+${currency}${splash.toFixed(2)}`;
       }
 
       function getHandAudit(h) {
@@ -4191,13 +4335,15 @@
         if (auditSummaryText) auditSummaryText.textContent = `Showing ${rows.length} of ${flaggedAll.length} flagged hands (${verifiedTotal} verified)`;
 
         if (!rows.length) {
-          auditTableBody.innerHTML = '<tr><td colspan="8" class="empty-state">No hands flagged for calculation risk.</td></tr>';
+          auditTableBody.innerHTML = '<tr><td colspan="9" class="empty-state">No hands flagged for calculation risk.</td></tr>';
           return;
         }
 
         auditTableBody.innerHTML = rows.slice(0, 200).map((h) => {
           const { flags, notes, verified } = getHandAudit(h);
           const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
+          const evPL = getHandEvPL(h);
+          const evCls = evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : 'zero-val';
           const statusHtml = verified
             ? '<span class="audit-badge audit-verified">✓ Verified</span>'
             : '<span class="audit-badge audit-pending">Pending</span>';
@@ -4218,6 +4364,7 @@
               <td>${flagHtml}</td>
               <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; color:var(--text-secondary); font-size:12px;">${escapeHtml(notes.join(' | ') || '-')}</td>
               <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
+              <td class="num ${evCls}">${formatMoney(evPL, h.currency || '₮')}</td>
               <td class="num">
                 <div style="display:inline-flex; align-items:center; gap:4px;">
                   <span style="color:var(--text-muted); font-size:12px;">${cur}</span>
@@ -4300,6 +4447,7 @@
               currency: h.currency || '₮',
               hands: 0,
               netPL: 0,
+              evPL: 0,
               netBB: 0,
               rake: 0,
               splash: 0,
@@ -4312,6 +4460,7 @@
           if (h.timestamp > cur.endTime) cur.endTime = h.timestamp;
           cur.hands++;
           cur.netPL += (Number(h.netPL) || 0);
+          cur.evPL += getHandEvPL(h);
           cur.netBB += (Number(h.netBB) || 0);
           cur.rake += (Number(h.rake) || 0);
           cur.splash += (Number(h.splash) || 0);
@@ -4349,12 +4498,13 @@
         tabSummaryCount.textContent = `${sessions.length} ${sessions.length === 1 ? 'session' : 'sessions'}`;
 
         if (!sessions.length) {
-          sessionsTableBody.innerHTML = '<tr><td colspan="9" class="empty-state">No sessions found.</td></tr>';
+          sessionsTableBody.innerHTML = '<tr><td colspan="10" class="empty-state">No sessions found.</td></tr>';
           return;
         }
 
         sessionsTableBody.innerHTML = sessions.map((s, idx) => {
           const plCls = s.netPL > 0 ? 'pos-val' : s.netPL < 0 ? 'neg-val' : 'zero-val';
+          const evCls = s.evPL > 0 ? 'ev-pos' : s.evPL < 0 ? 'ev-neg' : 'zero-val';
           const bbCls = s.netBB > 0 ? 'pos-val' : s.netBB < 0 ? 'neg-val' : 'zero-val';
           const timeLabel = s.startTime.slice(0, 16) + (s.endTime !== s.startTime ? ` – ${s.endTime.slice(11, 16)}` : '');
           const idLabel = s.firstId === s.lastId ? `#${s.firstId}` : `#${s.firstId} – #${s.lastId}`;
@@ -4365,6 +4515,7 @@
               <td style="color:var(--text-secondary); font-size:12px;">${escapeHtml(idLabel)}</td>
               <td class="num">${s.hands.toLocaleString()}</td>
               <td class="num ${plCls}">${formatMoney(s.netPL, s.currency)}</td>
+              <td class="num ${evCls}">${formatMoney(s.evPL, s.currency)}</td>
               <td class="num ${bbCls}">${s.netBB > 0 ? '+' : ''}${s.netBB.toFixed(1)}</td>
               <td class="num ${bbCls}">${s.bb100 > 0 ? '+' : ''}${s.bb100.toFixed(1)}</td>
               <td class="num ${s.rake > 0 ? 'rake-val' : 'zero-val'}">${s.currency}${s.rake.toFixed(2)}</td>
@@ -4393,10 +4544,11 @@
           const h = filteredHands[i];
           const d = h.date || 'Unknown';
           if (!byDate[d]) {
-            byDate[d] = { date: d, hands: 0, netPL: 0, netBB: 0, rake: 0, currency: h.currency || '₮' };
+            byDate[d] = { date: d, hands: 0, netPL: 0, evPL: 0, netBB: 0, rake: 0, currency: h.currency || '₮' };
           }
           byDate[d].hands++;
           byDate[d].netPL += (Number(h.netPL) || 0);
+          byDate[d].evPL += getHandEvPL(h);
           byDate[d].netBB += (Number(h.netBB) || 0);
           byDate[d].rake += (Number(h.rake) || 0);
         }
@@ -4412,19 +4564,21 @@
         tabSummaryCount.textContent = `${rows.length} ${rows.length === 1 ? 'day' : 'days'}`;
 
         if (!rows.length) {
-          dailyTableBody.innerHTML = '<tr><td colspan="6" class="empty-state">No hands found. Click "Upload" to import CoinPoker hand histories.</td></tr>';
+          dailyTableBody.innerHTML = '<tr><td colspan="7" class="empty-state">No hands found. Click "Upload" to import CoinPoker hand histories.</td></tr>';
           return;
         }
 
         dailyTableBody.innerHTML = rows.map(r => {
           const bb100 = r.hands > 0 ? (r.netBB / r.hands) * 100 : 0;
           const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
+          const evCls = r.evPL > 0 ? 'ev-pos' : r.evPL < 0 ? 'ev-neg' : 'zero-val';
           const bbCls = r.netBB > 0 ? 'pos-val' : r.netBB < 0 ? 'neg-val' : 'zero-val';
           return `
             <tr class="clickable" data-date="${escapeHtml(r.date)}" title="Click to view hands for ${escapeHtml(r.date)}">
               <td>${escapeHtml(r.date)}</td>
               <td class="num">${r.hands.toLocaleString()}</td>
               <td class="num ${plCls}">${formatMoney(r.netPL, r.currency)}</td>
+              <td class="num ${evCls}">${formatMoney(r.evPL, r.currency)}</td>
               <td class="num ${bbCls}">${r.netBB > 0 ? '+' : ''}${r.netBB.toFixed(1)}</td>
               <td class="num ${bbCls}">${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}</td>
               <td class="num rake-val">${r.currency}${r.rake.toFixed(2)}</td>
@@ -4434,9 +4588,9 @@
 
         dailyTableBody.querySelectorAll('tr[data-date]').forEach(tr => {
           tr.addEventListener('click', () => {
-            histFilter.dateFrom = tr.dataset.date;
-            histFilter.dateTo = tr.dataset.date;
-            histFilter.quickRange = '';
+            sharedFilter.dateFrom = tr.dataset.date;
+            sharedFilter.dateTo = tr.dataset.date;
+            sharedFilter.quickRange = '';
             currentPage = 1;
             updateFilterBadge();
             document.querySelector('.tab-btn[data-tab="hands"]').click();
@@ -4462,7 +4616,7 @@
         nextPageBtn.disabled = currentPage >= totalPages;
 
         if (!total) {
-          handsTableBody.innerHTML = '<tr><td colspan="10" class="empty-state">No hands match your filters.</td></tr>';
+          handsTableBody.innerHTML = '<tr><td colspan="11" class="empty-state">No hands match your filters.</td></tr>';
           return;
         }
 
@@ -4471,6 +4625,8 @@
 
         handsTableBody.innerHTML = slice.map((h, idx) => {
           const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
+          const evPL = getHandEvPL(h);
+          const evCls = evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : 'zero-val';
           return `
             <tr class="clickable" data-idx="${start + idx}">
               <td>${escapeHtml(h.timestamp.slice(0, 16))}</td>
@@ -4479,6 +4635,7 @@
               <td>${h.position ? `<span class="pos-badge">${escapeHtml(h.position)}</span>` : '-'}</td>
               <td>${renderCardsHtml(h.heroCards)}</td>
               <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
+              <td class="num ${evCls}">${formatMoney(evPL, h.currency || '₮')}</td>
               <td class="num ${plCls}">${h.netBB > 0 ? '+' : ''}${h.netBB.toFixed(1)}</td>
               <td class="num ${(Number(h.rake) || 0) > 0 ? 'rake-val' : 'zero-val'}">${escapeHtml(h.currency || '₮')}${(Number(h.rake) || 0).toFixed(2)}</td>
               <td class="num">${(Number(h.splash) || 0) > 0 ? `<span class="splash-badge">+${escapeHtml(h.currency || '₮')}${Number(h.splash).toFixed(2)}</span>` : '<span style="color:var(--text-muted);">-</span>'}</td>
@@ -4840,7 +4997,7 @@
         toggleEvLineBtn.addEventListener('click', () => {
           showEvLine = !showEvLine;
           toggleEvLineBtn.classList.toggle('active', showEvLine);
-          toggleEvLineBtn.textContent = showEvLine ? 'All-in EV: ON' : 'All-in EV: OFF';
+          toggleEvLineBtn.textContent = showEvLine ? 'EV: ON' : 'EV: OFF';
           renderCumChart();
         });
       }
@@ -4926,7 +5083,7 @@
       }
 
       function applyDashFilters() {
-        dashFilteredHands = allHands.filter(h => matchesFilterState(h, dashFilter));
+        dashFilteredHands = allHands.filter(h => matchesFilterState(h, sharedFilter));
 
         dashFilteredHands.sort((a, b) => {
           const tsCmp = String(a.timestamp || '').localeCompare(String(b.timestamp || ''));
@@ -4991,9 +5148,9 @@
 
         const evEl = document.getElementById('dashKpiEvPL');
         evEl.textContent = formatMoney(evPL, cur);
-        evEl.className = 'kpi-value ' + (evPL > 0 ? 'pos-val' : evPL < 0 ? 'neg-val' : '');
+        evEl.className = 'kpi-value ' + (evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : '');
         const diffEl = document.getElementById('dashKpiEvDiff');
-        diffEl.textContent = `Actual vs EV: ${formatMoney(evDiff, cur)}`;
+        diffEl.textContent = `Winloss vs EV: ${formatMoney(evDiff, cur)}`;
         diffEl.style.color = evDiff > 0 ? 'var(--green)' : evDiff < 0 ? 'var(--red)' : 'var(--text-muted)';
 
         const bbEl = document.getElementById('dashKpiBB100');
@@ -5002,7 +5159,7 @@
         document.getElementById('dashKpiEvBB100').textContent = `EV: ${evBB100 > 0 ? '+' : ''}${evBB100.toFixed(1)} BB/100`;
 
         document.getElementById('dashKpiRake').textContent = `${cur}${rake.toFixed(2)}`;
-        document.getElementById('dashKpiSplash').textContent = `Splash: +${cur}${splash.toFixed(2)}`;
+        document.getElementById('dashKpiSplash').textContent = `+${cur}${splash.toFixed(2)}`;
       }
 
       function renderCumChart() {
@@ -5057,10 +5214,10 @@
         }
 
         const datasets = [{
-          label: isBB ? 'Actual (BB)' : `Actual (${cur})`,
+          label: isBB ? 'Winloss (BB)' : `Winloss (${cur})`,
           data: actualPts,
-          borderColor: '#38bdf8',
-          backgroundColor: 'rgba(56, 189, 248, 0.12)',
+          borderColor: '#22c55e',
+          backgroundColor: 'rgba(34, 197, 94, 0.12)',
           borderWidth: 2.2,
           pointRadius: cumAxis === 'DATE' && labels.length <= 35 ? 3 : 0,
           pointHoverRadius: 5,
@@ -5070,9 +5227,9 @@
 
         if (showEvLine) {
           datasets.push({
-            label: isBB ? 'All-in EV (BB)' : `All-in EV (${cur})`,
+            label: isBB ? 'EV (BB)' : `EV (${cur})`,
             data: evPts,
-            borderColor: '#f59e0b',
+            borderColor: '#38bdf8',
             backgroundColor: 'transparent',
             borderWidth: 2,
             borderDash: [5, 4],
@@ -5165,7 +5322,7 @@
           data: {
             labels,
             datasets: [{
-              label: `Net P/L (${cur})`,
+              label: `Winloss (${cur})`,
               data: vals,
               backgroundColor: bgColors,
               borderColor: bdColors,
@@ -5240,23 +5397,23 @@
             labels,
             datasets: [
               {
-                label: 'Actual P/L',
+                label: 'Winloss',
                 data: actualArr,
+                backgroundColor: 'rgba(34, 197, 94, 0.78)',
+                borderColor: '#22c55e',
+                borderWidth: 1,
+                borderRadius: 4
+              },
+              {
+                label: 'EV',
+                data: evArr,
                 backgroundColor: 'rgba(56, 189, 248, 0.78)',
                 borderColor: '#38bdf8',
                 borderWidth: 1,
                 borderRadius: 4
               },
               {
-                label: 'All-in EV',
-                data: evArr,
-                backgroundColor: 'rgba(245, 158, 11, 0.78)',
-                borderColor: '#f59e0b',
-                borderWidth: 1,
-                borderRadius: 4
-              },
-              {
-                label: 'EV Diff (Actual - EV)',
+                label: 'EV Diff (Winloss - EV)',
                 data: diffArr,
                 backgroundColor: diffArr.map(v => v >= 0 ? 'rgba(34, 197, 94, 0.7)' : 'rgba(244, 63, 94, 0.7)'),
                 borderColor: diffArr.map(v => v >= 0 ? '#22c55e' : '#f43f5e'),
@@ -5355,9 +5512,9 @@
           cell.addEventListener('click', () => {
             const targetDate = cell.dataset.calDate;
             if (!targetDate) return;
-            histFilter.dateFrom = targetDate;
-            histFilter.dateTo = targetDate;
-            histFilter.quickRange = '';
+            sharedFilter.dateFrom = targetDate;
+            sharedFilter.dateTo = targetDate;
+            sharedFilter.quickRange = '';
             currentPage = 1;
             switchPage('history');
             applyFilters();
@@ -5410,7 +5567,7 @@
         } else {
           posBody.innerHTML = posRows.map(r => {
             const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
-            const evCls = r.evPL > 0 ? 'pos-val' : r.evPL < 0 ? 'neg-val' : 'zero-val';
+            const evCls = r.evPL > 0 ? 'ev-pos' : r.evPL < 0 ? 'ev-neg' : 'zero-val';
             const bbCls = r.bb100 > 0 ? 'pos-val' : r.bb100 < 0 ? 'neg-val' : 'zero-val';
             return `
               <tr>
@@ -5439,7 +5596,7 @@
         } else {
           stakesBody.innerHTML = stakesRows.map(r => {
             const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
-            const evCls = r.evPL > 0 ? 'pos-val' : r.evPL < 0 ? 'neg-val' : 'zero-val';
+            const evCls = r.evPL > 0 ? 'ev-pos' : r.evPL < 0 ? 'ev-neg' : 'zero-val';
             const bbCls = r.bb100 > 0 ? 'pos-val' : r.bb100 < 0 ? 'neg-val' : 'zero-val';
             return `
               <tr>

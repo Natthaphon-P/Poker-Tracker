@@ -1903,15 +1903,18 @@
     .lt-row:hover { background: rgba(56, 189, 248, 0.05); }
     .lt-row-main {
       display: grid;
-      grid-template-columns: minmax(115px, 1.2fr) 68px minmax(110px, 2fr);
+      grid-template-columns: minmax(148px, 1.45fr) 56px minmax(95px, 1.8fr);
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 12px;
     }
     .lt-stat-name {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .lt-stat-val {
       font-size: 13px;
@@ -5603,7 +5606,7 @@
             return;
           }
 
-          const cacheHasTk = cache && Array.isArray(cache.hands) && (cache.hands.length === 0 || cache.hands.some(h => Array.isArray(h.tk) || Boolean(h.streetsJson) || Boolean(h.streets)));
+          const cacheHasTk = cache && cache.tkVer === 3 && Array.isArray(cache.hands) && (cache.hands.length === 0 || cache.hands.some(h => Array.isArray(h.tk) || Boolean(h.streetsJson) || Boolean(h.streets)));
           const hasValidCache = !forceFullReload && cacheHasTk && cache.mutateVersion === mutateVer;
 
           if (hasValidCache && cache.hands.length === total) {
@@ -5665,7 +5668,7 @@
           progressBanner.classList.remove('show');
 
           allHands = baseHands;
-          await writeIdbCache({ hands: allHands, totalHands: allHands.length, mutateVersion: mutateVer, cachedAt: Date.now() });
+          await writeIdbCache({ hands: allHands, totalHands: allHands.length, mutateVersion: mutateVer, tkVer: 3, cachedAt: Date.now() });
           updateCacheStatusLabel(allHands.length);
           setSyncStatus('ok', '⚡ Up to date');
           populateStakeOptions();

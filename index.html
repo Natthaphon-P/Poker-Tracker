@@ -2115,6 +2115,125 @@
     body.theme-light .leak-card-study { color: #0369a1; }
     body.theme-light .leak-rank-pill { background: rgba(15, 23, 42, 0.08); color: #0f172a; }
 
+
+    /* Bankroll Ladder (My Position / Take Shot / Move Down) */
+    .br-ladder-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #08151d;
+    }
+    body.theme-light .br-ladder-wrap {
+      background: #f8fafc;
+    }
+    .br-rung {
+      display: grid;
+      grid-template-columns: minmax(110px, 1fr) minmax(110px, 1.3fr) 44px;
+      align-items: center;
+      height: 76px;
+      border-bottom: 1px solid rgba(91, 180, 229, 0.14);
+      padding: 0 0 0 14px;
+      gap: 10px;
+      position: relative;
+      transition: background 0.15s;
+    }
+    .br-rung.is-shot {
+      height: 38px;
+    }
+    .br-rung:last-child { border-bottom: none; }
+    .br-rung.active-rung {
+      background: rgba(250, 204, 21, 0.08);
+    }
+    .br-rung-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .br-rung.is-shot .br-rung-label {
+      font-size: 12px;
+      color: #fbbf24;
+    }
+    body.theme-light .br-rung.is-shot .br-rung-label { color: #b45309; }
+    .br-rung-range {
+      text-align: right;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .br-rung.is-shot .br-rung-range {
+      font-size: 11px;
+    }
+    .br-pillar-cell {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+    }
+    .br-pillar-bg {
+      width: 34px;
+      height: 100%;
+      background: rgba(148, 163, 184, 0.1);
+      border-left: 1px solid rgba(250, 204, 21, 0.22);
+      position: relative;
+    }
+    .br-pillar-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+      transition: height 0.3s ease;
+    }
+    .br-gold-line {
+      position: absolute;
+      left: -4px;
+      right: 0;
+      height: 2.5px;
+      background: #fef08a;
+      box-shadow: 0 0 8px #facc15;
+      z-index: 3;
+      transform: translateY(50%);
+    }
+    .br-advice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12.5px;
+    }
+    .br-top-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .br-kpi-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-content: stretch;
+    }
+    @media (max-width: 900px) {
+      .br-top-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
     /* Bankroll Management */
     .br-goal-track {
       width: 100%;
@@ -2783,51 +2902,54 @@
 
   <!-- Main Content: Bankroll Page -->
   <main class="container" id="bankrollPage" style="display:none;">
-    <section class="kpi-grid-6" aria-label="Bankroll KPIs">
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="br_current">Total Bankroll</span>
-        <span class="kpi-value ev-pos" id="brKpiTotal">₮0.00</span>
-        <span class="kpi-sub" id="brKpiTotalSub">0 BI</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="br_inapp">In-App (CoinPoker)</span>
-        <span class="kpi-value" id="brKpiInApp">₮0.00</span>
-        <span class="kpi-sub" id="brKpiDepWd">Dep ₮0 / Wd ₮0</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="br_offapp">Off-App Reserve</span>
-        <span class="kpi-value splash-val" id="brKpiOffApp">₮0.00</span>
-        <span class="kpi-sub" id="brKpiBonusSub">RB/Bonus: +₮0.00</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="br_poker_wl">Poker Winloss</span>
-        <span class="kpi-value" id="brKpiPoker">₮0.00</span>
-        <span class="kpi-sub" id="brKpiHands">0 hands</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="br_safe_stake">Recommended Stake</span>
-        <span class="kpi-value pos-val" id="brKpiRecStake">NL2</span>
-        <span class="kpi-sub" id="brKpiRecRule">50 Buy-ins rule</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label" data-i18n="br_goal_lbl">Goal Progress</span>
-        <span class="kpi-value" id="brKpiGoalPct">0%</span>
-        <div class="br-goal-track"><div class="br-goal-fill" id="brGoalFill" style="width:0%;"></div></div>
-      </div>
-    </section>
+    <div class="br-top-split">
+      <section class="br-kpi-2x2" aria-label="Bankroll KPIs">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="br_current">Total Bankroll</span>
+          <span class="kpi-value ev-pos" id="brKpiTotal">₮0.00</span>
+          <span class="kpi-sub" id="brKpiTotalSub">0 BI</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="br_poker_wl">Poker Winloss</span>
+          <span class="kpi-value" id="brKpiPoker">₮0.00</span>
+          <span class="kpi-sub" id="brKpiHands">0 hands</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="br_inapp">In-App (CoinPoker)</span>
+          <span class="kpi-value" id="brKpiInApp">₮0.00</span>
+          <span class="kpi-sub" id="brKpiDepWd">Dep ₮0 / Wd ₮0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="br_offapp">Off-App Reserve</span>
+          <span class="kpi-value splash-val" id="brKpiOffApp">₮0.00</span>
+          <span class="kpi-sub" id="brKpiBonusSub">RB/Bonus: +₮0.00</span>
+        </div>
+      </section>
 
-    <section class="card">
+      <section class="card">
       <div class="card-header-row">
-        <div class="card-title" data-i18n="br_chart_title">Bankroll Growth Curve</div>
+        <div class="card-title" data-i18n="br_ladder_title">Stake Ladder &amp; Take Shot Plan</div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span style="font-size:12px; color:var(--text-secondary);" data-i18n="br_target_lbl">Goal (₮):</span>
-          <input class="input" type="number" step="10" min="10" id="brGoalInput" value="500" style="width:95px; height:32px; font-size:13px;" />
           <select class="select" id="brRuleSelect" style="width:auto; height:32px; font-size:12px;">
             <option value="30">30 BI (Aggressive)</option>
             <option value="50" selected>50 BI (Standard)</option>
             <option value="100">100 BI (Safe)</option>
           </select>
+          <select class="select" id="brShotBiSelect" style="width:auto; height:32px; font-size:12px;">
+            <option value="5">Take Shot: 5 BI</option>
+            <option value="10" selected>Take Shot: 10 BI</option>
+          </select>
         </div>
+      </div>
+      <div class="br-ladder-wrap" id="brLadderWrap"></div>
+      <div class="br-advice-bar" id="brAdviceBar"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title" data-i18n="br_chart_title">Bankroll Growth Curve</div>
+
       </div>
       <div class="chart-box-tall">
         <canvas id="brChartCanvas"></canvas>
@@ -2850,13 +2972,20 @@
         </div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 10px; border-radius:8px; background:var(--bg-input); border:1px solid var(--border); margin-bottom:10px; font-size:12px;">
-        <span style="font-weight:700;" data-i18n="br_offapp_edit">Off-App Reserve (₮):</span>
-        <input class="input" type="number" step="0.01" id="brOffAppInput" value="0" style="width:105px; height:32px; font-size:13px;" />
-        <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; color:var(--text-secondary);">
-          <input type="checkbox" id="brAutoReserveChk" checked />
-          <span data-i18n="br_auto_reserve">Auto-move withdrawals to Off-App Reserve</span>
-        </label>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:8px 10px; border-radius:8px; background:var(--bg-input); border:1px solid var(--border); margin-bottom:10px; font-size:12px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-weight:700;" data-i18n="br_offapp_edit">Off-App Reserve (₮):</span>
+          <input class="input" type="number" step="0.01" id="brOffAppInput" value="0" style="width:98px; height:32px; font-size:13px;" />
+          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; color:var(--text-secondary);">
+            <input type="checkbox" id="brAutoReserveChk" checked />
+            <span data-i18n="br_auto_reserve">Auto-move withdrawals to Off-App Reserve</span>
+          </label>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-weight:700; color:var(--accent);" data-i18n="br_adj_lbl">Closing Bal. (₮):</span>
+          <input class="input" type="number" step="0.01" id="brAdjBalInput" placeholder="1.73" style="width:88px; height:32px; font-size:13px;" />
+          <button class="btn btn-sm btn-primary" id="brAdjBtn" type="button" data-i18n="br_adj_btn">&#9878; Adjust In-App</button>
+        </div>
       </div>
       <div class="br-form-grid">
         <div class="field">
@@ -2889,7 +3018,7 @@
         <table style="min-width:520px;">
           <thead>
             <tr>
-              <th data-i18n="br_tx_date">Date</th>
+              <th data-i18n="br_tx_datetime">Date / Time</th>
               <th data-i18n="br_tx_type">Type</th>
               <th data-i18n="br_tx_note">Note</th>
               <th class="num" data-i18n="br_tx_amt">Amount (₮)</th>
@@ -8265,7 +8394,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             return {
-              goal: Number(parsed.goal) || 500,
+              shotBi: (parsed.shotBi === '5' || parsed.shotBi === '10') ? parsed.shotBi : '10',
               rule: Number(parsed.rule) || 50,
               offApp: Number(parsed.offApp) || 0,
               autoReserve: parsed.autoReserve !== false,
@@ -8273,7 +8402,7 @@
             };
           }
         } catch (_) {}
-        return { goal: 500, rule: 50, offApp: 0, autoReserve: true, txs: [] };
+        return { shotBi: '10', rule: 50, offApp: 0, autoReserve: true, txs: [] };
       }
 
       function saveBankrollState(st) {
@@ -8321,12 +8450,12 @@
         const state = loadBankrollState();
         const isTh = currentLang === 'th';
 
-        const goalEl = document.getElementById('brGoalInput');
+        const shotEl = document.getElementById('brShotBiSelect');
         const ruleEl = document.getElementById('brRuleSelect');
         const dateEl = document.getElementById('brTxDate');
         const offAppEl = document.getElementById('brOffAppInput');
         const autoResEl = document.getElementById('brAutoReserveChk');
-        if (goalEl) goalEl.value = state.goal;
+        if (shotEl) shotEl.value = String(state.shotBi || '10');
         if (ruleEl) ruleEl.value = String(state.rule);
         if (dateEl && !dateEl.value) dateEl.value = fmtLocalDate(new Date());
         if (offAppEl) offAppEl.value = state.offApp.toFixed(2);
@@ -8344,12 +8473,13 @@
           }
         }
 
-        let dep = 0, wd = 0, rbBonus = 0;
+        let dep = 0, wd = 0, rbBonus = 0, adjTotal = 0;
         state.txs.forEach(tx => {
           const amt = Number(tx.amount) || 0;
           let delta = 0;
           if (tx.type === 'DEPOSIT') { dep += amt; delta = amt; }
           else if (tx.type === 'WITHDRAW') { wd += amt; delta = -amt; }
+          else if (tx.type === 'ADJUST') { adjTotal += amt; delta = amt; }
           else { rbBonus += amt; delta = amt; }
           if (tx.date) {
             if (!dailyMap[tx.date]) dailyMap[tx.date] = { poker: 0, cash: 0 };
@@ -8357,7 +8487,7 @@
           }
         });
 
-        const inAppBalance = (dep - wd) + rbBonus + pokerWinloss;
+        const inAppBalance = (dep - wd) + rbBonus + adjTotal + pokerWinloss;
         const offAppBalance = Number(state.offApp) || 0;
         const totalBankroll = inAppBalance + offAppBalance;
         const ruleBI = state.rule || 50;
@@ -8390,12 +8520,99 @@
         pkEl.className = 'kpi-value ' + (pokerWinloss >= 0 ? 'pos-val' : 'neg-val');
         document.getElementById('brKpiHands').textContent = `${allHands.length.toLocaleString()} ${isTh ? 'มือ' : 'hands'}`;
 
-        document.getElementById('brKpiRecStake').textContent = recStake.name;
-        document.getElementById('brKpiRecRule').textContent = isTh ? `เกณฑ์ ${ruleBI} Buy-ins` : `${ruleBI} Buy-ins rule`;
+        // Build Bankroll Ladder Rungs (Take Shot zone = exact 5 or 10 BI of next stake)
+        const shotWindowBI = (state.shotBi === '5') ? 5 : 10;
 
-        const goalPct = state.goal > 0 ? Math.max(0, Math.min(100, (totalBankroll / state.goal) * 100)) : 0;
-        document.getElementById('brKpiGoalPct').textContent = `${goalPct.toFixed(1)}%`;
-        document.getElementById('brGoalFill').style.width = `${goalPct}%`;
+        const allRungs = [];
+        for (let i = 0; i < stakesList.length; i++) {
+          const st = stakesList[i];
+          const minSolid = i === 0 ? 0 : st.bi * ruleBI;
+          const nextSt = stakesList[i + 1];
+          const nextSolid = nextSt ? nextSt.bi * ruleBI : Infinity;
+          const shotStart = nextSt ? Math.max(minSolid, nextSolid - (shotWindowBI * nextSt.bi)) : Infinity;
+
+          if (i === 0 || shotStart > minSolid) {
+            allRungs.push({
+              kind: 'SOLID',
+              stake: st,
+              label: st.name,
+              min: minSolid,
+              max: shotStart
+            });
+          }
+          if (nextSt && nextSolid > shotStart) {
+            allRungs.push({
+              kind: 'SHOT',
+              stake: nextSt,
+              label: `Take Shot ${nextSt.name}`,
+              min: shotStart,
+              max: nextSolid,
+              shotWindowBI: Math.round((nextSolid - shotStart) / nextSt.bi)
+            });
+          }
+        }
+
+        let curRungIdx = allRungs.findIndex(r => totalBankroll >= r.min && totalBankroll < r.max);
+        if (curRungIdx === -1) curRungIdx = totalBankroll < 0 ? 0 : allRungs.length - 1;
+
+        const startIdx = Math.max(0, Math.min(allRungs.length - 5, curRungIdx - 1));
+        const visibleRungs = allRungs.slice(startIdx, startIdx + 5).reverse();
+
+        const ladderWrap = document.getElementById('brLadderWrap');
+        ladderWrap.innerHTML = visibleRungs.map(r => {
+          const isCur = allRungs[curRungIdx] === r;
+          let fillPct = 0;
+          if (totalBankroll >= r.max) {
+            fillPct = 100;
+          } else if (isCur) {
+            const span = (r.max === Infinity) ? (r.stake.bi * ruleBI) : Math.max(1, r.max - r.min);
+            fillPct = Math.max(6, Math.min(94, ((totalBankroll - r.min) / span) * 100));
+          }
+
+          const rangeText = r.max === Infinity
+            ? `≥ ₮${r.min.toLocaleString()}`
+            : `₮${r.min.toLocaleString()} – ₮${r.max.toLocaleString()}`;
+          const biSub = r.kind === 'SHOT'
+            ? `(${r.shotWindowBI} BI zone @ ${r.stake.name})`
+            : `(${ruleBI}+ BI)`;
+          return `
+            <div class="br-rung ${r.kind === 'SHOT' ? 'is-shot' : ''} ${isCur ? 'active-rung' : ''}">
+              <div class="br-rung-label">
+                <span>${escapeHtml(r.label)}</span>
+                ${isCur ? `<span class="audit-badge audit-warn" style="margin:0;">₮${totalBankroll.toFixed(0)} (${Math.round(fillPct)}%)</span>` : ''}
+              </div>
+              <div class="br-rung-range">
+                <div>${rangeText}</div>
+                ${r.kind === 'SHOT' ? '' : `<div style="font-size:10.5px; color:var(--text-muted);">${biSub}</div>`}
+              </div>
+              <div class="br-pillar-cell">
+                <div class="br-pillar-bg">
+                  <div class="br-pillar-fill" style="height:${fillPct.toFixed(1)}%;"></div>
+                  ${isCur ? `<div class="br-gold-line" style="bottom:${fillPct.toFixed(1)}%;"></div>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const curRung = allRungs[curRungIdx];
+        const nextRung = allRungs[curRungIdx + 1];
+        const prevRung = allRungs[curRungIdx - 1];
+        const adviceBar = document.getElementById('brAdviceBar');
+        const upText = nextRung
+          ? (isTh
+            ? `<span style="color:var(--green); font-weight:700;">&#9650; อีก +₮${Math.max(0, nextRung.min - totalBankroll).toFixed(2)} จะถึง ${nextRung.label} (ที่ ₮${nextRung.min.toLocaleString()})</span>`
+            : `<span style="color:var(--green); font-weight:700;">&#9650; +₮${Math.max(0, nextRung.min - totalBankroll).toFixed(2)} to ${nextRung.label} (at ₮${nextRung.min.toLocaleString()})</span>`)
+          : '';
+        const downText = (prevRung && curRung.min > 0)
+          ? (isTh
+            ? `<span style="color:var(--amber); font-weight:700;">&#9660; ลงไป ${prevRung.label} หากทุนต่ำกว่า ₮${curRung.min.toLocaleString()}</span>`
+            : `<span style="color:var(--amber); font-weight:700;">&#9660; Move down to ${prevRung.label} if &lt; ₮${curRung.min.toLocaleString()}</span>`)
+          : '';
+        adviceBar.innerHTML = `
+          <div><strong>${isTh ? 'สถานะปัจจุบัน:' : 'Current:'}</strong> <span style="color:var(--accent); font-weight:800;">${escapeHtml(curRung.label)}</span> (${(totalBankroll / curRung.stake.bi).toFixed(1)} BI @ ${curRung.stake.name})</div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">${upText}${downText}</div>
+        `;
 
         const gridEl = document.getElementById('brStakesGrid');
         gridEl.innerHTML = stakesList.map(s => {
@@ -8425,16 +8642,30 @@
             DEPOSIT: isTh ? 'ฝากเงิน (+)' : 'Deposit (+)',
             WITHDRAW: isTh ? 'ถอนเงิน (-)' : 'Withdraw (-)',
             RAKEBACK: 'Rakeback (+)',
-            BONUS: isTh ? 'โบนัส (+)' : 'Bonus (+)'
+            BONUS: isTh ? 'โบนัส (+)' : 'Bonus (+)',
+            ADJUST: isTh ? 'ปรับยอด (Adj)' : 'Adjustment'
           };
           txBody.innerHTML = sortedTxs.map(tx => {
-            const isNeg = tx.type === 'WITHDRAW';
-            const signedAmt = isNeg ? -Math.abs(tx.amount) : Math.abs(tx.amount);
+            const rawAmt = Number(tx.amount) || 0;
+            const signedAmt = tx.type === 'WITHDRAW' ? -Math.abs(rawAmt) : (tx.type === 'ADJUST' ? rawAmt : Math.abs(rawAmt));
+            const isNeg = signedAmt < 0;
+            const badgeCls = tx.type === 'ADJUST' ? 'audit-info' : (isNeg ? 'audit-danger' : 'audit-verified');
+
+            // Extract time from note (e.g. " · 5:32 PM") and move it after Date
+            let noteText = String(tx.note || '');
+            let timePart = '';
+            const tm = noteText.match(/\s*·\s*(\d{1,2}:\d{2}\s*(?:AM|PM)?)/i);
+            if (tm) {
+              timePart = tm[1].trim();
+              noteText = noteText.replace(tm[0], '').trim();
+            }
+            const dateTimeDisplay = timePart ? `${tx.date || '-'} · ${timePart}` : (tx.date || '-');
+
             return `
               <tr>
-                <td>${escapeHtml(tx.date || '-')}</td>
-                <td><span class="audit-badge ${isNeg ? 'audit-danger' : 'audit-verified'}">${escapeHtml(typeLabels[tx.type] || tx.type)}</span></td>
-                <td style="color:var(--text-secondary);">${escapeHtml(tx.note || '-')}</td>
+                <td>${escapeHtml(dateTimeDisplay)}</td>
+                <td><span class="audit-badge ${badgeCls}">${escapeHtml(typeLabels[tx.type] || tx.type)}</span></td>
+                <td style="color:var(--text-secondary);">${escapeHtml(noteText || '-')}</td>
                 <td class="num ${isNeg ? 'neg-val' : 'pos-val'}">${formatMoney(signedAmt, '₮')}</td>
                 <td style="text-align:center;"><button class="btn btn-sm btn-danger br-del-btn" data-txid="${escapeHtml(tx.id)}" type="button">&times;</button></td>
               </tr>
@@ -8555,10 +8786,15 @@
           let txDate = activeDate;
           let timeStr = '';
           const dtMatch = windowText.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*,?\s+(\d{1,2}:\d{2}\s*(?:AM|PM)?)/i);
+          const dtMatchMd = windowText.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),?\s+(\d{1,2}:\d{2}\s*(?:AM|PM)?)/i);
           if (dtMatch) {
             const mm = months[dtMatch[2].toLowerCase().slice(0, 3)] || '01';
             txDate = `${activeYear}-${mm}-${String(dtMatch[1]).padStart(2, '0')}`;
             timeStr = dtMatch[3].trim();
+          } else if (dtMatchMd) {
+            const mm = months[dtMatchMd[1].toLowerCase().slice(0, 3)] || '01';
+            txDate = `${activeYear}-${mm}-${String(dtMatchMd[2]).padStart(2, '0')}`;
+            timeStr = dtMatchMd[3].trim();
           }
 
           const balMatch = windowText.match(/Closing\s*Bal\.?\s*[₮¥₹$T]?\s*([\d,]+(?:\.\d+)?)/i);
@@ -8604,7 +8840,7 @@
           const Tesseract = await loadTesseractIfNeeded();
           const st = loadBankrollState();
           const existingFps = new Set(st.txs.map(t => t.fingerprint).filter(Boolean));
-          let added = 0, dupes = 0;
+          let added = 0, dupes = 0, sawUnredeemed = false;
 
           for (let i = 0; i < files.length; i++) {
             const pct = Math.round(((i + 1) / files.length) * 85) + 10;
@@ -8613,7 +8849,9 @@
             progressPct.textContent = pct + '%';
 
             const res = await Tesseract.recognize(files[i], 'eng');
-            const parsedList = parseCoinPokerTxOcr((res && res.data && res.data.text) || '');
+            const ocrText = (res && res.data && res.data.text) || '';
+            if (/coinraces|pending\s+bonus\s+release/i.test(ocrText)) sawUnredeemed = true;
+            const parsedList = parseCoinPokerTxOcr(ocrText);
             parsedList.forEach(tx => {
               if (existingFps.has(tx.fingerprint)) {
                 dupes++;
@@ -8634,9 +8872,15 @@
             pushBrSettingsToSheet(st);
           }
           renderBankroll();
-          showToast(isTh
-            ? `สแกนสำเร็จ: เพิ่ม ${added} รายการ (ข้ามรายการซ้ำ ${dupes} รายการ)`
-            : `Scanned: added ${added} transactions (${dupes} duplicates skipped)`);
+          if (added === 0 && dupes === 0 && sawUnredeemed) {
+            showToast(isTh
+              ? 'ข้ามรายการ Pending Bonus / CoinRaces (ระบบนับจากยอด Redeemed To Withdrawable เพื่อไม่ให้นับซ้ำ)'
+              : 'Skipped CoinRaces / Pending Bonus (use Redeemed To Withdrawable to avoid double-counting)');
+          } else {
+            showToast(isTh
+              ? `สแกนสำเร็จ: เพิ่ม ${added} รายการ (ข้ามรายการซ้ำ ${dupes} รายการ)`
+              : `Scanned: added ${added} transactions (${dupes} duplicates skipped)`);
+          }
         } catch (err) {
           showToast((isTh ? 'สแกนรูปไม่สำเร็จ: ' : 'OCR failed: ') + (err.message || err));
         } finally {
@@ -8670,6 +8914,55 @@
         showToast(currentLang === 'th' ? 'บันทึกรายการ Bankroll แล้ว' : 'Bankroll transaction added');
       });
 
+      document.getElementById('brAdjBtn').addEventListener('click', () => {
+        const isTh = currentLang === 'th';
+        const targetBal = parseFloat(document.getElementById('brAdjBalInput').value);
+        if (Number.isNaN(targetBal) || targetBal < 0) {
+          showToast(isTh ? 'กรุณาใส่ยอด Closing Bal. ในแอปให้ถูกต้อง' : 'Please enter a valid Closing Bal.');
+          return;
+        }
+        const st = loadBankrollState();
+        let pokerWl = 0;
+        for (let i = 0; i < allHands.length; i++) pokerWl += (Number(allHands[i].netPL) || 0);
+        let txSum = 0;
+        st.txs.forEach(tx => {
+          const a = Number(tx.amount) || 0;
+          if (tx.type === 'WITHDRAW') txSum -= Math.abs(a);
+          else if (tx.type === 'ADJUST') txSum += a;
+          else txSum += Math.abs(a);
+        });
+        const curInApp = round2(txSum + pokerWl);
+        const diff = round2(targetBal - curInApp);
+        if (Math.abs(diff) < 0.01) {
+          showToast(isTh ? 'ยอด In-App ตรงกับ Closing Bal. อยู่แล้ว' : 'In-App Balance already matches!');
+          return;
+        }
+        const now = new Date();
+        const hh = now.getHours();
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ampm = hh >= 12 ? 'PM' : 'AM';
+        const h12 = hh % 12 || 12;
+        const timeStr = `${h12}:${mm} ${ampm}`;
+        const dateStr = fmtLocalDate(now);
+        const diffStr = `${diff >= 0 ? '+' : '-'}₮${Math.abs(diff).toFixed(2)}`;
+        const tx = {
+          id: String(Date.now()) + '_adj_' + Math.random().toString(36).slice(2, 5),
+          fingerprint: `ADJUST|${dateStr}|${timeStr}|${diff.toFixed(2)}|${targetBal.toFixed(2)}`,
+          type: 'ADJUST',
+          amount: diff,
+          date: dateStr,
+          note: `Manual Adjustment · ${timeStr} (Target ₮${targetBal.toFixed(2)} · Diff ${diffStr})`
+        };
+        st.txs.push(tx);
+        saveBankrollState(st);
+        if (hasRemoteBackend) {
+          runGas('saveBankrollTxsBatch', [tx]).catch(() => {});
+        }
+        document.getElementById('brAdjBalInput').value = '';
+        renderBankroll();
+        showToast(isTh ? `ปรับยอด In-App เป็น ₮${targetBal.toFixed(2)} (Diff ${diffStr}) แล้ว` : `Adjusted In-App to ₮${targetBal.toFixed(2)} (Diff ${diffStr})`);
+      });
+
       document.getElementById('brOffAppInput').addEventListener('change', (e) => {
         const st = loadBankrollState();
         st.offApp = Math.max(0, round2(parseFloat(e.target.value) || 0));
@@ -8685,11 +8978,10 @@
         pushBrSettingsToSheet(st);
       });
 
-      document.getElementById('brGoalInput').addEventListener('change', (e) => {
+      document.getElementById('brShotBiSelect').addEventListener('change', (e) => {
         const st = loadBankrollState();
-        st.goal = Math.max(10, parseFloat(e.target.value) || 500);
+        st.shotBi = e.target.value || 'AUTO';
         saveBankrollState(st);
-        pushBrSettingsToSheet(st);
         renderBankroll();
       });
 
@@ -8754,8 +9046,8 @@
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
-          br_stakes_title: 'Stake Readiness (100 BB Buy-ins)', br_tx_title: 'Deposits, Withdrawals & Rakeback',
-          br_tx_type: 'Type', br_tx_amt: 'Amount (₮)', br_tx_date: 'Date', br_tx_note: 'Note', br_add_btn: '+ Add',
+          br_ladder_title: 'Stake Ladder & Take Shot Plan', br_stakes_title: 'Stake Readiness (100 BB Buy-ins)', br_tx_title: 'Deposits, Withdrawals & Rakeback',
+          br_tx_type: 'Type', br_tx_amt: 'Amount (₮)', br_tx_date: 'Date', br_tx_datetime: 'Date / Time', br_tx_note: 'Note', br_add_btn: '+ Add', br_adj_lbl: 'Closing Bal. (₮):', br_adj_btn: '⚖ Adjust In-App',
           settings_title: 'App Settings', settings_lang: 'Language', settings_theme: 'Theme',
           theme_dark: 'Dark', theme_light: 'Light', close_btn: 'Close',
           btn_filter: 'Filter', btn_upload: 'Upload', btn_clear_all: 'Clear All',
@@ -8777,8 +9069,8 @@
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',
-          br_stakes_title: 'ความพร้อมแต่ละระดับ Stake (100 BB)', br_tx_title: 'บันทึกรายการ ฝาก / ถอน / Rakeback',
-          br_tx_type: 'ประเภท', br_tx_amt: 'จำนวนเงิน (₮)', br_tx_date: 'วันที่', br_tx_note: 'หมายเหตุ', br_add_btn: '+ เพิ่มรายการ',
+          br_ladder_title: 'บันไดระดับ Stake & จุด Take Shot', br_stakes_title: 'ความพร้อมแต่ละระดับ Stake (100 BB)', br_tx_title: 'บันทึกรายการ ฝาก / ถอน / Rakeback',
+          br_tx_type: 'ประเภท', br_tx_amt: 'จำนวนเงิน (₮)', br_tx_date: 'วันที่', br_tx_datetime: 'วันที่ / เวลา', br_tx_note: 'หมายเหตุ', br_add_btn: '+ เพิ่มรายการ', br_adj_lbl: 'ยอดจริงในแอป (₮):', br_adj_btn: '⚖ ปรับยอด In-App',
           settings_title: 'ตั้งค่าแอป', settings_lang: 'ภาษา', settings_theme: 'ธีมสี',
           theme_dark: 'โหมดมืด (Dark)', theme_light: 'โหมดสว่าง (Light)', close_btn: 'ปิด',
           btn_filter: 'ตัวกรอง', btn_upload: 'อัปโหลด', btn_clear_all: 'ลบทั้งหมด',

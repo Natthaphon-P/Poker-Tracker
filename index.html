@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#07131a" />
   <title>NP_Poker V 1.2 - Dashboard & Hand History</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" async onload="if(window._onChartJsReady)window._onChartJsReady()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="if(window._onChartJsReady)window._onChartJsReady()"></script>
   <style>
     :root {
       --bg-base: #07131a;
@@ -528,6 +528,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px;
+      min-width: 0;
     }
 
     .filter-grid {
@@ -724,6 +725,7 @@
       max-width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-surface);
@@ -1348,7 +1350,7 @@
 
     @media (max-width: 960px) {
       .dash-grid-2 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .kpi-grid-5 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1427,22 +1429,30 @@
         margin-left: auto !important;
       }
 
-      /* Compact tables with sticky first column */
+      /* Clean 2-row topbar on mobile History so buttons never overlap title */
+      body.page-history .topbar {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+      body.page-history .topbar-left {
+        flex: 1 1 100%;
+        justify-content: flex-start;
+      }
+      body.page-history .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      body.page-history .topbar-actions .btn {
+        flex: 1 1 auto;
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+
+      /* Compact tables without sticky first column lock */
       thead th, tbody td {
         padding: 8px 8px;
         font-size: 12px;
-      }
-      thead th:first-child,
-      tbody td:first-child {
-        position: sticky;
-        left: 0;
-        z-index: 2;
-        background: #0c1e28;
-        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.35);
-      }
-      thead th:first-child {
-        background: #081720;
-        z-index: 3;
       }
 
       .kpi-value {
@@ -5456,6 +5466,16 @@
           renderEvCompChart();
         }
       };
+
+      (function waitForChartJs(attempts) {
+        if (typeof Chart !== 'undefined') {
+          window._onChartJsReady();
+          return;
+        }
+        if (attempts < 60) {
+          setTimeout(() => waitForChartJs(attempts + 1), 150);
+        }
+      })(0);
 
       loadHandsFromSheet(false);
     })();

@@ -1586,17 +1586,75 @@
       align-items: center;
       justify-content: center;
       border-radius: 6px;
-    }
-    .date-pick-btn:hover {
-      color: var(--accent);
-      background: var(--accent-soft);
+      pointer-events: none;
+      z-index: 1;
     }
     .date-native-hidden {
       position: absolute;
+      right: 4px;
+      width: 28px;
+      height: 28px;
       opacity: 0;
-      width: 1px;
-      height: 1px;
-      pointer-events: none;
+      cursor: pointer;
+      z-index: 2;
+      border: none;
+      padding: 0;
+    }
+    .date-native-hidden::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .day-step-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .trend-summary-table {
+      width: 100%;
+      min-width: 0 !important;
+      border-collapse: collapse;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .trend-summary-table tr {
+      border-bottom: 1px solid rgba(91, 180, 229, 0.1);
+    }
+    .trend-summary-table tr:last-child {
+      border-bottom: none;
+    }
+    .trend-summary-table td {
+      padding: 9px 6px;
+    }
+    .trend-summary-table td:first-child {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .trend-summary-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .trend-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 768px) {
+      .trend-controls-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 520px) {
+      .trend-controls-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     .pos-chips {
       display: flex;
@@ -1678,6 +1736,10 @@
         <span>&#128200;</span>
         <span>Dashboard</span>
       </button>
+      <button class="nav-item" data-page="trend" type="button">
+        <span>&#128302;</span>
+        <span>Trend &amp; Variance</span>
+      </button>
       <button class="nav-item" data-page="history" type="button">
         <span>&#128202;</span>
         <span>History</span>
@@ -1729,6 +1791,10 @@
               <button class="date-pick-btn" type="button" data-pick-for="fltDateToNative" title="Pick date">&#128197;</button>
             </div>
           </div>
+        </div>
+        <div class="day-step-row">
+          <button class="btn btn-sm" id="fltPrevDayBtn" type="button">&lsaquo; Prev Day</button>
+          <button class="btn btn-sm" id="fltNextDayBtn" type="button">Next Day &rsaquo;</button>
         </div>
       </div>
 
@@ -1864,7 +1930,7 @@
         <div class="card-title">Cumulative Winloss &amp; EV</div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div class="seg-group" id="cumUnitGroup">
-            <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ Money</button>
+            <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ USDT</button>
             <button class="seg-btn" data-cum-unit="BB" type="button">BB</button>
           </div>
           <div class="seg-group" id="cumAxisGroup">
@@ -1980,6 +2046,64 @@
           </table>
         </div>
       </div>
+    </section>
+  </main>
+
+  <!-- Main Content: Trend & Variance Calculator Page -->
+  <main class="container" id="trendPage" style="display:none;">
+    <section class="card" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="quick-label" style="min-width:56px;">Source:</span>
+        <div class="seg-group" id="trSourceGroup">
+          <button class="seg-btn active" id="trUseActualBtn" type="button">Actual WR</button>
+          <button class="seg-btn" id="trUseEvBtn" type="button">EV WR</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+        <span class="quick-label" style="min-width:56px;">Sample:</span>
+        <button class="chip-btn tr-sample-chip" data-tr-hands="10000" type="button">10k</button>
+        <button class="chip-btn tr-sample-chip" data-tr-hands="25000" type="button">25k</button>
+        <button class="chip-btn tr-sample-chip active" data-tr-hands="50000" type="button">50k</button>
+        <button class="chip-btn tr-sample-chip" data-tr-hands="100000" type="button">100k</button>
+        <button class="chip-btn tr-sample-chip" data-tr-hands="250000" type="button">250k</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="quick-label" style="min-width:56px;">Stake:</span>
+        <select class="select" id="trStakeSelect" style="width:auto; min-width:170px; height:34px; font-size:13px;">
+          <option value="AUTO">Auto (Filtered Avg)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header-row">
+        <div class="card-title">Monte Carlo Variance Simulation (1,000 Runs)</div>
+        <div class="seg-group" id="trUnitGroup">
+          <button class="seg-btn active" data-tr-unit="MONEY" type="button">₮ USDT</button>
+          <button class="seg-btn" data-tr-unit="THB" type="button">฿ THB</button>
+          <button class="seg-btn" data-tr-unit="BB" type="button">BB</button>
+        </div>
+      </div>
+      <div class="chart-box-tall">
+        <canvas id="trendChartCanvas"></canvas>
+      </div>
+      <table class="trend-summary-table" id="trendSummaryTable">
+        <tbody>
+          <tr><td>Calculated Hands</td><td id="trSumHands">50k</td></tr>
+          <tr><td id="trSumWrLabel">BB/100 (Actual WR)</td><td id="trSumWR" class="pos-val">+0.00</td></tr>
+          <tr><td>BB/100 (SD)</td><td id="trSumSD">85.00</td></tr>
+          <tr><td>Big Blind Size</td><td id="trSumBBSize">₮0.05</td></tr>
+          <tr><td>Expected Winnings</td><td id="trSumExpected" class="pos-val">+₮0.00</td></tr>
+          <tr><td>Best Case (95%)</td><td id="trSumBest" class="pos-val">+₮0.00</td></tr>
+          <tr><td>Worst Case (5%)</td><td id="trSumWorst">₮0.00</td></tr>
+          <tr><td>Prob. of Profit / Loss</td><td id="trSumProb">0.0% / 0.0%</td></tr>
+          <tr><td>Min. Bankroll for ROR &lt; 5%</td><td id="trSumMinBR" style="color:var(--accent);">0 Stacks</td></tr>
+          <tr><td>Estimated Time (at your pace)</td><td id="trSumTime" style="color:#facc15;">-</td></tr>
+          <tr><td>Est. Monthly Income (30d)</td><td id="trSumMonthly" class="pos-val">+₮0.00 / mo</td></tr>
+        </tbody>
+      </table>
     </section>
   </main>
 
@@ -2397,25 +2521,29 @@
       drawerBackdrop.addEventListener('click', closeDrawer);
 
       const dashboardPageEl = document.getElementById('dashboardPage');
+      const trendPageEl = document.getElementById('trendPage');
       const historyPageEl = document.getElementById('historyPage');
       const pageSubTagEl = document.getElementById('pageSubTag');
 
       function switchPage(page) {
         activePage = page;
-        document.body.classList.toggle('page-dashboard', page === 'dashboard');
+        document.body.classList.toggle('page-dashboard', page !== 'history');
         document.body.classList.toggle('page-history', page === 'history');
         document.querySelectorAll('.nav-item').forEach(b => {
           b.classList.toggle('active', b.dataset.page === page);
         });
         updateFilterBadge();
+        dashboardPageEl.style.display = page === 'dashboard' ? '' : 'none';
+        if (trendPageEl) trendPageEl.style.display = page === 'trend' ? '' : 'none';
+        historyPageEl.style.display = page === 'history' ? '' : 'none';
         if (page === 'dashboard') {
-          dashboardPageEl.style.display = '';
-          historyPageEl.style.display = 'none';
           if (pageSubTagEl) pageSubTagEl.textContent = 'Dashboard';
           renderDashboard();
+        } else if (page === 'trend') {
+          if (pageSubTagEl) pageSubTagEl.textContent = 'Trend';
+          syncTrendFromHistory(false);
+          runTrendSimulation();
         } else {
-          dashboardPageEl.style.display = 'none';
-          historyPageEl.style.display = '';
           if (pageSubTagEl) pageSubTagEl.textContent = 'History';
           renderActiveTab();
         }
@@ -2486,14 +2614,32 @@
         });
       });
 
-      document.querySelectorAll('.date-pick-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = document.getElementById(btn.dataset.pickFor);
-          if (!target) return;
-          if (typeof target.showPicker === 'function') target.showPicker();
-          else target.click();
-        });
-      });
+      function stepFilterDay(deltaDays) {
+        const baseIso = dmy2ToIso(fltDateFromEl.value) || fltDateFromNative.value || dmy2ToIso(fltDateToEl.value) || fltDateToNative.value || fmtLocalDate(new Date());
+        const parts = baseIso.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + deltaDays);
+        const nextIso = fmtLocalDate(dt);
+        const nextDmy = isoToDmy2(nextIso);
+        fltDateFromNative.value = nextIso;
+        fltDateToNative.value = nextIso;
+        fltDateFromEl.value = nextDmy;
+        fltDateToEl.value = nextDmy;
+        fltLastDaysEl.value = '';
+        document.querySelectorAll('#fltQuickRangeGroup .chip-btn').forEach(b => b.classList.remove('active'));
+
+        sharedFilter = readStateFromDrawer();
+        calMonthInitialized = false;
+        activeSessionHandIds = null;
+        currentPage = 1;
+        applyFilters();
+        updateFilterBadge();
+      }
+
+      const fltPrevDayBtn = document.getElementById('fltPrevDayBtn');
+      const fltNextDayBtn = document.getElementById('fltNextDayBtn');
+      if (fltPrevDayBtn) fltPrevDayBtn.addEventListener('click', () => stepFilterDay(-1));
+      if (fltNextDayBtn) fltNextDayBtn.addEventListener('click', () => stepFilterDay(1));
 
       fltSearchIdToEl.addEventListener('input', () => {
         fltSearchIdToEl.value = fltSearchIdToEl.value.replace(/\D/g, '');
@@ -3187,6 +3333,18 @@
           </div>
         `;
 
+        html += `
+          <div class="hd-street-card" style="padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div style="font-size:12px; color:var(--text-secondary);">
+              <strong style="color:#38bdf8;">EV (${escapeHtml(cur)})</strong> (Current: ${formatMoney(evPL, cur)})
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <input class="input" type="number" step="0.01" id="editEvInput" value="${evPL.toFixed(2)}" style="width:100px; height:34px;" />
+              <button class="btn btn-sm btn-primary" id="saveEvBtn" type="button">Update EV</button>
+            </div>
+          </div>
+        `;
+
         if (splashAmt > 0 || splashDropped > 0) {
           html += `
             <div class="hd-street-card" style="padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -3219,6 +3377,23 @@
             }
           });
         });
+
+        const saveEvBtn = document.getElementById('saveEvBtn');
+        if (saveEvBtn) {
+          saveEvBtn.addEventListener('click', async () => {
+            saveEvBtn.disabled = true;
+            try {
+              const newVal = document.getElementById('editEvInput').value;
+              await updateEvForHand(hand, newVal);
+              applyFilters();
+              openHandModal(hand);
+              showToast(`Updated EV to ${formatMoney(hand.evPL, cur)}`);
+            } catch (err) {
+              showToast('Save failed: ' + (err.message || err));
+              saveEvBtn.disabled = false;
+            }
+          });
+        }
 
         const saveSplashBtn = document.getElementById('saveSplashBtn');
         if (saveSplashBtn) {
@@ -4096,6 +4271,19 @@
           fltStakeSelectEl.innerHTML = optsHtml;
           if (sorted.includes(currentVal)) fltStakeSelectEl.value = currentVal;
         }
+        const trStakeEl = document.getElementById('trStakeSelect');
+        if (trStakeEl) {
+          const prevTr = trStakeEl.value || 'AUTO';
+          const stdStakes = ['₮0.01/₮0.02', '₮0.02/₮0.05', '₮0.05/₮0.10', '₮0.10/₮0.25', '₮0.25/₮0.50', '₮0.50/₮1.00'];
+          const merged = Array.from(new Set(sorted.concat(stdStakes))).sort((a, b) => {
+            const ba = parseFloat(String(a.split('/')[1] || a).replace(/[^\d.]/g, '')) || 0;
+            const bb = parseFloat(String(b.split('/')[1] || b).replace(/[^\d.]/g, '')) || 0;
+            return ba - bb;
+          });
+          trStakeEl.innerHTML = '<option value="AUTO">Auto (Filtered Avg)</option>' +
+            merged.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
+          if (prevTr === 'AUTO' || merged.includes(prevTr)) trStakeEl.value = prevTr;
+        }
       }
 
       function matchesFilterState(h, st) {
@@ -4233,7 +4421,7 @@
         evEl.className = 'kpi-value ' + (evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : '');
         const diffEl = document.getElementById('kpiEvDiff');
         diffEl.textContent = `Winloss vs EV: ${formatMoney(evDiff, currency)}`;
-        diffEl.style.color = evDiff > 0 ? 'var(--green)' : evDiff < 0 ? 'var(--red)' : 'var(--text-muted)';
+        diffEl.style.color = '#facc15';
 
         const bb100El = document.getElementById('kpiBB100');
         bb100El.textContent = `${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}`;
@@ -4275,6 +4463,44 @@
           renderAllHands();
         } else {
           renderAuditTab(flaggedAll);
+        }
+      }
+
+      async function updateEvForHand(hand, newEvVal) {
+        if (!hand.streetsJson && !hand.streets && hasRemoteBackend) {
+          hand.streetsJson = await runGas('getHandDetail', hand.handId);
+        }
+        let streets = {};
+        try {
+          streets = hand.streets || JSON.parse(hand.streetsJson || '{}');
+        } catch (_) {
+          streets = {};
+        }
+
+        const newEv = round2(parseFloat(newEvVal) || 0);
+        hand.evPL = newEv;
+        hand.evBB = hand.bbSize > 0 ? round2(newEv / hand.bbSize) : 0;
+        streets.evPL = newEv;
+        streets.evBB = hand.evBB;
+        streets.auditVerified = true;
+        streets.auditVerifiedAt = new Date().toISOString();
+        hand.auditVerified = true;
+        hand.auditVerifiedAt = streets.auditVerifiedAt;
+        hand._auditCache = null;
+        hand.streetsJson = JSON.stringify(streets);
+
+        if (!hasRemoteBackend) {
+          saveLocalDb(allHands);
+        } else {
+          await runGas('updateHandRecord', hand);
+          const curCache = await readIdbCache();
+          const newMeta = await runGas('getHandsMeta');
+          await writeIdbCache({
+            hands: allHands,
+            totalHands: allHands.length,
+            mutateVersion: (newMeta && newMeta.mutateVersion) ? String(newMeta.mutateVersion) : (curCache ? curCache.mutateVersion : '1'),
+            cachedAt: Date.now()
+          });
         }
       }
 
@@ -4364,7 +4590,12 @@
               <td>${flagHtml}</td>
               <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; color:var(--text-secondary); font-size:12px;">${escapeHtml(notes.join(' | ') || '-')}</td>
               <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
-              <td class="num ${evCls}">${formatMoney(evPL, h.currency || '₮')}</td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <span style="color:var(--text-muted); font-size:12px;">${cur}</span>
+                  <input class="input audit-ev-input ${evCls}" type="number" step="0.01" value="${evPL.toFixed(2)}" style="width:78px; height:32px; padding:0 6px; text-align:right;" />
+                </div>
+              </td>
               <td class="num">
                 <div style="display:inline-flex; align-items:center; gap:4px;">
                   <span style="color:var(--text-muted); font-size:12px;">${cur}</span>
@@ -4384,6 +4615,7 @@
 
           const saveBtn = tr.querySelector('.audit-save-btn');
           const inp = tr.querySelector('.audit-splash-input');
+          const evInp = tr.querySelector('.audit-ev-input');
           const viewBtn = tr.querySelector('.audit-view-btn');
 
           if (saveBtn && inp) {
@@ -4392,9 +4624,12 @@
               saveBtn.disabled = true;
               saveBtn.textContent = '...';
               try {
+                if (evInp) {
+                  await updateEvForHand(hand, evInp.value);
+                }
                 await updateSplashForHand(hand, inp.value);
                 applyFilters();
-                showToast(`Saved Splash for #${hand.handId}`);
+                showToast(`Saved EV & Splash for #${hand.handId}`);
               } catch (err) {
                 showToast('Save failed: ' + (err.message || err));
                 saveBtn.disabled = false;
@@ -5102,8 +5337,13 @@
           if (dashFilteredHands.length > 0) calMonthInitialized = true;
         }
 
+        trendInitialized = false;
         if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
           renderDashboard();
+        }
+        if (trendPageEl && trendPageEl.style.display !== 'none') {
+          syncTrendFromHistory(true, trendPreferEv);
+          runTrendSimulation();
         }
       }
 
@@ -5151,7 +5391,7 @@
         evEl.className = 'kpi-value ' + (evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : '');
         const diffEl = document.getElementById('dashKpiEvDiff');
         diffEl.textContent = `Winloss vs EV: ${formatMoney(evDiff, cur)}`;
-        diffEl.style.color = evDiff > 0 ? 'var(--green)' : evDiff < 0 ? 'var(--red)' : 'var(--text-muted)';
+        diffEl.style.color = '#facc15';
 
         const bbEl = document.getElementById('dashKpiBB100');
         bbEl.textContent = `${bb100 > 0 ? '+' : ''}${bb100.toFixed(1)}`;
@@ -5415,8 +5655,8 @@
               {
                 label: 'EV Diff (Winloss - EV)',
                 data: diffArr,
-                backgroundColor: diffArr.map(v => v >= 0 ? 'rgba(34, 197, 94, 0.7)' : 'rgba(244, 63, 94, 0.7)'),
-                borderColor: diffArr.map(v => v >= 0 ? '#22c55e' : '#f43f5e'),
+                backgroundColor: 'rgba(250, 204, 21, 0.78)',
+                borderColor: '#eab308',
                 borderWidth: 1,
                 borderRadius: 4
               }
@@ -5616,11 +5856,333 @@
       const envBadge = document.getElementById('envBadge');
       if (envBadge) envBadge.textContent = isGasEnv ? '· Google Sheets' : isApiEnv ? '· GitHub + Sheets API' : '· Preview Mode';
 
+
+      // ==================== TREND & VARIANCE CALCULATOR ====================
+      const TREND_THB_RATE = 34.5;
+      let trendUnit = 'MONEY';
+      let trendChartInst = null;
+      let trendInitialized = false;
+      let trendPreferEv = false;
+      let trendSampleHands = 50000;
+
+      function computeHistoryStatsForTrend() {
+        const src = dashFilteredHands.length ? dashFilteredHands : allHands;
+        const n = src.length;
+        if (!n) {
+          return { n: 0, days: 0, handsPerDay: 0, wrBB100: 5.0, evWrBB100: 5.0, stdBB100: 85, bbSize: 0.05 };
+        }
+
+        let sumBB = 0, sumEvBB = 0, sumBbSize = 0, bbCount = 0;
+        const perHandBB = [];
+        const daysSet = new Set();
+        for (let i = 0; i < n; i++) {
+          const h = src[i];
+          const bb = Number(h.netBB) || 0;
+          const evb = getHandEvBB(h);
+          sumBB += bb;
+          sumEvBB += evb;
+          if (Number(h.bbSize) > 0) { sumBbSize += Number(h.bbSize); bbCount++; }
+          if (h.date) daysSet.add(h.date);
+          perHandBB.push(bb);
+        }
+        const meanBB = sumBB / n;
+        let sqDiff = 0;
+        for (let i = 0; i < n; i++) {
+          const d = perHandBB[i] - meanBB;
+          sqDiff += d * d;
+        }
+        const stdPerHand = Math.sqrt(sqDiff / Math.max(1, n - 1));
+        const stdBB100 = Math.max(10, round2(stdPerHand * 10));
+        const avgBbSize = bbCount > 0 ? round2(sumBbSize / bbCount) : 0.05;
+        const wrBB100 = round2((sumBB / n) * 100);
+        const evWrBB100 = round2((sumEvBB / n) * 100);
+        const days = Math.max(1, daysSet.size);
+        const handsPerDay = Math.round(n / days);
+        return { n, days, handsPerDay, wrBB100, evWrBB100, stdBB100, bbSize: avgBbSize };
+      }
+
+      function syncTrendFromHistory(force, preferEv) {
+        if (typeof preferEv === 'boolean') trendPreferEv = preferEv;
+        trendInitialized = true;
+      }
+
+      function randNormal() {
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+      }
+
+      function formatThb(val) {
+        const num = Number(val) || 0;
+        const sign = num > 0 ? '+' : num < 0 ? '-' : '';
+        return `${sign}฿${Math.abs(Math.round(num)).toLocaleString()}`;
+      }
+
+      function getSelectedTrendBbSize(defaultBbSize) {
+        const sel = document.getElementById('trStakeSelect');
+        if (sel && sel.value && sel.value !== 'AUTO') {
+          const parts = sel.value.split('/');
+          const parsed = parseFloat(String(parts[1] || parts[0]).replace(/[^\d.]/g, ''));
+          if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+        }
+        return defaultBbSize;
+      }
+
+      function runTrendSimulation() {
+        const stats = computeHistoryStatsForTrend();
+        const effWr = trendPreferEv ? stats.evWrBB100 : stats.wrBB100;
+        const std100 = stats.stdBB100;
+        const totalHands = trendSampleHands;
+        const bbSize = getSelectedTrendBbSize(stats.bbSize);
+
+        const STEPS = 60;
+        const stepHands = totalHands / STEPS;
+        const step100 = stepHands / 100;
+        const stepMeanBB = effWr * step100;
+        const stepStdBB = std100 * Math.sqrt(step100);
+
+        const RUNS = 1000;
+        const SAMPLE_PATHS = 8;
+        const samplePaths = [];
+        const stepMatrix = Array.from({ length: STEPS + 1 }, () => new Float64Array(RUNS));
+        let winCount = 0;
+
+        for (let r = 0; r < RUNS; r++) {
+          let cumBB = 0;
+          const path = r < SAMPLE_PATHS ? [0] : null;
+          stepMatrix[0][r] = 0;
+          for (let s = 1; s <= STEPS; s++) {
+            cumBB += stepMeanBB + stepStdBB * randNormal();
+            stepMatrix[s][r] = cumBB;
+            if (path) path.push(cumBB);
+          }
+          if (cumBB > 0) winCount++;
+          if (path) samplePaths.push(path);
+        }
+
+        const labels = [];
+        const meanArr = [];
+        const p95Arr = [];
+        const p05Arr = [];
+
+        const mult = trendUnit === 'BB' ? 1 : (trendUnit === 'THB' ? bbSize * TREND_THB_RATE : bbSize);
+
+        for (let s = 0; s <= STEPS; s++) {
+          const hCount = Math.round(s * stepHands);
+          labels.push(hCount >= 1000 ? `${(hCount / 1000).toFixed(0)}k` : String(hCount));
+          const sorted = Array.from(stepMatrix[s]).sort((a, b) => a - b);
+          meanArr.push(round2((effWr * (hCount / 100)) * mult));
+          p95Arr.push(round2(sorted[Math.floor(RUNS * 0.95)] * mult));
+          p05Arr.push(round2(sorted[Math.floor(RUNS * 0.05)] * mult));
+        }
+
+        const expBB = effWr * (totalHands / 100);
+        const finalSorted = Array.from(stepMatrix[STEPS]).sort((a, b) => a - b);
+        const bestBB = finalSorted[Math.floor(RUNS * 0.95)];
+        const worstBB = finalSorted[Math.floor(RUNS * 0.05)];
+
+        const probWin = (winCount / RUNS) * 100;
+        const probLoss = 100 - probWin;
+        const minBankrollBB = effWr > 0.05 ? (Math.log(20) * std100 * std100) / (2 * effWr) : 0;
+        const minStacks = minBankrollBB / 100;
+
+        const paceHandsPerDay = stats.handsPerDay > 0 ? stats.handsPerDay : 1000;
+        const estDays = totalHands / paceHandsPerDay;
+        const timeStr = stats.n > 0
+          ? `~${estDays.toFixed(1)} days (${paceHandsPerDay.toLocaleString()} h/day)`
+          : `~${estDays.toFixed(1)} days (est. 1,000 h/day)`;
+
+        const monthlyHands = paceHandsPerDay * 30;
+        const monthlyBB = effWr * (monthlyHands / 100);
+
+        const fmtVal = (bbVal) => {
+          if (trendUnit === 'BB') return `${bbVal >= 0 ? '+' : ''}${Math.round(bbVal).toLocaleString()} BB`;
+          if (trendUnit === 'THB') return formatThb(bbVal * bbSize * TREND_THB_RATE);
+          return formatMoney(bbVal * bbSize, '₮');
+        };
+
+        // Summary Table (switches cleanly with selected unit)
+        document.getElementById('trSumHands').textContent = totalHands >= 1000
+          ? `${(totalHands / 1000).toFixed(totalHands % 1000 === 0 ? 0 : 1)}k`
+          : totalHands.toLocaleString();
+        document.getElementById('trSumWrLabel').textContent = trendPreferEv ? 'BB/100 (EV WR)' : 'BB/100 (Actual WR)';
+
+        const sumWrEl = document.getElementById('trSumWR');
+        sumWrEl.textContent = `${effWr >= 0 ? '+' : ''}${effWr.toFixed(2)}`;
+        sumWrEl.style.color = effWr >= 0 ? 'var(--green)' : 'var(--red)';
+
+        document.getElementById('trSumSD').textContent = std100.toFixed(2);
+        document.getElementById('trSumBBSize').textContent = trendUnit === 'THB'
+          ? `฿${(bbSize * TREND_THB_RATE).toFixed(2)}`
+          : `₮${bbSize.toFixed(2)}`;
+
+        const sumExpEl = document.getElementById('trSumExpected');
+        sumExpEl.textContent = fmtVal(expBB);
+        sumExpEl.style.color = expBB >= 0 ? 'var(--green)' : 'var(--red)';
+
+        const sumBestEl = document.getElementById('trSumBest');
+        sumBestEl.textContent = fmtVal(bestBB);
+        sumBestEl.style.color = bestBB >= 0 ? 'var(--green)' : 'var(--red)';
+
+        const sumWorstEl = document.getElementById('trSumWorst');
+        sumWorstEl.textContent = fmtVal(worstBB);
+        sumWorstEl.style.color = worstBB >= 0 ? 'var(--green)' : 'var(--red)';
+
+        document.getElementById('trSumProb').textContent = `${probWin.toFixed(1)}% / ${probLoss.toFixed(1)}%`;
+
+        if (minStacks > 0) {
+          const minUnitStr = trendUnit === 'BB'
+            ? `${Math.round(minBankrollBB).toLocaleString()} BB`
+            : (trendUnit === 'THB'
+              ? `฿${Math.round(minStacks * bbSize * 100 * TREND_THB_RATE).toLocaleString()}`
+              : `₮${(minStacks * bbSize * 100).toFixed(0)}`);
+          document.getElementById('trSumMinBR').textContent = `${minStacks.toFixed(1)} Stacks (${minUnitStr})`;
+        } else {
+          document.getElementById('trSumMinBR').textContent = 'N/A (WR ≤ 0)';
+        }
+
+        document.getElementById('trSumTime').textContent = timeStr;
+
+        const sumMonEl = document.getElementById('trSumMonthly');
+        sumMonEl.textContent = `${fmtVal(monthlyBB)} / mo`;
+        sumMonEl.style.color = monthlyBB >= 0 ? 'var(--green)' : 'var(--red)';
+
+        const canvas = document.getElementById('trendChartCanvas');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (trendChartInst) { trendChartInst.destroy(); trendChartInst = null; }
+
+        const formatChartVal = (v) => {
+          if (trendUnit === 'BB') return `${Math.round(v).toLocaleString()} BB`;
+          if (trendUnit === 'THB') return formatThb(v);
+          return formatMoney(v, '₮');
+        };
+
+        const datasets = [
+          {
+            label: 'Best Case (95%)',
+            data: p95Arr,
+            borderColor: '#22c55e',
+            borderWidth: 2.2,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.2
+          },
+          {
+            label: 'Expected Winnings',
+            data: meanArr,
+            borderColor: '#f8fafc',
+            borderWidth: 2.6,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.1
+          },
+          {
+            label: 'Worst Case (5%)',
+            data: p05Arr,
+            borderColor: '#f43f5e',
+            borderWidth: 2.2,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.2
+          }
+        ];
+
+        const sampleColors = [
+          'rgba(56, 189, 248, 0.35)', 'rgba(250, 204, 21, 0.32)',
+          'rgba(167, 139, 250, 0.32)', 'rgba(45, 212, 191, 0.32)',
+          'rgba(251, 146, 60, 0.32)', 'rgba(244, 114, 182, 0.32)'
+        ];
+        samplePaths.forEach((sp, idx) => {
+          datasets.push({
+            label: `Sim #${idx + 1}`,
+            data: sp.map(v => round2(v * mult)),
+            borderColor: sampleColors[idx % sampleColors.length],
+            borderWidth: 1.15,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.15
+          });
+        });
+
+        trendChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                labels: {
+                  color: '#cbd5e1',
+                  boxWidth: 14,
+                  font: { size: 12 },
+                  filter: (item) => !item.text.startsWith('Sim #')
+                }
+              },
+              tooltip: {
+                backgroundColor: '#091821',
+                borderColor: 'rgba(91, 180, 229, 0.35)',
+                borderWidth: 1,
+                filter: (item) => !item.dataset.label.startsWith('Sim #'),
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${formatChartVal(ctx.parsed.y)}`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { color: 'rgba(91, 180, 229, 0.08)' } },
+              y: {
+                ticks: {
+                  color: '#8faab9',
+                  callback: (v) => formatChartVal(v)
+                },
+                grid: { color: 'rgba(91, 180, 229, 0.1)' }
+              }
+            }
+          }
+        });
+      }
+
+      document.getElementById('trUseActualBtn').addEventListener('click', () => {
+        document.getElementById('trUseActualBtn').classList.add('active');
+        document.getElementById('trUseEvBtn').classList.remove('active');
+        syncTrendFromHistory(true, false);
+        runTrendSimulation();
+      });
+      document.getElementById('trUseEvBtn').addEventListener('click', () => {
+        document.getElementById('trUseEvBtn').classList.add('active');
+        document.getElementById('trUseActualBtn').classList.remove('active');
+        syncTrendFromHistory(true, true);
+        runTrendSimulation();
+      });
+      document.querySelectorAll('.tr-sample-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tr-sample-chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          trendSampleHands = parseInt(btn.dataset.trHands, 10) || 50000;
+          runTrendSimulation();
+        });
+      });
+      document.getElementById('trStakeSelect').addEventListener('change', runTrendSimulation);
+      document.querySelectorAll('#trUnitGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#trUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          trendUnit = btn.dataset.trUnit;
+          runTrendSimulation();
+        });
+      });
+
       window._onChartJsReady = function () {
         if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
           renderCumChart();
           renderTimeBarChart();
           renderEvCompChart();
+        }
+        if (trendPageEl && trendPageEl.style.display !== 'none') {
+          runTrendSimulation();
         }
       };
 

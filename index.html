@@ -638,10 +638,23 @@
     }
 
     .kpi-value {
-      font-size: 20px;
+      font-size: clamp(16px, 2.2vw, 20px);
       font-weight: 700;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sticky-col-table th:first-child,
+    .sticky-col-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #0c1e28;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.35);
+    }
+    .sticky-col-table thead th:first-child {
+      background: #081720;
+      z-index: 3;
     }
 
     .kpi-sub {
@@ -1674,6 +1687,150 @@
       background: var(--accent);
       color: #041e2b;
     }
+
+    /* Leak Analysis Horizontal Scrollable Tabs */
+    .leak-tabs-scroll {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-bottom: 12px;
+    }
+    .leak-tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .leak-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s, border-color 0.15s;
+      touch-action: manipulation;
+    }
+    .leak-tab-btn:hover {
+      color: var(--text-primary);
+    }
+    .leak-tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Relative BB/100 Bar */
+    .rel-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 90px;
+    }
+    .rel-bar-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .rel-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* 13x13 Hand Matrix */
+    .matrix-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hand-matrix {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(38px, 1fr));
+      gap: 3px;
+      min-width: 520px;
+    }
+    .hm-cell {
+      aspect-ratio: 1 / 0.92;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #091821;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+      user-select: none;
+      text-align: center;
+    }
+    .hm-cell:hover {
+      transform: scale(1.06);
+      border-color: var(--accent);
+      z-index: 2;
+    }
+    .hm-hand {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.1;
+    }
+    .hm-val {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .hm-cnt {
+      font-size: 8.5px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    /* Leak Cards */
+    .leak-cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .leak-card {
+      background: #091720;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .leak-card.sev-high { border-left-color: var(--red); }
+    .leak-card.sev-med { border-left-color: var(--amber); }
+    .leak-card.sev-ok { border-left-color: var(--green); }
+    .leak-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .leak-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .leak-card-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body class="page-dashboard">
@@ -1739,6 +1896,10 @@
       <button class="nav-item" data-page="trend" type="button">
         <span>&#128302;</span>
         <span>Trend &amp; Variance</span>
+      </button>
+      <button class="nav-item" data-page="leak" type="button">
+        <span>&#128269;</span>
+        <span>Leak Analysis</span>
       </button>
       <button class="nav-item" data-page="history" type="button">
         <span>&#128202;</span>
@@ -2104,6 +2265,147 @@
           <tr><td>Est. Monthly Income (30d)</td><td id="trSumMonthly" class="pos-val">+₮0.00 / mo</td></tr>
         </tbody>
       </table>
+    </section>
+  </main>
+
+  <!-- Main Content: Leak Analysis Page -->
+  <main class="container" id="leakPage" style="display:none;">
+    <section class="card" style="padding-top:8px;">
+      <div class="leak-tabs-scroll" id="leakSubTabs">
+        <button class="leak-tab-btn active" data-leak-tab="pos" type="button">Position &amp; Stakes</button>
+        <button class="leak-tab-btn" data-leak-tab="matrix" type="button">13&times;13 Heatmap</button>
+        <button class="leak-tab-btn" data-leak-tab="redblue" type="button">Red / Blue Line</button>
+        <button class="leak-tab-btn" data-leak-tab="tilt" type="button">Leak Finder &amp; Tilt</button>
+      </div>
+
+      <!-- Sub-tab 1: Position & Stakes Breakdown -->
+      <div id="leakPanelPos">
+        <div class="card-header-row">
+          <div class="card-title">
+            <span>Position &amp; Stakes Breakdown</span>
+            <span id="leakPosSampleNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);"></span>
+          </div>
+          <select class="select" id="leakStakeFilter" style="width:auto; min-width:150px; height:34px; font-size:13px;">
+            <option value="ALL">All Stakes</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="sticky-col-table" style="min-width:640px;">
+            <thead>
+              <tr>
+                <th>Position</th>
+                <th class="num">Hands (n)</th>
+                <th class="num">VPIP %</th>
+                <th class="num">Winloss</th>
+                <th class="num">EV</th>
+                <th class="num">BB/100</th>
+                <th class="num">EV BB/100</th>
+                <th>vs Avg</th>
+              </tr>
+            </thead>
+            <tbody id="leakPosBody">
+              <tr><td colspan="8" class="empty-state">No hands loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="leak-cards-grid" id="leakPosAlerts" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Sub-tab 2: 13x13 Hand Matrix -->
+      <div id="leakPanelMatrix" style="display:none;">
+        <div class="card-header-row">
+          <div class="card-title">
+            <span>13&times;13 Hand Matrix</span>
+            <span id="leakMatrixNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);">Click any cell to view hands</span>
+          </div>
+          <div class="seg-group" id="leakMatrixModeGroup">
+            <button class="seg-btn active" data-hm-mode="BB100" type="button">Winloss (BB/100)</button>
+            <button class="seg-btn" data-hm-mode="FREQ" type="button">Frequency (VPIP %)</button>
+          </div>
+        </div>
+        <div class="matrix-scroll">
+          <div class="hand-matrix" id="leakHandMatrix"></div>
+        </div>
+        <div class="leak-cards-grid" id="leakMatrixAlerts" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Sub-tab 3: Showdown vs Non-Showdown (Red / Blue Line) -->
+      <div id="leakPanelRedBlue" style="display:none;">
+        <div class="card-header-row">
+          <div class="card-title">Showdown (Blue) vs Non-Showdown (Red)</div>
+          <div class="seg-group" id="leakRbUnitGroup">
+            <button class="seg-btn active" data-rb-unit="MONEY" type="button">₮ USDT</button>
+            <button class="seg-btn" data-rb-unit="BB" type="button">BB</button>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-bottom:12px; grid-template-columns: repeat(3, minmax(0, 1fr));">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Winloss</span>
+            <span class="kpi-value" id="rbTotalVal">₮0.00</span>
+            <span class="kpi-sub" id="rbTotalSub">n = 0 hands</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Showdown (Blue Line)</span>
+            <span class="kpi-value ev-pos" id="rbBlueVal">₮0.00</span>
+            <span class="kpi-sub" id="rbBlueSub">0 hands</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Non-Showdown (Red Line)</span>
+            <span class="kpi-value neg-val" id="rbRedVal">₮0.00</span>
+            <span class="kpi-sub" id="rbRedSub">0 hands</span>
+          </div>
+        </div>
+        <div class="chart-box-tall">
+          <canvas id="leakRbChartCanvas"></canvas>
+        </div>
+        <div class="leak-cards-grid" id="leakRbAlerts" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Sub-tab 4: Leak Finder & Tilt Detector -->
+      <div id="leakPanelTilt" style="display:none;">
+        <div class="card-header-row">
+          <div class="card-title">Prioritized Leak Finder &amp; Tilt Detector</div>
+          <span id="leakTiltNote" style="font-size:12px; color:var(--text-secondary);"></span>
+        </div>
+        <div class="leak-cards-grid" id="leakFinderCards"></div>
+
+        <div class="dash-grid-2" style="margin-top:14px;">
+          <div class="card" style="background:#091720;">
+            <div class="card-header-row"><div class="card-title">Session Fatigue (Hand # in Session)</div></div>
+            <div class="table-wrap">
+              <table class="sticky-col-table" style="min-width:0;">
+                <thead>
+                  <tr>
+                    <th>Phase</th>
+                    <th class="num">Hands (n)</th>
+                    <th class="num">VPIP %</th>
+                    <th class="num">Winloss</th>
+                    <th class="num">BB/100</th>
+                  </tr>
+                </thead>
+                <tbody id="leakFatigueBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="background:#091720;">
+            <div class="card-header-row"><div class="card-title">Post-Loss Behavior (15 Hands After &le; -25 BB)</div></div>
+            <div class="table-wrap">
+              <table class="sticky-col-table" style="min-width:0;">
+                <thead>
+                  <tr>
+                    <th>State</th>
+                    <th class="num">Hands (n)</th>
+                    <th class="num">VPIP %</th>
+                    <th class="num">Avg Inv (BB)</th>
+                    <th class="num">BB/100</th>
+                  </tr>
+                </thead>
+                <tbody id="leakTiltBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -2522,6 +2824,7 @@
 
       const dashboardPageEl = document.getElementById('dashboardPage');
       const trendPageEl = document.getElementById('trendPage');
+      const leakPageEl = document.getElementById('leakPage');
       const historyPageEl = document.getElementById('historyPage');
       const pageSubTagEl = document.getElementById('pageSubTag');
 
@@ -2535,6 +2838,7 @@
         updateFilterBadge();
         dashboardPageEl.style.display = page === 'dashboard' ? '' : 'none';
         if (trendPageEl) trendPageEl.style.display = page === 'trend' ? '' : 'none';
+        if (leakPageEl) leakPageEl.style.display = page === 'leak' ? '' : 'none';
         historyPageEl.style.display = page === 'history' ? '' : 'none';
         if (page === 'dashboard') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Dashboard';
@@ -2543,6 +2847,9 @@
           if (pageSubTagEl) pageSubTagEl.textContent = 'Trend';
           syncTrendFromHistory(false);
           runTrendSimulation();
+        } else if (page === 'leak') {
+          if (pageSubTagEl) pageSubTagEl.textContent = 'Leak Analysis';
+          renderLeakAnalysis();
         } else {
           if (pageSubTagEl) pageSubTagEl.textContent = 'History';
           renderActiveTab();
@@ -4284,6 +4591,12 @@
             merged.map(st => `<option value="${escapeHtml(st)}">${escapeHtml(st)}</option>`).join('');
           if (prevTr === 'AUTO' || merged.includes(prevTr)) trStakeEl.value = prevTr;
         }
+        const leakStakeEl = document.getElementById('leakStakeFilter');
+        if (leakStakeEl) {
+          const prevLk = leakStakeEl.value || 'ALL';
+          leakStakeEl.innerHTML = optsHtml;
+          if (sorted.includes(prevLk)) leakStakeEl.value = prevLk;
+        }
       }
 
       function matchesFilterState(h, st) {
@@ -5345,6 +5658,9 @@
           syncTrendFromHistory(true, trendPreferEv);
           runTrendSimulation();
         }
+        if (leakPageEl && leakPageEl.style.display !== 'none') {
+          renderLeakAnalysis();
+        }
       }
 
       function renderDashboard() {
@@ -6175,6 +6491,585 @@
         });
       });
 
+
+      // ==================== LEAK ANALYSIS MODULE ====================
+      let currentLeakTab = 'pos';
+      let leakHmMode = 'BB100';
+      let leakRbUnit = 'MONEY';
+      let leakRbChartInst = null;
+
+      function isHandVpip(h) {
+        const inv = Number(h.invested) || 0;
+        const bb = Number(h.bbSize) || 0;
+        if (inv <= 0) return false;
+        if (bb <= 0) return inv > 0;
+        if (h.position === 'SB' || h.position === 'BTN/SB') return inv > bb * 0.55;
+        if (h.position === 'BB') return inv > bb * 1.05;
+        return inv > 0.001;
+      }
+
+      function getCanonicalHand(cardsStr) {
+        if (!cardsStr) return '';
+        const parts = String(cardsStr).trim().split(/\s+/);
+        if (parts.length !== 2) return '';
+        const order = 'AKQJT98765432';
+        let r1 = parts[0].slice(0, -1).toUpperCase();
+        let s1 = parts[0].slice(-1).toLowerCase();
+        let r2 = parts[1].slice(0, -1).toUpperCase();
+        let s2 = parts[1].slice(-1).toLowerCase();
+        if (r1 === '10') r1 = 'T';
+        if (r2 === '10') r2 = 'T';
+        const i1 = order.indexOf(r1);
+        const i2 = order.indexOf(r2);
+        if (i1 === -1 || i2 === -1) return '';
+        if (i1 === i2) return r1 + r2;
+        if (i1 < i2) return r1 + r2 + (s1 === s2 ? 's' : 'o');
+        return r2 + r1 + (s1 === s2 ? 's' : 'o');
+      }
+
+      function isShowdownHand(h) {
+        if (h.streets && Array.isArray(h.streets.showdown)) {
+          return h.streets.showdown.length > 0;
+        }
+        if (h.streetsJson) {
+          try {
+            const st = JSON.parse(h.streetsJson);
+            if (Array.isArray(st.showdown)) return st.showdown.length > 0;
+          } catch (_) {}
+        }
+        if (!h.board) return false;
+        const cards = String(h.board).trim().split(/\s+/).filter(Boolean);
+        return cards.length >= 5;
+      }
+
+      function getLeakSourceHands() {
+        const stakeVal = document.getElementById('leakStakeFilter') ? document.getElementById('leakStakeFilter').value : 'ALL';
+        const base = dashFilteredHands.length ? dashFilteredHands : allHands;
+        if (stakeVal && stakeVal !== 'ALL') {
+          return base.filter(h => h.stakes === stakeVal);
+        }
+        return base;
+      }
+
+      function renderLeakAnalysis() {
+        if (currentLeakTab === 'pos') renderLeakPosBreakdown();
+        else if (currentLeakTab === 'matrix') renderLeakHandMatrix();
+        else if (currentLeakTab === 'redblue') renderLeakRedBlue();
+        else if (currentLeakTab === 'tilt') renderLeakFinderTilt();
+      }
+
+      function renderLeakPosBreakdown() {
+        const hands = getLeakSourceHands();
+        const body = document.getElementById('leakPosBody');
+        const noteEl = document.getElementById('leakPosSampleNote');
+        const alertsEl = document.getElementById('leakPosAlerts');
+        if (!body) return;
+
+        noteEl.textContent = `n = ${hands.length.toLocaleString()} hands`;
+        if (!hands.length) {
+          body.innerHTML = '<tr><td colspan="8" class="empty-state">No hands loaded.</td></tr>';
+          alertsEl.innerHTML = '';
+          return;
+        }
+
+        const cur = (hands[0] && hands[0].currency) || '₮';
+        const map = {};
+        let totalBB = 0;
+
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const pos = h.position || 'Unknown';
+          if (!map[pos]) map[pos] = { pos, n: 0, vpip: 0, netPL: 0, evPL: 0, netBB: 0, evBB: 0 };
+          map[pos].n++;
+          if (isHandVpip(h)) map[pos].vpip++;
+          map[pos].netPL += (Number(h.netPL) || 0);
+          map[pos].evPL += getHandEvPL(h);
+          map[pos].netBB += (Number(h.netBB) || 0);
+          map[pos].evBB += getHandEvBB(h);
+          totalBB += (Number(h.netBB) || 0);
+        }
+
+        const avgBB100 = (totalBB / hands.length) * 100;
+        const rows = Object.values(map).map(r => ({
+          ...r,
+          vpipPct: r.n > 0 ? (r.vpip / r.n) * 100 : 0,
+          bb100: r.n > 0 ? (r.netBB / r.n) * 100 : 0,
+          evBB100: r.n > 0 ? (r.evBB / r.n) * 100 : 0
+        })).sort((a, b) => (POS_ORDER[a.pos] || 99) - (POS_ORDER[b.pos] || 99));
+
+        const maxAbsDiff = Math.max(10, ...rows.map(r => Math.abs(r.bb100 - avgBB100)));
+
+        body.innerHTML = rows.map(r => {
+          const plCls = r.netPL > 0 ? 'pos-val' : r.netPL < 0 ? 'neg-val' : 'zero-val';
+          const evCls = r.evPL > 0 ? 'ev-pos' : r.evPL < 0 ? 'ev-neg' : 'zero-val';
+          const bbCls = r.bb100 > 0 ? 'pos-val' : r.bb100 < 0 ? 'neg-val' : 'zero-val';
+          const diff = r.bb100 - avgBB100;
+          const barPct = Math.min(100, Math.max(8, Math.round((Math.abs(diff) / maxAbsDiff) * 100)));
+          const barColor = diff >= 0 ? 'var(--green)' : 'var(--red)';
+          return `
+            <tr>
+              <td><span class="pos-badge">${escapeHtml(r.pos)}</span></td>
+              <td class="num">${r.n.toLocaleString()}</td>
+              <td class="num">${r.vpipPct.toFixed(1)}%</td>
+              <td class="num ${plCls}">${formatMoney(r.netPL, cur)}</td>
+              <td class="num ${evCls}">${formatMoney(r.evPL, cur)}</td>
+              <td class="num ${bbCls}">${r.bb100 >= 0 ? '+' : ''}${r.bb100.toFixed(1)}</td>
+              <td class="num ${r.evBB100 >= 0 ? 'ev-pos' : 'ev-neg'}">${r.evBB100 >= 0 ? '+' : ''}${r.evBB100.toFixed(1)}</td>
+              <td>
+                <div class="rel-bar-wrap" title="vs Avg (${avgBB100.toFixed(1)} BB/100)">
+                  <div class="rel-bar-track"><div class="rel-bar-fill" style="width:${barPct}%; background:${barColor};"></div></div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        const alerts = [];
+        const sb = rows.find(r => r.pos === 'SB');
+        const bb = rows.find(r => r.pos === 'BB');
+        const btn = rows.find(r => r.pos === 'BTN');
+        if (sb && sb.n >= 50 && sb.bb100 < -20) {
+          alerts.push({ sev: 'high', title: `SB Bleeding (${sb.bb100.toFixed(1)} BB/100, n = ${sb.n.toLocaleString()})`, desc: `VPIP in SB is ${sb.vpipPct.toFixed(1)}%. Consider tightening flat-calls OOP and using a 3-bet-or-fold strategy.` });
+        }
+        if (bb && bb.n >= 50 && bb.bb100 < -40) {
+          alerts.push({ sev: 'high', title: `BB Bleeding (${bb.bb100.toFixed(1)} BB/100, n = ${bb.n.toLocaleString()})`, desc: `Losing heavily in BB (VPIP ${bb.vpipPct.toFixed(1)}%). Review defending weak offsuit hands vs late-position opens and 3-bets.` });
+        }
+        if (btn && btn.n >= 50 && btn.bb100 < 10) {
+          alerts.push({ sev: 'med', title: `BTN Under-winrate (${btn.bb100 >= 0 ? '+' : ''}${btn.bb100.toFixed(1)} BB/100, n = ${btn.n.toLocaleString()})`, desc: `BTN is the most profitable seat on the table. VPIP is ${btn.vpipPct.toFixed(1)}% — check if you are stealing enough or c-betting too passively.` });
+        }
+        if (!alerts.length) {
+          alerts.push({ sev: 'ok', title: 'Position Winrates Look Balanced', desc: `No major positional bleeding detected across n = ${hands.length.toLocaleString()} hands.` });
+        }
+        alertsEl.innerHTML = alerts.map(a => `
+          <div class="leak-card sev-${a.sev}">
+            <div class="leak-card-top"><span class="leak-card-title">${escapeHtml(a.title)}</span></div>
+            <div class="leak-card-desc">${escapeHtml(a.desc)}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderLeakHandMatrix() {
+        const hands = dashFilteredHands.length ? dashFilteredHands : allHands;
+        const grid = document.getElementById('leakHandMatrix');
+        const alertsEl = document.getElementById('leakMatrixAlerts');
+        if (!grid) return;
+
+        const ranks = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'];
+        const stats = {};
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const key = getCanonicalHand(h.heroCards);
+          if (!key) continue;
+          if (!stats[key]) stats[key] = { key, dealt: 0, vpip: 0, netBB: 0, netPL: 0, list: [] };
+          stats[key].dealt++;
+          if (isHandVpip(h)) stats[key].vpip++;
+          stats[key].netBB += (Number(h.netBB) || 0);
+          stats[key].netPL += (Number(h.netPL) || 0);
+          stats[key].list.push(h);
+        }
+
+        let html = '';
+        for (let r = 0; r < 13; r++) {
+          for (let c = 0; c < 13; c++) {
+            const label = r === c ? ranks[r] + ranks[c] : (r < c ? ranks[r] + ranks[c] + 's' : ranks[c] + ranks[r] + 'o');
+            const st = stats[label];
+            let bg = '#091821';
+            let valTxt = '-';
+            let cntTxt = '0';
+            let valColor = 'var(--text-muted)';
+
+            if (st && st.dealt > 0) {
+              const bb100 = (st.netBB / st.dealt) * 100;
+              const freq = (st.vpip / st.dealt) * 100;
+              cntTxt = `n=${st.dealt}`;
+              if (leakHmMode === 'BB100') {
+                valTxt = `${bb100 >= 0 ? '+' : ''}${bb100.toFixed(0)}`;
+                const alpha = Math.min(0.65, Math.max(0.12, Math.abs(bb100) / 120));
+                if (bb100 > 0) {
+                  bg = `rgba(34, 197, 94, ${alpha.toFixed(2)})`;
+                  valColor = '#86efac';
+                } else if (bb100 < 0) {
+                  bg = `rgba(244, 63, 94, ${alpha.toFixed(2)})`;
+                  valColor = '#fda4af';
+                }
+              } else {
+                valTxt = `${freq.toFixed(0)}%`;
+                const alpha = Math.min(0.75, Math.max(0.08, freq / 100));
+                bg = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
+                valColor = '#e0f2fe';
+              }
+            }
+
+            html += `
+              <div class="hm-cell" data-hm-hand="${label}" style="background:${bg};">
+                <span class="hm-hand">${label}</span>
+                <span class="hm-val" style="color:${valColor};">${valTxt}</span>
+                <span class="hm-cnt">${cntTxt}</span>
+              </div>
+            `;
+          }
+        }
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('.hm-cell').forEach(cell => {
+          cell.addEventListener('click', () => {
+            const key = cell.dataset.hmHand;
+            const st = stats[key];
+            if (!st || !st.list.length) {
+              showToast(`No hands recorded for ${key}`);
+              return;
+            }
+            const cur = (st.list[0] && st.list[0].currency) || '₮';
+            const bb100 = (st.netBB / st.dealt) * 100;
+            const freq = (st.vpip / st.dealt) * 100;
+            handModalTitle.textContent = `${key} — n = ${st.dealt} hands`;
+            const sortedList = st.list.slice().sort((a, b) => Math.abs(b.netPL) - Math.abs(a.netPL)).slice(0, 60);
+            handModalBody.innerHTML = `
+              <div class="hd-tags-row">
+                <span class="hd-tag-pill">VPIP: <strong>${freq.toFixed(1)}%</strong></span>
+                <span class="hd-tag-pill">Winloss: <strong class="${st.netPL >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(st.netPL, cur)}</strong></span>
+                <span class="hd-tag-pill">BB/100: <strong class="${bb100 >= 0 ? 'pos-val' : 'neg-val'}">${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)}</strong></span>
+              </div>
+              <div class="table-wrap">
+                <table style="min-width:0;">
+                  <thead><tr><th>Date</th><th>Pos</th><th>Cards</th><th class="num">Winloss</th><th class="num">BB</th></tr></thead>
+                  <tbody>
+                    ${sortedList.map((hh, idx) => `
+                      <tr class="clickable hm-drill-row" data-hidx="${idx}">
+                        <td>${escapeHtml(hh.timestamp.slice(0, 16))}</td>
+                        <td><span class="pos-badge">${escapeHtml(hh.position || '-')}</span></td>
+                        <td>${renderCardsHtml(hh.heroCards)}</td>
+                        <td class="num ${hh.netPL >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(hh.netPL, hh.currency || cur)}</td>
+                        <td class="num ${hh.netBB >= 0 ? 'pos-val' : 'neg-val'}">${hh.netBB >= 0 ? '+' : ''}${Number(hh.netBB).toFixed(1)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+            handModalBody.querySelectorAll('.hm-drill-row').forEach(tr => {
+              tr.addEventListener('click', () => {
+                const target = sortedList[parseInt(tr.dataset.hidx, 10)];
+                if (target) openHandModal(target);
+              });
+            });
+            handModalBackdrop.classList.add('open');
+          });
+        });
+
+        const losers = Object.values(stats)
+          .filter(s => s.dealt >= 15 && s.netBB < -5)
+          .sort((a, b) => a.netBB - b.netBB)
+          .slice(0, 3);
+        alertsEl.innerHTML = losers.length ? losers.map(s => `
+          <div class="leak-card sev-high">
+            <div class="leak-card-top">
+              <span class="leak-card-title">Top Losing Hand: ${escapeHtml(s.key)} (${s.netBB.toFixed(1)} BB, n = ${s.dealt})</span>
+            </div>
+            <div class="leak-card-desc">Played ${(s.vpip / s.dealt * 100).toFixed(1)}% of the time (${((s.netBB / s.dealt) * 100).toFixed(1)} BB/100). Click ${escapeHtml(s.key)} in the matrix above to inspect individual hands.</div>
+          </div>
+        `).join('') : '<div class="leak-card sev-ok"><div class="leak-card-title">No major single-hand leaks (min n = 15)</div></div>';
+      }
+
+      function renderLeakRedBlue() {
+        const hands = (dashFilteredHands.length ? dashFilteredHands : allHands).slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+        const canvas = document.getElementById('leakRbChartCanvas');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (leakRbChartInst) { leakRbChartInst.destroy(); leakRbChartInst = null; }
+
+        const cur = (hands[0] && hands[0].currency) || '₮';
+        const isBB = leakRbUnit === 'BB';
+        let tot = 0, blue = 0, red = 0, blueCnt = 0, redCnt = 0;
+
+        const maxPts = 240;
+        const step = hands.length > maxPts ? Math.ceil(hands.length / maxPts) : 1;
+        const labels = hands.length ? ['0'] : [];
+        const totPts = hands.length ? [0] : [];
+        const bluePts = hands.length ? [0] : [];
+        const redPts = hands.length ? [0] : [];
+
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const val = isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
+          tot += val;
+          if (isShowdownHand(h)) {
+            blue += val;
+            blueCnt++;
+          } else {
+            red += val;
+            redCnt++;
+          }
+          if ((i + 1) % step === 0 || i === hands.length - 1) {
+            labels.push(`#${i + 1}`);
+            totPts.push(round2(tot));
+            bluePts.push(round2(blue));
+            redPts.push(round2(red));
+          }
+        }
+
+        const fmt = (v) => isBB ? `${v >= 0 ? '+' : ''}${v.toFixed(1)} BB` : formatMoney(v, cur);
+        document.getElementById('rbTotalVal').textContent = fmt(tot);
+        document.getElementById('rbTotalVal').className = 'kpi-value ' + (tot >= 0 ? 'pos-val' : 'neg-val');
+        document.getElementById('rbTotalSub').textContent = `n = ${hands.length.toLocaleString()} hands`;
+
+        document.getElementById('rbBlueVal').textContent = fmt(blue);
+        document.getElementById('rbBlueSub').textContent = `${blueCnt.toLocaleString()} river/SD est. hands`;
+
+        document.getElementById('rbRedVal').textContent = fmt(red);
+        document.getElementById('rbRedSub').textContent = `${redCnt.toLocaleString()} non-SD hands`;
+
+        const alertsEl = document.getElementById('leakRbAlerts');
+        if (hands.length > 0) {
+          let diagTitle = 'Balanced Showdown & Non-Showdown Profile';
+          let diagDesc = 'Both lines are tracking reasonably relative to your total winrate.';
+          let sev = 'ok';
+          if (red < 0 && blue > 0 && Math.abs(red) > blue * 0.85) {
+            sev = 'med';
+            diagTitle = 'Steep Red Line Drop vs Positive Blue Line';
+            diagDesc = 'You are winning at Showdown but losing heavily without Showdown. Look for spots to c-bet, steal blinds, or barrel turn/river more aggressively instead of folding.';
+          } else if (red > 0 && tot < 0) {
+            sev = 'high';
+            diagTitle = 'High Red Line but Losing Overall';
+            diagDesc = 'Winning small pots without showdown, but losing large pots at showdown. Reduce thin bluffs against calling stations and tighten value-betting/hero-calling.';
+          }
+          alertsEl.innerHTML = `<div class="leak-card sev-${sev}"><div class="leak-card-top"><span class="leak-card-title">${diagTitle}</span></div><div class="leak-card-desc">${diagDesc}</div></div>`;
+        } else {
+          alertsEl.innerHTML = '';
+        }
+
+        leakRbChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Total Winloss', data: totPts, borderColor: '#22c55e', borderWidth: 2.4, pointRadius: 0, fill: false, tension: 0.15 },
+              { label: 'Showdown (Blue Line)', data: bluePts, borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0, fill: false, tension: 0.15 },
+              { label: 'Non-Showdown (Red Line)', data: redPts, borderColor: '#f43f5e', borderWidth: 2, pointRadius: 0, fill: false, tension: 0.15 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { labels: { color: '#cbd5e1', boxWidth: 14, font: { size: 12 } } },
+              tooltip: {
+                backgroundColor: '#091821',
+                borderColor: 'rgba(91, 180, 229, 0.35)',
+                borderWidth: 1,
+                callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmt(ctx.parsed.y)}` }
+              }
+            },
+            scales: {
+              x: { ticks: { color: '#8faab9', maxTicksLimit: 10 }, grid: { color: 'rgba(91, 180, 229, 0.08)' } },
+              y: { ticks: { color: '#8faab9', callback: (v) => fmt(v) }, grid: { color: 'rgba(91, 180, 229, 0.08)' } }
+            }
+          }
+        });
+      }
+
+      function renderLeakFinderTilt() {
+        const hands = (dashFilteredHands.length ? dashFilteredHands : allHands).slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+        const cardsEl = document.getElementById('leakFinderCards');
+        const fatBody = document.getElementById('leakFatigueBody');
+        const tiltBody = document.getElementById('leakTiltBody');
+        const noteEl = document.getElementById('leakTiltNote');
+        if (!cardsEl) return;
+
+        noteEl.textContent = `n = ${hands.length.toLocaleString()} hands`;
+        if (!hands.length) {
+          cardsEl.innerHTML = '<div class="empty-state">No hands loaded.</div>';
+          fatBody.innerHTML = '';
+          tiltBody.innerHTML = '';
+          return;
+        }
+
+        const cur = (hands[0] && hands[0].currency) || '₮';
+
+        // 1. Session Fatigue (1-100, 101-300, 301+)
+        const buckets = [
+          { label: 'Hands 1–100', n: 0, vpip: 0, netPL: 0, netBB: 0 },
+          { label: 'Hands 101–300', n: 0, vpip: 0, netPL: 0, netBB: 0 },
+          { label: 'Hands 301+', n: 0, vpip: 0, netPL: 0, netBB: 0 }
+        ];
+        const parseTsMs = (ts) => {
+          if (!ts) return NaN;
+          const d = new Date(String(ts).trim().replace(' ', 'T'));
+          return d.getTime();
+        };
+        let sessIdx = 0;
+        let prevTsMs = NaN;
+        const SESSION_GAP_MS = 30 * 60 * 1000;
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const curTsMs = parseTsMs(h.timestamp || (h.date && h.time ? `${h.date} ${h.time}` : ''));
+          if (!Number.isNaN(prevTsMs) && !Number.isNaN(curTsMs) && (curTsMs - prevTsMs) >= 0 && (curTsMs - prevTsMs) <= SESSION_GAP_MS) {
+            sessIdx++;
+          } else {
+            sessIdx = 1;
+          }
+          prevTsMs = curTsMs;
+          const b = sessIdx <= 100 ? buckets[0] : sessIdx <= 300 ? buckets[1] : buckets[2];
+          b.n++;
+          if (isHandVpip(h)) b.vpip++;
+          b.netPL += (Number(h.netPL) || 0);
+          b.netBB += (Number(h.netBB) || 0);
+        }
+
+        fatBody.innerHTML = buckets.map(b => {
+          const vpip = b.n > 0 ? (b.vpip / b.n) * 100 : 0;
+          const bb100 = b.n > 0 ? (b.netBB / b.n) * 100 : 0;
+          return `
+            <tr>
+              <td>${b.label}</td>
+              <td class="num">${b.n.toLocaleString()}</td>
+              <td class="num">${vpip.toFixed(1)}%</td>
+              <td class="num ${b.netPL >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(b.netPL, cur)}</td>
+              <td class="num ${bb100 >= 0 ? 'pos-val' : 'neg-val'}">${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        // 2. Post-Loss Behavior (15 hands after <= -25 BB)
+        const baseStats = { n: 0, vpip: 0, invBB: 0, netBB: 0 };
+        const postStats = { n: 0, vpip: 0, invBB: 0, netBB: 0 };
+        let tiltWindow = 0;
+
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const bbSize = Number(h.bbSize) || 0.05;
+          const invBB = bbSize > 0 ? (Number(h.invested) || 0) / bbSize : 0;
+          const netBB = Number(h.netBB) || 0;
+          const vpip = isHandVpip(h) ? 1 : 0;
+
+          if (tiltWindow > 0) {
+            postStats.n++;
+            postStats.vpip += vpip;
+            postStats.invBB += invBB;
+            postStats.netBB += netBB;
+            tiltWindow--;
+          } else {
+            baseStats.n++;
+            baseStats.vpip += vpip;
+            baseStats.invBB += invBB;
+            baseStats.netBB += netBB;
+          }
+
+          if (netBB <= -25) {
+            tiltWindow = 15;
+          }
+        }
+
+        const renderTiltRow = (label, st) => {
+          const vpip = st.n > 0 ? (st.vpip / st.n) * 100 : 0;
+          const avgInv = st.n > 0 ? st.invBB / st.n : 0;
+          const bb100 = st.n > 0 ? (st.netBB / st.n) * 100 : 0;
+          return `
+            <tr>
+              <td>${label}</td>
+              <td class="num">${st.n.toLocaleString()}</td>
+              <td class="num">${vpip.toFixed(1)}%</td>
+              <td class="num">${avgInv.toFixed(2)} BB</td>
+              <td class="num ${bb100 >= 0 ? 'pos-val' : 'neg-val'}">${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)}</td>
+            </tr>
+          `;
+        };
+        tiltBody.innerHTML = renderTiltRow('Baseline (Normal)', baseStats) + renderTiltRow('Post-Loss (15h)', postStats);
+
+        // 3. Prioritized Leak Cards sorted by Estimated BB Lost
+        const leaks = [];
+        if (postStats.n >= 30) {
+          const baseVpip = (baseStats.vpip / Math.max(1, baseStats.n)) * 100;
+          const postVpip = (postStats.vpip / postStats.n) * 100;
+          const baseBb100 = (baseStats.netBB / Math.max(1, baseStats.n)) * 100;
+          const postBb100 = (postStats.netBB / postStats.n) * 100;
+          if (postBb100 < baseBb100 - 5 || postVpip > baseVpip + 3) {
+            const estLost = Math.min(0, postStats.netBB);
+            leaks.push({
+              lostBB: Math.abs(estLost),
+              sev: 'high',
+              title: `Post-Loss Tilt Detected (n = ${postStats.n.toLocaleString()} hands)`,
+              desc: `VPIP shifts from ${baseVpip.toFixed(1)}% → ${postVpip.toFixed(1)}% after a 25+ BB loss, with winrate dropping to ${postBb100.toFixed(1)} BB/100 (vs ${baseBb100.toFixed(1)} baseline).`
+            });
+          }
+        }
+
+        if (buckets[2].n >= 50) {
+          const b0Wr = (buckets[0].netBB / Math.max(1, buckets[0].n)) * 100;
+          const b2Wr = (buckets[2].netBB / buckets[2].n) * 100;
+          if (b2Wr < b0Wr - 5) {
+            leaks.push({
+              lostBB: Math.max(0, ((b0Wr - b2Wr) / 100) * buckets[2].n),
+              sev: 'med',
+              title: `Session Fatigue After 300+ Hands (n = ${buckets[2].n.toLocaleString()})`,
+              desc: `Winrate drops from ${b0Wr >= 0 ? '+' : ''}${b0Wr.toFixed(1)} BB/100 (hands 1–100) to ${b2Wr >= 0 ? '+' : ''}${b2Wr.toFixed(1)} BB/100 after hand 301. Consider shorter sessions or a 5-min break.`
+            });
+          }
+        }
+
+        // Worst 4-hour time block
+        const timeBlocks = Array.from({ length: 6 }, (_, idx) => ({ label: `${String(idx * 4).padStart(2, '0')}:00–${String(idx * 4 + 4).padStart(2, '0')}:00`, n: 0, netBB: 0 }));
+        for (let i = 0; i < hands.length; i++) {
+          const hr = parseInt(String(hands[i].time || '').slice(0, 2), 10);
+          if (!Number.isNaN(hr) && hr >= 0 && hr <= 23) {
+            const bi = Math.floor(hr / 4);
+            timeBlocks[bi].n++;
+            timeBlocks[bi].netBB += (Number(hands[i].netBB) || 0);
+          }
+        }
+        const worstTime = timeBlocks.filter(t => t.n >= 50).sort((a, b) => a.netBB - b.netBB)[0];
+        if (worstTime && worstTime.netBB < -20) {
+          leaks.push({
+            lostBB: Math.abs(worstTime.netBB),
+            sev: 'med',
+            title: `Weakest Time Window: ${worstTime.label} (n = ${worstTime.n.toLocaleString()})`,
+            desc: `Lost ${worstTime.netBB.toFixed(1)} BB (${((worstTime.netBB / worstTime.n) * 100).toFixed(1)} BB/100) during ${worstTime.label}.`
+          });
+        }
+
+        leaks.sort((a, b) => b.lostBB - a.lostBB);
+        cardsEl.innerHTML = leaks.length ? leaks.map(l => `
+          <div class="leak-card sev-${l.sev}">
+            <div class="leak-card-top">
+              <span class="leak-card-title">${escapeHtml(l.title)}</span>
+              <span class="audit-badge audit-danger">Est. -${l.lostBB.toFixed(0)} BB</span>
+            </div>
+            <div class="leak-card-desc">${escapeHtml(l.desc)}</div>
+          </div>
+        `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">No Major Tilt or Fatigue Leaks Detected (n = ${hands.length.toLocaleString()})</div><div class="leak-card-desc">Your post-loss VPIP, late-session winrate, and time-of-day results remain steady.</div></div>`;
+      }
+
+      document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentLeakTab = btn.dataset.leakTab;
+          document.getElementById('leakPanelPos').style.display = currentLeakTab === 'pos' ? '' : 'none';
+          document.getElementById('leakPanelMatrix').style.display = currentLeakTab === 'matrix' ? '' : 'none';
+          document.getElementById('leakPanelRedBlue').style.display = currentLeakTab === 'redblue' ? '' : 'none';
+          document.getElementById('leakPanelTilt').style.display = currentLeakTab === 'tilt' ? '' : 'none';
+          renderLeakAnalysis();
+        });
+      });
+
+      document.getElementById('leakStakeFilter').addEventListener('change', renderLeakPosBreakdown);
+      document.querySelectorAll('#leakMatrixModeGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#leakMatrixModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          leakHmMode = btn.dataset.hmMode;
+          renderLeakHandMatrix();
+        });
+      });
+      document.querySelectorAll('#leakRbUnitGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#leakRbUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          leakRbUnit = btn.dataset.rbUnit;
+          renderLeakRedBlue();
+        });
+      });
+
       window._onChartJsReady = function () {
         if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
           renderCumChart();
@@ -6183,6 +7078,9 @@
         }
         if (trendPageEl && trendPageEl.style.display !== 'none') {
           runTrendSimulation();
+        }
+        if (leakPageEl && leakPageEl.style.display !== 'none') {
+          renderLeakAnalysis();
         }
       };
 

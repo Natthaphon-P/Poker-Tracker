@@ -170,6 +170,78 @@
       color: #fbbf24;
     }
 
+    /* GTA VI (Vice Sunset) Theme Overrides */
+    body.theme-gtavi {
+      --bg-base: #19092b;
+      --bg-surface: #250f3d;
+      --bg-card: #281142;
+      --bg-card-hover: #341754;
+      --bg-input: #170827;
+      --border: rgba(244, 114, 182, 0.24);
+      --border-strong: rgba(251, 146, 60, 0.55);
+      --text-primary: #fdf4ff;
+      --text-secondary: #e9d5ff;
+      --text-muted: #c084fc;
+      --accent: #f472b6;
+      --accent-soft: rgba(244, 114, 182, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.14);
+      --amber: #fbbf24;
+      --shadow: 0 10px 28px rgba(15, 4, 28, 0.5);
+      background: #19092b;
+      background-image: linear-gradient(180deg, #19092b 0%, #2a1044 55%, #3b1348 100%);
+      color-scheme: dark;
+    }
+    body.theme-gtavi .topbar {
+      background: #19092b;
+      border-bottom-color: rgba(244, 114, 182, 0.28);
+    }
+    body.theme-gtavi .brand-name {
+      color: #fbcfe8;
+    }
+    body.theme-gtavi .brand-version {
+      background: rgba(244, 114, 182, 0.16);
+      border-color: rgba(251, 146, 60, 0.45);
+      color: #fed7aa;
+    }
+    body.theme-gtavi .drawer,
+    body.theme-gtavi .filter-drawer,
+    body.theme-gtavi .modal {
+      background: #210d36;
+    }
+    body.theme-gtavi .kpi-card,
+    body.theme-gtavi .sub-card,
+    body.theme-gtavi .br-ladder-wrap,
+    body.theme-gtavi .br-stake-card {
+      background: #1a0a2c;
+      border-color: rgba(244, 114, 182, 0.22);
+    }
+    body.theme-gtavi .seg-btn.active,
+    body.theme-gtavi .nav-item.active {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.28) 0%, rgba(251, 146, 60, 0.22) 100%);
+      color: #fdf4ff;
+      border-color: rgba(244, 114, 182, 0.55);
+    }
+    body.theme-gtavi .btn-primary {
+      background: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+      border-color: rgba(251, 146, 60, 0.65);
+      color: #ffffff;
+    }
+    body.theme-gtavi .br-goal-fill {
+      background: linear-gradient(90deg, #ec4899 0%, #fb923c 55%, #facc15 100%);
+    }
+    body.theme-gtavi .br-advice-bar {
+      background: rgba(244, 114, 182, 0.10);
+      border-color: rgba(244, 114, 182, 0.30);
+    }
+    body.theme-gtavi .table-wrap thead th,
+    body.theme-gtavi .sticky-col-table th:first-child,
+    body.theme-gtavi .sticky-col-table td:first-child {
+      background: #1f0c35;
+    }
+
     /* Top Header */
     .topbar {
       position: sticky;
@@ -3286,7 +3358,7 @@
       <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
         <div>
           <div class="card-title" data-i18n="pro_title">Pro Player Planner</div>
-          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" data-i18n="pro_subtitle">Full-Time Readiness, 3-Bucket Safety Net &amp; Required Volume</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" data-i18n="pro_subtitle">Full-Time Readiness, Stake Climb &amp; Required Volume</div>
         </div>
         <span class="audit-badge audit-warn" id="proStatusBadge" style="margin:0;">Building Foundation</span>
       </div>
@@ -3655,6 +3727,7 @@
           <div class="seg-group" id="themeSelectGroup" style="width:100%;">
             <button class="seg-btn active" data-theme="dark" type="button" style="flex:1;" data-i18n="theme_dark">Dark</button>
             <button class="seg-btn" data-theme="light" type="button" style="flex:1;" data-i18n="theme_light">Light</button>
+            <button class="seg-btn" data-theme="gtavi" type="button" style="flex:1;">GTA VI</button>
           </div>
         </div>
       </div>
@@ -3688,11 +3761,12 @@
 
       function getChartColors() {
         const isLight = currentTheme === 'light';
+        const isGta = currentTheme === 'gtavi';
         return {
-          tick: isLight ? '#475569' : '#8faab9',
-          legend: isLight ? '#1e293b' : '#cbd5e1',
-          grid: isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(91, 180, 229, 0.08)',
-          tipBg: isLight ? '#ffffff' : '#091821',
+          tick: isLight ? '#475569' : (isGta ? '#e9d5ff' : '#8faab9'),
+          legend: isLight ? '#1e293b' : (isGta ? '#fdf4ff' : '#cbd5e1'),
+          grid: isLight ? 'rgba(15, 23, 42, 0.08)' : (isGta ? 'rgba(244, 114, 182, 0.13)' : 'rgba(91, 180, 229, 0.08)'),
+          tipBg: isLight ? '#ffffff' : (isGta ? '#19092b' : '#091821'),
           tipText: isLight ? '#0f172a' : '#eef6fa',
           meanLine: isLight ? '#0f172a' : '#f8fafc'
         };
@@ -10419,7 +10493,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       const I18N = {
         en: {
           nav_dashboard: 'Dashboard', nav_trend: 'Trend & Variance', nav_leak: 'Leak Analysis',
-          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, 3-Bucket Safety Net & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: '1. Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: '3. Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
+          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: '1. Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: '2. Sample Verification', pro_eta_title: '3. Est. Time to Target BR', pro_mo_tgt_title: '4. Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
@@ -10442,7 +10516,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         },
         th: {
           nav_dashboard: 'แดชบอร์ด', nav_trend: 'แนวโน้ม & ความผันผวน', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)',
-          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เงินสำรอง 3 กอง และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: '1. ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: '3. ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: '1. ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: '2. ยืนยัน Sample Size', pro_eta_title: '3. คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: '4. เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',
@@ -10485,11 +10559,12 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       }
 
       function applyTheme(theme) {
-        currentTheme = (theme === 'light') ? 'light' : 'dark';
+        currentTheme = (theme === 'light' || theme === 'gtavi') ? theme : 'dark';
         localStorage.setItem('np_poker_theme', currentTheme);
         document.body.classList.toggle('theme-light', currentTheme === 'light');
+        document.body.classList.toggle('theme-gtavi', currentTheme === 'gtavi');
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : '#07131a');
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : (currentTheme === 'gtavi' ? '#19092b' : '#07131a'));
         document.querySelectorAll('#themeSelectGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.theme === currentTheme);
         });

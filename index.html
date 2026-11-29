@@ -3400,10 +3400,16 @@
     <section class="card">
       <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
         <div class="card-title" data-i18n="pro_settings_title">Full-Time Parameters</div>
-        <div class="seg-group" id="proWrSourceGroup">
-          <button class="seg-btn active" data-pro-wr="ACTUAL" type="button">Actual WR</button>
-          <button class="seg-btn" data-pro-wr="EV" type="button">EV WR</button>
-          <button class="seg-btn" data-pro-wr="CUSTOM" type="button">Custom</button>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="seg-group" id="proWrSourceGroup">
+            <button class="seg-btn active" data-pro-wr="ACTUAL" type="button">Actual WR</button>
+            <button class="seg-btn" data-pro-wr="EV" type="button">EV WR</button>
+            <button class="seg-btn" data-pro-wr="CUSTOM" type="button">Custom</button>
+          </div>
+          <div class="seg-group" id="proRbToggleGroup">
+            <button class="seg-btn active" data-pro-rb="ON" type="button">RB: ON</button>
+            <button class="seg-btn" data-pro-rb="OFF" type="button">RB: OFF</button>
+          </div>
         </div>
       </div>
 
@@ -9940,12 +9946,13 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
               targetStake: [2, 5, 10, 25, 50, 100, 200].includes(Number(p.targetStake)) ? Number(p.targetStake) : 25,
               brRule: [80, 100, 120].includes(Number(p.brRule)) ? Number(p.brRule) : 100,
               wrDecay: [0, 1, 1.5].includes(Number(p.wrDecay)) ? Number(p.wrDecay) : 0,
+              includeRb: p.includeRb !== false,
               wrMode: ['ACTUAL', 'EV', 'CUSTOM'].includes(p.wrMode) ? p.wrMode : 'ACTUAL',
               customWr: Number.isFinite(Number(p.customWr)) ? Number(p.customWr) : 6.0
             };
           }
         } catch (_) {}
-        return { expenseThb: 25000, bufferPct: 20, targetStake: 25, brRule: 100, wrDecay: 0, wrMode: 'ACTUAL', customWr: 6.0 };
+        return { expenseThb: 25000, bufferPct: 20, targetStake: 25, brRule: 100, wrDecay: 0, includeRb: true, wrMode: 'ACTUAL', customWr: 6.0 };
       }
 
       function saveProPlanState(st) {
@@ -9971,6 +9978,9 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         if (cWrEl && document.activeElement !== cWrEl) cWrEl.value = plan.customWr;
         document.querySelectorAll('#proWrSourceGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.proWr === plan.wrMode);
+        });
+        document.querySelectorAll('#proRbToggleGroup .seg-btn').forEach(b => {
+          b.classList.toggle('active', (b.dataset.proRb === 'ON') === Boolean(plan.includeRb));
         });
 
         const brState = loadBankrollState();
@@ -10006,7 +10016,9 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const histStats = typeof computeHistoryStatsForTrend === 'function' ? computeHistoryStatsForTrend() : { handsPerHour: 250 };
         const handsPerHr = Math.max(80, Math.round(histStats.handsPerHour || 250));
         const handsPerDay = activeDays.size > 0 ? Math.max(200, Math.round(nHands / activeDays.size)) : 1000;
-        const rbPer100HandsUsd = nHands > 0 ? (rbBonus / nHands) * 100 : 0;
+        const rawRbPer100Usd = nHands > 0 ? (rbBonus / nHands) * 100 : 0;
+        const rbWrBB100 = avgBbSize > 0 ? (rawRbPer100Usd / avgBbSize) : 0;
+        const rbPer100HandsUsd = plan.includeRb ? rawRbPer100Usd : 0;
 
         const targetBrUsd = plan.targetStake * plan.brRule;
         const targetSample = 100000;
@@ -10344,12 +10356,19 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           });
         }
 
+        const effTotalWr = effWr + (plan.includeRb ? rbWrBB100 : 0);
+        const wrDetailEn = plan.includeRb
+          ? `Table ${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} + RB +${rbWrBB100.toFixed(1)} = <strong>${effTotalWr >= 0 ? '+' : ''}${effTotalWr.toFixed(1)} BB/100</strong>`
+          : `${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100 (Table Only · RB Off)`;
+        const wrDetailTh = plan.includeRb
+          ? `บนโต๊ะ ${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} + RB +${rbWrBB100.toFixed(1)} = <strong>${effTotalWr >= 0 ? '+' : ''}${effTotalWr.toFixed(1)} BB/100</strong>`
+          : `${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100 (ไม่รวม RB)`;
         const sumBar = document.getElementById('proIncomeSummaryBar');
         sumBar.innerHTML = isTh
           ? `<div><strong>เป้ารายได้รวมต่อเดือน:</strong> <span style="color:var(--green); font-weight:800;">฿${Math.round(monthlyNeedThb).toLocaleString()}</span> (<strong>₮${monthlyNeedUsd.toFixed(0)}</strong> @ ฿${thbRate}) · รวมสำรอง ${plan.bufferPct}%</div>
-             <div style="color:var(--text-secondary);">Winrate ที่ใช้คำนวณ: <strong style="color:var(--accent);">${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100</strong></div>`
+             <div style="color:var(--text-secondary);">WR ที่ใช้: <span style="color:var(--accent);">${wrDetailTh}</span></div>`
           : `<div><strong>Monthly Income Target:</strong> <span style="color:var(--green); font-weight:800;">฿${Math.round(monthlyNeedThb).toLocaleString()}</span> (<strong>₮${monthlyNeedUsd.toFixed(0)}</strong> @ ฿${thbRate}) · incl. ${plan.bufferPct}% buffer</div>
-             <div style="color:var(--text-secondary);">Winrate Basis: <strong style="color:var(--accent);">${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100</strong></div>`;
+             <div style="color:var(--text-secondary);">Winrate Basis: <span style="color:var(--accent);">${wrDetailEn}</span></div>`;
 
         document.getElementById('proPaceNote').textContent = isTh
           ? `อิง ~${handsPerHr} มือ/ชม. (26 วัน/ด.) · แตะแถวเพื่อเปลี่ยน Target`
@@ -10438,6 +10457,15 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const st = loadProPlanState();
           st.wrMode = btn.dataset.proWr || 'ACTUAL';
+          saveProPlanState(st);
+          renderProPlanner();
+        });
+      });
+
+      document.querySelectorAll('#proRbToggleGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = loadProPlanState();
+          st.includeRb = (btn.dataset.proRb !== 'OFF');
           saveProPlanState(st);
           renderProPlanner();
         });

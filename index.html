@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#07131a" />
-  <meta name="apple-mobile-web-app-title" content="Poker Tracker" />
+  <meta name="apple-mobile-web-app-title" content="NP_Poker" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <title>Poker Tracker V 1.2 - Dashboard & Hand History</title>
+  <title>NP_Poker V 1.2 - Dashboard & Hand History</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="if(window._onChartJsReady)window._onChartJsReady()"></script>
   <style>
     :root {
@@ -177,7 +177,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #0b1c26;
+      background: rgba(11, 28, 38, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
       display: flex;
@@ -1630,6 +1632,11 @@
       gap: 8px;
       margin-top: 2px;
     }
+    #trendPanelVariance .sub-card {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
     .trend-summary-table {
       width: 100%;
       min-width: 0 !important;
@@ -1637,6 +1644,18 @@
       margin-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 13px;
+      table-layout: auto;
+    }
+    @media (max-width: 600px) {
+      .trend-summary-table { font-size: 12px; }
+      .trend-summary-table td {
+        padding: 8px 4px;
+        white-space: normal;
+        word-break: break-word;
+      }
+      .trend-summary-table td:last-child {
+        max-width: 52%;
+      }
     }
     .trend-summary-table tr {
       border-bottom: 1px solid rgba(91, 180, 229, 0.1);
@@ -2001,7 +2020,7 @@
       color-scheme: light;
     }
     body.theme-light .topbar {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.94);
     }
     body.theme-light .brand-name {
       background: linear-gradient(90deg, #0f172a 0%, #0284c7 100%);
@@ -2365,7 +2384,7 @@
         <span></span>
       </button>
       <div class="brand-title-wrap" id="headerTitle">
-        <span class="brand-name">Poker Tracker</span>
+        <span class="brand-name">NP_Poker</span>
         <span class="brand-version">V 1.2</span>
         <span class="brand-page-tag" id="pageSubTag">Dashboard</span>
         <span class="sync-pill history-only-ctrl" id="syncStatusPill" title="Local cache status">&#9889; Cached</span>
@@ -2405,7 +2424,7 @@
     <div class="drawer-header">
       <div class="drawer-brand">
         <span class="drawer-brand-dot"></span>
-        <span>Poker Tracker <small style="color:var(--accent);font-weight:600;">V 1.2</small></span>
+        <span>NP_Poker <small style="color:var(--accent);font-weight:600;">V 1.2</small></span>
       </div>
       <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">&times;</button>
     </div>
@@ -2741,7 +2760,23 @@
 
   <!-- Main Content: Trend & Variance Calculator Page -->
   <main class="container" id="trendPage" style="display:none;">
-    <section class="card" style="display:flex; flex-direction:column; gap:10px;">
+    <section class="card" style="padding-top:8px;">
+      <div class="leak-tabs-scroll" id="trendSubTabs" style="border-bottom:none; margin-bottom:10px;">
+        <button class="leak-tab-btn" data-trend-tab="trend" type="button" data-i18n="ttab_trend">Trend</button>
+        <button class="leak-tab-btn active" data-trend-tab="variance" type="button" data-i18n="ttab_variance">Variance</button>
+      </div>
+
+      <div id="trendPanelTrend" style="display:none;">
+        <div class="card sub-card">
+          <div class="empty-state" style="padding:56px 16px;">
+            <div style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:6px;" data-i18n="trend_empty_title">Trend</div>
+            <div style="font-size:13px; color:var(--text-secondary);" data-i18n="trend_empty_desc">Trend analytics &amp; charts coming soon.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="trendPanelVariance" style="display:flex; flex-direction:column; gap:14px; min-width:0; max-width:100%;">
+    <div class="card sub-card" style="display:flex; flex-direction:column; gap:10px;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <span class="quick-label" style="min-width:56px;">Source:</span>
         <div class="seg-group" id="trSourceGroup">
@@ -2765,9 +2800,9 @@
           <option value="AUTO">Auto (Filtered Avg)</option>
         </select>
       </div>
-    </section>
+    </div>
 
-    <section class="card">
+    <div class="card sub-card">
       <div class="card-header-row">
         <div class="card-title">Monte Carlo Variance Simulation (1,000 Runs)</div>
         <div class="seg-group" id="trUnitGroup">
@@ -2794,6 +2829,9 @@
           <tr><td>Est. Monthly Income (30d)</td><td id="trSumMonthly" class="pos-val">+₮0.00 / mo</td></tr>
         </tbody>
       </table>
+    </div>
+
+      </div>
     </section>
   </main>
 
@@ -2886,14 +2924,7 @@
 
       <!-- Sub-tab 3: Showdown vs Non-Showdown (Red / Blue Line) -->
       <div id="leakPanelRedBlue" style="display:none;">
-        <div class="card-header-row">
-          <div class="card-title">Showdown (Blue) vs Non-Showdown (Red)</div>
-          <div class="seg-group" id="leakRbUnitGroup">
-            <button class="seg-btn active" data-rb-unit="MONEY" type="button">₮ USDT</button>
-            <button class="seg-btn" data-rb-unit="BB" type="button">BB</button>
-          </div>
-        </div>
-        <div class="kpi-grid" style="margin-bottom:12px; grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="kpi-grid" style="margin-bottom:14px; grid-template-columns: repeat(3, minmax(0, 1fr));">
           <div class="kpi-card">
             <span class="kpi-label">Total Winloss</span>
             <span class="kpi-value" id="rbTotalVal">₮0.00</span>
@@ -2910,10 +2941,19 @@
             <span class="kpi-sub" id="rbRedSub">0 hands</span>
           </div>
         </div>
-        <div class="chart-box-tall">
-          <canvas id="leakRbChartCanvas"></canvas>
+        <div class="card sub-card">
+          <div class="card-header-row">
+            <div class="card-title">Showdown (Blue) vs Non-Showdown (Red)</div>
+            <div class="seg-group" id="leakRbUnitGroup">
+              <button class="seg-btn active" data-rb-unit="MONEY" type="button">₮ USDT</button>
+              <button class="seg-btn" data-rb-unit="BB" type="button">BB</button>
+            </div>
+          </div>
+          <div class="chart-box-tall">
+            <canvas id="leakRbChartCanvas"></canvas>
+          </div>
+          <div class="leak-cards-grid" id="leakRbAlerts" style="margin-top:12px;"></div>
         </div>
-        <div class="leak-cards-grid" id="leakRbAlerts" style="margin-top:12px;"></div>
       </div>
 
       <!-- Sub-tab 4: Leak Finder & Tilt Detector -->
@@ -2926,7 +2966,7 @@
 
         <div class="dash-grid-2" style="margin-top:14px;">
           <div class="card sub-card">
-            <div class="card-header-row"><div class="card-title" data-i18n="ltilt_fatigue">Session Fatigue (Hand # in Session)</div></div>
+            <div class="card-header-row" style="flex-wrap:wrap; gap:6px;"><div class="card-title" data-i18n="ltilt_fatigue">Session Fatigue (Hand # in Session)</div><span id="leakFatigueAvg" style="font-size:12px; font-weight:600; color:var(--accent);"></span></div>
             <div class="table-wrap">
               <table class="sticky-col-table" style="min-width:0;">
                 <thead>
@@ -2958,6 +2998,24 @@
                 <tbody id="leakTiltBody"></tbody>
               </table>
             </div>
+          </div>
+        </div>
+
+        <div class="card sub-card" style="margin-top:14px;">
+          <div class="card-header-row"><div class="card-title" data-i18n="ltilt_timewin">Time Window Performance (4-Hour Blocks)</div></div>
+          <div class="table-wrap">
+            <table class="sticky-col-table" style="min-width:0;">
+              <thead>
+                <tr>
+                  <th>Time Window</th>
+                  <th class="num">Hands (n)</th>
+                  <th class="num">VPIP %</th>
+                  <th class="num">Winloss</th>
+                  <th class="num">BB/100</th>
+                </tr>
+              </thead>
+              <tbody id="leakTimeBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -3579,6 +3637,10 @@
           b.classList.toggle('active', b.dataset.page === page);
         });
         updateFilterBadge();
+        const filterToggleBtnEl = document.getElementById('filterToggleBtn');
+        if (filterToggleBtnEl) {
+          filterToggleBtnEl.style.display = (page === 'bankroll') ? 'none' : '';
+        }
         dashboardPageEl.style.display = page === 'dashboard' ? '' : 'none';
         if (trendPageEl) trendPageEl.style.display = page === 'trend' ? '' : 'none';
         if (leakPageEl) leakPageEl.style.display = page === 'leak' ? '' : 'none';
@@ -3604,10 +3666,10 @@
         }
       }
 
-      document.querySelectorAll('.nav-item').forEach(btn => {
+      document.querySelectorAll('.nav-item[data-page]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const targetPage = btn.dataset.page || 'dashboard';
-          switchPage(targetPage);
+          const targetPage = btn.dataset.page;
+          if (targetPage) switchPage(targetPage);
           closeDrawer();
         });
       });
@@ -8120,6 +8182,7 @@
           return new Date(String(ts).trim().replace(' ', 'T')).getTime();
         };
         let sessIdx = 0;
+        let sessionCount = 0;
         let prevTsMs = NaN;
         const SESSION_GAP_MS = 30 * 60 * 1000;
         for (let i = 0; i < hands.length; i++) {
@@ -8129,6 +8192,7 @@
             sessIdx++;
           } else {
             sessIdx = 1;
+            sessionCount++;
           }
           prevTsMs = curTsMs;
           const b = sessIdx <= 100 ? buckets[0] : sessIdx <= 300 ? buckets[1] : buckets[2];
@@ -8138,6 +8202,13 @@
           b.netBB += (Number(h.netBB) || 0);
         }
 
+        const avgEl = document.getElementById('leakFatigueAvg');
+        if (avgEl) {
+          const avgHands = sessionCount > 0 ? Math.round(hands.length / sessionCount) : 0;
+          avgEl.textContent = currentLang === 'th'
+            ? `เฉลี่ย ${avgHands.toLocaleString()} มือ/Session (${sessionCount.toLocaleString()} Sessions)`
+            : `Avg ${avgHands.toLocaleString()} hands/session (${sessionCount.toLocaleString()} sessions)`;
+        }
         fatBody.innerHTML = buckets.map(b => {
           const vpip = b.n > 0 ? (b.vpip / b.n) * 100 : 0;
           const bb100 = b.n > 0 ? (b.netBB / b.n) * 100 : 0;
@@ -8215,14 +8286,32 @@
             });
           }
         }
-        const timeBlocks = Array.from({ length: 6 }, (_, idx) => ({ label: `${String(idx * 4).padStart(2, '0')}:00–${String(idx * 4 + 4).padStart(2, '0')}:00`, n: 0, netBB: 0 }));
+        const timeBlocks = Array.from({ length: 6 }, (_, idx) => ({ label: `${String(idx * 4).padStart(2, '0')}:00–${String(idx * 4 + 4).padStart(2, '0')}:00`, n: 0, vpip: 0, netPL: 0, netBB: 0 }));
         for (let i = 0; i < hands.length; i++) {
           const hr = parseInt(String(hands[i].time || '').slice(0, 2), 10);
           if (!Number.isNaN(hr) && hr >= 0 && hr <= 23) {
             const bi = Math.floor(hr / 4);
             timeBlocks[bi].n++;
+            if (isHandVpip(hands[i])) timeBlocks[bi].vpip++;
+            timeBlocks[bi].netPL += (Number(hands[i].netPL) || 0);
             timeBlocks[bi].netBB += (Number(hands[i].netBB) || 0);
           }
+        }
+        const timeBody = document.getElementById('leakTimeBody');
+        if (timeBody) {
+          timeBody.innerHTML = timeBlocks.map(tb => {
+            const vpip = tb.n ? ((tb.vpip / tb.n) * 100).toFixed(1) + '%' : '-';
+            const bb100 = tb.n ? (tb.netBB / tb.n) * 100 : 0;
+            return `
+              <tr>
+                <td><strong>${tb.label}</strong></td>
+                <td class="num">${tb.n.toLocaleString()}</td>
+                <td class="num">${vpip}</td>
+                <td class="num ${tb.netPL >= 0 ? 'pos-val' : 'neg-val'}">${tb.n ? formatMoney(tb.netPL, cur) : '-'}</td>
+                <td class="num ${bb100 >= 0 ? 'pos-val' : 'neg-val'}">${tb.n ? (bb100 >= 0 ? '+' : '') + bb100.toFixed(1) : '-'}</td>
+              </tr>
+            `;
+          }).join('');
         }
         const worstTime = timeBlocks.filter(t => t.n >= 50).sort((a, b) => a.netBB - b.netBB)[0];
         if (worstTime && worstTime.netBB < -20) {
@@ -8424,7 +8513,47 @@
         `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">${isTh ? `ไม่พบจุดรั่วสำคัญ (n = ${hands.length.toLocaleString()} มือ)` : `No Major Leaks Detected (n = ${hands.length.toLocaleString()})`}</div><div class="leak-card-desc">${isTh ? 'อัตราชนะตามตำแหน่งและค่าสถิติ Leak Tracker ของคุณอยู่ในเกณฑ์ดีทั้งหมด' : 'Your positional winrates and Leak Tracker stats all look solid.'}</div></div>`;
       }
 
-      document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
+            let currentTrendTab = 'variance';
+      function switchTrendTab(tabName) {
+        currentTrendTab = tabName === 'trend' ? 'trend' : 'variance';
+        document.querySelectorAll('#trendSubTabs .leak-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.trendTab === currentTrendTab);
+        });
+        const pVar = document.getElementById('trendPanelVariance');
+        const pTrd = document.getElementById('trendPanelTrend');
+        if (pVar) pVar.style.display = currentTrendTab === 'variance' ? 'flex' : 'none';
+        if (pTrd) pTrd.style.display = currentTrendTab === 'trend' ? '' : 'none';
+        if (currentTrendTab === 'variance' && typeof trChart !== 'undefined' && trChart) {
+          setTimeout(() => trChart.resize(), 40);
+        }
+      }
+      document.querySelectorAll('#trendSubTabs .leak-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTrendTab(btn.dataset.trendTab));
+      });
+      (function bindTrendSwipe() {
+        const tp = document.getElementById('trendPage');
+        if (!tp) return;
+        let startX = 0, startY = 0, tracking = false;
+        tp.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          if (e.target && e.target.closest('canvas, select, input, .table-wrap')) { tracking = false; return; }
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+        }, { passive: true });
+        tp.addEventListener('touchend', (e) => {
+          if (!tracking || !e.changedTouches.length) return;
+          tracking = false;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx > 0 && currentTrendTab === 'variance') switchTrendTab('trend');
+            else if (dx < 0 && currentTrendTab === 'trend') switchTrendTab('variance');
+          }
+        }, { passive: true });
+      })();
+
+document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
@@ -9181,7 +9310,7 @@
           ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
           lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
           lt_low_warn: '⚠ Low sample size (n < 500 hands) — more hands required for accurate postflop stats.',
-          ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)',
+          ttab_trend: 'Trend', ttab_variance: 'Variance', trend_empty_title: 'Trend', trend_empty_desc: 'Trend analytics & charts coming soon.', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
           ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
         },
         th: {
@@ -9204,7 +9333,7 @@
           ltab_rb: 'เส้นแดง / เส้นน้ำเงิน', ltab_tilt: 'จับอาการ Tilt & ล้า', ltab_summary: 'สรุปจุดที่ต้องแก้',
           lt_title: 'เกณฑ์มาตรฐาน Stat', lt_tap: 'แตะที่แถวเพื่อดูคำอธิบาย',
           lt_low_warn: '⚠ จำนวนมือยังน้อย (ต่ำกว่า 500 มือ) — ควรมีข้อมูลมากกว่านี้เพื่อความแม่นยำ',
-          ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)',
+          ttab_trend: 'แนวโน้ม (Trend)', ttab_variance: 'ความผันผวน (Variance)', trend_empty_title: 'แนวโน้มสถิติ (Trend)', trend_empty_desc: 'พื้นที่สำหรับกราฟและแนวโน้มสถิติ — กำลังพัฒนาเพิ่มเติม', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
           ls_title: 'สรุปจุดรั่วเรียงตามความสำคัญ', ltilt_title: 'ตรวจจับอาการ Tilt และความล้า'
         }
       };

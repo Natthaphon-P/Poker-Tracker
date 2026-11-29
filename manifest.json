@@ -1,7 +1,7 @@
 {
   "name": "Poker Tracker",
   "short_name": "Poker Tracker",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#07131a",
   "theme_color": "#07131a",

@@ -1,7 +1,7 @@
 {
-  "name": "NP_Poker V 1.2",
-  "short_name": "NP_Poker",
-  "start_url": "./index.html",
+  "name": "Poker Tracker",
+  "short_name": "Poker Tracker",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#07131a",
   "theme_color": "#07131a",

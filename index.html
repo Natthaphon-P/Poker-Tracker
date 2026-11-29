@@ -177,9 +177,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 28, 38, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #0b1c26;
+      transform: translateZ(0);
+      -webkit-font-smoothing: antialiased;
       border-bottom: 1px solid var(--border);
       padding: calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
       display: flex;
@@ -2020,7 +2020,7 @@
       color-scheme: light;
     }
     body.theme-light .topbar {
-      background: rgba(255, 255, 255, 0.94);
+      background: #ffffff;
     }
     body.theme-light .brand-name {
       background: linear-gradient(90deg, #0f172a 0%, #0284c7 100%);
@@ -9941,7 +9941,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
             const p = JSON.parse(raw);
             return {
               expenseThb: Math.max(1000, Number(p.expenseThb) || 25000),
-              bufferPct: Math.max(0, Math.min(100, Number(p.bufferPct ?? 20))),
+              bufferPct: Math.max(0, Math.min(500, Number(p.bufferPct ?? 20))),
               lifeFundThb: Math.max(0, Number(p.lifeFundThb) || 0),
               targetStake: [2, 5, 10, 25, 50, 100, 200].includes(Number(p.targetStake)) ? Number(p.targetStake) : 25,
               brRule: [80, 100, 120].includes(Number(p.brRule)) ? Number(p.brRule) : 100,
@@ -10067,9 +10067,11 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           : `${brPct.toFixed(1)}% of ${plan.brRule} BI @ NL${plan.targetStake}`;
 
         document.getElementById('proB2Val').textContent = `${fmtK('฿', plan.lifeFundThb)} / ${fmtK('฿', targetLifeThb)}`;
-        document.getElementById('proB2Sub').textContent = isTh
-          ? `${lifePct.toFixed(1)}% ของเงินสำรอง ${plan.runwayMo} เดือน`
-          : `${lifePct.toFixed(1)}% of ${plan.runwayMo}-mo reserve`;
+        const lifeRem = Math.max(0, targetLifeThb - plan.lifeFundThb);
+        const lifeMoLeftTxt = lifeRem <= 0
+          ? (isTh ? 'ครบแล้ว' : 'Ready!')
+          : (plan.lifeSaveMo > 0 ? (isTh ? `เหลือ ~${(lifeRem / plan.lifeSaveMo).toFixed(1)} ด.` : `${(lifeRem / plan.lifeSaveMo).toFixed(1)} mo left`) : (isTh ? `${plan.runwayMo} เดือน` : `${plan.runwayMo}-mo reserve`));
+        document.getElementById('proB2Sub').textContent = `${lifePct.toFixed(1)}% · ${lifeMoLeftTxt}`;
 
         document.getElementById('proB3Val').textContent = `${fmtK('', nHands)} / 100k`;
         document.getElementById('proB3Sub').textContent = isTh
@@ -10479,9 +10481,14 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         el.addEventListener('input', () => {
           const st = loadProPlanState();
           st.expenseThb = Math.max(1000, Number(document.getElementById('proExpenseInput').value) || 25000);
-          st.bufferPct = Math.max(0, Math.min(100, Number(document.getElementById('proBufferInput').value) || 0));
+          st.bufferPct = Math.max(0, Math.min(500, Number(document.getElementById('proBufferInput').value) || 0));
           st.lifeFundThb = Math.max(0, Number(document.getElementById('proLifeFundInput').value) || 0);
           st.lifeSaveMo = Math.max(0, Number(document.getElementById('proLifeSaveInput').value) || 0);
+          if (id === 'proExpenseInput' || id === 'proBufferInput') {
+            st.lifeSaveMo = Math.round(st.expenseThb * (st.bufferPct / 100));
+          } else if (id === 'proLifeSaveInput') {
+            st.bufferPct = st.expenseThb > 0 ? Number(((st.lifeSaveMo / st.expenseThb) * 100).toFixed(1)) : 0;
+          }
           st.customWr = Number(document.getElementById('proCustomWrInput').value) || 0;
           saveProPlanState(st);
           renderProPlanner();

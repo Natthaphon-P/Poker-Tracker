@@ -2766,11 +2766,86 @@
         <button class="leak-tab-btn active" data-trend-tab="variance" type="button" data-i18n="ttab_variance">Variance</button>
       </div>
 
-      <div id="trendPanelTrend" style="display:none;">
-        <div class="card sub-card">
-          <div class="empty-state" style="padding:56px 16px;">
-            <div style="font-size:15px; font-weight:700; color:var(--text-primary); margin-bottom:6px;" data-i18n="trend_empty_title">Trend</div>
-            <div style="font-size:13px; color:var(--text-secondary);" data-i18n="trend_empty_desc">Trend analytics &amp; charts coming soon.</div>
+      <div id="trendPanelTrend" style="display:none; flex-direction:column; gap:14px; min-width:0; max-width:100%;">
+        <!-- 1. Downswing & Recovery Tracker -->
+        <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="tr_max_dd">Max Downswing</span>
+            <span class="kpi-value neg-val" id="trKpiMaxDD">0.0 BI</span>
+            <span class="kpi-sub" id="trKpiMaxDDSub">₮0.00 peak-to-trough</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="tr_cur_dd">Current Drawdown</span>
+            <span class="kpi-value" id="trKpiCurDD">At Peak</span>
+            <span class="kpi-sub" id="trKpiCurDDSub">Peak: ₮0.00</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="tr_long_rec">Longest Recovery</span>
+            <span class="kpi-value" id="trKpiLongRec" style="color:var(--accent);">0 hands</span>
+            <span class="kpi-sub" id="trKpiLongRecSub" data-i18n="tr_peak_to_ath">Peak to new ATH</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="tr_winday">Win-Day Rate</span>
+            <span class="kpi-value pos-val" id="trKpiWinDay">0.0%</span>
+            <span class="kpi-sub" id="trKpiWinDaySub">0 / 0 days</span>
+          </div>
+        </div>
+
+        <!-- 2. Rolling Winrate (BB/100 & EV BB/100) -->
+        <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
+          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+            <div class="card-title" data-i18n="tr_rolling_title">Rolling Winrate (BB/100)</div>
+            <div class="seg-group" id="trRollingWinGroup">
+              <button class="seg-btn" data-roll-win="1000" type="button">1k</button>
+              <button class="seg-btn active" data-roll-win="2500" type="button">2.5k</button>
+              <button class="seg-btn" data-roll-win="5000" type="button">5k</button>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;" id="trRollingNote"></div>
+          <div class="chart-box-tall">
+            <canvas id="trRollingChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- 3. Weekly Pace & Consistency -->
+        <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
+          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+            <div class="card-title" data-i18n="tr_weekly_title">Weekly Pace &amp; Consistency</div>
+            <div class="seg-group" id="trWeeklyUnitGroup">
+              <button class="seg-btn active" data-wk-unit="MONEY" type="button">₮ USDT</button>
+              <button class="seg-btn" data-wk-unit="BB" type="button">BB</button>
+            </div>
+          </div>
+          <div class="chart-box-tall">
+            <canvas id="trWeeklyChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- 4. Stat Evolution -->
+        <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
+          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+            <div class="card-title" data-i18n="tr_stat_evo_title">Stat Evolution</div>
+            <div class="seg-group" id="trEvoModeGroup">
+              <button class="seg-btn active" data-evo-mode="WEEK" type="button" data-i18n="tr_evo_weekly">Weekly</button>
+              <button class="seg-btn" data-evo-mode="CHUNK" type="button" data-i18n="tr_evo_chunk">Per 5k Hands</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="sticky-col-table" style="min-width:600px;">
+              <thead>
+                <tr>
+                  <th data-i18n="tr_col_period">Period</th>
+                  <th class="num">Hands</th>
+                  <th class="num">VPIP %</th>
+                  <th class="num">PFR %</th>
+                  <th class="num">3-Bet %</th>
+                  <th class="num">Winloss</th>
+                  <th class="num">BB/100</th>
+                  <th class="num">EV BB/100</th>
+                </tr>
+              </thead>
+              <tbody id="trStatEvoBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -3653,6 +3728,7 @@
           if (pageSubTagEl) pageSubTagEl.textContent = 'Trend';
           syncTrendFromHistory(false);
           runTrendSimulation();
+          renderTrendTab();
         } else if (page === 'leak') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Leak Analysis';
           renderLeakAnalysis();
@@ -6474,6 +6550,7 @@
         if (trendPageEl && trendPageEl.style.display !== 'none') {
           syncTrendFromHistory(true, trendPreferEv);
           runTrendSimulation();
+          renderTrendTab();
         }
         if (leakPageEl && leakPageEl.style.display !== 'none') {
           renderLeakAnalysis();
@@ -7311,6 +7388,389 @@
         });
       });
 
+
+      let trRollingChart = null;
+      let trWeeklyChart = null;
+      let trendRollingWin = 2500;
+      let trendWeeklyUnit = 'MONEY';
+      let trendEvoMode = 'WEEK';
+
+      function getIsoWeekKey(dateStr) {
+        if (!dateStr) return 'Unknown';
+        const d = new Date(dateStr + 'T00:00:00Z');
+        if (Number.isNaN(d.getTime())) return 'Unknown';
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+      }
+
+      function renderTrendTab() {
+        const isTh = currentLang === 'th';
+        const base = (dashFilteredHands && dashFilteredHands.length) ? dashFilteredHands : allHands;
+        const hands = base.slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+        const cur = (hands[0] && hands[0].currency) || '₮';
+
+        // 1. Downswing & Recovery Tracker + Win-Day Rate
+        let cumBB = 0, cumMoney = 0;
+        let peakBB = 0, peakMoney = 0, peakIdx = 0;
+        let maxDdBB = 0, maxDdMoney = 0;
+        let longestRec = 0, curStretch = 0;
+        const dayMap = {};
+
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const bb = Number(h.netBB) || 0;
+          const pl = Number(h.netPL) || 0;
+          cumBB += bb;
+          cumMoney += pl;
+
+          if (cumBB >= peakBB) {
+            if (curStretch > longestRec) longestRec = curStretch;
+            peakBB = cumBB;
+            peakMoney = Math.max(peakMoney, cumMoney);
+            peakIdx = i;
+            curStretch = 0;
+          } else {
+            curStretch = i - peakIdx;
+            if (curStretch > longestRec) longestRec = curStretch;
+            const ddBB = peakBB - cumBB;
+            const ddMoney = Math.max(0, peakMoney - cumMoney);
+            if (ddBB > maxDdBB) maxDdBB = ddBB;
+            if (ddMoney > maxDdMoney) maxDdMoney = ddMoney;
+          }
+
+          if (h.date) {
+            dayMap[h.date] = (dayMap[h.date] || 0) + pl;
+          }
+        }
+
+        const curDdBB = Math.max(0, peakBB - cumBB);
+        const curDdMoney = Math.max(0, peakMoney - cumMoney);
+        const daysArr = Object.values(dayMap);
+        const winDays = daysArr.filter(v => v > 0).length;
+        const winDayPct = daysArr.length ? (winDays / daysArr.length) * 100 : 0;
+
+        const maxDdEl = document.getElementById('trKpiMaxDD');
+        const maxDdSubEl = document.getElementById('trKpiMaxDDSub');
+        if (maxDdEl) maxDdEl.textContent = `-${(maxDdBB / 100).toFixed(1)} BI`;
+        if (maxDdSubEl) maxDdSubEl.textContent = `-${cur}${maxDdMoney.toFixed(2)} (${Math.round(maxDdBB)} BB)`;
+
+        const curDdEl = document.getElementById('trKpiCurDD');
+        const curDdSubEl = document.getElementById('trKpiCurDDSub');
+        if (curDdEl) {
+          if (curDdBB <= 0.05) {
+            curDdEl.textContent = isTh ? 'จุดสูงสุด (ATH)' : 'At Peak (ATH)';
+            curDdEl.className = 'kpi-value pos-val';
+          } else {
+            curDdEl.textContent = `-${(curDdBB / 100).toFixed(1)} BI`;
+            curDdEl.className = 'kpi-value neg-val';
+          }
+        }
+        if (curDdSubEl) {
+          curDdSubEl.textContent = curDdBB <= 0.05
+            ? (isTh ? 'ไม่ติด Drawdown' : 'No active drawdown')
+            : `-${cur}${curDdMoney.toFixed(2)} (-${Math.round(curDdBB)} BB)`;
+        }
+
+        const longRecEl = document.getElementById('trKpiLongRec');
+        if (longRecEl) longRecEl.textContent = `${longestRec.toLocaleString()} ${isTh ? 'มือ' : 'hands'}`;
+
+        const winDayEl = document.getElementById('trKpiWinDay');
+        const winDaySubEl = document.getElementById('trKpiWinDaySub');
+        if (winDayEl) winDayEl.textContent = `${winDayPct.toFixed(1)}%`;
+        if (winDaySubEl) winDaySubEl.textContent = `${winDays} / ${daysArr.length} ${isTh ? 'วัน' : 'days'}`;
+
+        // 2. Rolling Winrate Chart
+        const rollNoteEl = document.getElementById('trRollingNote');
+        const effWin = hands.length >= trendRollingWin ? trendRollingWin : Math.max(50, Math.floor(hands.length / 2));
+        if (rollNoteEl) {
+          rollNoteEl.textContent = hands.length
+            ? (isTh
+                ? `หน้าต่างคำนวณ: ${effWin.toLocaleString()} มือ (จากทั้งหมด ${hands.length.toLocaleString()} มือ)`
+                : `Rolling window: ${effWin.toLocaleString()} hands (n = ${hands.length.toLocaleString()} hands)`)
+            : '';
+        }
+
+        if (typeof Chart !== 'undefined') {
+          const rollCanvas = document.getElementById('trRollingChartCanvas');
+          if (rollCanvas) {
+            const labels = [];
+            const actSeries = [];
+            const evSeries = [];
+            if (hands.length >= 2) {
+              const prefBB = new Float64Array(hands.length + 1);
+              const prefEvBB = new Float64Array(hands.length + 1);
+              for (let i = 0; i < hands.length; i++) {
+                prefBB[i + 1] = prefBB[i] + (Number(hands[i].netBB) || 0);
+                const evV = (hands[i].evBB !== undefined && hands[i].evBB !== null && hands[i].evBB !== '')
+                  ? Number(hands[i].evBB)
+                  : (Number(hands[i].netBB) || 0);
+                prefEvBB[i + 1] = prefEvBB[i] + (Number.isFinite(evV) ? evV : 0);
+              }
+              const step = Math.max(1, Math.floor((hands.length - effWin) / 60));
+              for (let end = effWin; end <= hands.length; end += step) {
+                const start = end - effWin;
+                labels.push(end >= 1000 ? (end / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(end));
+                actSeries.push(Number((((prefBB[end] - prefBB[start]) / effWin) * 100).toFixed(2)));
+                evSeries.push(Number((((prefEvBB[end] - prefEvBB[start]) / effWin) * 100).toFixed(2)));
+              }
+              if ((hands.length - effWin) % step !== 0 || labels.length === 0) {
+                const end = hands.length;
+                const start = Math.max(0, end - effWin);
+                const w = Math.max(1, end - start);
+                labels.push(end >= 1000 ? (end / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(end));
+                actSeries.push(Number((((prefBB[end] - prefBB[start]) / w) * 100).toFixed(2)));
+                evSeries.push(Number((((prefEvBB[end] - prefEvBB[start]) / w) * 100).toFixed(2)));
+              }
+            }
+
+            if (trRollingChart) trRollingChart.destroy();
+            trRollingChart = new Chart(rollCanvas.getContext('2d'), {
+              type: 'line',
+              data: {
+                labels,
+                datasets: [
+                  {
+                    label: isTh ? 'Actual BB/100' : 'Actual BB/100',
+                    data: actSeries,
+                    borderColor: '#22c55e',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    borderWidth: 2.2,
+                    pointRadius: 0,
+                    tension: 0.25
+                  },
+                  {
+                    label: 'EV BB/100',
+                    data: evSeries,
+                    borderColor: '#38bdf8',
+                    borderWidth: 2,
+                    borderDash: [5, 4],
+                    pointRadius: 0,
+                    tension: 0.25
+                  },
+                  {
+                    label: 'Break-even (0)',
+                    data: labels.map(() => 0),
+                    borderColor: 'rgba(148, 163, 184, 0.35)',
+                    borderWidth: 1,
+                    borderDash: [3, 3],
+                    pointRadius: 0
+                  }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                  legend: { labels: { color: getChartColors().legend, boxWidth: 14, font: { size: 12 } } },
+                  tooltip: {
+                    backgroundColor: '#091821',
+                    borderColor: 'rgba(91, 180, 229, 0.35)',
+                    borderWidth: 1,
+                    callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? '+' : ''}${ctx.parsed.y.toFixed(1)} BB/100` }
+                  }
+                },
+                scales: {
+                  x: { ticks: { color: getChartColors().tick, maxTicksLimit: 8 }, grid: { color: getChartColors().grid } },
+                  y: { ticks: { color: getChartColors().tick, callback: (v) => `${v >= 0 ? '+' : ''}${v}` }, grid: { color: getChartColors().grid } }
+                }
+              }
+            });
+          }
+        }
+
+        // 3. Weekly Pace & Consistency + 4. Stat Evolution grouping
+        const weekGroupsMap = new Map();
+        for (let i = 0; i < hands.length; i++) {
+          const h = hands[i];
+          const wk = getIsoWeekKey(h.date);
+          if (!weekGroupsMap.has(wk)) weekGroupsMap.set(wk, []);
+          weekGroupsMap.get(wk).push(h);
+        }
+        const weekEntries = Array.from(weekGroupsMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+
+        if (typeof Chart !== 'undefined') {
+          const wkCanvas = document.getElementById('trWeeklyChartCanvas');
+          if (wkCanvas) {
+            const wkLabels = [];
+            const wkVal = [];
+            const wkEv = [];
+            const wkVol = [];
+            const wkColors = [];
+            for (const [wk, arr] of weekEntries) {
+              wkLabels.push(wk);
+              let pl = 0, evPl = 0, bb = 0, evBb = 0;
+              for (const h of arr) {
+                const hPl = Number(h.netPL) || 0;
+                const hBb = Number(h.netBB) || 0;
+                const hEvPl = (h.evPL !== undefined && h.evPL !== null && h.evPL !== '') ? Number(h.evPL) : hPl;
+                const hEvBb = (h.evBB !== undefined && h.evBB !== null && h.evBB !== '') ? Number(h.evBB) : hBb;
+                pl += hPl;
+                evPl += Number.isFinite(hEvPl) ? hEvPl : hPl;
+                bb += hBb;
+                evBb += Number.isFinite(hEvBb) ? hEvBb : hBb;
+              }
+              const mainVal = trendWeeklyUnit === 'BB' ? bb : pl;
+              const mainEv = trendWeeklyUnit === 'BB' ? evBb : evPl;
+              wkVal.push(Number(mainVal.toFixed(2)));
+              wkEv.push(Number(mainEv.toFixed(2)));
+              wkVol.push(arr.length);
+              wkColors.push(mainVal >= 0 ? 'rgba(34, 197, 94, 0.78)' : 'rgba(239, 68, 68, 0.78)');
+            }
+
+            if (trWeeklyChart) trWeeklyChart.destroy();
+            trWeeklyChart = new Chart(wkCanvas.getContext('2d'), {
+              type: 'bar',
+              data: {
+                labels: wkLabels,
+                datasets: [
+                  {
+                    label: trendWeeklyUnit === 'BB' ? 'Winloss (BB)' : `Winloss (${cur})`,
+                    data: wkVal,
+                    backgroundColor: wkColors,
+                    borderRadius: 4,
+                    yAxisID: 'y',
+                    order: 2
+                  },
+                  {
+                    type: 'line',
+                    label: trendWeeklyUnit === 'BB' ? 'EV (BB)' : `EV (${cur})`,
+                    data: wkEv,
+                    borderColor: '#38bdf8',
+                    backgroundColor: '#38bdf8',
+                    borderWidth: 2,
+                    pointRadius: 3,
+                    tension: 0.2,
+                    yAxisID: 'y',
+                    order: 1
+                  },
+                  {
+                    type: 'line',
+                    label: isTh ? 'จำนวนมือ (Volume)' : 'Hands (Volume)',
+                    data: wkVol,
+                    borderColor: '#facc15',
+                    borderDash: [4, 4],
+                    borderWidth: 1.8,
+                    pointRadius: 2.5,
+                    tension: 0.2,
+                    yAxisID: 'y1',
+                    order: 0
+                  }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                  legend: { labels: { color: getChartColors().legend, boxWidth: 12, font: { size: 11.5 } } },
+                  tooltip: {
+                    backgroundColor: '#091821',
+                    borderColor: 'rgba(91, 180, 229, 0.35)',
+                    borderWidth: 1
+                  }
+                },
+                scales: {
+                  x: { ticks: { color: getChartColors().tick, maxTicksLimit: 8 }, grid: { color: getChartColors().grid } },
+                  y: {
+                    position: 'left',
+                    ticks: {
+                      color: getChartColors().tick,
+                      callback: (v) => trendWeeklyUnit === 'BB' ? `${v} BB` : `${cur}${v}`
+                    },
+                    grid: { color: getChartColors().grid }
+                  },
+                  y1: {
+                    position: 'right',
+                    beginAtZero: true,
+                    ticks: { color: '#facc15', callback: (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v },
+                    grid: { drawOnChartArea: false }
+                  }
+                }
+              }
+            });
+          }
+        }
+
+        // 4. Stat Evolution Table (Weekly or Per 5k Hands)
+        const evoBody = document.getElementById('trStatEvoBody');
+        if (evoBody) {
+          let groups = [];
+          if (trendEvoMode === 'CHUNK') {
+            const CHUNK = 5000;
+            for (let i = 0; i < hands.length; i += CHUNK) {
+              const slice = hands.slice(i, i + CHUNK);
+              const startK = (i / 1000).toFixed(0);
+              const endK = ((i + slice.length) / 1000).toFixed(1).replace(/\.0$/, '');
+              groups.push({ label: `${startK}k–${endK}k`, hands: slice });
+            }
+            groups.reverse();
+          } else {
+            groups = weekEntries.map(([wk, arr]) => ({ label: wk, hands: arr })).reverse();
+          }
+
+          if (!groups.length) {
+            evoBody.innerHTML = '<tr><td colspan="8" class="empty-state">No hands loaded.</td></tr>';
+          } else {
+            evoBody.innerHTML = groups.map(g => {
+              const arr = g.hands;
+              const m = computeTrackerMetrics(arr);
+              let pl = 0, bb = 0, evBb = 0;
+              for (const h of arr) {
+                pl += Number(h.netPL) || 0;
+                const hBb = Number(h.netBB) || 0;
+                const hEvBb = (h.evBB !== undefined && h.evBB !== null && h.evBB !== '') ? Number(h.evBB) : hBb;
+                bb += hBb;
+                evBb += Number.isFinite(hEvBb) ? hEvBb : hBb;
+              }
+              const wr = arr.length ? (bb / arr.length) * 100 : 0;
+              const evWr = arr.length ? (evBb / arr.length) * 100 : 0;
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(g.label)}</strong></td>
+                  <td class="num">${arr.length.toLocaleString()}</td>
+                  <td class="num">${m.vpip.toFixed(1)}%</td>
+                  <td class="num">${m.pfr.toFixed(1)}%</td>
+                  <td class="num">${m.threeBet.toFixed(1)}%</td>
+                  <td class="num ${pl >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(pl, cur)}</td>
+                  <td class="num ${wr >= 0 ? 'pos-val' : 'neg-val'}">${wr >= 0 ? '+' : ''}${wr.toFixed(1)}</td>
+                  <td class="num ${evWr >= 0 ? 'ev-pos' : 'neg-val'}">${evWr >= 0 ? '+' : ''}${evWr.toFixed(1)}</td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+      }
+
+      document.querySelectorAll('#trRollingWinGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#trRollingWinGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          trendRollingWin = parseInt(btn.dataset.rollWin, 10) || 2500;
+          renderTrendTab();
+        });
+      });
+
+      document.querySelectorAll('#trWeeklyUnitGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#trWeeklyUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          trendWeeklyUnit = btn.dataset.wkUnit || 'MONEY';
+          renderTrendTab();
+        });
+      });
+
+      document.querySelectorAll('#trEvoModeGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#trEvoModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          trendEvoMode = btn.dataset.evoMode || 'WEEK';
+          renderTrendTab();
+        });
+      });
 
       // ==================== LEAK ANALYSIS MODULE ====================
       let currentLeakTab = 'pos';
@@ -8522,8 +8982,10 @@
         const pVar = document.getElementById('trendPanelVariance');
         const pTrd = document.getElementById('trendPanelTrend');
         if (pVar) pVar.style.display = currentTrendTab === 'variance' ? 'flex' : 'none';
-        if (pTrd) pTrd.style.display = currentTrendTab === 'trend' ? '' : 'none';
-        if (currentTrendTab === 'variance' && typeof trChart !== 'undefined' && trChart) {
+        if (pTrd) pTrd.style.display = currentTrendTab === 'trend' ? 'flex' : 'none';
+        if (currentTrendTab === 'trend') {
+          renderTrendTab();
+        } else if (typeof trChart !== 'undefined' && trChart) {
           setTimeout(() => trChart.resize(), 40);
         }
       }
@@ -9251,6 +9713,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         }
         if (trendPageEl && trendPageEl.style.display !== 'none') {
           runTrendSimulation();
+          renderTrendTab();
         }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') {
           renderBankroll();
@@ -9310,7 +9773,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
           lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
           lt_low_warn: '⚠ Low sample size (n < 500 hands) — more hands required for accurate postflop stats.',
-          ttab_trend: 'Trend', ttab_variance: 'Variance', trend_empty_title: 'Trend', trend_empty_desc: 'Trend analytics & charts coming soon.', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
+          ttab_trend: 'Trend', ttab_variance: 'Variance', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
           ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
         },
         th: {
@@ -9333,7 +9796,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           ltab_rb: 'เส้นแดง / เส้นน้ำเงิน', ltab_tilt: 'จับอาการ Tilt & ล้า', ltab_summary: 'สรุปจุดที่ต้องแก้',
           lt_title: 'เกณฑ์มาตรฐาน Stat', lt_tap: 'แตะที่แถวเพื่อดูคำอธิบาย',
           lt_low_warn: '⚠ จำนวนมือยังน้อย (ต่ำกว่า 500 มือ) — ควรมีข้อมูลมากกว่านี้เพื่อความแม่นยำ',
-          ttab_trend: 'แนวโน้ม (Trend)', ttab_variance: 'ความผันผวน (Variance)', trend_empty_title: 'แนวโน้มสถิติ (Trend)', trend_empty_desc: 'พื้นที่สำหรับกราฟและแนวโน้มสถิติ — กำลังพัฒนาเพิ่มเติม', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
+          ttab_trend: 'แนวโน้ม (Trend)', ttab_variance: 'ความผันผวน (Variance)', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
           ls_title: 'สรุปจุดรั่วเรียงตามความสำคัญ', ltilt_title: 'ตรวจจับอาการ Tilt และความล้า'
         }
       };
@@ -9352,7 +9815,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           b.classList.toggle('active', b.dataset.lang === currentLang);
         });
         if (leakPageEl && leakPageEl.style.display !== 'none') renderLeakAnalysis();
-        if (trendPageEl && trendPageEl.style.display !== 'none') runTrendSimulation();
+        if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); renderTrendTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
       }
 
@@ -9369,7 +9832,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
             renderCumChart(); renderTimeBarChart(); renderEvCompChart();
           }
-          if (trendPageEl && trendPageEl.style.display !== 'none') runTrendSimulation();
+          if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); renderTrendTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
           if (leakPageEl && leakPageEl.style.display !== 'none' && currentLeakTab === 'redblue') renderLeakRedBlue();
           if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();

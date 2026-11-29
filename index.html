@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="theme-color" content="#07131a" />
   <meta name="apple-mobile-web-app-title" content="Poker Tracker" />
   <link rel="icon" type="image/png" href="icon.png" />
@@ -86,9 +86,7 @@
       font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #e0f2fe;
       white-space: nowrap;
     }
 
@@ -178,8 +176,6 @@
       top: 0;
       z-index: 40;
       background: #0b1c26;
-      transform: translateZ(0);
-      -webkit-font-smoothing: antialiased;
       border-bottom: 1px solid var(--border);
       padding: calc(10px + var(--safe-top)) calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
       display: flex;
@@ -2023,9 +2019,7 @@
       background: #ffffff;
     }
     body.theme-light .brand-name {
-      background: linear-gradient(90deg, #0f172a 0%, #0284c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #0f172a;
     }
     body.theme-light .brand-version {
       background: rgba(2, 132, 199, 0.12);

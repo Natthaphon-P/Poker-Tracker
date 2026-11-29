@@ -3381,6 +3381,18 @@
             <option value="12">12 Months</option>
           </select>
         </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_lifesave">Save for Life / Mo (฿)</label>
+          <input class="input" id="proLifeSaveInput" type="number" min="0" step="1000" value="5000" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_wr_decay">Higher Stake WR</label>
+          <select class="select" id="proWrDecaySelect">
+            <option value="0" selected>Keep Current WR</option>
+            <option value="1">-1 BB/100 per step</option>
+            <option value="1.5">-1.5 BB/100 per step</option>
+          </select>
+        </div>
         <div id="proCustomWrWrap" style="display:none;">
           <label class="field-label" data-i18n="pro_lbl_custom_wr">Custom Winrate (BB/100)</label>
           <input class="input" id="proCustomWrInput" type="number" step="0.5" value="6.0" />
@@ -3408,6 +3420,38 @@
             </tr>
           </thead>
           <tbody id="proMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Future Forecast & Stake Climb Roadmap -->
+    <section class="card">
+      <div class="card-header-row" style="flex-wrap:wrap; gap:6px;">
+        <div>
+          <div class="card-title" data-i18n="pro_fc_title">Future Forecast &amp; Stake Climb Roadmap</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" id="proFcSubtitle"></div>
+        </div>
+      </div>
+      <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
+        <div id="proFcPinBanner" style="display:none; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; margin-bottom:8px; border-radius:8px; background:rgba(249, 115, 22, 0.14); border:1px solid rgba(249, 115, 22, 0.4); font-size:12px;">
+          <span id="proFcPinText" style="color:var(--text-primary); font-weight:600;"></span>
+          <button id="proFcPinClear" type="button" style="background:none; border:none; color:var(--text-secondary); font-size:15px; cursor:pointer; line-height:1; padding:0 2px;">&times;</button>
+        </div>
+        <div class="chart-box-tall">
+          <canvas id="proForecastChartCanvas"></canvas>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table class="sticky-col-table" style="min-width:480px;">
+          <thead>
+            <tr>
+              <th data-i18n="pro_fc_col_ms">Milestone</th>
+              <th class="num" data-i18n="pro_fc_col_target">Target</th>
+              <th class="num" data-i18n="pro_fc_col_eta">Est. Month</th>
+              <th data-i18n="pro_fc_col_date">Est. Date</th>
+            </tr>
+          </thead>
+          <tbody id="proMilestoneBody"></tbody>
         </table>
       </div>
     </section>
@@ -6736,6 +6780,9 @@
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') {
           renderBankroll();
         }
+        if (proPageEl && proPageEl.style.display !== 'none') {
+          renderProPlanner();
+        }
       }
 
       function renderDashboard() {
@@ -9899,12 +9946,14 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
               targetStake: [2, 5, 10, 25, 50, 100, 200].includes(Number(p.targetStake)) ? Number(p.targetStake) : 25,
               brRule: [80, 100, 120].includes(Number(p.brRule)) ? Number(p.brRule) : 100,
               runwayMo: [3, 6, 12].includes(Number(p.runwayMo)) ? Number(p.runwayMo) : 6,
+              lifeSaveMo: Math.max(0, Number(p.lifeSaveMo ?? 5000)),
+              wrDecay: [0, 1, 1.5].includes(Number(p.wrDecay)) ? Number(p.wrDecay) : 0,
               wrMode: ['ACTUAL', 'EV', 'CUSTOM'].includes(p.wrMode) ? p.wrMode : 'ACTUAL',
               customWr: Number.isFinite(Number(p.customWr)) ? Number(p.customWr) : 6.0
             };
           }
         } catch (_) {}
-        return { expenseThb: 25000, bufferPct: 20, lifeFundThb: 0, targetStake: 25, brRule: 100, runwayMo: 6, wrMode: 'ACTUAL', customWr: 6.0 };
+        return { expenseThb: 25000, bufferPct: 20, lifeFundThb: 0, targetStake: 25, brRule: 100, runwayMo: 6, lifeSaveMo: 5000, wrDecay: 0, wrMode: 'ACTUAL', customWr: 6.0 };
       }
 
       function saveProPlanState(st) {
@@ -9923,6 +9972,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const stkEl = document.getElementById('proTargetStakeSelect');
         const ruleEl = document.getElementById('proBrRuleSelect');
         const runEl = document.getElementById('proRunwaySelect');
+        const lsEl = document.getElementById('proLifeSaveInput');
+        const decEl = document.getElementById('proWrDecaySelect');
         const cWrWrap = document.getElementById('proCustomWrWrap');
         const cWrEl = document.getElementById('proCustomWrInput');
         if (expEl && document.activeElement !== expEl) expEl.value = plan.expenseThb;
@@ -9931,6 +9982,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         if (stkEl) stkEl.value = String(plan.targetStake);
         if (ruleEl) ruleEl.value = String(plan.brRule);
         if (runEl) runEl.value = String(plan.runwayMo);
+        if (lsEl && document.activeElement !== lsEl) lsEl.value = plan.lifeSaveMo;
+        if (decEl) decEl.value = String(plan.wrDecay);
         if (cWrWrap) cWrWrap.style.display = plan.wrMode === 'CUSTOM' ? '' : 'none';
         if (cWrEl && document.activeElement !== cWrEl) cWrEl.value = plan.customWr;
         document.querySelectorAll('#proWrSourceGroup .seg-btn').forEach(b => {
@@ -10023,28 +10076,331 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           ? `${samplePct.toFixed(1)}% ยืนยัน Winrate (${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100)`
           : `${samplePct.toFixed(1)}% verified (${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100)`;
 
-        // ETA to Target BR at current pace
-        const monthlyHandsNow = handsPerDay * 26; // ~26 grind days/mo
-        const monthlyTableUsdNow = (monthlyHandsNow / 100) * effWr * avgBbSize;
-        const monthlyRbUsdNow = (monthlyHandsNow / 100) * rbPer100HandsUsd;
-        const monthlyTotalGainNow = monthlyTableUsdNow + monthlyRbUsdNow;
+        // Month-by-month compounding stake-climb + life-runway simulation (up to 36 months)
+        const monthlyHandsNow = handsPerDay * 26;
+        const ladderRuleBI = Number(brState.rule) || 50;
+        const ladderShotBI = (brState.shotBi === '10') ? 10 : 5;
+        const climbStakes = [
+          { name: 'NL2', bi: 2, step: 0 },
+          { name: 'NL5', bi: 5, step: 0 },
+          { name: 'NL10', bi: 10, step: 1 },
+          { name: 'NL25', bi: 25, step: 2 },
+          { name: 'NL50', bi: 50, step: 3 },
+          { name: 'NL100', bi: 100, step: 4 },
+          { name: 'NL200', bi: 200, step: 5 }
+        ];
+        const maxClimbBi = Math.max(plan.targetStake, 5);
+        function getActiveClimbStake(brVal) {
+          let active = climbStakes[0];
+          for (let k = 1; k < climbStakes.length; k++) {
+            const st = climbStakes[k];
+            if (st.bi > maxClimbBi) break;
+            const shotThresh = Math.max(climbStakes[k - 1].bi * ladderRuleBI, (st.bi * ladderRuleBI) - (ladderShotBI * st.bi));
+            if (brVal >= shotThresh) active = st;
+          }
+          return active;
+        }
+
+        const fcMonths = [];
+        const fcBrArr = [];
+        const fcLifeArr = [];
+        const fcStakeNames = [];
+        let simBr = currentTotalBR;
+        let simLife = plan.lifeFundThb;
+
+        const startActSt = getActiveClimbStake(simBr);
+        const milestones = [
+          { key: 'cur', label: isTh ? `จุดปัจจุบัน (${startActSt.name})` : `Current (${startActSt.name})`, type: 'CUR', target: currentTotalBR, hitMo: 0 }
+        ];
+        for (let k = 1; k < climbStakes.length; k++) {
+          const st = climbStakes[k];
+          if (st.bi > plan.targetStake) break;
+          const prevSt = climbStakes[k - 1];
+          const shotT = Math.max(prevSt.bi * ladderRuleBI, (st.bi * ladderRuleBI) - (ladderShotBI * st.bi));
+          const solidT = st.bi * ladderRuleBI;
+          if (shotT < solidT) {
+            milestones.push({ key: `shot_${st.name}`, label: `Take Shot ${st.name}`, type: 'BR', target: shotT, hitMo: null });
+          }
+          if (solidT < targetBrUsd * 0.99) {
+            milestones.push({ key: `solid_${st.name}`, label: isTh ? `ยืนฐาน ${st.name}` : `Solid ${st.name}`, type: 'BR', target: solidT, hitMo: null });
+          }
+        }
+        milestones.push(
+          { key: 'proBr', label: isTh ? `ทุนสายโปร (${plan.brRule} BI @ NL${plan.targetStake})` : `Pro BR (${plan.brRule} BI @ NL${plan.targetStake})`, type: 'BR', target: targetBrUsd, hitMo: null },
+          { key: 'life', label: isTh ? `เงินสำรองชีวิต (${plan.runwayMo} เดือน)` : `Life Runway (${plan.runwayMo} mo)`, type: 'LIFE', target: targetLifeThb, hitMo: null },
+          { key: 'ready', label: isTh ? 'พร้อมลุย Full-Time 100%' : 'Full-Time Ready (Both)', type: 'BOTH', target: null, hitMo: null }
+        );
+
+        const checkMilestones = (moFrac) => {
+          milestones.forEach(ms => {
+            if (ms.hitMo !== null) return;
+            if (ms.type === 'BR' && simBr >= ms.target) ms.hitMo = moFrac;
+            else if (ms.type === 'LIFE' && simLife >= ms.target) ms.hitMo = moFrac;
+            else if (ms.type === 'BOTH' && simBr >= targetBrUsd && simLife >= targetLifeThb) ms.hitMo = moFrac;
+          });
+        };
+
+        checkMilestones(0);
+        fcMonths.push(isTh ? 'ปัจจุบัน' : 'Now');
+        fcBrArr.push(Number(simBr.toFixed(1)));
+        fcLifeArr.push(Math.round(simLife));
+        fcStakeNames.push(startActSt.name);
+
+        const MAX_SIM_MO = 36;
+        for (let mo = 1; mo <= MAX_SIM_MO; mo++) {
+          const prevBr = simBr;
+          const prevLife = simLife;
+          const actSt = getActiveClimbStake(simBr);
+          const bbUsd = actSt.bi / 100;
+          const stepWr = Math.max(0.5, effWr - (actSt.step * plan.wrDecay));
+          const effStepWr = effWr <= 0 ? effWr : stepWr;
+          const estRbPer100 = avgBbSize > 0 ? rbPer100HandsUsd * (bbUsd / avgBbSize) : 0;
+          const moGain = (monthlyHandsNow / 100) * ((effStepWr * bbUsd) + estRbPer100);
+          simBr = Math.max(0, simBr + moGain);
+          simLife += plan.lifeSaveMo;
+
+          // Interpolate fractional month if crossed during this month
+          milestones.forEach(ms => {
+            if (ms.hitMo !== null) return;
+            if (ms.type === 'BR' && simBr >= ms.target && simBr > prevBr) {
+              const frac = (ms.target - prevBr) / (simBr - prevBr);
+              ms.hitMo = (mo - 1) + Math.max(0, Math.min(1, frac));
+            } else if (ms.type === 'LIFE' && simLife >= ms.target && simLife > prevLife) {
+              const frac = (ms.target - prevLife) / (simLife - prevLife);
+              ms.hitMo = (mo - 1) + Math.max(0, Math.min(1, frac));
+            } else if (ms.type === 'BOTH' && simBr >= targetBrUsd && simLife >= targetLifeThb) {
+              ms.hitMo = mo;
+            }
+          });
+
+          fcMonths.push(isTh ? `ด.${mo}` : `M${mo}`);
+          fcBrArr.push(Number(simBr.toFixed(1)));
+          fcLifeArr.push(Math.round(simLife));
+          fcStakeNames.push(getActiveClimbStake(simBr).name);
+
+          if (simBr >= targetBrUsd * 1.15 && simLife >= targetLifeThb && mo >= 6) break;
+        }
+
+        const proBrMs = milestones.find(m => m.key === 'proBr');
         const etaEl = document.getElementById('proEtaVal');
         const etaSubEl = document.getElementById('proEtaSub');
+        const curMonthlyGain = (monthlyHandsNow / 100) * ((effWr * avgBbSize) + rbPer100HandsUsd);
         if (currentTotalBR >= targetBrUsd) {
           etaEl.textContent = isTh ? 'ถึงเป้าแล้ว' : 'Reached!';
           etaEl.className = 'kpi-value pos-val';
           etaSubEl.textContent = isTh ? 'ทุนพร้อมสำหรับลิมิตเป้าหมาย' : 'Bankroll ready for target stake';
-        } else if (monthlyTotalGainNow <= 0) {
+        } else if (curMonthlyGain <= 0) {
           etaEl.textContent = isTh ? 'ต้องปรับ WR' : 'Fix WR > 0';
           etaEl.className = 'kpi-value neg-val';
           etaSubEl.textContent = isTh ? 'รายได้คาดการณ์/เดือน ≤ 0' : 'Est. monthly gain ≤ 0';
-        } else {
-          const monthsLeft = (targetBrUsd - currentTotalBR) / monthlyTotalGainNow;
-          etaEl.textContent = isTh ? `~${monthsLeft.toFixed(1)} เดือน` : `~${monthsLeft.toFixed(1)} mo`;
+        } else if (proBrMs && proBrMs.hitMo !== null) {
+          etaEl.textContent = isTh ? `~${proBrMs.hitMo.toFixed(1)} เดือน` : `~${proBrMs.hitMo.toFixed(1)} mo`;
           etaEl.className = 'kpi-value ev-pos';
           etaSubEl.textContent = isTh
-            ? `ที่ความเร็ว ~${(monthlyHandsNow / 1000).toFixed(0)}k มือ/เดือน (+₮${monthlyTotalGainNow.toFixed(0)}/ด.)`
-            : `At ~${(monthlyHandsNow / 1000).toFixed(0)}k hands/mo (+₮${monthlyTotalGainNow.toFixed(0)}/mo)`;
+            ? `รวมไต่ลิมิต (${startActSt.name}→NL${plan.targetStake})`
+            : `With stake climb (${startActSt.name}→NL${plan.targetStake})`;
+        } else {
+          etaEl.textContent = isTh ? '> 36 เดือน' : '> 36 mo';
+          etaEl.className = 'kpi-value';
+          etaSubEl.textContent = isTh ? 'ลองเพิ่มชั่วโมงเล่นหรือ WR' : 'Increase volume or WR';
+        }
+
+        // Render Forecast Subtitle, Chart & Milestone Table
+        const fcSubEl = document.getElementById('proFcSubtitle');
+        if (fcSubEl) {
+          fcSubEl.textContent = isTh
+            ? `จำลองการไต่ลิมิต (${ladderRuleBI} BI / Shot ${ladderShotBI} BI) + เก็บเงินสำรอง ฿${plan.lifeSaveMo.toLocaleString()}/เดือน`
+            : `Compounding stake climb (${ladderRuleBI} BI / ${ladderShotBI} BI shot) + ฿${plan.lifeSaveMo.toLocaleString()}/mo life savings`;
+        }
+
+        if (typeof Chart !== 'undefined') {
+          const fcCanvas = document.getElementById('proForecastChartCanvas');
+          if (fcCanvas) {
+            if (window._proForecastChart) window._proForecastChart.destroy();
+            window._proForecastChart = new Chart(fcCanvas.getContext('2d'), {
+              type: 'line',
+              data: {
+                labels: fcMonths,
+                datasets: [
+                  {
+                    label: isTh ? 'Poker Bankroll (₮)' : 'Poker Bankroll (₮)',
+                    data: fcBrArr,
+                    borderColor: '#38bdf8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                    fill: true,
+                    borderWidth: 2.5,
+                    pointRadius: 2.5,
+                    tension: 0.25,
+                    yAxisID: 'y'
+                  },
+                  {
+                    label: isTh ? `เป้าทุน (₮${targetBrUsd.toLocaleString()})` : `Target BR (₮${targetBrUsd.toLocaleString()})`,
+                    data: fcMonths.map(() => targetBrUsd),
+                    borderColor: '#22c55e',
+                    borderDash: [5, 4],
+                    borderWidth: 1.5,
+                    pointRadius: 0,
+                    yAxisID: 'y'
+                  },
+                  {
+                    label: isTh ? 'เงินสำรองชีวิต (฿)' : 'Life Runway (฿)',
+                    data: fcLifeArr,
+                    borderColor: '#facc15',
+                    borderDash: [4, 3],
+                    borderWidth: 2,
+                    pointRadius: 2,
+                    tension: 0.1,
+                    yAxisID: 'y1'
+                  },
+                  {
+                    label: isTh ? 'จุด Milestone ที่เลือก' : 'Selected Milestone',
+                    data: fcMonths.map(() => null),
+                    borderColor: '#ffffff',
+                    backgroundColor: '#f97316',
+                    borderWidth: 3,
+                    pointRadius: 9,
+                    pointHoverRadius: 11,
+                    showLine: false,
+                    yAxisID: 'y',
+                    order: -1
+                  }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                  legend: { labels: { color: getChartColors().legend, boxWidth: 12, font: { size: 11.5 } } },
+                  tooltip: {
+                    backgroundColor: '#091821',
+                    borderColor: 'rgba(91, 180, 229, 0.35)',
+                    borderWidth: 1,
+                    callbacks: {
+                      title: (items) => {
+                        const i = items[0]?.dataIndex ?? 0;
+                        return `${fcMonths[i]} · ${fcStakeNames[i]}`;
+                      },
+                      label: (ctx) => {
+                        if (ctx.datasetIndex === 3) return null;
+                        if (ctx.datasetIndex === 2) return `${ctx.dataset.label}: ฿${Math.round(ctx.parsed.y).toLocaleString()}`;
+                        return `${ctx.dataset.label}: ₮${Math.round(ctx.parsed.y).toLocaleString()}`;
+                      }
+                    }
+                  }
+                },
+                scales: {
+                  x: { ticks: { color: getChartColors().tick, maxTicksLimit: 9 }, grid: { color: getChartColors().grid } },
+                  y: {
+                    position: 'left',
+                    beginAtZero: true,
+                    ticks: { color: '#38bdf8', callback: (v) => v >= 1000 ? `₮${(v/1000).toFixed(1).replace(/\.0$/,'')}k` : `₮${v}` },
+                    grid: { color: getChartColors().grid }
+                  },
+                  y1: {
+                    position: 'right',
+                    beginAtZero: true,
+                    ticks: { color: '#facc15', callback: (v) => v >= 1000 ? `฿${(v/1000).toFixed(0)}k` : `฿${v}` },
+                    grid: { drawOnChartArea: false }
+                  }
+                }
+              }
+            });
+          }
+        }
+
+        const pinBannerReset = document.getElementById('proFcPinBanner');
+        if (pinBannerReset) pinBannerReset.style.display = 'none';
+        const pinClearBtn = document.getElementById('proFcPinClear');
+        if (pinClearBtn && !pinClearBtn._bound) {
+          pinClearBtn._bound = true;
+          pinClearBtn.addEventListener('click', () => {
+            const pb = document.getElementById('proFcPinBanner');
+            if (pb) pb.style.display = 'none';
+            const c = window._proForecastChart;
+            if (c && c.data && c.data.datasets[3]) {
+              c.data.datasets[3].data = c.data.labels.map(() => null);
+              c.update();
+            }
+            document.querySelectorAll('#proMilestoneBody .pro-ms-row').forEach(r => {
+              r.style.background = (r.dataset.msKey === 'cur') ? 'rgba(250, 204, 21, 0.10)' : '';
+            });
+          });
+        }
+        const msBody = document.getElementById('proMilestoneBody');
+        if (msBody) {
+          const nowDate = new Date();
+          msBody.innerHTML = milestones.map(ms => {
+            const tgtStr = (ms.type === 'BR' || ms.type === 'CUR')
+              ? fmtK('₮', ms.target)
+              : ms.type === 'LIFE'
+                ? fmtK('฿', ms.target)
+                : `${fmtK('₮', targetBrUsd)} + ${fmtK('฿', targetLifeThb)}`;
+            let etaTxt = '-';
+            let dateTxt = '-';
+            let cls = '';
+            const isCurRow = ms.type === 'CUR';
+            if (isCurRow) {
+              etaTxt = isTh ? 'จุดนี้' : 'Now';
+              dateTxt = nowDate.toLocaleDateString(isTh ? 'th-TH' : 'en-US', { month: 'short', year: 'numeric' });
+              cls = 'ev-pos';
+            } else if (ms.hitMo === 0) {
+              etaTxt = isTh ? 'ผ่านแล้ว' : 'Passed';
+              dateTxt = isTh ? 'ปัจจุบัน' : 'Now';
+              cls = 'pos-val';
+            } else if (ms.hitMo !== null) {
+              etaTxt = isTh ? `${ms.hitMo.toFixed(1)} ด.` : `${ms.hitMo.toFixed(1)} mo`;
+              const dt = new Date(nowDate.getFullYear(), nowDate.getMonth() + Math.round(ms.hitMo), 1);
+              dateTxt = dt.toLocaleDateString(isTh ? 'th-TH' : 'en-US', { month: 'short', year: 'numeric' });
+              cls = 'ev-pos';
+            } else {
+              etaTxt = '> 36 mo';
+              dateTxt = '-';
+              cls = 'neg-val';
+            }
+            return `
+              <tr class="pro-ms-row" data-ms-key="${escapeHtml(ms.key)}" style="cursor:pointer; ${isCurRow ? 'background:rgba(250, 204, 21, 0.10);' : ''}">
+                <td><strong>${escapeHtml(ms.label)}</strong> ${isCurRow ? `<span class="audit-badge audit-warn" style="margin:0 0 0 4px;">${isTh ? 'คุณอยู่ที่นี่' : 'You'}</span>` : ''}</td>
+                <td class="num">${tgtStr}</td>
+                <td class="num ${cls}">${etaTxt}</td>
+                <td>${dateTxt}</td>
+              </tr>
+            `;
+          }).join('');
+
+          msBody.querySelectorAll('.pro-ms-row').forEach(row => {
+            row.addEventListener('click', () => {
+              const key = row.dataset.msKey;
+              const ms = milestones.find(x => x.key === key);
+              msBody.querySelectorAll('.pro-ms-row').forEach(r => {
+                const isC = r.dataset.msKey === 'cur';
+                r.style.background = (r === row)
+                  ? 'rgba(249, 115, 22, 0.18)'
+                  : (isC ? 'rgba(250, 204, 21, 0.10)' : '');
+              });
+              const chart = window._proForecastChart;
+              if (!chart || !ms || ms.hitMo === null) return;
+              const idx = Math.min(fcMonths.length - 1, Math.max(0, Math.round(ms.hitMo)));
+              const markerDs = chart.data.datasets[3];
+              const useLifeAxis = ms.type === 'LIFE';
+              markerDs.yAxisID = useLifeAxis ? 'y1' : 'y';
+              markerDs.data = fcMonths.map((_, i) => (i === idx ? (useLifeAxis ? fcLifeArr[i] : fcBrArr[i]) : null));
+              chart.setActiveElements([]);
+              if (chart.tooltip && typeof chart.tooltip.setActiveElements === 'function') {
+                chart.tooltip.setActiveElements([], { x: 0, y: 0 });
+              }
+              chart.update();
+              const pinBanner = document.getElementById('proFcPinBanner');
+              const pinText = document.getElementById('proFcPinText');
+              if (pinBanner && pinText) {
+                const valTxt = useLifeAxis ? `฿${Math.round(fcLifeArr[idx]).toLocaleString()}` : `₮${Math.round(fcBrArr[idx]).toLocaleString()}`;
+                pinText.textContent = `${ms.label} · ${fcMonths[idx]} (${fcStakeNames[idx]}) · ${valTxt}`;
+                pinBanner.style.display = 'flex';
+              }
+              const fcCanvas = document.getElementById('proForecastChartCanvas');
+              if (fcCanvas) fcCanvas.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+          });
         }
 
         // Monthly Income Target Summary
@@ -10059,8 +10415,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
 
         // Minimum Viable Stake & Volume Matrix
         document.getElementById('proPaceNote').textContent = isTh
-          ? `อิงความเร็ว ~${handsPerHr} มือ/ชม. (26 วัน/เดือน)`
-          : `Based on ~${handsPerHr} hands/hr (26 days/mo)`;
+          ? `อิง ~${handsPerHr} มือ/ชม. (26 วัน/ด.) · แตะแถวเพื่อเปลี่ยน Target`
+          : `~${handsPerHr} hands/hr (26 days/mo) · Tap row to set Target`;
 
         const matrixStakes = [
           { name: 'NL2', bi: 2 },
@@ -10096,7 +10452,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           }
           const isTarget = s.bi === plan.targetStake;
           return `
-            <tr style="${isTarget ? 'background:rgba(56, 189, 248, 0.08);' : ''}">
+            <tr class="pro-matrix-row" data-stake-bi="${s.bi}" style="cursor:pointer; ${isTarget ? 'background:rgba(56, 189, 248, 0.10);' : ''}">
               <td><strong>${s.name}</strong> ${isTarget ? `<span class="audit-badge audit-warn" style="margin:0 0 0 4px;">${isTh ? 'เป้า' : 'Target'}</span>` : ''}</td>
               <td class="num">₮${reqBr.toLocaleString()}</td>
               <td class="num">${Number.isFinite(reqHandsMo) ? Math.round(reqHandsMo).toLocaleString() : '-'}</td>
@@ -10105,9 +10461,19 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
             </tr>
           `;
         }).join('');
+        mBody.querySelectorAll('.pro-matrix-row').forEach(row => {
+          row.addEventListener('click', () => {
+            const bi = parseInt(row.dataset.stakeBi, 10);
+            if (!bi) return;
+            const st = loadProPlanState();
+            st.targetStake = bi;
+            saveProPlanState(st);
+            renderProPlanner();
+          });
+        });
       }
 
-      ['proExpenseInput', 'proBufferInput', 'proLifeFundInput', 'proCustomWrInput'].forEach(id => {
+      ['proExpenseInput', 'proBufferInput', 'proLifeFundInput', 'proLifeSaveInput', 'proCustomWrInput'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('input', () => {
@@ -10115,13 +10481,14 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           st.expenseThb = Math.max(1000, Number(document.getElementById('proExpenseInput').value) || 25000);
           st.bufferPct = Math.max(0, Math.min(100, Number(document.getElementById('proBufferInput').value) || 0));
           st.lifeFundThb = Math.max(0, Number(document.getElementById('proLifeFundInput').value) || 0);
+          st.lifeSaveMo = Math.max(0, Number(document.getElementById('proLifeSaveInput').value) || 0);
           st.customWr = Number(document.getElementById('proCustomWrInput').value) || 0;
           saveProPlanState(st);
           renderProPlanner();
         });
       });
 
-      ['proTargetStakeSelect', 'proBrRuleSelect', 'proRunwaySelect'].forEach(id => {
+      ['proTargetStakeSelect', 'proBrRuleSelect', 'proRunwaySelect', 'proWrDecaySelect'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('change', () => {
@@ -10129,6 +10496,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           st.targetStake = parseInt(document.getElementById('proTargetStakeSelect').value, 10) || 25;
           st.brRule = parseInt(document.getElementById('proBrRuleSelect').value, 10) || 100;
           st.runwayMo = parseInt(document.getElementById('proRunwaySelect').value, 10) || 6;
+          st.wrDecay = parseFloat(document.getElementById('proWrDecaySelect').value) || 0;
           saveProPlanState(st);
           renderProPlanner();
         });
@@ -10193,7 +10561,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       const I18N = {
         en: {
           nav_dashboard: 'Dashboard', nav_trend: 'Trend & Variance', nav_leak: 'Leak Analysis',
-          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, 3-Bucket Safety Net & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: '1. Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: '3. Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility',
+          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, 3-Bucket Safety Net & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: '1. Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: '3. Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
@@ -10216,7 +10584,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         },
         th: {
           nav_dashboard: 'แดชบอร์ด', nav_trend: 'แนวโน้ม & ความผันผวน', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)',
-          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เงินสำรอง 3 กอง และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: '1. ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: '3. ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เงินสำรอง 3 กอง และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: '1. ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: '3. ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',

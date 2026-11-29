@@ -6,11 +6,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#07131a" />
-  <meta name="apple-mobile-web-app-title" content="NP_Poker" />
+  <meta name="apple-mobile-web-app-title" content="Poker Tracker" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <title>NP_Poker V 1.2 - Dashboard & Hand History</title>
+  <title>Poker Tracker V 1.0 - Dashboard & Hand History</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onload="if(window._onChartJsReady)window._onChartJsReady()"></script>
   <style>
     :root {
@@ -2384,8 +2384,8 @@
         <span></span>
       </button>
       <div class="brand-title-wrap" id="headerTitle">
-        <span class="brand-name">NP_Poker</span>
-        <span class="brand-version">V 1.2</span>
+        <span class="brand-name">Poker Tracker</span>
+        <span class="brand-version">V 1.0</span>
         <span class="brand-page-tag" id="pageSubTag">Dashboard</span>
         <span class="sync-pill history-only-ctrl" id="syncStatusPill" title="Local cache status">&#9889; Cached</span>
       </div>
@@ -2424,7 +2424,7 @@
     <div class="drawer-header">
       <div class="drawer-brand">
         <span class="drawer-brand-dot"></span>
-        <span>NP_Poker <small style="color:var(--accent);font-weight:600;">V 1.2</small></span>
+        <span>Poker Tracker <small style="color:var(--accent);font-weight:600;">V 1.0</small></span>
       </div>
       <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="Close menu">&times;</button>
     </div>
@@ -2444,6 +2444,10 @@
       <button class="nav-item" data-page="bankroll" type="button">
         <span>&#128176;</span>
         <span data-i18n="nav_bankroll">Bankroll</span>
+      </button>
+      <button class="nav-item" data-page="pro" type="button">
+        <span>&#127919;</span>
+        <span data-i18n="nav_pro">Pro Player Planner</span>
       </button>
       <button class="nav-item" data-page="history" type="button">
         <span>&#128202;</span>
@@ -3240,6 +3244,131 @@
     </section>
   </main>
 
+  <!-- Main Content: Pro Player Planner Page -->
+  <main class="container" id="proPage" style="display:none;">
+    <!-- 1. Readiness Overview & 3-Bucket Checklist -->
+    <section class="card">
+      <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+        <div>
+          <div class="card-title" data-i18n="pro_title">Pro Player Planner</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" data-i18n="pro_subtitle">Full-Time Readiness, 3-Bucket Safety Net &amp; Required Volume</div>
+        </div>
+        <span class="audit-badge audit-warn" id="proStatusBadge" style="margin:0;">Building Foundation</span>
+      </div>
+
+      <div style="margin-top:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; margin-bottom:4px;">
+          <span style="font-weight:700;" data-i18n="pro_overall_ready">Overall Full-Time Readiness</span>
+          <strong id="proReadyPctText" style="color:var(--accent);">0%</strong>
+        </div>
+        <div class="br-goal-track"><div class="br-goal-fill" id="proReadyBar" style="width:0%;"></div></div>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="pro_b1_title">1. Poker Bankroll</span>
+          <span class="kpi-value ev-pos" id="proB1Val">₮0 / ₮2,500</span>
+          <span class="kpi-sub" id="proB1Sub">0% of 100 BI @ NL25</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="pro_b2_title">2. Life Runway</span>
+          <span class="kpi-value splash-val" id="proB2Val">฿0 / ฿150,000</span>
+          <span class="kpi-sub" id="proB2Sub">0% of 6-mo reserve</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="pro_b3_title">3. Sample Verification</span>
+          <span class="kpi-value" id="proB3Val" style="color:var(--accent);">0 / 100k</span>
+          <span class="kpi-sub" id="proB3Sub">0% hands verified</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="pro_eta_title">Est. Time to Target BR</span>
+          <span class="kpi-value pos-val" id="proEtaVal">-</span>
+          <span class="kpi-sub" id="proEtaSub">At current pace &amp; WR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pro Plan Settings -->
+    <section class="card">
+      <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+        <div class="card-title" data-i18n="pro_settings_title">Full-Time Parameters</div>
+        <div class="seg-group" id="proWrSourceGroup">
+          <button class="seg-btn active" data-pro-wr="ACTUAL" type="button">Actual WR</button>
+          <button class="seg-btn" data-pro-wr="EV" type="button">EV WR</button>
+          <button class="seg-btn" data-pro-wr="CUSTOM" type="button">Custom</button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:10px;">
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_expense">Monthly Expense (฿ THB)</label>
+          <input class="input" id="proExpenseInput" type="number" min="1000" step="1000" value="25000" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_buffer">Savings / Tax Buffer (%)</label>
+          <input class="input" id="proBufferInput" type="number" min="0" max="100" step="5" value="20" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_lifefund">Life Fund Saved (฿ THB)</label>
+          <input class="input" id="proLifeFundInput" type="number" min="0" step="5000" value="0" />
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_stake">Target Pro Stake</label>
+          <select class="select" id="proTargetStakeSelect">
+            <option value="10">NL10 (₮10 BI)</option>
+            <option value="25" selected>NL25 (₮25 BI)</option>
+            <option value="50">NL50 (₮50 BI)</option>
+            <option value="100">NL100 (₮100 BI)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_br_rule">Pro Bankroll Rule</label>
+          <select class="select" id="proBrRuleSelect">
+            <option value="80">80 BI</option>
+            <option value="100" selected>100 BI (Recommended)</option>
+            <option value="120">120 BI (Ultra Safe)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_runway">Life Runway Target</label>
+          <select class="select" id="proRunwaySelect">
+            <option value="3">3 Months</option>
+            <option value="6" selected>6 Months (Recommended)</option>
+            <option value="12">12 Months</option>
+          </select>
+        </div>
+        <div id="proCustomWrWrap" style="display:none;">
+          <label class="field-label" data-i18n="pro_lbl_custom_wr">Custom Winrate (BB/100)</label>
+          <input class="input" id="proCustomWrInput" type="number" step="0.5" value="6.0" />
+        </div>
+      </div>
+
+      <div class="br-advice-bar" id="proIncomeSummaryBar" style="margin-top:12px;"></div>
+    </section>
+
+    <!-- 3. Minimum Viable Stake & Volume Matrix -->
+    <section class="card">
+      <div class="card-header-row" style="flex-wrap:wrap; gap:6px;">
+        <div class="card-title" data-i18n="pro_matrix_title">Minimum Viable Stake &amp; Volume Matrix</div>
+        <span id="proPaceNote" style="font-size:12px; color:var(--text-secondary);"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="sticky-col-table" style="min-width:560px;">
+          <thead>
+            <tr>
+              <th>Stake</th>
+              <th class="num" data-i18n="pro_col_req_br">Required BR</th>
+              <th class="num" data-i18n="pro_col_mo_hands">Hands / Mo</th>
+              <th class="num" data-i18n="pro_col_hrs_day">Hours / Day</th>
+              <th data-i18n="pro_col_feas">Feasibility</th>
+            </tr>
+          </thead>
+          <tbody id="proMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
   <!-- Main Content: History Page -->
   <main class="container" id="historyPage" style="display:none;">
     <section class="kpi-grid-6" aria-label="Summary metrics">
@@ -3701,6 +3830,7 @@
       const trendPageEl = document.getElementById('trendPage');
       const leakPageEl = document.getElementById('leakPage');
       const bankrollPageEl = document.getElementById('bankrollPage');
+      const proPageEl = document.getElementById('proPage');
       const historyPageEl = document.getElementById('historyPage');
       const pageSubTagEl = document.getElementById('pageSubTag');
 
@@ -3714,12 +3844,13 @@
         updateFilterBadge();
         const filterToggleBtnEl = document.getElementById('filterToggleBtn');
         if (filterToggleBtnEl) {
-          filterToggleBtnEl.style.display = (page === 'bankroll') ? 'none' : '';
+          filterToggleBtnEl.style.display = (page === 'bankroll' || page === 'pro') ? 'none' : '';
         }
         dashboardPageEl.style.display = page === 'dashboard' ? '' : 'none';
         if (trendPageEl) trendPageEl.style.display = page === 'trend' ? '' : 'none';
         if (leakPageEl) leakPageEl.style.display = page === 'leak' ? '' : 'none';
         if (bankrollPageEl) bankrollPageEl.style.display = page === 'bankroll' ? '' : 'none';
+        if (proPageEl) proPageEl.style.display = page === 'pro' ? '' : 'none';
         historyPageEl.style.display = page === 'history' ? '' : 'none';
         if (page === 'dashboard') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Dashboard';
@@ -3736,6 +3867,9 @@
           if (pageSubTagEl) pageSubTagEl.textContent = 'Bankroll';
           renderBankroll();
           syncBankrollFromSheet();
+        } else if (page === 'pro') {
+          if (pageSubTagEl) pageSubTagEl.textContent = 'Pro Planner';
+          renderProPlanner();
         } else {
           if (pageSubTagEl) pageSubTagEl.textContent = 'History';
           renderActiveTab();
@@ -9098,6 +9232,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
                 txs: remote.txs
               });
               if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
+        if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
             }
           }
         } catch (err) {
@@ -9705,6 +9840,255 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         renderBankroll();
       });
 
+      // ==================== PRO PLAYER PLANNER MODULE ====================
+      const PRO_STORAGE_KEY = 'np_poker_pro_plan_v1';
+
+      function loadProPlanState() {
+        try {
+          const raw = localStorage.getItem(PRO_STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              expenseThb: Math.max(1000, Number(p.expenseThb) || 25000),
+              bufferPct: Math.max(0, Math.min(100, Number(p.bufferPct ?? 20))),
+              lifeFundThb: Math.max(0, Number(p.lifeFundThb) || 0),
+              targetStake: [10, 25, 50, 100].includes(Number(p.targetStake)) ? Number(p.targetStake) : 25,
+              brRule: [80, 100, 120].includes(Number(p.brRule)) ? Number(p.brRule) : 100,
+              runwayMo: [3, 6, 12].includes(Number(p.runwayMo)) ? Number(p.runwayMo) : 6,
+              wrMode: ['ACTUAL', 'EV', 'CUSTOM'].includes(p.wrMode) ? p.wrMode : 'ACTUAL',
+              customWr: Number.isFinite(Number(p.customWr)) ? Number(p.customWr) : 6.0
+            };
+          }
+        } catch (_) {}
+        return { expenseThb: 25000, bufferPct: 20, lifeFundThb: 0, targetStake: 25, brRule: 100, runwayMo: 6, wrMode: 'ACTUAL', customWr: 6.0 };
+      }
+
+      function saveProPlanState(st) {
+        try { localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      function renderProPlanner() {
+        const isTh = currentLang === 'th';
+        const plan = loadProPlanState();
+        const thbRate = typeof TREND_THB_RATE === 'number' ? TREND_THB_RATE : 34.5;
+
+        // Sync inputs
+        const expEl = document.getElementById('proExpenseInput');
+        const bufEl = document.getElementById('proBufferInput');
+        const lfEl = document.getElementById('proLifeFundInput');
+        const stkEl = document.getElementById('proTargetStakeSelect');
+        const ruleEl = document.getElementById('proBrRuleSelect');
+        const runEl = document.getElementById('proRunwaySelect');
+        const cWrWrap = document.getElementById('proCustomWrWrap');
+        const cWrEl = document.getElementById('proCustomWrInput');
+        if (expEl && document.activeElement !== expEl) expEl.value = plan.expenseThb;
+        if (bufEl && document.activeElement !== bufEl) bufEl.value = plan.bufferPct;
+        if (lfEl && document.activeElement !== lfEl) lfEl.value = plan.lifeFundThb;
+        if (stkEl) stkEl.value = String(plan.targetStake);
+        if (ruleEl) ruleEl.value = String(plan.brRule);
+        if (runEl) runEl.value = String(plan.runwayMo);
+        if (cWrWrap) cWrWrap.style.display = plan.wrMode === 'CUSTOM' ? '' : 'none';
+        if (cWrEl && document.activeElement !== cWrEl) cWrEl.value = plan.customWr;
+        document.querySelectorAll('#proWrSourceGroup .seg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.proWr === plan.wrMode);
+        });
+
+        // Compute current Bankroll from Bankroll module
+        const brState = loadBankrollState();
+        let pokerWinloss = 0, totalBB = 0, totalEvBB = 0, sumBbSize = 0;
+        const activeDays = new Set();
+        for (let i = 0; i < allHands.length; i++) {
+          const h = allHands[i];
+          pokerWinloss += Number(h.netPL) || 0;
+          const bb = Number(h.netBB) || 0;
+          const evBb = (h.evBB !== undefined && h.evBB !== null && h.evBB !== '') ? Number(h.evBB) : bb;
+          totalBB += bb;
+          totalEvBB += Number.isFinite(evBb) ? evBb : bb;
+          sumBbSize += Number(h.bbSize) || 0.05;
+          if (h.date) activeDays.add(h.date);
+        }
+        let dep = 0, wd = 0, rbBonus = 0, adjTotal = 0;
+        brState.txs.forEach(tx => {
+          const amt = Number(tx.amount) || 0;
+          if (tx.type === 'DEPOSIT') dep += amt;
+          else if (tx.type === 'WITHDRAW') wd += amt;
+          else if (tx.type === 'ADJUST') adjTotal += amt;
+          else rbBonus += amt;
+        });
+        const inAppBalance = (dep - wd) + rbBonus + adjTotal + pokerWinloss;
+        const currentTotalBR = Math.max(0, inAppBalance + (Number(brState.offApp) || 0));
+
+        // Actual vs EV WR & Pace
+        const nHands = allHands.length;
+        const actualWr = nHands ? (totalBB / nHands) * 100 : 5.0;
+        const evWr = nHands ? (totalEvBB / nHands) * 100 : 5.0;
+        const effWr = plan.wrMode === 'CUSTOM' ? plan.customWr : (plan.wrMode === 'EV' ? evWr : actualWr);
+        const avgBbSize = nHands ? (sumBbSize / nHands) : 0.05;
+
+        // Estimate hands/hour & hands/day from history
+        const histStats = typeof computeHistoryStatsForTrend === 'function' ? computeHistoryStatsForTrend() : { handsPerHour: 250 };
+        const handsPerHr = Math.max(80, Math.round(histStats.handsPerHour || 250));
+        const handsPerDay = activeDays.size > 0 ? Math.max(200, Math.round(nHands / activeDays.size)) : 1000;
+        const rbPer100HandsUsd = nHands > 0 ? (rbBonus / nHands) * 100 : 0;
+
+        // Targets
+        const targetBrUsd = plan.targetStake * plan.brRule;
+        const targetLifeThb = plan.expenseThb * plan.runwayMo;
+        const targetSample = 100000;
+
+        const brPct = Math.min(100, (currentTotalBR / Math.max(1, targetBrUsd)) * 100);
+        const lifePct = Math.min(100, (plan.lifeFundThb / Math.max(1, targetLifeThb)) * 100);
+        const samplePct = Math.min(100, (nHands / targetSample) * 100);
+        const overallPct = (brPct * 0.45) + (lifePct * 0.35) + (samplePct * 0.20);
+
+        document.getElementById('proReadyPctText').textContent = `${overallPct.toFixed(1)}%`;
+        document.getElementById('proReadyBar').style.width = `${overallPct.toFixed(1)}%`;
+
+        const badgeEl = document.getElementById('proStatusBadge');
+        if (overallPct >= 95 && effWr > 0) {
+          badgeEl.className = 'audit-badge audit-verified';
+          badgeEl.textContent = isTh ? 'พร้อมสำหรับ Full-Time!' : 'Ready for Full-Time!';
+        } else if (overallPct >= 50) {
+          badgeEl.className = 'audit-badge audit-warn';
+          badgeEl.textContent = isTh ? 'กำลังเข้าใกล้เป้าหมาย' : 'Getting Close';
+        } else {
+          badgeEl.className = 'audit-badge audit-danger';
+          badgeEl.textContent = isTh ? 'กำลังสะสมฐานทุน' : 'Building Foundation';
+        }
+
+        document.getElementById('proB1Val').textContent = `₮${currentTotalBR.toFixed(0)} / ₮${targetBrUsd.toLocaleString()}`;
+        document.getElementById('proB1Sub').textContent = isTh
+          ? `${brPct.toFixed(1)}% ของ ${plan.brRule} BI @ NL${plan.targetStake}`
+          : `${brPct.toFixed(1)}% of ${plan.brRule} BI @ NL${plan.targetStake}`;
+
+        document.getElementById('proB2Val').textContent = `฿${plan.lifeFundThb.toLocaleString()} / ฿${targetLifeThb.toLocaleString()}`;
+        document.getElementById('proB2Sub').textContent = isTh
+          ? `${lifePct.toFixed(1)}% ของเงินสำรอง ${plan.runwayMo} เดือน`
+          : `${lifePct.toFixed(1)}% of ${plan.runwayMo}-mo reserve`;
+
+        document.getElementById('proB3Val').textContent = `${nHands.toLocaleString()} / 100k`;
+        document.getElementById('proB3Sub').textContent = isTh
+          ? `${samplePct.toFixed(1)}% ยืนยัน Winrate (${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100)`
+          : `${samplePct.toFixed(1)}% verified (${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100)`;
+
+        // ETA to Target BR at current pace
+        const monthlyHandsNow = handsPerDay * 26; // ~26 grind days/mo
+        const monthlyTableUsdNow = (monthlyHandsNow / 100) * effWr * avgBbSize;
+        const monthlyRbUsdNow = (monthlyHandsNow / 100) * rbPer100HandsUsd;
+        const monthlyTotalGainNow = monthlyTableUsdNow + monthlyRbUsdNow;
+        const etaEl = document.getElementById('proEtaVal');
+        const etaSubEl = document.getElementById('proEtaSub');
+        if (currentTotalBR >= targetBrUsd) {
+          etaEl.textContent = isTh ? 'ถึงเป้าแล้ว' : 'Reached!';
+          etaEl.className = 'kpi-value pos-val';
+          etaSubEl.textContent = isTh ? 'ทุนพร้อมสำหรับลิมิตเป้าหมาย' : 'Bankroll ready for target stake';
+        } else if (monthlyTotalGainNow <= 0) {
+          etaEl.textContent = isTh ? 'ต้องปรับ WR' : 'Fix WR > 0';
+          etaEl.className = 'kpi-value neg-val';
+          etaSubEl.textContent = isTh ? 'รายได้คาดการณ์/เดือน ≤ 0' : 'Est. monthly gain ≤ 0';
+        } else {
+          const monthsLeft = (targetBrUsd - currentTotalBR) / monthlyTotalGainNow;
+          etaEl.textContent = isTh ? `~${monthsLeft.toFixed(1)} เดือน` : `~${monthsLeft.toFixed(1)} mo`;
+          etaEl.className = 'kpi-value ev-pos';
+          etaSubEl.textContent = isTh
+            ? `ที่ความเร็ว ~${(monthlyHandsNow / 1000).toFixed(0)}k มือ/เดือน (+₮${monthlyTotalGainNow.toFixed(0)}/ด.)`
+            : `At ~${(monthlyHandsNow / 1000).toFixed(0)}k hands/mo (+₮${monthlyTotalGainNow.toFixed(0)}/mo)`;
+        }
+
+        // Monthly Income Target Summary
+        const monthlyNeedThb = plan.expenseThb * (1 + plan.bufferPct / 100);
+        const monthlyNeedUsd = monthlyNeedThb / thbRate;
+        const sumBar = document.getElementById('proIncomeSummaryBar');
+        sumBar.innerHTML = isTh
+          ? `<div><strong>เป้ารายได้รวมต่อเดือน:</strong> <span style="color:var(--green); font-weight:800;">฿${Math.round(monthlyNeedThb).toLocaleString()}</span> (<strong>₮${monthlyNeedUsd.toFixed(0)}</strong> @ ฿${thbRate}) · รวมเงินสำรอง ${plan.bufferPct}%</div>
+             <div style="color:var(--text-secondary);">Winrate ที่ใช้คำนวณ: <strong style="color:var(--accent);">${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100</strong></div>`
+          : `<div><strong>Monthly Income Target:</strong> <span style="color:var(--green); font-weight:800;">฿${Math.round(monthlyNeedThb).toLocaleString()}</span> (<strong>₮${monthlyNeedUsd.toFixed(0)}</strong> @ ฿${thbRate}) · incl. ${plan.bufferPct}% buffer</div>
+             <div style="color:var(--text-secondary);">Winrate Basis: <strong style="color:var(--accent);">${effWr >= 0 ? '+' : ''}${effWr.toFixed(1)} BB/100</strong></div>`;
+
+        // Minimum Viable Stake & Volume Matrix
+        document.getElementById('proPaceNote').textContent = isTh
+          ? `อิงความเร็ว ~${handsPerHr} มือ/ชม. (26 วัน/เดือน)`
+          : `Based on ~${handsPerHr} hands/hr (26 days/mo)`;
+
+        const matrixStakes = [
+          { name: 'NL5', bi: 5 },
+          { name: 'NL10', bi: 10 },
+          { name: 'NL25', bi: 25 },
+          { name: 'NL50', bi: 50 },
+          { name: 'NL100', bi: 100 }
+        ];
+        const mBody = document.getElementById('proMatrixBody');
+        mBody.innerHTML = matrixStakes.map(s => {
+          const bbUsd = s.bi / 100;
+          // Scale RB roughly with stake if user has RB history, else 0
+          const estRbPer100 = avgBbSize > 0 ? rbPer100HandsUsd * (bbUsd / avgBbSize) : 0;
+          const usdPer100Hands = (effWr * bbUsd) + estRbPer100;
+          const reqBr = s.bi * plan.brRule;
+          let reqHandsMo = Infinity;
+          let hrsPerDay = Infinity;
+          if (usdPer100Hands > 0) {
+            reqHandsMo = (monthlyNeedUsd / usdPer100Hands) * 100;
+            hrsPerDay = reqHandsMo / (26 * handsPerHr);
+          }
+          let feasBadge = '';
+          if (!Number.isFinite(hrsPerDay) || hrsPerDay > 12) {
+            feasBadge = `<span class="audit-badge audit-danger" style="margin:0;">${isTh ? 'หนักเกินไป' : 'Unrealistic'}</span>`;
+          } else if (hrsPerDay > 6.5) {
+            feasBadge = `<span class="audit-badge audit-warn" style="margin:0;">${isTh ? 'Grind หนัก' : 'Heavy Grind'}</span>`;
+          } else if (hrsPerDay > 3.5) {
+            feasBadge = `<span class="audit-badge audit-verified" style="margin:0;">${isTh ? 'เหมาะสม' : 'Viable Pro'}</span>`;
+          } else {
+            feasBadge = `<span class="audit-badge audit-verified" style="margin:0;">${isTh ? 'สบายมาก' : 'Comfortable'}</span>`;
+          }
+          const isTarget = s.bi === plan.targetStake;
+          return `
+            <tr style="${isTarget ? 'background:rgba(56, 189, 248, 0.08);' : ''}">
+              <td><strong>${s.name}</strong> ${isTarget ? `<span class="audit-badge audit-warn" style="margin:0 0 0 4px;">${isTh ? 'เป้า' : 'Target'}</span>` : ''}</td>
+              <td class="num">₮${reqBr.toLocaleString()}</td>
+              <td class="num">${Number.isFinite(reqHandsMo) ? Math.round(reqHandsMo).toLocaleString() : '-'}</td>
+              <td class="num">${Number.isFinite(hrsPerDay) ? hrsPerDay.toFixed(1) + (isTh ? ' ชม.' : 'h') : '-'}</td>
+              <td>${feasBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      ['proExpenseInput', 'proBufferInput', 'proLifeFundInput', 'proCustomWrInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          const st = loadProPlanState();
+          st.expenseThb = Math.max(1000, Number(document.getElementById('proExpenseInput').value) || 25000);
+          st.bufferPct = Math.max(0, Math.min(100, Number(document.getElementById('proBufferInput').value) || 0));
+          st.lifeFundThb = Math.max(0, Number(document.getElementById('proLifeFundInput').value) || 0);
+          st.customWr = Number(document.getElementById('proCustomWrInput').value) || 0;
+          saveProPlanState(st);
+          renderProPlanner();
+        });
+      });
+
+      ['proTargetStakeSelect', 'proBrRuleSelect', 'proRunwaySelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', () => {
+          const st = loadProPlanState();
+          st.targetStake = parseInt(document.getElementById('proTargetStakeSelect').value, 10) || 25;
+          st.brRule = parseInt(document.getElementById('proBrRuleSelect').value, 10) || 100;
+          st.runwayMo = parseInt(document.getElementById('proRunwaySelect').value, 10) || 6;
+          saveProPlanState(st);
+          renderProPlanner();
+        });
+      });
+
+      document.querySelectorAll('#proWrSourceGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = loadProPlanState();
+          st.wrMode = btn.dataset.proWr || 'ACTUAL';
+          saveProPlanState(st);
+          renderProPlanner();
+        });
+      });
+
       window._onChartJsReady = function () {
         if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
           renderCumChart();
@@ -9755,7 +10139,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       const I18N = {
         en: {
           nav_dashboard: 'Dashboard', nav_trend: 'Trend & Variance', nav_leak: 'Leak Analysis',
-          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll',
+          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, 3-Bucket Safety Net & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: '1. Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: '3. Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
@@ -9778,7 +10162,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         },
         th: {
           nav_dashboard: 'แดชบอร์ด', nav_trend: 'แนวโน้ม & ความผันผวน', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)',
-          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เงินสำรอง 3 กอง และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: '1. ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: '3. ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',
@@ -9817,6 +10201,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         if (leakPageEl && leakPageEl.style.display !== 'none') renderLeakAnalysis();
         if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); renderTrendTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
+        if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
       }
 
       function applyTheme(theme) {
@@ -9834,8 +10219,10 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           }
           if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); renderTrendTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
+        if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
           if (leakPageEl && leakPageEl.style.display !== 'none' && currentLeakTab === 'redblue') renderLeakRedBlue();
           if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
+        if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
         }
       }
 

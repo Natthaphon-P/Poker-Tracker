@@ -2134,10 +2134,15 @@
         font-size: 12px;
       }
 
-      /* Compact tables without sticky first column lock */
+      /* Disable sticky first column lock on mobile & compact tables */
+      .sticky-col-table th:first-child,
+      .sticky-col-table td:first-child {
+        position: static !important;
+        box-shadow: none !important;
+      }
       thead th, tbody td {
-        padding: 8px 8px;
-        font-size: 12px;
+        padding: 7px 7px;
+        font-size: 11.5px;
       }
 
       .kpi-grid-6 {
@@ -3529,7 +3534,7 @@
             <span id="dsTableSummary" style="font-size:12px; color:var(--text-secondary);"></span>
           </div>
           <div class="table-wrap">
-            <table class="sticky-col-table" style="min-width:640px;">
+            <table style="min-width:460px;">
               <thead>
                 <tr>
                   <th data-i18n="ds_col_period">Peak &rarr; Trough &rarr; Recovery</th>
@@ -9203,13 +9208,23 @@
               maintainAspectRatio: false,
               interaction: { mode: 'index', axis: 'x', intersect: false },
               plugins: {
-                legend: { labels: { color: getChartColors().legend, boxWidth: 14, font: { size: 12 } } },
+                legend: {
+                  labels: {
+                    color: getChartColors().legend,
+                    boxWidth: window.innerWidth <= 600 ? 10 : 14,
+                    padding: window.innerWidth <= 600 ? 8 : 12,
+                    font: { size: window.innerWidth <= 600 ? 10.5 : 12 }
+                  }
+                },
                 tooltip: {
                   backgroundColor: getChartColors().tipBg,
                   titleColor: getChartColors().tipText,
                   bodyColor: getChartColors().tipText,
                   borderColor: getChartColors().accentColor,
                   borderWidth: 1,
+                  padding: window.innerWidth <= 600 ? 7 : 10,
+                  titleFont: { size: window.innerWidth <= 600 ? 11 : 12 },
+                  bodyFont: { size: window.innerWidth <= 600 ? 11 : 12 },
                   callbacks: {
                     title: (items) => items.length ? `#${Math.round(items[0].parsed.x)}` : '',
                     label: (ctx) => `${ctx.dataset.label}: ${fmtDs(ctx.parsed.y)}`,
@@ -9234,12 +9249,20 @@
                   max: Math.max(1, n),
                   ticks: {
                     color: getChartColors().tick,
-                    maxTicksLimit: 10,
-                    callback: (v) => v === 0 ? '0' : `#${Math.round(v)}`
+                    maxTicksLimit: window.innerWidth <= 600 ? 5 : 10,
+                    font: { size: window.innerWidth <= 600 ? 10 : 11 },
+                    callback: (v) => v === 0 ? '0' : (window.innerWidth <= 600 && v >= 1000 ? `${(v / 1000).toFixed(0)}k` : `#${Math.round(v)}`)
                   },
                   grid: { color: getChartColors().grid }
                 },
-                y: { ticks: { color: getChartColors().tick, callback: (v) => isBB ? `${v} BB` : `${cur}${v}` }, grid: { color: getChartColors().grid } }
+                y: {
+                  ticks: {
+                    color: getChartColors().tick,
+                    font: { size: window.innerWidth <= 600 ? 10 : 11 },
+                    callback: (v) => isBB ? (window.innerWidth <= 600 && Math.abs(v) >= 1000 ? `${(v / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${v} BB`) : `${cur}${v}`
+                  },
+                  grid: { color: getChartColors().grid }
+                }
               }
             }
           });
@@ -9271,9 +9294,14 @@
             dsBody.innerHTML = shownEps.map((ep, idx) => {
               const swingH = Math.max(1, ep.troughIdx - ep.peakIdx);
               const recH = ep.recovered ? Math.max(1, ep.recIdx - ep.troughIdx) : Math.max(0, (n - 1) - ep.troughIdx);
+              const isMob = window.innerWidth <= 600;
+              const fmtDsDate = (d) => {
+                if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return d || '';
+                return isMob ? `${d.slice(8, 10)}/${d.slice(5, 7)}` : d;
+              };
               const periodTxt = ep.recovered
-                ? `${ep.peakDate} → ${ep.troughDate} → ${ep.recDate}`
-                : `${ep.peakDate} → ${ep.troughDate} → ...`;
+                ? `${fmtDsDate(ep.peakDate)} → ${fmtDsDate(ep.troughDate)} → ${fmtDsDate(ep.recDate)}`
+                : `${fmtDsDate(ep.peakDate)} → ${fmtDsDate(ep.troughDate)} → ...`;
               const depthHtml = useMoneyMode
                 ? `-${cur}${ep.depthMoney.toFixed(2)} <small style="color:var(--text-secondary);">(-${ep.depthBI.toFixed(1)} BI)</small>`
                 : `-${ep.depthBI.toFixed(1)} BI <small style="color:var(--text-secondary);">(-${Math.round(ep.depthBB)} BB)</small>`;
@@ -9352,7 +9380,9 @@
                 const pb = document.getElementById('dsPinBanner');
                 const pt = document.getElementById('dsPinText');
                 if (pb && pt) {
-                  const pTxt = ep.recovered ? `${ep.peakDate} → ${ep.troughDate} → ${ep.recDate}` : `${ep.peakDate} → ${ep.troughDate} → Ongoing`;
+                  const isMobPin = window.innerWidth <= 600;
+                  const fmtPinD = (d) => (isMobPin && d && /^\d{4}-\d{2}-\d{2}$/.test(d)) ? `${d.slice(8, 10)}/${d.slice(5, 7)}` : (d || '');
+                  const pTxt = ep.recovered ? `${fmtPinD(ep.peakDate)} → ${fmtPinD(ep.troughDate)} → ${fmtPinD(ep.recDate)}` : `${fmtPinD(ep.peakDate)} → ${fmtPinD(ep.troughDate)} → Ongoing`;
                   pt.textContent = useMoneyMode ? `${pTxt} · -${cur}${ep.depthMoney.toFixed(2)} (-${ep.depthBI.toFixed(1)} BI)` : `${pTxt} · -${ep.depthBI.toFixed(1)} BI (-${Math.round(ep.depthBB)} BB)`;
                   pb.style.display = 'flex';
                 }

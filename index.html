@@ -241,6 +241,136 @@
     body.theme-gtavi .sticky-col-table td:first-child {
       background: #1f0c35;
     }
+    body.theme-gtavi .ev-pos { color: #22d3ee; }
+    body.theme-gtavi .splash-val { color: #fbbf24; }
+    body.theme-gtavi .audit-verified { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.4); }
+    body.theme-gtavi .audit-warn { background: rgba(251, 191, 36, 0.16); color: #fde68a; border-color: rgba(251, 191, 36, 0.4); }
+    body.theme-gtavi .audit-danger { background: rgba(251, 113, 133, 0.16); color: #fda4af; border-color: rgba(251, 113, 133, 0.4); }
+
+    /* Retro (Windows 95/98 Classic Desktop) Theme Overrides */
+    body.theme-retro {
+      --bg-base: #008080;
+      --bg-surface: #c0c0c0;
+      --bg-card: #c0c0c0;
+      --bg-card-hover: #d4d0c8;
+      --bg-input: #ffffff;
+      --border: #808080;
+      --border-strong: #000080;
+      --text-primary: #000000;
+      --text-secondary: #222222;
+      --text-muted: #4a4a4a;
+      --accent: #000080;
+      --accent-soft: rgba(0, 0, 128, 0.14);
+      --green: #007a00;
+      --green-soft: rgba(0, 122, 0, 0.12);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.12);
+      --amber: #92400e;
+      --shadow: 2px 2px 0 #000000;
+      background: #008080;
+      background-image: none;
+      color-scheme: light;
+    }
+    body.theme-retro .topbar {
+      background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+      border-bottom: 2px solid #000000;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+    body.theme-retro .brand-name {
+      color: #ffffff;
+    }
+    body.theme-retro .brand-version {
+      background: #c0c0c0;
+      border: 1px solid #000000;
+      border-radius: 0;
+      color: #000000;
+    }
+    body.theme-retro .card,
+    body.theme-retro .drawer,
+    body.theme-retro .filter-drawer,
+    body.theme-retro .modal {
+      background: #c0c0c0;
+      border-radius: 0 !important;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: inset -1px -1px 0 #808080, 2px 2px 0 rgba(0, 0, 0, 0.35);
+    }
+    body.theme-retro .kpi-card,
+    body.theme-retro .sub-card,
+    body.theme-retro .br-ladder-wrap,
+    body.theme-retro .br-stake-card,
+    body.theme-retro .table-wrap,
+    body.theme-retro .input,
+    body.theme-retro .select {
+      background: #ffffff;
+      border-radius: 0 !important;
+      border-top: 2px solid #808080;
+      border-left: 2px solid #808080;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      box-shadow: inset 1px 1px 0 #404040;
+      color: #000000;
+    }
+    body.theme-retro .btn,
+    body.theme-retro .seg-btn,
+    body.theme-retro .icon-btn,
+    body.theme-retro .leak-tab-btn {
+      background: #c0c0c0;
+      color: #000000;
+      border-radius: 0 !important;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+    }
+    body.theme-retro .seg-group {
+      background: #c0c0c0;
+      border-radius: 0 !important;
+      border: 1px solid #808080;
+    }
+    body.theme-retro .seg-btn.active,
+    body.theme-retro .btn-primary,
+    body.theme-retro .nav-item.active,
+    body.theme-retro .leak-tab-btn.active {
+      background: #000080 !important;
+      color: #ffffff !important;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+    body.theme-retro .br-goal-track {
+      background: #ffffff;
+      border-radius: 0 !important;
+      border: 1px solid #808080;
+    }
+    body.theme-retro .br-goal-fill {
+      background: #000080;
+      border-radius: 0 !important;
+    }
+    body.theme-retro .br-advice-bar {
+      background: #dfdfdf;
+      border-radius: 0 !important;
+      border: 1px solid #808080;
+    }
+    body.theme-retro .table-wrap thead th,
+    body.theme-retro .sticky-col-table th:first-child,
+    body.theme-retro .sticky-col-table td:first-child {
+      background: #dfdfdf;
+      color: #000000;
+    }
+    body.theme-retro .audit-badge {
+      border-radius: 0 !important;
+    }
+    body.theme-retro .ev-pos { color: #000080; }
+    body.theme-retro .ev-neg { color: #b91c1c; }
+    body.theme-retro .splash-val { color: #92400e; }
+    body.theme-retro .audit-verified { background: #dcfce7; color: #006400; border-color: #15803d; }
+    body.theme-retro .audit-warn { background: #fef3c7; color: #92400e; border-color: #b45309; }
+    body.theme-retro .audit-danger { background: #fee2e2; color: #991b1b; border-color: #b91c1c; }
+    body.theme-retro .audit-pending { background: #e5e7eb; color: #1f2937; border-color: #6b7280; }
 
     /* Top Header */
     .topbar {
@@ -3734,6 +3864,7 @@
             <button class="seg-btn active" data-theme="dark" type="button" style="flex:1;" data-i18n="theme_dark">Dark</button>
             <button class="seg-btn" data-theme="light" type="button" style="flex:1;" data-i18n="theme_light">Light</button>
             <button class="seg-btn" data-theme="gtavi" type="button" style="flex:1;">GTA VI</button>
+            <button class="seg-btn" data-theme="retro" type="button" style="flex:1;">Retro</button>
           </div>
         </div>
       </div>
@@ -3768,13 +3899,19 @@
       function getChartColors() {
         const isLight = currentTheme === 'light';
         const isGta = currentTheme === 'gtavi';
+        const isRetro = currentTheme === 'retro';
         return {
-          tick: isLight ? '#475569' : (isGta ? '#e9d5ff' : '#8faab9'),
-          legend: isLight ? '#1e293b' : (isGta ? '#fdf4ff' : '#cbd5e1'),
-          grid: isLight ? 'rgba(15, 23, 42, 0.08)' : (isGta ? 'rgba(244, 114, 182, 0.13)' : 'rgba(91, 180, 229, 0.08)'),
-          tipBg: isLight ? '#ffffff' : (isGta ? '#19092b' : '#091821'),
-          tipText: isLight ? '#0f172a' : '#eef6fa',
-          meanLine: isLight ? '#0f172a' : '#f8fafc'
+          tick: (isLight || isRetro) ? '#1e293b' : (isGta ? '#e9d5ff' : '#8faab9'),
+          legend: (isLight || isRetro) ? '#000000' : (isGta ? '#fdf4ff' : '#cbd5e1'),
+          grid: (isLight || isRetro) ? 'rgba(0, 0, 0, 0.10)' : (isGta ? 'rgba(244, 114, 182, 0.13)' : 'rgba(91, 180, 229, 0.08)'),
+          tipBg: (isLight || isRetro) ? '#ffffff' : (isGta ? '#19092b' : '#091821'),
+          tipText: (isLight || isRetro) ? '#000000' : '#eef6fa',
+          meanLine: (isLight || isRetro) ? '#000000' : '#f8fafc',
+          winColor: isRetro ? '#007a00' : (isGta ? '#34d399' : (isLight ? '#16a34a' : '#22c55e')),
+          evColor: isRetro ? '#000080' : (isGta ? '#22d3ee' : (isLight ? '#0284c7' : '#38bdf8')),
+          lossColor: isRetro ? '#b91c1c' : (isGta ? '#fb7185' : (isLight ? '#e11d48' : '#f43f5e')),
+          warnColor: isRetro ? '#b45309' : (isGta ? '#fbbf24' : (isLight ? '#d97706' : '#facc15')),
+          accentColor: isRetro ? '#000080' : (isGta ? '#f472b6' : (isLight ? '#0284c7' : '#38bdf8'))
         };
       }
       let filteredHands = [];
@@ -7839,8 +7976,10 @@
                 plugins: {
                   legend: { labels: { color: getChartColors().legend, boxWidth: 14, font: { size: 12 } } },
                   tooltip: {
-                    backgroundColor: '#091821',
-                    borderColor: 'rgba(91, 180, 229, 0.35)',
+                    backgroundColor: getChartColors().tipBg,
+                    titleColor: getChartColors().tipText,
+                    bodyColor: getChartColors().tipText,
+                    borderColor: getChartColors().accentColor,
                     borderWidth: 1,
                     callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? '+' : ''}${ctx.parsed.y.toFixed(1)} BB/100` }
                   }
@@ -7923,7 +8062,7 @@
                     type: 'line',
                     label: isTh ? 'จำนวนมือ (Volume)' : 'Hands (Volume)',
                     data: wkVol,
-                    borderColor: '#facc15',
+                    borderColor: getChartColors().warnColor,
                     borderDash: [4, 4],
                     borderWidth: 1.8,
                     pointRadius: 2.5,
@@ -7940,8 +8079,10 @@
                 plugins: {
                   legend: { labels: { color: getChartColors().legend, boxWidth: 12, font: { size: 11.5 } } },
                   tooltip: {
-                    backgroundColor: '#091821',
-                    borderColor: 'rgba(91, 180, 229, 0.35)',
+                    backgroundColor: getChartColors().tipBg,
+                    titleColor: getChartColors().tipText,
+                    bodyColor: getChartColors().tipText,
+                    borderColor: getChartColors().accentColor,
                     borderWidth: 1
                   }
                 },
@@ -7958,7 +8099,7 @@
                   y1: {
                     position: 'right',
                     beginAtZero: true,
-                    ticks: { color: '#facc15', callback: (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v },
+                    ticks: { color: getChartColors().warnColor, callback: (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v },
                     grid: { drawOnChartArea: false }
                   }
                 }
@@ -10240,8 +10381,10 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
                 plugins: {
                   legend: { labels: { color: getChartColors().legend, boxWidth: 12, font: { size: 11.5 } } },
                   tooltip: {
-                    backgroundColor: '#091821',
-                    borderColor: 'rgba(91, 180, 229, 0.35)',
+                    backgroundColor: getChartColors().tipBg,
+                    titleColor: getChartColors().tipText,
+                    bodyColor: getChartColors().tipText,
+                    borderColor: getChartColors().accentColor,
                     borderWidth: 1,
                     callbacks: {
                       title: (items) => {
@@ -10587,12 +10730,13 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       }
 
       function applyTheme(theme) {
-        currentTheme = (theme === 'light' || theme === 'gtavi') ? theme : 'dark';
+        currentTheme = (theme === 'light' || theme === 'gtavi' || theme === 'retro') ? theme : 'dark';
         localStorage.setItem('np_poker_theme', currentTheme);
         document.body.classList.toggle('theme-light', currentTheme === 'light');
         document.body.classList.toggle('theme-gtavi', currentTheme === 'gtavi');
+        document.body.classList.toggle('theme-retro', currentTheme === 'retro');
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : (currentTheme === 'gtavi' ? '#19092b' : '#07131a'));
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : (currentTheme === 'gtavi' ? '#19092b' : (currentTheme === 'retro' ? '#000080' : '#07131a')));
         document.querySelectorAll('#themeSelectGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.theme === currentTheme);
         });

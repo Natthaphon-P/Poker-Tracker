@@ -371,6 +371,473 @@
     body.theme-retro .audit-warn { background: #fef3c7; color: #92400e; border-color: #b45309; }
     body.theme-retro .audit-danger { background: #fee2e2; color: #991b1b; border-color: #b91c1c; }
     body.theme-retro .audit-pending { background: #e5e7eb; color: #1f2937; border-color: #6b7280; }
+    body.theme-retro .audit-info { background: #dbeafe; color: #000080; border-color: #1d4ed8; }
+    body.theme-retro .brand-page-tag {
+      background: #dfdfdf;
+      color: #000000;
+      border: 1px solid #808080;
+      border-radius: 0;
+    }
+    body.theme-retro .modal-header,
+    body.theme-retro .modal-footer,
+    body.theme-retro .filter-drawer-footer {
+      background: #dfdfdf;
+      color: #000000;
+    }
+    body.theme-retro .progress-banner {
+      background: #c0c0c0;
+      border-radius: 0 !important;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      color: #000000;
+    }
+    body.theme-retro .eta-badge {
+      background: #dbeafe;
+      border-color: #000080;
+      color: #000080;
+      border-radius: 0;
+    }
+    body.theme-retro .sync-pill {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #006400;
+      border-radius: 0;
+    }
+    body.theme-retro .btn-danger {
+      background: #fee2e2;
+      border-color: #b91c1c;
+      color: #991b1b;
+    }
+    body.theme-retro .chip-btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #808080;
+      border-radius: 0;
+    }
+    body.theme-retro .chip-btn.active {
+      background: #000080;
+      color: #ffffff;
+      border-color: #000080;
+    }
+    body.theme-retro .cal-cell {
+      background: #ffffff;
+      border: 1px solid #808080;
+      border-radius: 0;
+    }
+    body.theme-retro .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    body.theme-retro .lt-group,
+    body.theme-retro .leak-card,
+    body.theme-retro .hd-street-card,
+    body.theme-retro .hd-tags-row {
+      background: #ffffff;
+      border-radius: 0;
+      border: 1px solid #808080;
+      color: #000000;
+    }
+    body.theme-retro .lt-group-title,
+    body.theme-retro .hd-street-head {
+      background: #dfdfdf;
+      color: #000000;
+    }
+    body.theme-retro .lt-acc {
+      background: #f4f4f4;
+      color: #111111;
+    }
+    body.theme-retro .lt-bar-track {
+      background: #dfdfdf;
+      border-color: #808080;
+    }
+    body.theme-retro .lt-marker {
+      background: #000000;
+      box-shadow: none;
+    }
+    body.theme-retro .lt-warn-banner {
+      background: #fef3c7;
+      border-color: #b45309;
+      color: #92400e;
+      border-radius: 0;
+    }
+    body.theme-retro .hm-cell {
+      background: #ffffff;
+      border-color: #808080;
+      border-radius: 0;
+    }
+    body.theme-retro .hm-hand { color: #000000; }
+    body.theme-retro .hm-cnt { color: #333333; }
+    body.theme-retro .rel-bar-track { background: #dfdfdf; }
+    body.theme-retro .hd-tab-btn {
+      background: #c0c0c0;
+      color: #000000;
+      border-radius: 0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+    }
+    body.theme-retro .hd-tab-btn.active {
+      background: #000080;
+      color: #ffffff;
+      border-color: #000080;
+    }
+    body.theme-retro .hd-tag-pill {
+      background: #dfdfdf;
+      color: #000000;
+      border-color: #808080;
+      border-radius: 0;
+    }
+    body.theme-retro .leak-card-fix { color: #111111; }
+    body.theme-retro .leak-card-study { color: #000080; }
+    body.theme-retro .leak-rank-pill { background: #dfdfdf; color: #000000; border-radius: 0; }
+    body.theme-retro .splash-badge {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #b45309;
+      border-radius: 0;
+    }
+    body.theme-retro .toast {
+      background: #ffffe1;
+      color: #000000;
+      border: 1px solid #000000;
+      border-radius: 0;
+    }
+
+    /* Info Help Button & Guide Modal */
+    .info-help-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
+      padding: 0;
+      transition: transform 0.12s, background 0.15s;
+      touch-action: manipulation;
+    }
+    .info-help-btn:hover {
+      background: var(--accent);
+      color: #041e2b;
+      transform: scale(1.08);
+    }
+    body.theme-retro .info-help-btn {
+      border-radius: 0;
+      background: #c0c0c0;
+      color: #000080;
+      border-top: 1px solid #ffffff;
+      border-left: 1px solid #ffffff;
+      border-right: 1px solid #404040;
+      border-bottom: 1px solid #404040;
+    }
+    .guide-sec {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-sec-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .guide-sec-txt {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    body.theme-retro .guide-sec {
+      border-radius: 0;
+      background: #ffffff;
+      border: 1px solid #808080;
+    }
+
+    /* Hand Replayer Animation */
+    .rp-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rp-table-stage {
+      position: relative;
+      width: 100%;
+      min-height: 335px;
+      padding: 14px 8px;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at center, #0c261f 0%, #061511 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rp-felt {
+      position: absolute;
+      inset: 34px 24px 40px 24px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, #166549 0%, #0e4431 68%, #092c20 100%);
+      border: 7px solid #1e293b;
+      box-shadow: inset 0 0 0 2px rgba(250, 204, 21, 0.22), inset 0 0 34px rgba(0, 0, 0, 0.6), 0 8px 22px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .rp-felt::after {
+      content: 'POKER TRACKER';
+      position: absolute;
+      left: 50%;
+      top: 63%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .rp-center {
+      position: relative;
+      z-index: 3;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+    .rp-pot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .rp-pot-pill.pulse {
+      transform: scale(1.13);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.55);
+    }
+    .rp-board-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+    }
+    @keyframes rpCardDeal {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.72) rotateX(35deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+    }
+    @keyframes rpCardFlip {
+      0% { transform: scaleX(0.15); opacity: 0.5; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    .rp-card-deal {
+      animation: rpCardDeal 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rp-card-flip {
+      animation: rpCardFlip 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .rp-seats-layer {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      height: 305px;
+    }
+    .rp-seat {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 108px;
+      background: rgba(9, 23, 32, 0.92);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: opacity 0.32s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+    }
+    .rp-seat.is-hero {
+      border-color: rgba(56, 189, 248, 0.78);
+      background: rgba(12, 34, 48, 0.96);
+    }
+    .rp-seat.is-active {
+      border-color: #facc15;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.6);
+      transform: translate(-50%, -50%) scale(1.06);
+      z-index: 6;
+    }
+    .rp-seat.is-winner {
+      border-color: #22c55e;
+      box-shadow: 0 0 22px rgba(34, 197, 94, 0.75);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .rp-seat.is-folded {
+      opacity: 0.32;
+      filter: grayscale(0.5);
+    }
+    .rp-seat-cards {
+      display: flex;
+      gap: 2px;
+      margin-top: -18px;
+      margin-bottom: 1px;
+    }
+    .rp-seat-cards .pcard,
+    .rp-seat-cards .pcard-back {
+      width: 24px;
+      height: 32px;
+      transition: transform 0.25s ease;
+    }
+    .rp-seat-cards .pcard-rank { font-size: 11px; }
+    .rp-seat-cards .pcard-suit { font-size: 11px; }
+    .rp-seat-top {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      justify-content: center;
+    }
+    .rp-seat-pos {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .rp-seat-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      max-width: 66px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rp-seat-stack {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .rp-seat-act {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+      color: #ffffff;
+      margin-top: 1px;
+      min-height: 16px;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .rp-dealer-btn {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #475569;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      z-index: 7;
+      transform: translate(-50%, -50%);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rp-bet-chip {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(250, 204, 21, 0.72);
+      color: #fde047;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      z-index: 9;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+      transition: left 0.34s cubic-bezier(0.22, 1, 0.36, 1), top 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rp-fly-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 65%, #a16207);
+      border: 1.5px dashed #ffffff;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      pointer-events: none;
+      transition: left 0.38s cubic-bezier(0.22, 1, 0.36, 1), top 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, transform 0.38s ease;
+    }
+    .rp-ticker {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rp-scrubber {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    @media (max-width: 520px) {
+      .rp-table-stage { min-height: 315px; padding: 10px 4px; }
+      .rp-seats-layer { height: 290px; }
+      .rp-seat { width: 92px; padding: 3px 4px; }
+      .rp-seat-cards .pcard, .rp-seat-cards .pcard-back { width: 21px; height: 28px; }
+      .rp-felt { inset: 32px 16px 38px 16px; }
+    }
 
     /* Top Header */
     .topbar {
@@ -2620,6 +3087,7 @@
         <span></span>
       </button>
       <div class="brand-title-wrap" id="headerTitle">
+        <img src="data:image/png;base64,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" alt="Poker Tracker" style="width:28px; height:28px; border-radius:50%; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.45));" />
         <span class="brand-name">Poker Tracker</span>
         <span class="brand-version">V 1.0</span>
         <span class="brand-page-tag" id="pageSubTag">Dashboard</span>
@@ -2671,11 +3139,15 @@
       </button>
       <button class="nav-item" data-page="trend" type="button">
         <span>&#128302;</span>
-        <span data-i18n="nav_trend">Trend &amp; Variance</span>
+        <span data-i18n="nav_trend">Variance</span>
       </button>
       <button class="nav-item" data-page="leak" type="button">
         <span>&#128269;</span>
         <span data-i18n="nav_leak">Leak Analysis</span>
+      </button>
+      <button class="nav-item" data-page="preflop" type="button">
+        <span>&#127183;</span>
+        <span data-i18n="nav_preflop">Pre-flop</span>
       </button>
       <button class="nav-item" data-page="bankroll" type="button">
         <span>&#128176;</span>
@@ -2876,7 +3348,7 @@
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title" data-i18n="chart_cum">Cumulative Winloss &amp; EV</div>
+        <div class="card-title"><span data-i18n="chart_cum">Cumulative Winloss &amp; EV</span><button class="info-help-btn" data-guide="cum_winloss" type="button" aria-label="Info">?</button></div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div class="seg-group" id="cumUnitGroup">
             <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ USDT</button>
@@ -2897,7 +3369,7 @@
     <section class="dash-grid-2">
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title" data-i18n="chart_time">Winloss by Time</div>
+          <div class="card-title"><span data-i18n="chart_time">Winloss by Time</span><button class="info-help-btn" data-guide="time_bar" type="button" aria-label="Info">?</button></div>
           <div class="seg-group" id="timeBarModeGroup">
             <button class="seg-btn active" data-time-mode="DAILY" type="button">Daily</button>
             <button class="seg-btn" data-time-mode="HOURLY" type="button">Hourly (00–23)</button>
@@ -2910,7 +3382,7 @@
 
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title" data-i18n="chart_ev">Winloss vs EV</div>
+          <div class="card-title"><span data-i18n="chart_ev">Winloss vs EV</span><button class="info-help-btn" data-guide="ev_comp" type="button" aria-label="Info">?</button></div>
           <div class="seg-group" id="evCompModeGroup">
             <button class="seg-btn active" data-ev-mode="OVERALL" type="button">Overall</button>
             <button class="seg-btn" data-ev-mode="STAKES" type="button">By Stakes</button>
@@ -2926,7 +3398,7 @@
     <section class="card">
       <div class="card-header-row">
         <div class="card-title">
-          <span data-i18n="chart_cal">Winloss Calendar</span>
+          <span data-i18n="chart_cal">Winloss Calendar</span><button class="info-help-btn" data-guide="winloss_cal" type="button" aria-label="Info">?</button>
           <span id="calMonthSummary" style="font-size:12px; font-weight:600; color:var(--text-secondary);"></span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
@@ -2951,7 +3423,7 @@
     <section class="dash-grid-2">
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title" data-i18n="tbl_pos">Breakdown by Position</div>
+          <div class="card-title"><span data-i18n="tbl_pos">Breakdown by Position</span><button class="info-help-btn" data-guide="pos_stakes" type="button" aria-label="Info">?</button></div>
         </div>
         <div class="table-wrap">
           <table style="min-width:520px;">
@@ -2974,7 +3446,7 @@
 
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title" data-i18n="tbl_stakes">Breakdown by Stakes</div>
+          <div class="card-title"><span data-i18n="tbl_stakes">Breakdown by Stakes</span><button class="info-help-btn" data-guide="stakes_tbl" type="button" aria-label="Info">?</button></div>
         </div>
         <div class="table-wrap">
           <table style="min-width:540px;">
@@ -3002,12 +3474,12 @@
   <main class="container" id="trendPage" style="display:none;">
     <section class="card" style="padding-top:8px;">
       <div class="leak-tabs-scroll" id="trendSubTabs" style="border-bottom:none; margin-bottom:10px;">
-        <button class="leak-tab-btn" data-trend-tab="trend" type="button" data-i18n="ttab_trend">Trend</button>
         <button class="leak-tab-btn active" data-trend-tab="variance" type="button" data-i18n="ttab_variance">Variance</button>
+        <button class="leak-tab-btn" data-trend-tab="downswing" type="button" data-i18n="ttab_downswing">Downswing</button>
       </div>
 
-      <div id="trendPanelTrend" style="display:none; flex-direction:column; gap:14px; min-width:0; max-width:100%;">
-        <!-- 1. Downswing & Recovery Tracker -->
+      <div id="trendPanelDownswing" style="display:none; flex-direction:column; gap:14px; min-width:0; max-width:100%;">
+        <!-- 1. Downswing & Recovery KPIs -->
         <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
           <div class="kpi-card">
             <span class="kpi-label" data-i18n="tr_max_dd">Max Downswing</span>
@@ -3031,60 +3503,43 @@
           </div>
         </div>
 
-        <!-- 2. Rolling Winrate (BB/100 & EV BB/100) -->
+        <!-- 2. Downswing & Drawdown Curve -->
         <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
           <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
-            <div class="card-title" data-i18n="tr_rolling_title">Rolling Winrate (BB/100)</div>
-            <div class="seg-group" id="trRollingWinGroup">
-              <button class="seg-btn" data-roll-win="1000" type="button">1k</button>
-              <button class="seg-btn active" data-roll-win="2500" type="button">2.5k</button>
-              <button class="seg-btn" data-roll-win="5000" type="button">5k</button>
+            <div class="card-title"><span data-i18n="ds_curve_title">Downswing &amp; Drawdown Curve</span><button class="info-help-btn" data-guide="downswing_curve" type="button" aria-label="Info">?</button></div>
+            <div class="seg-group" id="dsUnitGroup">
+              <button class="seg-btn active" data-ds-unit="MONEY" type="button">₮ USDT</button>
+              <button class="seg-btn" data-ds-unit="BB" type="button">BB</button>
             </div>
           </div>
-          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;" id="trRollingNote"></div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;" id="dsCurveNote"></div>
+          <div id="dsPinBanner" style="display:none; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; margin-bottom:8px; border-radius:8px; background:rgba(249, 115, 22, 0.16); border:1px solid rgba(250, 204, 21, 0.55); font-size:12px;">
+            <span id="dsPinText" style="color:var(--text-primary); font-weight:600;"></span>
+            <button id="dsPinClear" type="button" style="background:none; border:none; color:var(--text-secondary); font-size:16px; cursor:pointer; line-height:1; padding:0 4px;">&times;</button>
+          </div>
           <div class="chart-box-tall">
-            <canvas id="trRollingChartCanvas"></canvas>
+            <canvas id="dsCurveChartCanvas"></canvas>
           </div>
         </div>
 
-        <!-- 3. Weekly Pace & Consistency -->
+        <!-- 3. Downswing Events Breakdown Table -->
         <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
           <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
-            <div class="card-title" data-i18n="tr_weekly_title">Weekly Pace &amp; Consistency</div>
-            <div class="seg-group" id="trWeeklyUnitGroup">
-              <button class="seg-btn active" data-wk-unit="MONEY" type="button">₮ USDT</button>
-              <button class="seg-btn" data-wk-unit="BB" type="button">BB</button>
-            </div>
-          </div>
-          <div class="chart-box-tall">
-            <canvas id="trWeeklyChartCanvas"></canvas>
-          </div>
-        </div>
-
-        <!-- 4. Stat Evolution -->
-        <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
-          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
-            <div class="card-title" data-i18n="tr_stat_evo_title">Stat Evolution</div>
-            <div class="seg-group" id="trEvoModeGroup">
-              <button class="seg-btn active" data-evo-mode="WEEK" type="button" data-i18n="tr_evo_weekly">Weekly</button>
-              <button class="seg-btn" data-evo-mode="CHUNK" type="button" data-i18n="tr_evo_chunk">Per 5k Hands</button>
-            </div>
+            <div class="card-title"><span data-i18n="ds_table_title">Downswing Episodes (&ge; 1.0 BI)</span><button class="info-help-btn" data-guide="downswing_table" type="button" aria-label="Info">?</button></div>
+            <span id="dsTableSummary" style="font-size:12px; color:var(--text-secondary);"></span>
           </div>
           <div class="table-wrap">
-            <table class="sticky-col-table" style="min-width:600px;">
+            <table class="sticky-col-table" style="min-width:640px;">
               <thead>
                 <tr>
-                  <th data-i18n="tr_col_period">Period</th>
-                  <th class="num">Hands</th>
-                  <th class="num">VPIP %</th>
-                  <th class="num">PFR %</th>
-                  <th class="num">3-Bet %</th>
-                  <th class="num">Winloss</th>
-                  <th class="num">BB/100</th>
-                  <th class="num">EV BB/100</th>
+                  <th data-i18n="ds_col_period">Peak &rarr; Trough &rarr; Recovery</th>
+                  <th class="num" id="dsColDepthHdr">Depth (₮ / BI)</th>
+                  <th class="num" data-i18n="ds_col_hands">Swing Hands</th>
+                  <th class="num" data-i18n="ds_col_rec">Recovery</th>
+                  <th data-i18n="ds_col_status">Status</th>
                 </tr>
               </thead>
-              <tbody id="trStatEvoBody"></tbody>
+              <tbody id="dsEventsBody"></tbody>
             </table>
           </div>
         </div>
@@ -3119,7 +3574,7 @@
 
     <div class="card sub-card">
       <div class="card-header-row">
-        <div class="card-title">Monte Carlo Variance Simulation (1,000 Runs)</div>
+        <div class="card-title"><span>Monte Carlo Variance Simulation (1,000 Runs)</span><button class="info-help-btn" data-guide="monte_carlo" type="button" aria-label="Info">?</button></div>
         <div class="seg-group" id="trUnitGroup">
           <button class="seg-btn active" data-tr-unit="MONEY" type="button">₮ USDT</button>
           <button class="seg-btn" data-tr-unit="THB" type="button">฿ THB</button>
@@ -3155,10 +3610,10 @@
     <section class="card" style="padding-top:8px;">
       <div class="leak-tabs-scroll" id="leakSubTabs">
         <button class="leak-tab-btn active" data-leak-tab="pos" type="button" data-i18n="ltab_pos">Position &amp; Stakes</button>
-        <button class="leak-tab-btn" data-leak-tab="tracker" type="button" data-i18n="ltab_tracker">Leak Tracker</button>
-        <button class="leak-tab-btn" data-leak-tab="matrix" type="button" data-i18n="ltab_matrix">13&times;13 Heatmap</button>
-        <button class="leak-tab-btn" data-leak-tab="redblue" type="button" data-i18n="ltab_rb">Red / Blue Line</button>
         <button class="leak-tab-btn" data-leak-tab="tilt" type="button" data-i18n="ltab_tilt">Leak Finder &amp; Tilt</button>
+        <button class="leak-tab-btn" data-leak-tab="tracker" type="button" data-i18n="ltab_tracker">Leak Tracker</button>
+        <button class="leak-tab-btn" data-leak-tab="matrix" type="button" data-i18n="ltab_matrix">Heatmap</button>
+        <button class="leak-tab-btn" data-leak-tab="redblue" type="button" data-i18n="ltab_rb">Red / Blue Line</button>
         <button class="leak-tab-btn" data-leak-tab="summary" type="button" data-i18n="ltab_summary">Leak Summary</button>
       </div>
 
@@ -3166,7 +3621,7 @@
       <div id="leakPanelPos">
         <div class="card-header-row">
           <div class="card-title">
-            <span>Position &amp; Stakes Breakdown</span>
+            <span>Position &amp; Stakes Breakdown</span><button class="info-help-btn" data-guide="pos_stakes" type="button" aria-label="Info">?</button>
             <span id="leakPosSampleNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);"></span>
           </div>
           <select class="select" id="leakStakeFilter" style="width:auto; min-width:150px; height:34px; font-size:13px;">
@@ -3208,7 +3663,7 @@
         </div>
         <div class="card-header-row" style="margin-bottom:8px;">
           <div class="card-title">
-            <span data-i18n="lt_title">Stat Benchmarks</span>
+            <span data-i18n="lt_title">Stat Benchmarks</span><button class="info-help-btn" data-guide="leak_tracker" type="button" aria-label="Info">?</button>
             <span id="ltSampleNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);"></span>
           </div>
           <span style="font-size:11px; color:var(--text-muted);" data-i18n="lt_tap">Tap any stat for details</span>
@@ -3223,7 +3678,7 @@
       <div id="leakPanelMatrix" style="display:none;">
         <div class="card-header-row">
           <div class="card-title">
-            <span>13&times;13 Hand Matrix</span>
+            <span>Heatmap (13&times;13)</span><button class="info-help-btn" data-guide="heatmap" type="button" aria-label="Info">?</button>
             <span id="leakMatrixNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);">Click any cell to view hands</span>
           </div>
           <div class="seg-group" id="leakMatrixModeGroup">
@@ -3258,7 +3713,7 @@
         </div>
         <div class="card sub-card">
           <div class="card-header-row">
-            <div class="card-title">Showdown (Blue) vs Non-Showdown (Red)</div>
+            <div class="card-title"><span>Showdown (Blue) vs Non-Showdown (Red)</span><button class="info-help-btn" data-guide="red_blue" type="button" aria-label="Info">?</button></div>
             <div class="seg-group" id="leakRbUnitGroup">
               <button class="seg-btn active" data-rb-unit="MONEY" type="button">₮ USDT</button>
               <button class="seg-btn" data-rb-unit="BB" type="button">BB</button>
@@ -3274,14 +3729,14 @@
       <!-- Sub-tab 4: Leak Finder & Tilt Detector -->
       <div id="leakPanelTilt" style="display:none;">
         <div class="card-header-row">
-          <div class="card-title" data-i18n="ltilt_title">Prioritized Leak Finder &amp; Tilt Detector</div>
+          <div class="card-title"><span data-i18n="ltilt_title">Prioritized Leak Finder &amp; Tilt Detector</span><button class="info-help-btn" data-guide="tilt_finder" type="button" aria-label="Info">?</button></div>
           <span id="leakTiltNote" style="font-size:12px; color:var(--text-secondary);"></span>
         </div>
         <div class="leak-cards-grid" id="leakFinderCards"></div>
 
         <div class="dash-grid-2" style="margin-top:14px;">
           <div class="card sub-card">
-            <div class="card-header-row" style="flex-wrap:wrap; gap:6px;"><div class="card-title" data-i18n="ltilt_fatigue">Session Fatigue (Hand # in Session)</div><span id="leakFatigueAvg" style="font-size:12px; font-weight:600; color:var(--accent);"></span></div>
+            <div class="card-header-row" style="flex-wrap:wrap; gap:6px;"><div class="card-title"><span data-i18n="ltilt_fatigue">Session Fatigue (Hand # in Session)</span><button class="info-help-btn" data-guide="session_fatigue" type="button" aria-label="Info">?</button></div><span id="leakFatigueAvg" style="font-size:12px; font-weight:600; color:var(--accent);"></span></div>
             <div class="table-wrap">
               <table class="sticky-col-table" style="min-width:0;">
                 <thead>
@@ -3298,7 +3753,7 @@
             </div>
           </div>
           <div class="card sub-card">
-            <div class="card-header-row"><div class="card-title" data-i18n="ltilt_postloss">Post-Loss Behavior (15 Hands After &le; -25 BB)</div></div>
+            <div class="card-header-row"><div class="card-title"><span data-i18n="ltilt_postloss">Post-Loss Behavior (15 Hands After &le; -25 BB)</span><button class="info-help-btn" data-guide="post_loss" type="button" aria-label="Info">?</button></div></div>
             <div class="table-wrap">
               <table class="sticky-col-table" style="min-width:0;">
                 <thead>
@@ -3317,7 +3772,7 @@
         </div>
 
         <div class="card sub-card" style="margin-top:14px;">
-          <div class="card-header-row"><div class="card-title" data-i18n="ltilt_timewin">Time Window Performance (4-Hour Blocks)</div></div>
+          <div class="card-header-row"><div class="card-title"><span data-i18n="ltilt_timewin">Time Window Performance (4-Hour Blocks)</span><button class="info-help-btn" data-guide="time_window" type="button" aria-label="Info">?</button></div></div>
           <div class="table-wrap">
             <table class="sticky-col-table" style="min-width:0;">
               <thead>
@@ -3333,16 +3788,84 @@
             </table>
           </div>
         </div>
+
+        <!-- Stat Evolution -->
+        <div class="card sub-card" style="margin-top:14px; min-width:0; max-width:100%; overflow:hidden;">
+          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+            <div class="card-title"><span data-i18n="tr_stat_evo_title">Stat Evolution</span><button class="info-help-btn" data-guide="stat_evo" type="button" aria-label="Info">?</button></div>
+            <div class="seg-group" id="trEvoModeGroup">
+              <button class="seg-btn active" data-evo-mode="WEEK" type="button" data-i18n="tr_evo_weekly">Weekly</button>
+              <button class="seg-btn" data-evo-mode="CHUNK" type="button" data-i18n="tr_evo_chunk">Per 5k Hands</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="sticky-col-table" style="min-width:600px;">
+              <thead>
+                <tr>
+                  <th data-i18n="tr_col_period">Period</th>
+                  <th class="num">Hands</th>
+                  <th class="num">VPIP %</th>
+                  <th class="num">PFR %</th>
+                  <th class="num">3-Bet %</th>
+                  <th class="num">Winloss</th>
+                  <th class="num">BB/100</th>
+                  <th class="num">EV BB/100</th>
+                </tr>
+              </thead>
+              <tbody id="trStatEvoBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Rolling Winrate (BB/100 & EV BB/100) -->
+        <div class="card sub-card" style="margin-top:14px; min-width:0; max-width:100%; overflow:hidden;">
+          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+            <div class="card-title"><span data-i18n="tr_rolling_title">Rolling Winrate (BB/100)</span><button class="info-help-btn" data-guide="rolling_wr" type="button" aria-label="Info">?</button></div>
+            <div class="seg-group" id="trRollingWinGroup">
+              <button class="seg-btn" data-roll-win="1000" type="button">1k</button>
+              <button class="seg-btn active" data-roll-win="2500" type="button">2.5k</button>
+              <button class="seg-btn" data-roll-win="5000" type="button">5k</button>
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;" id="trRollingNote"></div>
+          <div class="chart-box-tall">
+            <canvas id="trRollingChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Weekly Pace & Consistency -->
+        <div class="card sub-card" style="margin-top:14px; min-width:0; max-width:100%; overflow:hidden;">
+          <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
+            <div class="card-title"><span data-i18n="tr_weekly_title">Weekly Pace &amp; Consistency</span><button class="info-help-btn" data-guide="weekly_pace" type="button" aria-label="Info">?</button></div>
+            <div class="seg-group" id="trWeeklyUnitGroup">
+              <button class="seg-btn active" data-wk-unit="MONEY" type="button">₮ USDT</button>
+              <button class="seg-btn" data-wk-unit="BB" type="button">BB</button>
+            </div>
+          </div>
+          <div class="chart-box-tall">
+            <canvas id="trWeeklyChartCanvas"></canvas>
+          </div>
+        </div>
       </div>
 
       <!-- Sub-tab 6: Prioritized Leak Summary -->
       <div id="leakPanelSummary" style="display:none;">
         <div class="card-header-row">
-          <div class="card-title" data-i18n="ls_title">Prioritized Leak Summary</div>
+          <div class="card-title"><span data-i18n="ls_title">Prioritized Leak Summary</span><button class="info-help-btn" data-guide="leak_summary" type="button" aria-label="Info">?</button></div>
           <span id="leakSummaryNote" style="font-size:12px; color:var(--text-secondary);"></span>
         </div>
         <div class="leak-cards-grid" id="leakSummaryCards"></div>
       </div>
+    </section>
+  </main>
+
+  <!-- Main Content: Pre-flop Page (Coming Soon) -->
+  <main class="container" id="preflopPage" style="display:none;">
+    <section class="card" style="text-align:center; padding:40px 18px;">
+      <div style="font-size:36px; margin-bottom:10px;">&#127183;</div>
+      <div class="card-title" style="justify-content:center; font-size:18px; margin-bottom:6px;" data-i18n="preflop_title">Pre-flop Ranges &amp; GTO Trainer</div>
+      <div style="font-size:13px; color:var(--text-secondary); max-width:420px; margin:0 auto 14px;" data-i18n="preflop_soon">This feature is currently in development. Stay tuned for interactive pre-flop charts and range comparisons.</div>
+      <span class="audit-badge audit-warn" data-i18n="coming_soon_badge">Coming Soon</span>
     </section>
   </main>
 
@@ -3374,7 +3897,7 @@
 
       <section class="card">
       <div class="card-header-row">
-        <div class="card-title" data-i18n="br_ladder_title">Stake Ladder &amp; Take Shot Plan</div>
+        <div class="card-title"><span data-i18n="br_ladder_title">Stake Ladder &amp; Take Shot Plan</span><button class="info-help-btn" data-guide="br_ladder" type="button" aria-label="Info">?</button></div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <select class="select" id="brRuleSelect" style="width:auto; height:32px; font-size:12px;">
             <option value="30">30 BI (Aggressive)</option>
@@ -3396,7 +3919,7 @@
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title" data-i18n="br_chart_title">Bankroll Growth Curve</div>
+        <div class="card-title"><span data-i18n="br_chart_title">Bankroll Growth Curve</span><button class="info-help-btn" data-guide="br_curve" type="button" aria-label="Info">?</button></div>
 
       </div>
       <div class="chart-box-tall">
@@ -3406,14 +3929,14 @@
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title" data-i18n="br_stakes_title">Stake Readiness (100 BB Buy-ins)</div>
+        <div class="card-title"><span data-i18n="br_stakes_title">Stake Readiness (100 BB Buy-ins)</span><button class="info-help-btn" data-guide="br_stakes" type="button" aria-label="Info">?</button></div>
       </div>
       <div class="br-stakes-grid" id="brStakesGrid"></div>
     </section>
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title" data-i18n="br_tx_title">Deposits, Withdrawals &amp; Rakeback</div>
+        <div class="card-title"><span data-i18n="br_tx_title">Deposits, Withdrawals &amp; Rakeback</span><button class="info-help-btn" data-guide="br_tx" type="button" aria-label="Info">?</button></div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <input type="file" id="brOcrInput" accept="image/*" multiple style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
           <label class="btn btn-sm btn-primary" for="brOcrInput" id="brOcrBtn" style="cursor:pointer;" data-i18n="br_ocr_btn">&#128247; Scan Screenshot</label>
@@ -3503,22 +4026,22 @@
 
       <div class="kpi-grid" style="margin-top:14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
         <div class="kpi-card">
-          <span class="kpi-label" data-i18n="pro_b1_title">1. Poker Bankroll</span>
+          <span class="kpi-label" data-i18n="pro_b1_title">Poker Bankroll</span>
           <span class="kpi-value ev-pos" id="proB1Val">₮0 / ₮2.5k</span>
           <span class="kpi-sub" id="proB1Sub">0% of 100 BI @ NL25</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label" data-i18n="pro_b3_title">2. Sample Verification</span>
+          <span class="kpi-label" data-i18n="pro_b3_title">Sample Verification</span>
           <span class="kpi-value" id="proB3Val" style="color:var(--accent);">0 / 100k</span>
           <span class="kpi-sub" id="proB3Sub">0% hands verified</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label" data-i18n="pro_eta_title">3. Est. Time to Target BR</span>
+          <span class="kpi-label" data-i18n="pro_eta_title">Est. Time to Target BR</span>
           <span class="kpi-value pos-val" id="proEtaVal">-</span>
           <span class="kpi-sub" id="proEtaSub">With stake climb</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label" data-i18n="pro_mo_tgt_title">4. Target Income / Mo</span>
+          <span class="kpi-label" data-i18n="pro_mo_tgt_title">Target Income / Mo</span>
           <span class="kpi-value splash-val" id="proMoTgtVal">฿0</span>
           <span class="kpi-sub" id="proMoTgtSub">₮0 / mo</span>
         </div>
@@ -3580,7 +4103,7 @@
     <!-- 3. Minimum Viable Stake & Volume Matrix -->
     <section class="card">
       <div class="card-header-row" style="flex-wrap:wrap; gap:6px;">
-        <div class="card-title" data-i18n="pro_matrix_title">Minimum Viable Stake &amp; Volume Matrix</div>
+        <div class="card-title"><span data-i18n="pro_matrix_title">Minimum Viable Stake &amp; Volume Matrix</span><button class="info-help-btn" data-guide="pro_matrix" type="button" aria-label="Info">?</button></div>
         <span id="proPaceNote" style="font-size:12px; color:var(--text-secondary);"></span>
       </div>
       <div class="table-wrap">
@@ -3603,7 +4126,7 @@
     <section class="card">
       <div class="card-header-row" style="flex-wrap:wrap; gap:6px;">
         <div>
-          <div class="card-title" data-i18n="pro_fc_title">Future Forecast &amp; Stake Climb Roadmap</div>
+          <div class="card-title"><span data-i18n="pro_fc_title">Future Forecast &amp; Stake Climb Roadmap</span><button class="info-help-btn" data-guide="pro_forecast" type="button" aria-label="Info">?</button></div>
           <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" id="proFcSubtitle"></div>
         </div>
       </div>
@@ -3874,6 +4397,20 @@
     </div>
   </div>
 
+  <!-- Chart & Table Guide Modal -->
+  <div class="modal-backdrop" id="infoGuideModalBackdrop">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="infoGuideModalTitle">
+      <div class="modal-header">
+        <div class="modal-title" id="infoGuideModalTitle">Guide</div>
+        <button class="drawer-close" id="infoGuideModalClose" type="button" aria-label="Close guide">&times;</button>
+      </div>
+      <div class="modal-body" id="infoGuideModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="infoGuideModalDone" type="button" data-i18n="close_btn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -4101,6 +4638,7 @@
       const dashboardPageEl = document.getElementById('dashboardPage');
       const trendPageEl = document.getElementById('trendPage');
       const leakPageEl = document.getElementById('leakPage');
+      const preflopPageEl = document.getElementById('preflopPage');
       const bankrollPageEl = document.getElementById('bankrollPage');
       const proPageEl = document.getElementById('proPage');
       const historyPageEl = document.getElementById('historyPage');
@@ -4121,6 +4659,7 @@
         dashboardPageEl.style.display = page === 'dashboard' ? '' : 'none';
         if (trendPageEl) trendPageEl.style.display = page === 'trend' ? '' : 'none';
         if (leakPageEl) leakPageEl.style.display = page === 'leak' ? '' : 'none';
+        if (preflopPageEl) preflopPageEl.style.display = page === 'preflop' ? '' : 'none';
         if (bankrollPageEl) bankrollPageEl.style.display = page === 'bankroll' ? '' : 'none';
         if (proPageEl) proPageEl.style.display = page === 'pro' ? '' : 'none';
         historyPageEl.style.display = page === 'history' ? '' : 'none';
@@ -4128,13 +4667,15 @@
           if (pageSubTagEl) pageSubTagEl.textContent = 'Dashboard';
           renderDashboard();
         } else if (page === 'trend') {
-          if (pageSubTagEl) pageSubTagEl.textContent = 'Trend';
+          if (pageSubTagEl) pageSubTagEl.textContent = 'Variance';
           syncTrendFromHistory(false);
           runTrendSimulation();
-          renderTrendTab();
+          if (currentTrendTab === 'downswing') renderDownswingTab();
         } else if (page === 'leak') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Leak Analysis';
           renderLeakAnalysis();
+        } else if (page === 'preflop') {
+          if (pageSubTagEl) pageSubTagEl.textContent = 'Pre-flop';
         } else if (page === 'bankroll') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Bankroll';
           renderBankroll();
@@ -4684,7 +5225,15 @@
       });
 
       // Hand Detail Modal
+      let rpPlayTimer = null;
+      function stopHandReplayTimer() {
+        if (rpPlayTimer) {
+          clearInterval(rpPlayTimer);
+          rpPlayTimer = null;
+        }
+      }
       function closeHandModal() {
+        stopHandReplayTimer();
         handModalBackdrop.classList.remove('open');
       }
       document.getElementById('handModalClose').addEventListener('click', closeHandModal);
@@ -4810,17 +5359,554 @@
         `;
       }
 
+      function buildReplayTimeline(hand, streets) {
+        const playerPosMap = streets.playerPosMap || {};
+        const startStacks = streets.playerStartingStack || {};
+        const posOrder = ['BTN', 'BTN/SB', 'SB', 'BB', 'UTG', 'UTG+1', 'UTG+2', 'MP', 'CO'];
+        let names = Object.keys(playerPosMap);
+        if (!names.length && Array.isArray(streets.seats)) {
+          names = streets.seats.map(s => s.name);
+        }
+        if (!names.length) names = ['Hero'];
+        names.sort((a, b) => {
+          const ia = posOrder.indexOf(playerPosMap[a] || '');
+          const ib = posOrder.indexOf(playerPosMap[b] || '');
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+        const heroIdx = names.indexOf('Hero');
+        if (heroIdx > 0) {
+          names = names.slice(heroIdx).concat(names.slice(0, heroIdx));
+        }
+
+        const bbSize = Number(hand.bbSize) || 0.05;
+        const cur = hand.currency || '₮';
+        const hasStacks = Object.keys(startStacks).length > 0;
+        const stacks = {};
+        names.forEach(n => {
+          stacks[n] = hasStacks && startStacks[n] !== undefined ? Number(startStacks[n]) : null;
+        });
+
+        let pot = Number(streets.splashDropped || 0);
+        let streetBets = {};
+        const folded = new Set();
+        const revealed = {};
+        if (hand.heroCards) revealed['Hero'] = hand.heroCards.trim().split(/\s+/);
+        let board = [];
+        let winners = new Set();
+        const frames = [];
+
+        const snap = (streetName, actor, verb, amt, ticker) => {
+          frames.push({
+            street: streetName,
+            actor: actor || '',
+            verb: verb || '',
+            amt: amt || 0,
+            pot: round2(pot),
+            bets: Object.assign({}, streetBets),
+            stacks: Object.assign({}, stacks),
+            folded: new Set(folded),
+            revealed: Object.assign({}, revealed),
+            board: board.slice(),
+            winners: new Set(winners),
+            ticker: ticker || streetName
+          });
+        };
+
+        const parseNum = (s) => parseFloat(String(s || '0').replace(/,/g, '').replace(/[^\d.]/g, '')) || 0;
+
+        // Initial deal frame
+        snap('Pre-Flop', 'Hero', '', 0, 'Dealing hole cards...');
+
+        const processLine = (streetName, rawLine) => {
+          const ln = String(rawLine || '').trim();
+          if (!ln || /^Dealt to\s+/i.test(ln) || /^\*\*\*/.test(ln)) return;
+
+          const retM = ln.match(/Uncalled bet \(([^)]+)\) returned to\s+(.+)/i) || ln.match(/returned to\s+(.+)/i);
+          if (retM) {
+            if (retM.length === 3) {
+              const rAmt = parseNum(retM[1]);
+              const rName = retM[2].trim();
+              if (streetBets[rName]) streetBets[rName] = Math.max(0, round2(streetBets[rName] - rAmt));
+              if (stacks[rName] !== null && stacks[rName] !== undefined) stacks[rName] = round2(stacks[rName] + rAmt);
+              pot = Math.max(0, round2(pot - rAmt));
+            }
+            return;
+          }
+
+          const colM = ln.match(/^(.+?)\s+collected\s+([^\s]+)\s+from/i);
+          if (colM) {
+            const wName = colM[1].trim();
+            const wAmt = parseNum(colM[2]);
+            winners.add(wName);
+            if (stacks[wName] !== null && stacks[wName] !== undefined) stacks[wName] = round2(stacks[wName] + wAmt);
+            snap(streetName, wName, 'Win', wAmt, `${wName} collects ${cur}${wAmt.toFixed(2)}`);
+            return;
+          }
+
+          const cashM = ln.match(/^(.+?)\s+cashed out the hand for\s+([^\s]+)/i);
+          if (cashM) {
+            const wName = cashM[1].trim();
+            const wAmt = parseNum(cashM[2]);
+            winners.add(wName);
+            snap(streetName, wName, 'Cashout', wAmt, `${wName} cashed out ${cur}${wAmt.toFixed(2)}`);
+            return;
+          }
+
+          const colonIdx = ln.indexOf(': ');
+          if (colonIdx <= 0) return;
+          const actor = ln.slice(0, colonIdx).trim();
+          const rest = ln.slice(colonIdx + 2).trim();
+          const isAllIn = /all-in|allin/i.test(rest);
+
+          if (/^shows\s+\[([^\]]+)\]/i.test(rest)) {
+            const cm = rest.match(/\[([^\]]+)\]/);
+            if (cm) revealed[actor] = cm[1].trim().split(/\s+/);
+            snap(streetName, actor, 'Shows', 0, `${actor} shows ${cm ? cm[1] : ''}`);
+            return;
+          }
+          if (/^folds/i.test(rest)) {
+            folded.add(actor);
+            snap(streetName, actor, 'Fold', 0, `${actor} folds`);
+            return;
+          }
+          if (/^checks/i.test(rest)) {
+            snap(streetName, actor, 'Check', 0, `${actor} checks`);
+            return;
+          }
+          if (/^posts\b|^straddle\b/i.test(rest)) {
+            const m = rest.match(/([\d,]+(?:\.[\d]+)?)\s*(?:and is all-in|ALLIN)?$/i);
+            const amt = m ? parseNum(m[1]) : 0;
+            const isAnte = /ante/i.test(rest);
+            if (!isAnte) streetBets[actor] = round2((streetBets[actor] || 0) + amt);
+            if (stacks[actor] !== null && stacks[actor] !== undefined) stacks[actor] = Math.max(0, round2(stacks[actor] - amt));
+            pot = round2(pot + amt);
+            const lbl = /small blind/i.test(rest) ? 'SB' : /big blind/i.test(rest) ? 'BB' : isAnte ? 'Ante' : 'Post';
+            snap(streetName, actor, lbl, amt, `${actor} posts ${lbl} ${cur}${amt.toFixed(2)}`);
+            return;
+          }
+          if (/^calls\b/i.test(rest)) {
+            const m = rest.match(/calls\s+([^\s]+)/i);
+            const amt = m ? parseNum(m[1]) : 0;
+            streetBets[actor] = round2((streetBets[actor] || 0) + amt);
+            if (stacks[actor] !== null && stacks[actor] !== undefined) stacks[actor] = Math.max(0, round2(stacks[actor] - amt));
+            pot = round2(pot + amt);
+            snap(streetName, actor, isAllIn ? 'All-In' : 'Call', amt, `${actor} calls ${cur}${amt.toFixed(2)}`);
+            return;
+          }
+          if (/^bets\b/i.test(rest)) {
+            const m = rest.match(/bets\s+([^\s]+)/i);
+            const amt = m ? parseNum(m[1]) : 0;
+            streetBets[actor] = round2((streetBets[actor] || 0) + amt);
+            if (stacks[actor] !== null && stacks[actor] !== undefined) stacks[actor] = Math.max(0, round2(stacks[actor] - amt));
+            pot = round2(pot + amt);
+            snap(streetName, actor, isAllIn ? 'All-In' : 'Bet', amt, `${actor} bets ${cur}${amt.toFixed(2)}`);
+            return;
+          }
+          if (/^raises\b/i.test(rest)) {
+            const mTo = rest.match(/\bto\s+([^\s]+)/i);
+            const mRaw = rest.match(/raises\s+([^\s]+)/i);
+            const toAmt = mTo ? parseNum(mTo[1]) : (mRaw ? parseNum(mRaw[1]) : 0);
+            const prev = streetBets[actor] || 0;
+            const delta = mTo ? Math.max(0, round2(toAmt - prev)) : toAmt;
+            streetBets[actor] = mTo ? toAmt : round2(prev + toAmt);
+            if (stacks[actor] !== null && stacks[actor] !== undefined) stacks[actor] = Math.max(0, round2(stacks[actor] - delta));
+            pot = round2(pot + delta);
+            snap(streetName, actor, isAllIn ? 'All-In' : 'Raise', streetBets[actor], `${actor} raises to ${cur}${streetBets[actor].toFixed(2)}`);
+          }
+        };
+
+        (streets.preflop || []).forEach(ln => processLine('Pre-Flop', ln));
+
+        if ((streets.flop && streets.flop.length) || streets.flopBoard) {
+          streetBets = {};
+          board = (streets.flopBoard || '').trim().split(/\s+/).filter(Boolean);
+          snap('Flop', '', '', 0, `Flop: ${board.join(' ')}`);
+          (streets.flop || []).forEach(ln => processLine('Flop', ln));
+        }
+        if ((streets.turn && streets.turn.length) || streets.turnBoard) {
+          streetBets = {};
+          board = (streets.turnBoard || '').trim().split(/\s+/).filter(Boolean);
+          snap('Turn', '', '', 0, `Turn: ${board.join(' ')}`);
+          (streets.turn || []).forEach(ln => processLine('Turn', ln));
+        }
+        if ((streets.river && streets.river.length) || streets.riverBoard) {
+          streetBets = {};
+          board = (streets.riverBoard || '').trim().split(/\s+/).filter(Boolean);
+          snap('River', '', '', 0, `River: ${board.join(' ')}`);
+          (streets.river || []).forEach(ln => processLine('River', ln));
+        }
+        if (streets.showdown && streets.showdown.length) {
+          streetBets = {};
+          (streets.showdown || []).forEach(ln => processLine('Showdown', ln));
+        }
+
+        return { names, playerPosMap, bbSize, cur, hasStacks, frames };
+      }
+
+      function getSeatCoords(n) {
+        const presets = {
+          2: [[50, 86], [50, 14]],
+          3: [[50, 86], [17, 26], [83, 26]],
+          4: [[50, 86], [13, 50], [50, 14], [87, 50]],
+          5: [[50, 86], [13, 62], [23, 17], [77, 17], [87, 62]],
+          6: [[50, 86], [13, 66], [14, 23], [50, 12], [86, 23], [87, 66]],
+          7: [[50, 86], [14, 68], [12, 34], [34, 12], [66, 12], [88, 34], [86, 68]],
+          8: [[50, 86], [15, 72], [11, 44], [24, 16], [50, 11], [76, 16], [89, 44], [85, 72]],
+          9: [[50, 86], [16, 74], [10, 48], [18, 20], [40, 11], [60, 11], [82, 20], [90, 48], [84, 74]]
+        };
+        if (presets[n]) return presets[n];
+        const out = [];
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI / 2) + (i * 2 * Math.PI) / n;
+          out.push([50 + 38 * Math.cos(ang), 49 + 37 * Math.sin(ang)]);
+        }
+        return out;
+      }
+
+      function initHandReplayer(paneEl, hand, streets) {
+        const tl = buildReplayTimeline(hand, streets);
+        const coords = getSeatCoords(tl.names.length);
+        let stepIdx = 0;
+        let isPlaying = true;
+        let speedMs = 820;
+        let unit = 'MONEY';
+        let prevBoardLen = 0;
+        let prevStreet = 'Pre-Flop';
+        let prevPot = 0;
+        const prevRevealed = {};
+
+        const fmtVal = (val) => {
+          const v = Number(val) || 0;
+          if (unit === 'BB') {
+            const bb = tl.bbSize > 0 ? v / tl.bbSize : 0;
+            return `${bb.toFixed(1)} BB`;
+          }
+          return `${tl.cur}${v.toFixed(2)}`;
+        };
+
+        paneEl.innerHTML = `
+          <div class="rp-wrap">
+            <div class="rp-table-stage">
+              <div class="rp-felt"></div>
+              <div class="rp-seats-layer" id="rpSeatsLayer">
+                <div class="rp-center" style="position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); width:72%;">
+                  <div class="rp-pot-pill" id="rpPotPill">Pot: ₮0.00</div>
+                  <div class="rp-board-row" id="rpBoardRow"></div>
+                </div>
+              </div>
+            </div>
+            <div class="rp-ticker">
+              <span id="rpTickerText">Dealing...</span>
+              <span id="rpStepCounter" style="color:var(--text-secondary); font-size:11px;">1 / ${tl.frames.length}</span>
+            </div>
+            <input type="range" class="rp-scrubber" id="rpScrubber" min="0" max="${Math.max(0, tl.frames.length - 1)}" value="0" />
+            <div class="rp-controls">
+              <div style="display:flex; gap:5px; align-items:center;">
+                <button class="btn btn-sm" id="rpFirstBtn" type="button" title="Start">&#9198;</button>
+                <button class="btn btn-sm" id="rpPrevBtn" type="button" title="Prev">&#9664;</button>
+                <button class="btn btn-sm btn-primary" id="rpPlayBtn" type="button" style="min-width:68px;">&#10074;&#10074; Pause</button>
+                <button class="btn btn-sm" id="rpNextBtn" type="button" title="Next">&#9654;</button>
+              </div>
+              <div class="seg-group" id="rpSpeedGroup">
+                <button class="seg-btn" data-rp-ms="1350" type="button">0.5x</button>
+                <button class="seg-btn active" data-rp-ms="820" type="button">1x</button>
+                <button class="seg-btn" data-rp-ms="420" type="button">2x</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const seatsLayer = paneEl.querySelector('#rpSeatsLayer');
+        const potPill = paneEl.querySelector('#rpPotPill');
+        const boardRow = paneEl.querySelector('#rpBoardRow');
+        const tickerText = paneEl.querySelector('#rpTickerText');
+        const stepCounter = paneEl.querySelector('#rpStepCounter');
+        const scrubber = paneEl.querySelector('#rpScrubber');
+        const playBtn = paneEl.querySelector('#rpPlayBtn');
+
+        // Create persistent DOM elements for smooth CSS transitions
+        const seatNodes = {};
+        const betNodes = {};
+        const cardHtmlFor = (c, animCls) => {
+          const suit = c.slice(-1).toLowerCase();
+          const rank = c.slice(0, -1);
+          const sym = suit === 's' ? '♠' : suit === 'h' ? '♥' : suit === 'd' ? '♦' : suit === 'c' ? '♣' : suit;
+          return `<span class="pcard suit-${suit} ${animCls || ''}"><span class="pcard-rank">${escapeHtml(rank)}</span><span class="pcard-suit">${sym}</span></span>`;
+        };
+
+        const flyChip = (fromX, fromY, toX, toY) => {
+          const dot = document.createElement('div');
+          dot.className = 'rp-fly-dot';
+          dot.style.left = `${fromX}%`;
+          dot.style.top = `${fromY}%`;
+          seatsLayer.appendChild(dot);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              dot.style.left = `${toX}%`;
+              dot.style.top = `${toY}%`;
+              dot.style.opacity = '0.2';
+              dot.style.transform = 'translate(-50%, -50%) scale(0.65)';
+            });
+          });
+          setTimeout(() => dot.remove(), 420);
+        };
+
+        tl.names.forEach((name, idx) => {
+          const [lx, ty] = coords[idx];
+          const pos = tl.playerPosMap[name] || '';
+          const isHero = name === 'Hero';
+
+          const seatEl = document.createElement('div');
+          seatEl.className = `rp-seat ${isHero ? 'is-hero' : ''}`;
+          seatEl.style.left = `${lx}%`;
+          seatEl.style.top = `${ty}%`;
+          seatEl.innerHTML = `
+            <div class="rp-seat-cards"></div>
+            <div class="rp-seat-top">
+              ${pos ? `<span class="rp-seat-pos">${escapeHtml(pos)}</span>` : ''}
+              <span class="rp-seat-name">${escapeHtml(name)}</span>
+            </div>
+            <div class="rp-seat-stack"></div>
+            <div class="rp-seat-act" style="opacity:0;"></div>
+          `;
+          seatsLayer.appendChild(seatEl);
+          const bx = isHero ? 50 : (lx + (50 - lx) * 0.44);
+          const by = isHero ? 62 : (ty < 30 ? ty + (48 - ty) * 0.50 : ty + (48 - ty) * 0.42);
+          seatNodes[name] = { el: seatEl, lx, ty, pos, bx, by };
+
+          if (pos === 'BTN' || pos === 'BTN/SB') {
+            const dEl = document.createElement('div');
+            dEl.className = 'rp-dealer-btn';
+            dEl.textContent = 'D';
+            dEl.style.left = `${lx + (50 - lx) * 0.28 + 8}%`;
+            dEl.style.top = `${ty + (48 - ty) * 0.28}%`;
+            seatsLayer.appendChild(dEl);
+          }
+
+          const bEl = document.createElement('div');
+          bEl.className = 'rp-bet-chip';
+          bEl.style.left = `${seatNodes[name].bx}%`;
+          bEl.style.top = `${seatNodes[name].by}%`;
+          bEl.style.opacity = '0';
+          bEl.style.transform = 'translate(-50%, -50%) scale(0.7)';
+          seatsLayer.appendChild(bEl);
+          betNodes[name] = bEl;
+        });
+
+        const renderFrame = (animateMoves) => {
+          const f = tl.frames[stepIdx] || tl.frames[0];
+          if (!f) return;
+
+          if (f.pot > prevPot && animateMoves) {
+            potPill.classList.add('pulse');
+            setTimeout(() => potPill.classList.remove('pulse'), 320);
+          }
+          prevPot = f.pot;
+
+          potPill.textContent = `Pot: ${fmtVal(f.pot)}`;
+          stepCounter.textContent = `${stepIdx + 1} / ${tl.frames.length}`;
+          scrubber.value = String(stepIdx);
+
+          let tickerDisplay = f.ticker;
+          if (f.amt > 0 && f.actor) {
+            tickerDisplay = `${f.street}: ${f.actor} ${f.verb} ${fmtVal(f.amt)}`;
+          } else if (f.street) {
+            tickerDisplay = `${f.street} — ${f.ticker}`;
+          }
+          tickerText.textContent = tickerDisplay;
+
+          // Incremental board cards so existing cards stay rock-solid
+          if (f.board.length < prevBoardLen) {
+            boardRow.innerHTML = '';
+            prevBoardLen = 0;
+          }
+          for (let i = prevBoardLen; i < f.board.length; i++) {
+            const tmp = document.createElement('span');
+            tmp.innerHTML = cardHtmlFor(f.board[i], 'rp-card-deal');
+            const node = tmp.firstElementChild;
+            if (node) {
+              node.style.animationDelay = `${(i - prevBoardLen) * 90}ms`;
+              boardRow.appendChild(node);
+            }
+          }
+          prevBoardLen = f.board.length;
+
+          const streetChanged = f.street !== prevStreet;
+          prevStreet = f.street;
+
+          tl.names.forEach((name) => {
+            const sn = seatNodes[name];
+            const bEl = betNodes[name];
+            const isHero = name === 'Hero';
+            const isFolded = f.folded.has(name);
+            const isActive = f.actor === name;
+            const isWinner = f.winners.has(name);
+            const cards = f.revealed[name];
+            const stackVal = f.stacks[name];
+
+            sn.el.classList.toggle('is-active', isActive);
+            sn.el.classList.toggle('is-winner', isWinner);
+            sn.el.classList.toggle('is-folded', isFolded);
+
+            const cardsWrap = sn.el.querySelector('.rp-seat-cards');
+            const revKey = cards ? cards.join(',') : (isFolded ? 'FOLD' : 'BACK');
+            if (prevRevealed[name] !== revKey) {
+              const wasBack = prevRevealed[name] === 'BACK';
+              prevRevealed[name] = revKey;
+              if (cards && cards.length === 2) {
+                cardsWrap.innerHTML = cards.map(c => cardHtmlFor(c, wasBack ? 'rp-card-flip' : 'rp-card-deal')).join('');
+              } else if (!isFolded) {
+                cardsWrap.innerHTML = '<span class="pcard-back"></span><span class="pcard-back"></span>';
+              } else {
+                cardsWrap.innerHTML = '';
+              }
+            }
+
+            const stackEl = sn.el.querySelector('.rp-seat-stack');
+            stackEl.textContent = (stackVal !== null && stackVal !== undefined) ? fmtVal(stackVal) : (sn.pos || 'Active');
+
+            const actEl = sn.el.querySelector('.rp-seat-act');
+            if (isActive && f.verb) {
+              let verbBg = '#334155';
+              if (f.verb === 'Fold') verbBg = '#1f4e5b';
+              else if (f.verb === 'Check' || f.verb === 'Call' || f.verb === 'Win') verbBg = '#16a34a';
+              else if (f.verb === 'Bet' || f.verb === 'Raise') verbBg = '#ea580c';
+              else if (f.verb === 'All-In') verbBg = '#dc2626';
+              else if (f.verb === 'SB' || f.verb === 'BB' || f.verb === 'Ante') verbBg = '#0284c7';
+              actEl.style.background = verbBg;
+              actEl.textContent = `${f.verb}${f.amt > 0 ? ' ' + fmtVal(f.amt) : ''}`;
+              actEl.style.opacity = '1';
+
+              if (animateMoves && (f.verb === 'Bet' || f.verb === 'Raise' || f.verb === 'Call' || f.verb === 'All-In' || f.verb === 'SB' || f.verb === 'BB')) {
+                flyChip(sn.lx, sn.ty, sn.bx, sn.by);
+              } else if (animateMoves && (f.verb === 'Win' || f.verb === 'Cashout')) {
+                flyChip(50, 47, sn.lx, sn.ty);
+              }
+            } else {
+              actEl.style.opacity = '0';
+            }
+
+            const betAmt = f.bets[name] || 0;
+            if (betAmt > 0) {
+              bEl.textContent = fmtVal(betAmt);
+              bEl.style.left = `${sn.bx}%`;
+              bEl.style.top = `${sn.by}%`;
+              bEl.style.opacity = '1';
+              bEl.style.transform = 'translate(-50%, -50%) scale(1)';
+            } else {
+              if (animateMoves && streetChanged && bEl.style.opacity === '1') {
+                bEl.style.left = '50%';
+                bEl.style.top = '47%';
+              }
+              bEl.style.opacity = '0';
+              bEl.style.transform = 'translate(-50%, -50%) scale(0.65)';
+            }
+          });
+        };
+
+        const startAutoPlay = () => {
+          stopHandReplayTimer();
+          isPlaying = true;
+          playBtn.innerHTML = '&#10074;&#10074; Pause';
+          rpPlayTimer = setInterval(() => {
+            if (stepIdx < tl.frames.length - 1) {
+              stepIdx++;
+              renderFrame(true);
+            } else {
+              stopHandReplayTimer();
+              isPlaying = false;
+              playBtn.innerHTML = '&#9654; Play';
+            }
+          }, speedMs);
+        };
+
+        const pauseAutoPlay = () => {
+          stopHandReplayTimer();
+          isPlaying = false;
+          playBtn.innerHTML = '&#9654; Play';
+        };
+
+        playBtn.addEventListener('click', () => {
+          if (isPlaying) {
+            pauseAutoPlay();
+          } else {
+            if (stepIdx >= tl.frames.length - 1) stepIdx = 0;
+            renderFrame(false);
+            startAutoPlay();
+          }
+        });
+        paneEl.querySelector('#rpFirstBtn').addEventListener('click', () => {
+          pauseAutoPlay();
+          stepIdx = 0;
+          renderFrame(false);
+        });
+        paneEl.querySelector('#rpPrevBtn').addEventListener('click', () => {
+          pauseAutoPlay();
+          if (stepIdx > 0) { stepIdx--; renderFrame(false); }
+        });
+        paneEl.querySelector('#rpNextBtn').addEventListener('click', () => {
+          pauseAutoPlay();
+          if (stepIdx < tl.frames.length - 1) { stepIdx++; renderFrame(true); }
+        });
+        scrubber.addEventListener('input', () => {
+          pauseAutoPlay();
+          stepIdx = parseInt(scrubber.value, 10) || 0;
+          renderFrame(false);
+        });
+        paneEl.querySelectorAll('#rpSpeedGroup .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            paneEl.querySelectorAll('#rpSpeedGroup .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            speedMs = parseInt(btn.dataset.rpMs, 10) || 820;
+            if (isPlaying) startAutoPlay();
+          });
+        });
+
+        renderFrame(false);
+        startAutoPlay();
+
+        return {
+          setUnit: (u) => { unit = u; renderFrame(false); },
+          pause: pauseAutoPlay,
+          resume: () => { if (stepIdx >= tl.frames.length - 1) stepIdx = 0; renderFrame(false); startAutoPlay(); }
+        };
+      }
+
       async function openHandModal(hand) {
         if (!hand.streetsJson && !hand.streets && hasRemoteBackend) {
           handModalTitle.textContent = `Hand #${hand.handId}`;
-          handModalBody.innerHTML = '<div class="empty-state">Loading hand actions...</div>';
+          const estMs = window._handDetailAvgMs || 2800;
+          const tStart = performance.now();
+          handModalBody.innerHTML = `
+            <div class="empty-state" style="display:flex; flex-direction:column; align-items:center; gap:10px; padding:32px 16px;">
+              <div style="font-size:14px; font-weight:700; color:var(--text-primary);">Loading hand actions...</div>
+              <div id="hdLoadCountdown" style="font-size:12.5px; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums;">⏱ ~${(estMs / 1000).toFixed(1)}s remaining</div>
+              <div class="progress-track" style="max-width:240px;"><div class="progress-fill" id="hdLoadBar" style="width:8%;"></div></div>
+            </div>
+          `;
           handModalBackdrop.classList.add('open');
+          const cdTimer = setInterval(() => {
+            const el = document.getElementById('hdLoadCountdown');
+            const bar = document.getElementById('hdLoadBar');
+            if (!el) return;
+            const elapsed = performance.now() - tStart;
+            const rem = Math.max(0.2, (estMs - elapsed) / 1000);
+            const pct = Math.min(94, Math.round((elapsed / estMs) * 90) + 6);
+            el.textContent = elapsed < estMs
+              ? `⏱ ~${rem.toFixed(1)}s remaining`
+              : `⏱ Almost ready...`;
+            if (bar) bar.style.width = `${pct}%`;
+          }, 100);
           try {
             hand.streetsJson = await runGas('getHandDetail', hand.handId);
+            const took = Math.max(400, performance.now() - tStart);
+            window._handDetailAvgMs = window._handDetailAvgMs ? (window._handDetailAvgMs * 0.6 + took * 0.4) : took;
           } catch (err) {
+            clearInterval(cdTimer);
             handModalBody.innerHTML = `<div class="empty-state">Failed to load hand details: ${escapeHtml(err && err.message ? err.message : String(err))}</div>`;
             return;
           }
+          clearInterval(cdTimer);
         }
 
         let streets = {};
@@ -4851,6 +5937,18 @@
         ].filter(sec => streets[sec.key] && streets[sec.key].length > 0);
 
         let html = `
+          <div class="rp-topbar">
+            <div class="seg-group" id="hdViewModeGroup">
+              <button class="seg-btn active" data-hd-view="REPLAY" type="button">&#127916; Replay</button>
+              <button class="seg-btn" data-hd-view="CLASSIC" type="button">&#128203; Details</button>
+            </div>
+            <div class="seg-group" id="rpUnitGroup">
+              <button class="seg-btn active" data-rp-unit="MONEY" type="button">₮ USDT</button>
+              <button class="seg-btn" data-rp-unit="BB" type="button">BB</button>
+            </div>
+          </div>
+          <div id="hdReplayPane"></div>
+          <div id="hdClassicPane" style="display:none; flex-direction:column; gap:12px;">
           <div class="hd-tags-row">
             <span style="color:var(--text-muted); font-weight:700;">Hero:</span>
             ${renderMiniCards(hand.heroCards, 0)}
@@ -4958,7 +6056,34 @@
           `;
         }
 
+        html += `</div>`;
         handModalBody.innerHTML = html;
+
+        const replayPane = document.getElementById('hdReplayPane');
+        const classicPane = document.getElementById('hdClassicPane');
+        const rpUnitGroup = document.getElementById('rpUnitGroup');
+        const rpCtrl = initHandReplayer(replayPane, hand, streets);
+
+        handModalBody.querySelectorAll('#hdViewModeGroup .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            handModalBody.querySelectorAll('#hdViewModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const isReplay = btn.dataset.hdView === 'REPLAY';
+            replayPane.style.display = isReplay ? '' : 'none';
+            classicPane.style.display = isReplay ? 'none' : 'flex';
+            rpUnitGroup.style.display = isReplay ? 'inline-flex' : 'none';
+            if (isReplay) rpCtrl.resume();
+            else rpCtrl.pause();
+          });
+        });
+
+        rpUnitGroup.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            rpUnitGroup.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            rpCtrl.setUnit(btn.dataset.rpUnit || 'MONEY');
+          });
+        });
 
         const tabBtns = handModalBody.querySelectorAll('#hdStreetTabs .hd-tab-btn');
         const secBlocks = handModalBody.querySelectorAll('.hd-sec-block');
@@ -5787,6 +6912,9 @@
 
           const playerPosMap = buildPositionMap(seats, btnSeat);
           streets.playerPosMap = playerPosMap;
+          streets.playerStartingStack = playerStartingStack;
+          streets.seats = seats;
+          streets.btnSeat = btnSeat;
           streets.totalPot = round2(totalPot);
           streets.tableRake = round2(tableRake);
           streets.splash = round2(splashAwarded);
@@ -5827,6 +6955,7 @@
       function buildPositionMap(seats, btnSeat) {
         const map = {};
         if (!seats.length || !btnSeat) return map;
+        seats = seats.slice().sort((a, b) => a.seat - b.seat);
         const idxBtn = seats.findIndex(s => s.seat === btnSeat);
         if (idxBtn === -1) return map;
         const n = seats.length;
@@ -6956,7 +8085,7 @@
         if (trendPageEl && trendPageEl.style.display !== 'none') {
           syncTrendFromHistory(true, trendPreferEv);
           runTrendSimulation();
-          renderTrendTab();
+          if (currentTrendTab === 'downswing') renderDownswingTab();
         }
         if (leakPageEl && leakPageEl.style.display !== 'none') {
           renderLeakAnalysis();
@@ -7815,72 +8944,192 @@
         return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
       }
 
-      function renderTrendTab() {
+      let dsCurveChart = null;
+      let dsUnit = 'MONEY';
+
+      function renderDownswingTab() {
         const isTh = currentLang === 'th';
         const base = (dashFilteredHands && dashFilteredHands.length) ? dashFilteredHands : allHands;
         const hands = base.slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
         const cur = (hands[0] && hands[0].currency) || '₮';
 
-        // 1. Downswing & Recovery Tracker + Win-Day Rate
-        let cumBB = 0, cumMoney = 0;
-        let peakBB = 0, peakMoney = 0, peakIdx = 0;
-        let maxDdBB = 0, maxDdMoney = 0;
+        let cumBB = 0, cumBI = 0, cumMoney = 0, cumEvBB = 0, cumEvMoney = 0;
+        let peakBB = 0, peakBI = 0, peakMoney = 0, peakIdx = 0;
+        let maxDdBB = 0, maxDdBI = 0, maxDdMoney = 0;
+        let maxDdMoneyBI = 0;
         let longestRec = 0, curStretch = 0;
         const dayMap = {};
 
-        for (let i = 0; i < hands.length; i++) {
+        const episodes = [];
+        let activeEp = null;
+
+        const n = hands.length;
+        const maxPts = 260;
+        const step = n > maxPts ? Math.ceil(n / maxPts) : 1;
+        const wlArr = new Float64Array(n);
+        const evArr = new Float64Array(n);
+        const pkArr = new Float64Array(n);
+
+        const useMoneyMode = (dsUnit !== 'BB');
+        let peakTrack = 0;
+        let peakAtStartBB = 0;
+        let peakAtStartBI = 0;
+        let peakAtStartMoney = 0;
+
+        for (let i = 0; i < n; i++) {
           const h = hands[i];
           const bb = Number(h.netBB) || 0;
+          const bi = bb / 100;
           const pl = Number(h.netPL) || 0;
-          cumBB += bb;
-          cumMoney += pl;
+          const evb = getHandEvBB(h);
+          const evp = getHandEvPL(h);
 
-          if (cumBB >= peakBB) {
+          cumBB += bb;
+          cumBI += bi;
+          cumMoney += pl;
+          cumEvBB += evb;
+          cumEvMoney += evp;
+
+          const curTrack = useMoneyMode ? cumMoney : cumBB;
+          if (curTrack >= peakTrack - 1e-6) {
+            if (activeEp) {
+              activeEp.recIdx = i;
+              activeEp.recDate = h.date || '';
+              activeEp.recovered = true;
+              episodes.push(activeEp);
+              activeEp = null;
+            }
             if (curStretch > longestRec) longestRec = curStretch;
-            peakBB = cumBB;
+            peakTrack = curTrack;
+            peakBB = Math.max(peakBB, cumBB);
+            peakBI = Math.max(peakBI, cumBI);
             peakMoney = Math.max(peakMoney, cumMoney);
+            peakAtStartBB = cumBB;
+            peakAtStartBI = cumBI;
+            peakAtStartMoney = cumMoney;
             peakIdx = i;
             curStretch = 0;
           } else {
             curStretch = i - peakIdx;
             if (curStretch > longestRec) longestRec = curStretch;
-            const ddBB = peakBB - cumBB;
-            const ddMoney = Math.max(0, peakMoney - cumMoney);
+            const ddBB = Math.max(0, peakAtStartBB - cumBB);
+            const ddBI = Math.max(0, peakAtStartBI - cumBI);
+            const ddMoney = Math.max(0, peakAtStartMoney - cumMoney);
             if (ddBB > maxDdBB) maxDdBB = ddBB;
-            if (ddMoney > maxDdMoney) maxDdMoney = ddMoney;
+            if (ddBI > maxDdBI) maxDdBI = ddBI;
+            if (ddMoney > maxDdMoney) {
+              maxDdMoney = ddMoney;
+              maxDdMoneyBI = ddBI;
+            }
+
+            if (!activeEp) {
+              activeEp = {
+                peakIdx: peakIdx,
+                peakDate: (hands[peakIdx] && hands[peakIdx].date) || (h.date || ''),
+                peakCumEvBB: cumEvBB - evb,
+                peakCumEvMoney: cumEvMoney - evp,
+                troughIdx: i,
+                troughDate: h.date || '',
+                troughCumEvBB: cumEvBB,
+                troughCumEvMoney: cumEvMoney,
+                depthBB: ddBB,
+                depthBI: ddBI,
+                depthMoney: ddMoney,
+                stakesSet: new Set(h.stakes ? [h.stakes] : []),
+                recIdx: i,
+                recDate: '',
+                recovered: false
+              };
+            } else {
+              if (h.stakes) activeEp.stakesSet.add(h.stakes);
+              if ((useMoneyMode && ddMoney > activeEp.depthMoney) || (!useMoneyMode && ddBB > activeEp.depthBB)) {
+                activeEp.depthBB = ddBB;
+                activeEp.depthBI = ddBI;
+                activeEp.depthMoney = ddMoney;
+                activeEp.troughIdx = i;
+                activeEp.troughDate = h.date || '';
+                activeEp.troughCumEvBB = cumEvBB;
+                activeEp.troughCumEvMoney = cumEvMoney;
+              }
+            }
           }
 
           if (h.date) {
             dayMap[h.date] = (dayMap[h.date] || 0) + pl;
           }
+
+          wlArr[i] = useMoneyMode ? round2(cumMoney) : round2(cumBB);
+          evArr[i] = useMoneyMode ? round2(cumEvMoney) : round2(cumEvBB);
+          pkArr[i] = useMoneyMode ? round2(peakMoney) : round2(peakBB);
+        }
+        if (activeEp) {
+          activeEp.recIdx = n - 1;
+          episodes.push(activeEp);
         }
 
-        const curDdBB = Math.max(0, peakBB - cumBB);
-        const curDdMoney = Math.max(0, peakMoney - cumMoney);
+        const keyIndices = new Set();
+        for (let i = 0; i < n; i++) {
+          if ((i + 1) % step === 0 || i === n - 1) keyIndices.add(i);
+        }
+        episodes.forEach(ep => {
+          if (ep.peakIdx >= 0 && ep.peakIdx < n) keyIndices.add(ep.peakIdx);
+          if (ep.troughIdx >= 0 && ep.troughIdx < n) keyIndices.add(ep.troughIdx);
+          if (ep.recIdx >= 0 && ep.recIdx < n) keyIndices.add(ep.recIdx);
+        });
+        const sortedKeyIdx = Array.from(keyIndices).sort((a, b) => a - b);
+
+        const ptHandIdx = n > 0 ? [-1] : [];
+        const wlPts = n > 0 ? [{ x: 0, y: 0 }] : [];
+        const evPts = n > 0 ? [{ x: 0, y: 0 }] : [];
+        const peakPts = n > 0 ? [{ x: 0, y: 0 }] : [];
+        for (let k = 0; k < sortedKeyIdx.length; k++) {
+          const idx = sortedKeyIdx[k];
+          ptHandIdx.push(idx);
+          wlPts.push({ x: idx + 1, y: wlArr[idx] });
+          evPts.push({ x: idx + 1, y: evArr[idx] });
+          peakPts.push({ x: idx + 1, y: pkArr[idx] });
+        }
+
+        const curDdBB = Math.max(0, peakAtStartBB - cumBB);
+        const curDdBI = Math.max(0, peakAtStartBI - cumBI);
+        const curDdMoney = Math.max(0, peakAtStartMoney - cumMoney);
         const daysArr = Object.values(dayMap);
         const winDays = daysArr.filter(v => v > 0).length;
         const winDayPct = daysArr.length ? (winDays / daysArr.length) * 100 : 0;
 
         const maxDdEl = document.getElementById('trKpiMaxDD');
         const maxDdSubEl = document.getElementById('trKpiMaxDDSub');
-        if (maxDdEl) maxDdEl.textContent = `-${(maxDdBB / 100).toFixed(1)} BI`;
-        if (maxDdSubEl) maxDdSubEl.textContent = `-${cur}${maxDdMoney.toFixed(2)} (${Math.round(maxDdBB)} BB)`;
+        if (maxDdEl) {
+          maxDdEl.textContent = useMoneyMode
+            ? `-${cur}${maxDdMoney.toFixed(2)}`
+            : `-${maxDdBI.toFixed(1)} BI`;
+        }
+        if (maxDdSubEl) {
+          maxDdSubEl.textContent = useMoneyMode
+            ? `-${maxDdMoneyBI.toFixed(1)} BI (${Math.round(maxDdBB)} BB)`
+            : `-${Math.round(maxDdBB)} BB (-${cur}${maxDdMoney.toFixed(2)})`;
+        }
 
         const curDdEl = document.getElementById('trKpiCurDD');
         const curDdSubEl = document.getElementById('trKpiCurDDSub');
+        const isAtPeak = useMoneyMode ? (curDdMoney <= 0.01) : (curDdBB <= 0.05);
         if (curDdEl) {
-          if (curDdBB <= 0.05) {
+          if (isAtPeak) {
             curDdEl.textContent = isTh ? 'จุดสูงสุด (ATH)' : 'At Peak (ATH)';
             curDdEl.className = 'kpi-value pos-val';
           } else {
-            curDdEl.textContent = `-${(curDdBB / 100).toFixed(1)} BI`;
+            curDdEl.textContent = useMoneyMode
+              ? `-${cur}${curDdMoney.toFixed(2)}`
+              : `-${curDdBI.toFixed(1)} BI`;
             curDdEl.className = 'kpi-value neg-val';
           }
         }
         if (curDdSubEl) {
-          curDdSubEl.textContent = curDdBB <= 0.05
+          curDdSubEl.textContent = isAtPeak
             ? (isTh ? 'ไม่ติด Drawdown' : 'No active drawdown')
-            : `-${cur}${curDdMoney.toFixed(2)} (-${Math.round(curDdBB)} BB)`;
+            : (useMoneyMode
+              ? `-${curDdBI.toFixed(1)} BI (-${Math.round(curDdBB)} BB)`
+              : `-${Math.round(curDdBB)} BB (-${cur}${curDdMoney.toFixed(2)})`);
         }
 
         const longRecEl = document.getElementById('trKpiLongRec');
@@ -7891,7 +9140,236 @@
         if (winDayEl) winDayEl.textContent = `${winDayPct.toFixed(1)}%`;
         if (winDaySubEl) winDaySubEl.textContent = `${winDays} / ${daysArr.length} ${isTh ? 'วัน' : 'days'}`;
 
-        // 2. Rolling Winrate Chart
+        // Downswing Curve Chart
+        const dsNoteEl = document.getElementById('dsCurveNote');
+        if (dsNoteEl) {
+          dsNoteEl.textContent = n
+            ? (isTh
+                ? `พื้นที่สีแดง = ช่วงที่ทุนต่ำกว่าจุดสูงสุด (Downswing) จากทั้งหมด ${n.toLocaleString()} มือ`
+                : `Red shaded area = Drawdown below All-Time High across ${n.toLocaleString()} hands`)
+            : '';
+        }
+
+        if (window._dsPulseTimer) { clearInterval(window._dsPulseTimer); window._dsPulseTimer = null; }
+        const dsPinBannerReset = document.getElementById('dsPinBanner');
+        if (dsPinBannerReset) dsPinBannerReset.style.display = 'none';
+        const dsCanvas = document.getElementById('dsCurveChartCanvas');
+        if (dsCanvas && typeof Chart !== 'undefined') {
+          if (dsCurveChart) { dsCurveChart.destroy(); dsCurveChart = null; }
+          const isBB = dsUnit === 'BB';
+          const fmtDs = (v) => isBB ? `${v > 0 ? '+' : ''}${v.toFixed(1)} BB` : formatMoney(v, cur);
+          dsCurveChart = new Chart(dsCanvas.getContext('2d'), {
+            type: 'line',
+            data: {
+              datasets: [
+                {
+                  label: isTh ? 'จุดสูงสุดเดิม (Peak)' : 'All-Time High (Peak)',
+                  data: peakPts,
+                  borderColor: 'rgba(245, 158, 11, 0.75)',
+                  borderWidth: 1.6,
+                  borderDash: [4, 4],
+                  pointRadius: 0,
+                  fill: false,
+                  tension: 0.05
+                },
+                {
+                  label: isBB ? 'Winloss (BB)' : `Winloss (${cur})`,
+                  data: wlPts,
+                  borderColor: '#22c55e',
+                  backgroundColor: 'rgba(244, 63, 94, 0.22)',
+                  borderWidth: 2.2,
+                  pointRadius: 0,
+                  fill: 0,
+                  tension: 0.12
+                },
+                {
+                  label: isTh ? 'ช่วง Downswing ที่เลือก' : 'Selected Downswing',
+                  data: [],
+                  borderColor: '#facc15',
+                  backgroundColor: 'rgba(250, 204, 21, 0.38)',
+                  borderWidth: 3.5,
+                  pointRadius: 0,
+                  pointBackgroundColor: '#facc15',
+                  pointBorderColor: '#000000',
+                  pointBorderWidth: 2,
+                  fill: false,
+                  tension: 0.12,
+                  order: -1
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', axis: 'x', intersect: false },
+              plugins: {
+                legend: { labels: { color: getChartColors().legend, boxWidth: 14, font: { size: 12 } } },
+                tooltip: {
+                  backgroundColor: getChartColors().tipBg,
+                  titleColor: getChartColors().tipText,
+                  bodyColor: getChartColors().tipText,
+                  borderColor: getChartColors().accentColor,
+                  borderWidth: 1,
+                  callbacks: {
+                    title: (items) => items.length ? `#${Math.round(items[0].parsed.x)}` : '',
+                    label: (ctx) => `${ctx.dataset.label}: ${fmtDs(ctx.parsed.y)}`,
+                    afterBody: (items) => {
+                      const pkItem = items.find(it => it.datasetIndex === 0);
+                      const wlItem = items.find(it => it.datasetIndex === 1);
+                      if (!pkItem || !wlItem) return '';
+                      const diff = wlItem.parsed.y - pkItem.parsed.y;
+                      if (diff >= -0.005) return isTh ? 'ส่วนต่าง (Drawdown): 0 (จุดสูงสุด)' : 'Drawdown: 0 (At Peak)';
+                      if (isBB) {
+                        return `${isTh ? 'ส่วนต่าง (Drawdown)' : 'Drawdown'}: ${diff.toFixed(1)} BB (${(diff / 100).toFixed(1)} BI)`;
+                      }
+                      return `${isTh ? 'ส่วนต่าง (Drawdown)' : 'Drawdown'}: ${formatMoney(diff, cur)}`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  type: 'linear',
+                  min: 0,
+                  max: Math.max(1, n),
+                  ticks: {
+                    color: getChartColors().tick,
+                    maxTicksLimit: 10,
+                    callback: (v) => v === 0 ? '0' : `#${Math.round(v)}`
+                  },
+                  grid: { color: getChartColors().grid }
+                },
+                y: { ticks: { color: getChartColors().tick, callback: (v) => isBB ? `${v} BB` : `${cur}${v}` }, grid: { color: getChartColors().grid } }
+              }
+            }
+          });
+        }
+
+        // Downswing Events Table
+        const sigEpisodes = episodes.filter(ep => ep.depthBI >= 1.0).sort((a, b) => useMoneyMode ? (b.depthMoney - a.depthMoney) : (b.depthBI - a.depthBI));
+        const fallbackEps = sigEpisodes.length ? sigEpisodes : episodes.filter(ep => ep.depthBI >= 0.3).sort((a, b) => b.depthMoney - a.depthMoney).slice(0, 5);
+        const sumEl = document.getElementById('dsTableSummary');
+        if (sumEl) {
+          const avgBi = sigEpisodes.length ? (sigEpisodes.reduce((s, e) => s + e.depthBI, 0) / sigEpisodes.length).toFixed(1) : '0.0';
+          const avgMoney = sigEpisodes.length ? (sigEpisodes.reduce((s, e) => s + e.depthMoney, 0) / sigEpisodes.length).toFixed(2) : '0.00';
+          sumEl.textContent = useMoneyMode
+            ? (isTh ? `${sigEpisodes.length} ครั้ง (เฉลี่ย -${cur}${avgMoney})` : `${sigEpisodes.length} swings (avg -${cur}${avgMoney})`)
+            : (isTh ? `${sigEpisodes.length} ครั้ง (เฉลี่ย -${avgBi} BI)` : `${sigEpisodes.length} swings (avg -${avgBi} BI)`);
+        }
+        const dsBody = document.getElementById('dsEventsBody');
+        const depthHdrEl = document.getElementById('dsColDepthHdr');
+        if (depthHdrEl) {
+          depthHdrEl.textContent = useMoneyMode
+            ? (isTh ? `ความลึก (${cur} / BI)` : `Depth (${cur} / BI)`)
+            : (isTh ? 'ความลึก (BI / BB)' : 'Depth (BI / BB)');
+        }
+        if (dsBody) {
+          if (!fallbackEps.length) {
+            dsBody.innerHTML = `<tr><td colspan="5" class="empty-state">${isTh ? 'ไม่พบช่วง Downswing ที่ลึกเกิน 1 BI' : 'No downswings deeper than 1.0 BI found.'}</td></tr>`;
+          } else {
+            const shownEps = fallbackEps.slice(0, 20);
+            dsBody.innerHTML = shownEps.map((ep, idx) => {
+              const swingH = Math.max(1, ep.troughIdx - ep.peakIdx);
+              const recH = ep.recovered ? Math.max(1, ep.recIdx - ep.troughIdx) : Math.max(0, (n - 1) - ep.troughIdx);
+              const periodTxt = ep.recovered
+                ? `${ep.peakDate} → ${ep.troughDate} → ${ep.recDate}`
+                : `${ep.peakDate} → ${ep.troughDate} → ...`;
+              const depthHtml = useMoneyMode
+                ? `-${cur}${ep.depthMoney.toFixed(2)} <small style="color:var(--text-secondary);">(-${ep.depthBI.toFixed(1)} BI)</small>`
+                : `-${ep.depthBI.toFixed(1)} BI <small style="color:var(--text-secondary);">(-${Math.round(ep.depthBB)} BB)</small>`;
+              const statusBadge = ep.recovered
+                ? `<span class="audit-badge audit-verified" style="margin:0;">${isTh ? 'ฟื้นตัวแล้ว' : 'Recovered'}</span>`
+                : `<span class="audit-badge audit-danger" style="margin:0;">${isTh ? 'กำลังติดลบ' : 'Ongoing'}</span>`;
+              return `
+                <tr class="ds-ep-row" data-ep-idx="${idx}" style="cursor:pointer;" title="${isTh ? 'แตะเพื่อไฮไลท์ช่วงนี้บนกราฟ' : 'Tap to highlight on chart'}">
+                  <td style="font-size:12px;">${escapeHtml(periodTxt)}</td>
+                  <td class="num neg-val">${depthHtml}</td>
+                  <td class="num">${swingH.toLocaleString()} h</td>
+                  <td class="num">${recH.toLocaleString()} h</td>
+                  <td>${statusBadge}</td>
+                </tr>
+              `;
+            }).join('');
+
+            const clearHighlight = () => {
+              if (window._dsPulseTimer) { clearInterval(window._dsPulseTimer); window._dsPulseTimer = null; }
+              const pb = document.getElementById('dsPinBanner');
+              if (pb) pb.style.display = 'none';
+              dsBody.querySelectorAll('.ds-ep-row').forEach(r => { r.style.background = ''; });
+              if (dsCurveChart && dsCurveChart.data && dsCurveChart.data.datasets[2]) {
+                dsCurveChart.data.datasets[2].data = [];
+                dsCurveChart.data.datasets[2].pointRadius = 0;
+                dsCurveChart.update('none');
+              }
+            };
+            const dsPinClearBtn = document.getElementById('dsPinClear');
+            if (dsPinClearBtn) dsPinClearBtn.onclick = clearHighlight;
+
+            dsBody.querySelectorAll('.ds-ep-row').forEach(row => {
+              row.addEventListener('click', () => {
+                const ep = shownEps[parseInt(row.dataset.epIdx, 10)];
+                if (!ep || !dsCurveChart) return;
+                dsBody.querySelectorAll('.ds-ep-row').forEach(r => {
+                  r.style.background = (r === row) ? 'rgba(250, 204, 21, 0.18)' : '';
+                });
+
+                // Map peakIdx, troughIdx, recIdx to closest chart point indices
+                const idxPeak = ptHandIdx.indexOf(ep.peakIdx);
+                const idxTrough = ptHandIdx.indexOf(ep.troughIdx);
+                const idxRec = ptHandIdx.indexOf(ep.recIdx);
+                let pStart = idxPeak !== -1 ? idxPeak : 0;
+                let pTrough = idxTrough !== -1 ? idxTrough : pStart;
+                let pEnd = ep.recovered ? (idxRec !== -1 ? idxRec : wlPts.length - 1) : (wlPts.length - 1);
+                if (pEnd <= pStart) pEnd = Math.min(wlPts.length - 1, pStart + 1);
+
+                const hlData = [];
+                const hlRadii = [];
+                for (let k = pStart; k <= pEnd; k++) {
+                  hlData.push(wlPts[k]);
+                  hlRadii.push((k === pStart || k === pTrough || k === pEnd) ? 6 : 0);
+                }
+                const hlDs = dsCurveChart.data.datasets[2];
+                hlDs.data = hlData;
+                hlDs.pointRadius = hlRadii;
+                dsCurveChart.update('none');
+
+                if (window._dsPulseTimer) clearInterval(window._dsPulseTimer);
+                let pulseOn = true;
+                window._dsPulseTimer = setInterval(() => {
+                  if (!dsCurveChart || !dsCurveChart.data || !dsCurveChart.data.datasets[2]) {
+                    clearInterval(window._dsPulseTimer);
+                    window._dsPulseTimer = null;
+                    return;
+                  }
+                  pulseOn = !pulseOn;
+                  const ds = dsCurveChart.data.datasets[2];
+                  ds.borderColor = pulseOn ? '#facc15' : '#f97316';
+                  ds.backgroundColor = pulseOn ? 'rgba(250, 204, 21, 0.44)' : 'rgba(249, 115, 22, 0.20)';
+                  ds.borderWidth = pulseOn ? 4 : 2.5;
+                  dsCurveChart.update('none');
+                }, 480);
+
+                const pb = document.getElementById('dsPinBanner');
+                const pt = document.getElementById('dsPinText');
+                if (pb && pt) {
+                  const pTxt = ep.recovered ? `${ep.peakDate} → ${ep.troughDate} → ${ep.recDate}` : `${ep.peakDate} → ${ep.troughDate} → Ongoing`;
+                  pt.textContent = useMoneyMode ? `${pTxt} · -${cur}${ep.depthMoney.toFixed(2)} (-${ep.depthBI.toFixed(1)} BI)` : `${pTxt} · -${ep.depthBI.toFixed(1)} BI (-${Math.round(ep.depthBB)} BB)`;
+                  pb.style.display = 'flex';
+                }
+                dsCanvas.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              });
+            });
+          }
+        }
+      }
+
+      function renderTiltTrends() {
+        const isTh = currentLang === 'th';
+        const base = (dashFilteredHands && dashFilteredHands.length) ? dashFilteredHands : allHands;
+        const hands = base.slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+        const cur = (hands[0] && hands[0].currency) || '₮';
+
+        // 1. Rolling Winrate Chart
         const rollNoteEl = document.getElementById('trRollingNote');
         const effWin = hands.length >= trendRollingWin ? trendRollingWin : Math.max(50, Math.floor(hands.length / 2));
         if (rollNoteEl) {
@@ -7942,7 +9420,7 @@
                 labels,
                 datasets: [
                   {
-                    label: isTh ? 'Actual BB/100' : 'Actual BB/100',
+                    label: 'Actual BB/100',
                     data: actSeries,
                     borderColor: '#22c55e',
                     backgroundColor: 'rgba(34, 197, 94, 0.1)',
@@ -7993,7 +9471,7 @@
           }
         }
 
-        // 3. Weekly Pace & Consistency + 4. Stat Evolution grouping
+        // 2. Weekly Pace & Consistency + 3. Stat Evolution grouping
         const weekGroupsMap = new Map();
         for (let i = 0; i < hands.length; i++) {
           const h = hands[i];
@@ -8108,7 +9586,7 @@
           }
         }
 
-        // 4. Stat Evolution Table (Weekly or Per 5k Hands)
+        // 3. Stat Evolution Table
         const evoBody = document.getElementById('trStatEvoBody');
         if (evoBody) {
           let groups = [];
@@ -8145,9 +9623,9 @@
                 <tr>
                   <td><strong>${escapeHtml(g.label)}</strong></td>
                   <td class="num">${arr.length.toLocaleString()}</td>
-                  <td class="num">${m.vpip.toFixed(1)}%</td>
-                  <td class="num">${m.pfr.toFixed(1)}%</td>
-                  <td class="num">${m.threeBet.toFixed(1)}%</td>
+                  <td class="num">${(m.vpip || 0).toFixed(1)}%</td>
+                  <td class="num">${(m.pfr || 0).toFixed(1)}%</td>
+                  <td class="num">${(m.threeBet || 0).toFixed(1)}%</td>
                   <td class="num ${pl >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(pl, cur)}</td>
                   <td class="num ${wr >= 0 ? 'pos-val' : 'neg-val'}">${wr >= 0 ? '+' : ''}${wr.toFixed(1)}</td>
                   <td class="num ${evWr >= 0 ? 'ev-pos' : 'neg-val'}">${evWr >= 0 ? '+' : ''}${evWr.toFixed(1)}</td>
@@ -8158,12 +9636,21 @@
         }
       }
 
+      document.querySelectorAll('#dsUnitGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#dsUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          dsUnit = btn.dataset.dsUnit || 'MONEY';
+          renderDownswingTab();
+        });
+      });
+
       document.querySelectorAll('#trRollingWinGroup .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('#trRollingWinGroup .seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           trendRollingWin = parseInt(btn.dataset.rollWin, 10) || 2500;
-          renderTrendTab();
+          renderTiltTrends();
         });
       });
 
@@ -8172,7 +9659,7 @@
           document.querySelectorAll('#trWeeklyUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           trendWeeklyUnit = btn.dataset.wkUnit || 'MONEY';
-          renderTrendTab();
+          renderTiltTrends();
         });
       });
 
@@ -8181,7 +9668,7 @@
           document.querySelectorAll('#trEvoModeGroup .seg-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           trendEvoMode = btn.dataset.evoMode || 'WEEK';
-          renderTrendTab();
+          renderTiltTrends();
         });
       });
 
@@ -8829,7 +10316,8 @@
           for (let c = 0; c < 13; c++) {
             const label = r === c ? ranks[r] + ranks[c] : (r < c ? ranks[r] + ranks[c] + 's' : ranks[c] + ranks[r] + 'o');
             const st = stats[label];
-            let bg = '#091821';
+            const isLightLike = (currentTheme === 'light' || currentTheme === 'retro');
+            let bg = '';
             let valTxt = '-';
             let cntTxt = '0';
             let valColor = 'var(--text-muted)';
@@ -8840,24 +10328,24 @@
               cntTxt = `n=${st.dealt}`;
               if (leakHmMode === 'BB100') {
                 valTxt = `${bb100 >= 0 ? '+' : ''}${bb100.toFixed(0)}`;
-                const alpha = Math.min(0.65, Math.max(0.12, Math.abs(bb100) / 120));
+                const alpha = Math.min(isLightLike ? 0.35 : 0.65, Math.max(0.12, Math.abs(bb100) / 120));
                 if (bb100 > 0) {
                   bg = `rgba(34, 197, 94, ${alpha.toFixed(2)})`;
-                  valColor = '#86efac';
+                  valColor = isLightLike ? '#166534' : '#86efac';
                 } else if (bb100 < 0) {
                   bg = `rgba(244, 63, 94, ${alpha.toFixed(2)})`;
-                  valColor = '#fda4af';
+                  valColor = isLightLike ? '#991b1b' : '#fda4af';
                 }
               } else {
                 valTxt = `${freq.toFixed(0)}%`;
-                const alpha = Math.min(0.75, Math.max(0.08, freq / 100));
+                const alpha = Math.min(isLightLike ? 0.35 : 0.75, Math.max(0.08, freq / 100));
                 bg = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
-                valColor = '#e0f2fe';
+                valColor = isLightLike ? '#000080' : '#e0f2fe';
               }
             }
 
             html += `
-              <div class="hm-cell" data-hm-hand="${label}" style="background:${bg};">
+              <div class="hm-cell" data-hm-hand="${label}"${bg ? ` style="background:${bg};"` : ''}>
                 <span class="hm-hand">${label}</span>
                 <span class="hm-val" style="color:${valColor};">${valTxt}</span>
                 <span class="hm-cnt">${cntTxt}</span>
@@ -9206,6 +10694,7 @@
             <div class="leak-card-desc">${escapeHtml(l.desc)}</div>
           </div>
         `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">${isTh ? `ไม่พบอาการ Tilt หรือความล้าที่ผิดปกติ (n = ${hands.length.toLocaleString()} มือ)` : `No Major Tilt or Fatigue Leaks Detected (n = ${hands.length.toLocaleString()})`}</div><div class="leak-card-desc">${isTh ? 'ค่า VPIP หลังเสียพ็อตใหญ่ อัตราชนะช่วงท้ายเซสชัน และผลตามช่วงเวลาของคุณยังสม่ำเสมอดี' : 'Your post-loss VPIP, late-session winrate, and time-of-day results remain steady.'}</div></div>`;
+              renderTiltTrends();
       }
 
       function renderLeakSummary() {
@@ -9386,20 +10875,20 @@
         `).join('') : `<div class="leak-card sev-ok"><div class="leak-card-title">${isTh ? `ไม่พบจุดรั่วสำคัญ (n = ${hands.length.toLocaleString()} มือ)` : `No Major Leaks Detected (n = ${hands.length.toLocaleString()})`}</div><div class="leak-card-desc">${isTh ? 'อัตราชนะตามตำแหน่งและค่าสถิติ Leak Tracker ของคุณอยู่ในเกณฑ์ดีทั้งหมด' : 'Your positional winrates and Leak Tracker stats all look solid.'}</div></div>`;
       }
 
-            let currentTrendTab = 'variance';
+      let currentTrendTab = 'variance';
       function switchTrendTab(tabName) {
-        currentTrendTab = tabName === 'trend' ? 'trend' : 'variance';
+        currentTrendTab = tabName === 'downswing' ? 'downswing' : 'variance';
         document.querySelectorAll('#trendSubTabs .leak-tab-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.trendTab === currentTrendTab);
         });
         const pVar = document.getElementById('trendPanelVariance');
-        const pTrd = document.getElementById('trendPanelTrend');
+        const pDs = document.getElementById('trendPanelDownswing');
         if (pVar) pVar.style.display = currentTrendTab === 'variance' ? 'flex' : 'none';
-        if (pTrd) pTrd.style.display = currentTrendTab === 'trend' ? 'flex' : 'none';
-        if (currentTrendTab === 'trend') {
-          renderTrendTab();
-        } else if (typeof trChart !== 'undefined' && trChart) {
-          setTimeout(() => trChart.resize(), 40);
+        if (pDs) pDs.style.display = currentTrendTab === 'downswing' ? 'flex' : 'none';
+        if (currentTrendTab === 'downswing') {
+          renderDownswingTab();
+        } else if (typeof trendChartInst !== 'undefined' && trendChartInst) {
+          setTimeout(() => trendChartInst.resize(), 40);
         }
       }
       document.querySelectorAll('#trendSubTabs .leak-tab-btn').forEach(btn => {
@@ -9422,8 +10911,8 @@
           const dx = e.changedTouches[0].clientX - startX;
           const dy = e.changedTouches[0].clientY - startY;
           if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-            if (dx > 0 && currentTrendTab === 'variance') switchTrendTab('trend');
-            else if (dx < 0 && currentTrendTab === 'trend') switchTrendTab('variance');
+            if (dx < 0 && currentTrendTab === 'variance') switchTrendTab('downswing');
+            else if (dx > 0 && currentTrendTab === 'downswing') switchTrendTab('variance');
           }
         }, { passive: true });
       })();
@@ -10165,7 +11654,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const targetSample = 100000;
         const brPct = Math.min(100, (currentTotalBR / Math.max(1, targetBrUsd)) * 100);
         const samplePct = Math.min(100, (nHands / targetSample) * 100);
-        const overallPct = (brPct * 0.70) + (samplePct * 0.30);
+        const overallPct = (brPct * 0.90) + (samplePct * 0.10);
 
         document.getElementById('proReadyPctText').textContent = `${overallPct.toFixed(1)}%`;
         document.getElementById('proReadyBar').style.width = `${overallPct.toFixed(1)}%`;
@@ -10622,7 +12111,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         }
         if (trendPageEl && trendPageEl.style.display !== 'none') {
           runTrendSimulation();
-          renderTrendTab();
+          if (currentTrendTab === 'downswing') renderDownswingTab();
         }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') {
           renderBankroll();
@@ -10663,8 +12152,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       // ==================== SETTINGS: LANGUAGE & THEME ====================
       const I18N = {
         en: {
-          nav_dashboard: 'Dashboard', nav_trend: 'Trend & Variance', nav_leak: 'Leak Analysis',
-          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: '1. Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: '2. Sample Verification', pro_eta_title: '3. Est. Time to Target BR', pro_mo_tgt_title: '4. Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
+          nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', nav_preflop: 'Pre-flop', preflop_title: 'Pre-flop Ranges & GTO Trainer', preflop_soon: 'This feature is currently in development. Stay tuned for interactive pre-flop charts and range comparisons.', coming_soon_badge: 'Coming Soon',
+          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
@@ -10678,16 +12167,16 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           chart_cum: 'Cumulative Winloss & EV', chart_time: 'Winloss by Time', chart_ev: 'Winloss vs EV',
           chart_cal: 'Winloss Calendar', tbl_pos: 'Breakdown by Position', tbl_stakes: 'Breakdown by Stakes',
           tab_daily: 'Daily Log', tab_sessions: 'Sessions', tab_hands: 'All Hands',
-          ltab_pos: 'Position & Stakes', ltab_tracker: 'Leak Tracker', ltab_matrix: '13×13 Heatmap',
+          ltab_pos: 'Position & Stakes', ltab_tracker: 'Leak Tracker', ltab_matrix: 'Heatmap',
           ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
           lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
           lt_low_warn: '⚠ Low sample size (n < 500 hands) — more hands required for accurate postflop stats.',
-          ttab_trend: 'Trend', ttab_variance: 'Variance', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
+          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'Downswing & Drawdown Curve', ds_table_title: 'Downswing Episodes (≥ 1.0 BI)', ds_col_period: 'Peak → Trough → Recovery', ds_col_depth: 'Depth (BI / ₮)', ds_col_ev: 'EV in Swing', ds_col_hands: 'Swing Hands', ds_col_rec: 'Recovery', ds_col_status: 'Status', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
           ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
         },
         th: {
-          nav_dashboard: 'แดชบอร์ด', nav_trend: 'แนวโน้ม & ความผันผวน', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)',
-          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: '1. ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: '2. ยืนยัน Sample Size', pro_eta_title: '3. คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: '4. เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
+          nav_dashboard: 'แดชบอร์ด', nav_trend: 'Variance', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)', nav_preflop: 'Pre-flop', preflop_title: 'Pre-flop (รอพัฒนา)', preflop_soon: 'ฟีเจอร์นี้กำลังอยู่ระหว่างการพัฒนา เพื่อใช้วิเคราะห์และเปรียบเทียบ Range ไพ่ก่อนเปิดฟล็อปในเวอร์ชันถัดไป', coming_soon_badge: 'รอพัฒนา (Coming Soon)',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: 'ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: 'ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: 'เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',
@@ -10701,11 +12190,11 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           chart_cum: 'กราฟ Winloss & EV สะสม', chart_time: 'Winloss ตามช่วงเวลา', chart_ev: 'เปรียบเทียบ Winloss กับ EV',
           chart_cal: 'ปฏิทิน Winloss', tbl_pos: 'สรุปตามตำแหน่ง (Position)', tbl_stakes: 'สรุปตามระดับ Stake',
           tab_daily: 'รายวัน', tab_sessions: 'เซสชัน', tab_hands: 'ทุกแฮนด์',
-          ltab_pos: 'ตำแหน่ง & Stake', ltab_tracker: 'เทียบเกณฑ์มาตรฐาน', ltab_matrix: 'ตารางไพ่ 13×13',
+          ltab_pos: 'ตำแหน่ง & Stake', ltab_tracker: 'เทียบเกณฑ์มาตรฐาน', ltab_matrix: 'Heatmap',
           ltab_rb: 'เส้นแดง / เส้นน้ำเงิน', ltab_tilt: 'จับอาการ Tilt & ล้า', ltab_summary: 'สรุปจุดที่ต้องแก้',
           lt_title: 'เกณฑ์มาตรฐาน Stat', lt_tap: 'แตะที่แถวเพื่อดูคำอธิบาย',
           lt_low_warn: '⚠ จำนวนมือยังน้อย (ต่ำกว่า 500 มือ) — ควรมีข้อมูลมากกว่านี้เพื่อความแม่นยำ',
-          ttab_trend: 'แนวโน้ม (Trend)', ttab_variance: 'ความผันผวน (Variance)', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
+          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'กราฟช่วง Downswing & Drawdown', ds_table_title: 'สรุปช่วง Downswing ที่เกิดขึ้น (≥ 1.0 BI)', ds_col_period: 'จุดสูงสุด → ต่ำสุด → ฟื้นตัว', ds_col_depth: 'ความลึก (BI / ₮)', ds_col_ev: 'EV ในช่วงนี้', ds_col_hands: 'จำนวนมือที่ตก', ds_col_rec: 'มือที่ฟื้นตัว', ds_col_status: 'สถานะ', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
           ls_title: 'สรุปจุดรั่วเรียงตามความสำคัญ', ltilt_title: 'ตรวจจับอาการ Tilt และความล้า'
         }
       };
@@ -10724,7 +12213,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           b.classList.toggle('active', b.dataset.lang === currentLang);
         });
         if (leakPageEl && leakPageEl.style.display !== 'none') renderLeakAnalysis();
-        if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); renderTrendTab(); }
+        if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); if (currentTrendTab === 'downswing') renderDownswingTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
         if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
       }
@@ -10744,10 +12233,10 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
             renderCumChart(); renderTimeBarChart(); renderEvCompChart();
           }
-          if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); renderTrendTab(); }
+          if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); if (currentTrendTab === 'downswing') renderDownswingTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
         if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
-          if (leakPageEl && leakPageEl.style.display !== 'none' && currentLeakTab === 'redblue') renderLeakRedBlue();
+          if (leakPageEl && leakPageEl.style.display !== 'none') renderLeakAnalysis();
           if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
         if (proPageEl && proPageEl.style.display !== 'none') renderProPlanner();
         }
@@ -10767,6 +12256,152 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       });
       document.querySelectorAll('#themeSelectGroup .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+      });
+
+      // ==================== CHART & TABLE GUIDE POPUP ====================
+      const GUIDE_DATA = {
+        cum_winloss: {
+          en: { title: 'Cumulative Winloss & EV', purpose: 'Tracks your total profit/loss (green) against All-in Expected Value (blue dashed) over time.', watch: 'Compare the gap between Winloss and EV. If Winloss is far below EV, you are running unlucky in all-ins ("running under EV").', good: 'Good: Both lines trending upward steadily. A healthy long-term winrate is +4 to +10 BB/100. Warning: EV line trending downward means strategy adjustments are needed, not just luck.' },
+          th: { title: 'กราฟ Winloss & EV สะสม', purpose: 'ใช้ดูแนวโน้มกำไร/ขาดทุนจริง (เส้นเขียว) เทียบกับค่าคาดหวังทางคณิตศาสตร์เมื่อ All-in (เส้นประฟ้า EV)', watch: 'ดูระยะห่างระหว่างเส้น Winloss กับ EV หากเส้นจริงต่ำกว่า EV แปลว่าคุณกำลังเจอจังหวะแพ้ดวง (Run Bad)', good: 'แบบไหนดี: ทั้งสองเส้นชี้ขึ้นต่อเนื่อง (+4 ถึง +10 BB/100 ถือว่าแกร่งมาก) | แบบไหนไม่ดี: เส้น EV ดิ่งลงต่อเนื่อง แปลว่าต้องทบทวนแผนการเล่น ไม่ใช่แค่เรื่องดวง' }
+        },
+        time_bar: {
+          en: { title: 'Winloss by Time', purpose: 'Shows your net Winloss grouped by Day or by Hour of the day (00:00–23:00).', watch: 'Identify which hours you perform best or consistently lose (e.g., late-night fatigue or tough player pools).', good: 'Good: Consistent green bars during your main grinding hours. Warning: Repeated red bars at specific late hours — consider setting a stop-time.' },
+          th: { title: 'Winloss ตามช่วงเวลา', purpose: 'ดูผลกำไร/ขาดทุนแยกตามรายวัน หรือรายชั่วโมง (00:00–23:00)', watch: 'สังเกตช่วงชั่วโมงที่แท่งสีแดงโผล่ซ้ำๆ เช่น ช่วงดึกที่เริ่มล้า หรือช่วงเวลาที่เจอผู้เล่นเก่งเยอะ', good: 'แบบไหนดี: ช่วงเวลาหลักที่เล่นมีแท่งเขียวสม่ำเสมอ | แบบไหนไม่ดี: ขาดทุนซ้ำๆ ในช่วงเวลาเดิมทุกวัน ควรเลี่ยงหรือลดจำนวนโต๊ะช่วงนั้น' }
+        },
+        ev_comp: {
+          en: { title: 'Winloss vs EV', purpose: 'Compares Actual Winloss, Expected Value (EV), and EV Difference (luck factor) overall, by stake, or by day.', watch: 'Yellow bar (Winloss - EV) shows how much above (+) or below (-) expectation you ran.', good: 'Good: EV bar (blue) is positive across your main stakes. Warning: Negative EV bar over a large sample (>10k hands) at a specific stake.' },
+          th: { title: 'เปรียบเทียบ Winloss กับ EV', purpose: 'เทียบกำไรจริง, EV และส่วนต่างของดวง (EV Diff) แยกตามภาพรวม, ระดับ Stake หรือรายวัน', watch: 'ดูแท่งสีฟ้า (EV) เป็นหลักเพื่อประเมินฝีมือที่แท้จริง และดูแท่งเหลืองเพื่อเช็กว่าได้ดวงหรือเสียดวง', good: 'แบบไหนดี: แท่ง EV สีฟ้าเป็นบวก | แบบไหนไม่ดี: แท่ง EV ติดลบต่อเนื่องใน Stake ใด Stake หนึ่งเป็นเวลานาน' }
+        },
+        winloss_cal: {
+          en: { title: 'Winloss Calendar', purpose: 'Visualizes daily Winloss and hand volume across each calendar month.', watch: 'Look at consistency of green days vs big red days (often caused by tilt or playing too long on bad days).', good: 'Good: Controlled losses on red days and steady volume. Warning: One giant red day wiping out a whole week of green days.' },
+          th: { title: 'ปฏิทิน Winloss', purpose: 'แสดงผลกำไร/ขาดทุนรายวันและจำนวนมือที่เล่นในแต่ละเดือน', watch: 'สังเกตขนาดของวันสีแดงเทียบกับวันสีเขียว และจำนวนวันที่เล่นสม่ำเสมอ', good: 'แบบไหนดี: วันแพ้เสียไม่หนักเกิน Stop-loss และคุมอารมณ์ได้ | แบบไหนไม่ดี: วันสีแดงวันเดียวเสียหนักจนล้างกำไรทั้งสัปดาห์ (สัญญาณ Tilt)' }
+        },
+        pos_stakes: {
+          en: { title: 'Breakdown by Position', purpose: 'Evaluates your VPIP, Winloss, EV, and BB/100 from every seat at the table.', watch: 'In 6-max, BTN and CO should be your biggest winners; SB and BB are naturally negative because of forced blinds.', good: 'Good benchmarks: BTN +20 to +35 BB/100, CO +10 to +20 BB/100, MP/UTG +2 to +12 BB/100, SB better than -20 BB/100, BB better than -35 BB/100. Bad: Losing on BTN/CO or bleeding worse than -45 BB/100 in BB.' },
+          th: { title: 'สรุปตามตำแหน่ง (Position)', purpose: 'วัดประสิทธิภาพการทำเงิน (BB/100 และ VPIP) ในแต่ละตำแหน่งบนโต๊ะ', watch: 'BTN และ CO ต้องเป็นตำแหน่งที่ทำกำไรสูงสุด ส่วน SB และ BB จะติดลบเป็นเรื่องปกติเพราะเสียค่า Blind บังคับ', good: 'เกณฑ์ดี: BTN (+20 ถึง +35 BB/100), CO (+10 ถึง +20), SB (ดีกว่า -20), BB (ดีกว่า -35) | แบบไหนไม่ดี: ขาดทุนในตำแหน่ง BTN/CO หรือเสียใน BB เกิน -45 BB/100' }
+        },
+        stakes_tbl: {
+          en: { title: 'Breakdown by Stakes', purpose: 'Compares your results, BB/100, Rake, and Mega Splash across each stake level.', watch: 'Check if moving up to a higher stake is hurting your EV BB/100.', good: 'Good: Positive EV BB/100 (+4 or higher) before moving up. Warning: Negative EV BB/100 over >5k hands at a higher stake.' },
+          th: { title: 'สรุปตามระดับ Stake', purpose: 'เปรียบเทียบ Winloss, EV, BB/100, ค่า Rake และ Splash แยกตามระดับเงินเดิมพัน', watch: 'เช็กว่าเมื่อขยับขึ้น Stake สูงขึ้นแล้ว EV BB/100 ยังบวกอยู่หรือไม่', good: 'แบบไหนดี: EV BB/100 ยืนบวกได้ (+4 ขึ้นไป) | แบบไหนไม่ดี: ขึ้น Stake แล้ว EV ติดลบหนัก ควรพิจารณาถอยลงมาเก็บฐานทุน' }
+        },
+        monte_carlo: {
+          en: { title: 'Monte Carlo Variance Simulation', purpose: 'Simulates 1,000 possible random runs using your winrate and standard deviation (SD) to show realistic luck swings.', watch: 'Compare Best Case (95%) vs Worst Case (5%) and check "Prob. of Profit" and "Min. Bankroll for ROR < 5%".', good: 'Good: Prob. of Profit > 80% and your actual Bankroll is larger than the Min. Bankroll for ROR < 5%. Warning: Winrate ≤ 2 BB/100 creates huge variance and long breakeven stretches.' },
+          th: { title: 'จำลองความผันผวน (Monte Carlo 1,000 รอบ)', purpose: 'จำลองความเป็นไปได้ 1,000 เส้นทางจาก Winrate และค่าความผันผวน (SD) ของคุณ เพื่อดูกรอบของดวงดีสุด–แย่สุด', watch: 'ดูช่อง Best Case (95%) vs Worst Case (5%), โอกาสทำกำไร (Prob. of Profit) และทุนขั้นต่ำที่ปลอดภัย (Min. Bankroll)', good: 'แบบไหนดี: โอกาสกำไร > 80% และมีทุนจริงมากกว่า Min. Bankroll | แบบไหนไม่ดี: Winrate ต่ำกว่า 2 BB/100 จะทำให้เส้น Worst Case ติดลบลึกและฟื้นตัวยาก' }
+        },
+        downswing_curve: {
+          en: { title: 'Downswing & Drawdown Curve', purpose: 'Overlays your Cumulative Winloss (green) against your All-Time High Peak (amber dashed), shading every drawdown in red.', watch: 'Look at the width (how many hands to recover) and depth (how many BI below peak) of the red shaded areas, and compare with EV (blue).', good: 'Good: Shallow red zones (under 5–10 BI) with quick recoveries to new peaks, while EV stays above or steady. Warning: Deep (>15–20 BI) or very long drawdowns where EV also drops.' },
+          th: { title: 'กราฟช่วง Downswing & Drawdown', purpose: 'แสดงเส้นกำไรสะสม (เขียว) เทียบกับยอดสูงสุดเดิม (เส้นประส้ม) โดยระบายสีแดงในช่วงที่ทุนตกลงมาจากจุดสูงสุด', watch: 'ดูความลึก (ตกกี่ BI) และความกว้าง (ใช้กี่มือกว่าจะฟื้นกลับจุดเดิม) ของพื้นที่สีแดง รวมถึงดูเส้น EV ประกอบว่าตกเพราะดวงหรือฝีมือ', good: 'แบบไหนดี: พื้นที่สีแดงตื้น (ไม่เกิน 5–10 BI) และฟื้นตัวไว โดยที่เส้น EV ยังทรงตัวดี | แบบไหนไม่ดี: ตกลึกเกิน 15–20 BI พร้อมกับเส้น EV ที่ร่วงลงด้วย' }
+        },
+        downswing_table: {
+          en: { title: 'Downswing Episodes', purpose: 'Lists every major downswing (≥ 1.0 BI) with exact dates, depth in BI/USDT, EV during the swing, and hands needed to recover.', watch: 'Check "EV in Swing": if EV was positive while you lost BI, it was pure bad variance; if EV was negative, review hands from that period.', good: 'Good: Most swings under 8–10 BI and recovered. Warning: Frequent 15+ BI swings with negative EV — tighten tilt control and table selection.' },
+          th: { title: 'ตารางสรุปช่วง Downswing', purpose: 'รวบรวมทุกช่วงขาลงที่ลึกตั้งแต่ 1.0 BI ขึ้นไป พร้อมวันที่, ความลึก, EV ในช่วงนั้น และจำนวนมือที่ใช้ฟื้นตัว', watch: 'ดูคอลัมน์ "EV ในช่วงนี้": ถ้า EV ยังบวกหรือเสมอตัวแต่เงินจริงลบ แปลว่าแพ้ดวง (Run Bad) แต่ถ้า EV ลบด้วย ให้ย้อนกลับไปดู Hand ช่วงนั้น', good: 'แบบไหนดี: ช่วงขาลงส่วนใหญ่ไม่เกิน 8–10 BI และฟื้นตัวได้ | แบบไหนไม่ดี: เกิด Downswing ลึก 15+ BI บ่อยครั้งร่วมกับ EV ติดลบ' }
+        },
+        tilt_finder: {
+          en: { title: 'Leak Finder & Tilt Detector', purpose: 'Automatically scans for behavioral leaks: post-loss tilt, session fatigue, and weak time-of-day windows.', watch: 'Any red/amber alert card shows estimated BB lost due to tilt, fatigue, or bad timing.', good: 'Good: "No Major Tilt or Fatigue Leaks Detected". Warning: Post-loss VPIP spikes or winrate collapsing late in sessions.' },
+          th: { title: 'ตรวจจับอาการ Tilt และความล้า', purpose: 'สแกนหาจุดรั่วด้านจิตวิทยาและวินัย เช่น การหัวร้อนหลังเสียหนัก, อาการล้าช่วงท้ายเซสชัน และช่วงเวลาที่เล่นแย่', watch: 'การ์ดสีแดง/ส้มจะบอกจำนวน BB ที่เสียไปโดยประมาณจากพฤติกรรมเหล่านี้', good: 'แบบไหนดี: ไม่พบอาการ Tilt หรือความล้าผิดปกติ | แบบไหนไม่ดี: มีการ์ดเตือนสีแดง ควรตั้ง Stop-loss หรือจำกัดเวลาเล่นต่อเซสชัน' }
+        },
+        session_fatigue: {
+          en: { title: 'Session Fatigue', purpose: 'Splits each session (30+ min gap = new session) into Hands 1–100, 101–300, and 301+.', watch: 'Compare BB/100 and VPIP% in Hands 301+ against Hands 1–100.', good: 'Good: BB/100 stays positive and VPIP stays stable after 300+ hands. Warning: Winrate drops by >5–10 BB/100 or VPIP creeps up in Hands 301+ — take a break around 250–300 hands.' },
+          th: { title: 'ความล้าตามจำนวนมือในเซสชัน', purpose: 'แบ่งการเล่นในแต่ละเซสชันออกเป็นช่วงต้น (1–100 มือ), ช่วงกลาง (101–300) และช่วงท้าย (301+ มือ)', watch: 'เทียบค่า BB/100 และ VPIP% ช่วงมือที่ 301+ กับช่วงเริ่มต้น 1–100 มือแรก', good: 'แบบไหนดี: อัตราชนะช่วงท้ายยังนิ่งและ VPIP ไม่เพี้ยน | แบบไหนไม่ดี: BB/100 ตกลงแรงหรือ VPIP สูงขึ้นหลังมือที่ 300 แปลว่าเริ่มล้า ควรพักเบรก' }
+        },
+        post_loss: {
+          en: { title: 'Post-Loss Behavior', purpose: 'Compares your normal play (Baseline) against the 15 hands immediately after losing ≥ 25 BB in a single pot.', watch: 'Look at VPIP%, Avg Invested (BB), and BB/100 in the Post-Loss row.', good: 'Good: Post-Loss VPIP stays within ±2% of Baseline. Warning: Post-Loss VPIP jumps +3% or more and BB/100 crashes — classic "revenge tilt".' },
+          th: { title: 'พฤติกรรมหลังเสียพ็อตใหญ่', purpose: 'เปรียบเทียบการเล่นปกติ กับ 15 มือถัดไปทันทีหลังจากเสียพ็อตใหญ่ตั้งแต่ 25 BB ขึ้นไป', watch: 'ดูค่า VPIP%, เงินที่ลงทุนเฉลี่ย (Avg Inv) และ BB/100 ในแถว Post-Loss', good: 'แบบไหนดี: VPIP หลังเสียไม่ต่างจากปกติเกิน ±2% | แบบไหนไม่ดี: VPIP พุ่งขึ้นเกิน +3% และ BB/100 ร่วงหนัก แปลว่ามีอาการหัวร้อนอยากเอาคืน (Tilt)' }
+        },
+        time_window: {
+          en: { title: 'Time Window Performance', purpose: 'Groups your entire sample into 4-hour blocks to reveal your sharpest and weakest times of day.', watch: 'Look at VPIP% and BB/100 in blocks with meaningful volume (n ≥ 100).', good: 'Good: Positive BB/100 in your primary grinding blocks. Warning: Consistently negative BB/100 in late-night blocks (e.g. 00:00–04:00).' },
+          th: { title: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)', purpose: 'แบ่งเวลาเล่นทั้งวันออกเป็นบล็อกละ 4 ชั่วโมง เพื่อหาช่วงเวลาที่ฟอร์มดีที่สุดและแย่ที่สุด', watch: 'ดูค่า VPIP% และ BB/100 ในช่วงเวลาที่มีจำนวนมือมากพอ (n ≥ 100)', good: 'แบบไหนดี: ช่วงเวลาที่เล่นประจำทำกำไรได้สม่ำเสมอ | แบบไหนไม่ดี: ช่วงดึกหรือช่วงเวลาหนึ่งติดลบหนักเป็นประจำ ควรเลี่ยงเล่นช่วงนั้น' }
+        },
+        rolling_wr: {
+          en: { title: 'Rolling Winrate (BB/100)', purpose: 'Shows your moving average winrate over a rolling window (1k, 2.5k, or 5k hands) to track form trends.', watch: 'Check whether your recent rolling EV BB/100 (blue) is trending up or down compared to earlier stretches.', good: 'Good: Rolling EV stays above 0 and trends upward (+3 to +8 BB/100). Warning: Rolling EV dipping below 0 for multiple windows.' },
+          th: { title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', purpose: 'คำนวณอัตราชนะเฉลี่ยแบบเคลื่อนที่ทีละ 1k, 2.5k หรือ 5k มือ เพื่อดูว่าฟอร์มช่วงหลังดีขึ้นหรือแย่ลง', watch: 'ดูทิศทางของเส้น EV BB/100 (เส้นประฟ้า) ว่ากำลังไต่ขึ้นหรือตกลงต่ำกว่าเส้น 0', good: 'แบบไหนดี: เส้น EV ยืนเหนือ 0 ได้ต่อเนื่อง (+3 ถึง +8 BB/100) | แบบไหนไม่ดี: เส้น EV ตกต่ำกว่า 0 ยาวนาน' }
+        },
+        weekly_pace: {
+          en: { title: 'Weekly Pace & Consistency', purpose: 'Combines weekly Winloss (bars), EV (blue line), and hand volume (amber dashed) in one view.', watch: 'Check if high-volume weeks maintain solid EV, or if volume spikes lead to lower winrates.', good: 'Good: Steady weekly volume with positive EV line. Warning: Sudden volume drops after losing weeks or negative EV during high-volume weeks.' },
+          th: { title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', purpose: 'รวมยอด Winloss รายสัปดาห์ (แท่งกราฟ), EV (เส้นฟ้า) และจำนวนมือที่เล่น (เส้นประส้ม) ไว้ด้วยกัน', watch: 'ดูว่าสัปดาห์ที่เล่นเยอะ (Volume สูง) ยังรักษาระดับ EV ให้บวกได้หรือไม่', good: 'แบบไหนดี: จำนวนมือสม่ำเสมอและเส้น EV เป็นบวก | แบบไหนไม่ดี: เล่นเยอะขึ้นแต่ EV กลับตกลง (อาจเกิดจากเปิดหลายโต๊ะเกินไปหรือล้า)' }
+        },
+        stat_evo: {
+          en: { title: 'Stat Evolution', purpose: 'Tracks how your core preflop stats (VPIP, PFR, 3-Bet) and winrates evolve week by week or every 5k hands.', watch: 'For 6-max NLHE, healthy overall ranges are roughly VPIP 20–27%, PFR 17–23%, 3-Bet 7–11%.', good: 'Good: PFR close to VPIP (gap ≤ 5%) and steady 3-Bet%. Warning: VPIP drifting >30% with wide VPIP-PFR gap (too much cold-calling/limping).' },
+          th: { title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', purpose: 'ติดตามการเปลี่ยนแปลงของค่าสถิติหลัก (VPIP, PFR, 3-Bet) และ Winrate รายสัปดาห์หรือทีละ 5,000 มือ', watch: 'เกณฑ์มาตรฐาน 6-Max: VPIP 20–27%, PFR 17–23%, 3-Bet 7–11% และค่า PFR ควรใกล้เคียง VPIP (ห่างไม่เกิน 4–5%)', good: 'แบบไหนดี: ค่าสถิตินิ่งอยู่ในเกณฑ์มาตรฐานและ EV ดีขึ้น | แบบไหนไม่ดี: VPIP พุ่งเกิน 30% หรือห่างจาก PFR มาก (Call ตามน้ำเยอะเกินไป)' }
+        },
+        leak_tracker: {
+          en: { title: 'Stat Benchmarks (Leak Tracker)', purpose: 'Compares 23 key preflop, postflop, steal, and showdown stats against winning 6-max benchmarks.', watch: 'Green bar = Optimal zone, Yellow = Borderline, White/Black line = Your stat. Tap any row to read its formula & advice.', good: 'Good: Most stats inside the green zone (requires ≥ 500–1,000 hands for accuracy). Warning: Red values outside the yellow zone.' },
+          th: { title: 'เทียบเกณฑ์มาตรฐาน (Leak Tracker)', purpose: 'เทียบค่าสถิติ 23 ตัว (Preflop, Flop, Turn, River, Steal, Showdown) กับเกณฑ์ของผู้เล่นที่ทำกำไรได้', watch: 'แถบสีเขียว = เกณฑ์ดี (Optimal), สีเหลือง = ก้ำกึ่ง, ขีดตั้ง = ค่าของคุณ (แตะที่แถวเพื่อดูคำอธิบาย)', good: 'แบบไหนดี: ขีดของคุณอยู่ในโซนสีเขียว | แบบไหนไม่ดี: ตัวเลขสีแดงหลุดออกนอกโซน (ควรมีอย่างน้อย 500–1,000 มือขึ้นไปเพื่อความแม่นยำ)' }
+        },
+        heatmap: {
+          en: { title: 'Heatmap (13×13 Hand Matrix)', purpose: 'Displays your Winloss (BB/100) or VPIP frequency for all 169 starting hands. Tap any cell to inspect those hands.', watch: 'Check suited connectors, small pocket pairs, and offsuit broadways (KTo, QJo, A9o) for hidden leaks.', good: 'Good: Premiums & strong broadways bright green; trash offsuit hands played near 0%. Warning: Big red cells on hands you play too often (e.g., KJo/A8o OOP).' },
+          th: { title: 'ตารางไพ่ Heatmap (13×13)', purpose: 'แสดงผลกำไร (BB/100) หรือความถี่การเข้าเล่น (VPIP%) ของไพ่เริ่มต้นทั้ง 169 แบบ (แตะที่ช่องเพื่อดูประวัติมือ)', watch: 'เช็กช่องสีแดงเข้มในกลุ่มไพ่ Offsuit กลางๆ เช่น KTo, QJo, A8o หรือคู่เล็กที่อาจเล่นกว้างเกินไป', good: 'แบบไหนดี: ไพ่ใหญ่เป็นสีเขียวเข้ม และไพ่ขยะเล่นความถี่ต่ำมาก | แบบไหนไม่ดี: ไพ่กลุ่มกลาง/ล่างมีสีแดงเข้มและเสียหลาย BB' }
+        },
+        red_blue: {
+          en: { title: 'Showdown (Blue) vs Non-Showdown (Red)', purpose: 'Splits your total Winloss (green) into pots won at Showdown (blue) and pots won without Showdown (red).', watch: 'In micro/low stakes, a rising Blue line with a gently sloping Red line is normal; a steeply crashing Red line means over-folding.', good: 'Good: Blue line climbs faster than Red line drops, pushing Green up. Warning: Red line crashing faster than Blue rises, or positive Red line with negative Total (too much bluffing/calling down).' },
+          th: { title: 'เส้นน้ำเงิน (Showdown) vs เส้นแดง (Non-Showdown)', purpose: 'แยกกำไรรวม (เขียว) ออกเป็นกำไรจากการเปิดไพ่ตัดสิน (น้ำเงิน) และพ็อตที่จบก่อนเปิดไพ่ (แดง)', watch: 'ดูความชันของเส้นแดง: หากเส้นแดงดิ่งลงแรงมาก แปลว่าคุณอาจหมอบง่ายเกินไปเวลาไม่ได้ไพ่ หรือไม่ค่อย C-Bet/ขโมย Blind', good: 'แบบไหนดี: เส้นน้ำเงินพุ่งขึ้นชัดเจนและเส้นแดงไม่ตกชันเกินไป | แบบไหนไม่ดี: เส้นแดงดิ่งจนฉุดเส้นเขียวลง หรือเส้นแดงสูงแต่เส้นเขียวติดลบ (Bluff เยอะเกิน)' }
+        },
+        leak_summary: {
+          en: { title: 'Prioritized Leak Summary', purpose: 'Ranks your biggest positional, statistical, and hand-combo leaks by estimated BB impact with concrete fixes.', watch: 'Start fixing #1 and #2 first — they represent the largest BB leaks in your current database.', good: 'Good: Few or zero CRITICAL/HIGH leaks. Warning: CRITICAL positional leaks (BB/SB) should be studied before moving up stakes.' },
+          th: { title: 'สรุปจุดรั่วเรียงตามความสำคัญ', purpose: 'จัดอันดับจุดรั่วที่ทำให้เสีย BB เยอะที่สุด พร้อมวิธีแก้ไขและหัวข้อที่ควรศึกษาต่อ', watch: 'ให้โฟกัสแก้ข้อ #1 และ #2 ก่อนเสมอ เพราะเป็นจุดที่ทำเงินรั่วไหลมากที่สุด', good: 'แบบไหนดี: ไม่มีจุดรั่วระดับ "สำคัญมาก" | แบบไหนไม่ดี: มีจุดรั่วระดับ CRITICAL ในตำแหน่ง BB/SB ควรแก้ก่อนขยับขึ้น Stake' }
+        },
+        br_ladder: {
+          en: { title: 'Stake Ladder & Take Shot Plan', purpose: 'Shows your current bankroll position on the red chip ladder, when to Take Shot at the next stake, and when to move down.', watch: 'Follow your selected BI rule (e.g., 50 BI Standard) and Take Shot buffer (5 or 10 BI) to avoid going broke.', good: 'Good: Staying within your ladder rung and moving down immediately if your roll drops below the threshold.' },
+          th: { title: 'บันไดระดับ Stake & จุด Take Shot', purpose: 'แสดงตำแหน่งทุนปัจจุบันของคุณบนกองชิปแดง พร้อมจุดที่อนุญาตให้ลองเล่นลิมิตถัดไป (Take Shot) และจุดถอยกลับ', watch: 'ปฏิบัติตามกฎ BI ที่เลือก (เช่น 50 BI) อย่างเคร่งครัด เพื่อป้องกันโอกาสหมดตัวจาก Variance', good: 'แบบไหนดี: เล่นตามลิมิตที่ทุนถึงเกณฑ์ และยอมถอยลงทันทีหากทุนหลุดขอบล่างของชั้นนั้น' }
+        },
+        br_curve: {
+          en: { title: 'Bankroll Growth Curve', purpose: 'Plots your In-App CoinPoker balance over time combining deposits, withdrawals, rakeback, and poker Winloss.', watch: 'Check steady upward slope after combining table results and rakeback.', good: 'Good: Smooth upward trajectory. Warning: Sharp drops caused by playing above your bankroll or tilt.' },
+          th: { title: 'กราฟการเติบโตของ Bankroll', purpose: 'แสดงยอดเงินในแอป CoinPoker ตามเวลาจริง โดยรวมทั้งยอดฝาก, ถอน, Rakeback และผลกำไรจากโต๊ะ', watch: 'ดูภาพรวมการเติบโตของทุนเมื่อรวม Rakeback แล้ว', good: 'แบบไหนดี: กราฟไต่ขึ้นต่อเนื่องอย่างมั่นคง | แบบไหนไม่ดี: กราฟดิ่งลงแรงจากการเล่นเกินทุนหรืออาการ Tilt' }
+        },
+        br_stakes: {
+          en: { title: 'Stake Readiness', purpose: 'Calculates how many 100 BB Buy-ins your total bankroll currently covers at each stake from NL2 to NL500.', watch: 'Green "Ready" means you meet your chosen BI rule; Yellow "Aggressive" means < rule BI.', good: 'Good: Play stakes marked Green "Ready". Warning: Playing "Under-rolled" stakes (< 25 BI) carries high risk of ruin.' },
+          th: { title: 'ความพร้อมแต่ละระดับ Stake', purpose: 'คำนวณว่าทุนรวมทั้งหมดของคุณคิดเป็นกี่ Buy-in (100 BB) ในแต่ละลิมิตตั้งแต่ NL2 ถึง NL500', watch: 'เลือกเล่นในลิมิตที่ได้ป้ายสีเขียว "พร้อมเล่น" ตามกฎ BI ที่ตั้งไว้', good: 'แบบไหนดี: เล่นลิมิตสีเขียว | แบบไหนไม่ดี: ฝืนเล่นลิมิตสีแดง ("ทุนยังไม่พอ" < 25 BI) เสี่ยงต่อการแตกสูง' }
+        },
+        br_tx: {
+          en: { title: 'Deposits, Withdrawals & Rakeback', purpose: 'Logs cashflows and rakeback/bonuses (manually or via CoinPoker screenshot OCR) to keep your In-App & Off-App balances exact.', watch: 'Use "Adjust In-App" if your actual CoinPoker balance differs slightly from tracked hands.', good: 'Good: Keep transactions synced so your Bankroll Ladder and Pro Planner projections stay accurate.' },
+          th: { title: 'บันทึกรายการ ฝาก / ถอน / Rakeback', purpose: 'บันทึกรายการเคลื่อนไหวของเงินและ Rakeback (พิมพ์เองหรือสแกนจากรูปสลิป CoinPoker) เพื่อให้ยอดทุนตรงกับความเป็นจริง', watch: 'ใช้ปุ่ม "ปรับยอด In-App" หากยอดในแอปจริงต่างจากยอดคำนวณเล็กน้อย', good: 'แบบไหนดี: อัปเดตรายการสม่ำเสมอเพื่อให้หน้า Bankroll และ Pro Planner คำนวณได้แม่นยำ' }
+        },
+        pro_matrix: {
+          en: { title: 'Minimum Viable Stake & Volume Matrix', purpose: 'Calculates the required bankroll, monthly hands, and daily hours needed at each stake to cover your monthly living expense + buffer.', watch: 'Look for stakes marked "Viable Pro" or "Comfortable" (≤ 6.5 hrs/day). Tap any row to set it as your Target Stake.', good: 'Good: Daily hours ≤ 5–6 hrs/day with realistic volume. Warning: "Heavy Grind" or "Unrealistic" (> 6.5–12 hrs/day) leads to burnout.' },
+          th: { title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', purpose: 'คำนวณทุนที่ต้องมี, จำนวนมือ/เดือน และชั่วโมงเล่น/วัน ที่ต้องทำได้ในแต่ละ Stake เพื่อให้พอกับค่าใช้จ่ายรายเดือน', watch: 'มองหาแถวที่ได้ป้าย "เหมาะสม" หรือ "สบายมาก" (≤ 6.5 ชม./วัน) และแตะที่แถวเพื่อตั้งเป็นลิมิตเป้าหมาย', good: 'แบบไหนดี: ชั่วโมงเล่นไม่เกิน 5–6 ชม./วัน | แบบไหนไม่ดี: ต้องเล่นเกิน 7–12 ชม./วัน เสี่ยงต่ออาการหมดไฟและฟอร์มตก' }
+        },
+        pro_forecast: {
+          en: { title: 'Future Forecast & Stake Climb Roadmap', purpose: 'Projects your month-by-month bankroll growth while automatically climbing stakes as you hit each Take Shot and Solid BI threshold.', watch: 'Tap any milestone row below the chart to pin and inspect the exact projected month and bankroll on the curve.', good: 'Good: Clear, realistic timeline to your Target Stake with positive WR. Warning: Flat or zero curve means WR or monthly volume needs improvement.' },
+          th: { title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', purpose: 'จำลองการเติบโตของ Bankroll รายเดือนแบบทบต้น พร้อมขยับลิมิตอัตโนมัติเมื่อถึงจุด Take Shot และจุดยืนฐานของแต่ละ Stake', watch: 'แตะที่แถวเป้าหมายย่อยในตารางด้านล่างเพื่อปักหมุดดูเดือนและยอดทุนบนกราฟได้ทันที', good: 'แบบไหนดี: เส้นกราฟพุ่งขึ้นสม่ำเสมอสู่ลิมิตเป้าหมาย | แบบไหนไม่ดี: เส้นกราฟนิ่งหรือไม่ขยับ แปลว่าต้องเพิ่ม Winrate หรือชั่วโมงการเล่น' }
+        }
+      };
+
+      const guideModalBackdrop = document.getElementById('infoGuideModalBackdrop');
+      const guideModalTitle = document.getElementById('infoGuideModalTitle');
+      const guideModalBody = document.getElementById('infoGuideModalBody');
+      function openInfoGuide(key) {
+        const entry = GUIDE_DATA[key];
+        if (!entry) return;
+        const isTh = currentLang === 'th';
+        const d = isTh ? entry.th : entry.en;
+        guideModalTitle.textContent = d.title;
+        guideModalBody.innerHTML = `
+          <div class="guide-sec">
+            <div class="guide-sec-lbl">${isTh ? 'ใช้สำหรับทำอะไร' : 'What It Is For'}</div>
+            <div class="guide-sec-txt">${escapeHtml(d.purpose)}</div>
+          </div>
+          <div class="guide-sec">
+            <div class="guide-sec-lbl">${isTh ? 'จุดที่ต้องสังเกต' : 'What To Look For'}</div>
+            <div class="guide-sec-txt">${escapeHtml(d.watch)}</div>
+          </div>
+          <div class="guide-sec">
+            <div class="guide-sec-lbl">${isTh ? 'เกณฑ์ดี vs จุดที่ต้องระวัง' : 'Good vs Warning Signs'}</div>
+            <div class="guide-sec-txt">${escapeHtml(d.good)}</div>
+          </div>
+        `;
+        guideModalBackdrop.classList.add('open');
+      }
+      function closeInfoGuide() {
+        guideModalBackdrop.classList.remove('open');
+      }
+      document.getElementById('infoGuideModalClose').addEventListener('click', closeInfoGuide);
+      document.getElementById('infoGuideModalDone').addEventListener('click', closeInfoGuide);
+      guideModalBackdrop.addEventListener('click', (e) => { if (e.target === guideModalBackdrop) closeInfoGuide(); });
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.info-help-btn[data-guide]');
+        if (!btn) return;
+        e.stopPropagation();
+        openInfoGuide(btn.dataset.guide);
       });
 
       applyLanguage(currentLang);

@@ -3150,10 +3150,6 @@
         <span>&#128269;</span>
         <span data-i18n="nav_leak">Leak Analysis</span>
       </button>
-      <button class="nav-item" data-page="preflop" type="button">
-        <span>&#127183;</span>
-        <span data-i18n="nav_preflop">Pre-flop</span>
-      </button>
       <button class="nav-item" data-page="bankroll" type="button">
         <span>&#128176;</span>
         <span data-i18n="nav_bankroll">Bankroll</span>
@@ -3530,8 +3526,22 @@
         <!-- 3. Downswing Events Breakdown Table -->
         <div class="card sub-card" style="min-width:0; max-width:100%; overflow:hidden;">
           <div class="card-header-row" style="flex-wrap:wrap; gap:8px;">
-            <div class="card-title"><span data-i18n="ds_table_title">Downswing Episodes (&ge; 1.0 BI)</span><button class="info-help-btn" data-guide="downswing_table" type="button" aria-label="Info">?</button></div>
+            <div class="card-title"><span id="dsTableTitle" data-i18n="ds_table_title">Downswing Episodes (&ge; 1 BI)</span><button class="info-help-btn" data-guide="downswing_table" type="button" aria-label="Info">?</button></div>
             <span id="dsTableSummary" style="font-size:12px; color:var(--text-secondary);"></span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <div class="seg-group" id="dsMinBiGroup">
+              <button class="seg-btn active" data-ds-bi="1" type="button">1+ BI</button>
+              <button class="seg-btn" data-ds-bi="2" type="button">2+ BI</button>
+              <button class="seg-btn" data-ds-bi="3" type="button">3+ BI</button>
+              <button class="seg-btn" data-ds-bi="5" type="button">5+ BI</button>
+              <button class="seg-btn" data-ds-bi="10" type="button">10+ BI</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span style="font-size:11.5px; color:var(--text-secondary); font-weight:600;" data-i18n="ds_min_lbl">Min:</span>
+              <input class="input" type="number" id="dsMinBiInput" min="0.1" step="0.5" value="1" inputmode="decimal" style="width:64px; height:30px; font-size:13px; text-align:center; padding:0 6px;" />
+              <span style="font-size:11.5px; color:var(--text-secondary); font-weight:700;">BI</span>
+            </div>
           </div>
           <div class="table-wrap">
             <table style="min-width:460px;">
@@ -3861,16 +3871,6 @@
         </div>
         <div class="leak-cards-grid" id="leakSummaryCards"></div>
       </div>
-    </section>
-  </main>
-
-  <!-- Main Content: Pre-flop Page (Coming Soon) -->
-  <main class="container" id="preflopPage" style="display:none;">
-    <section class="card" style="text-align:center; padding:40px 18px;">
-      <div style="font-size:36px; margin-bottom:10px;">&#127183;</div>
-      <div class="card-title" style="justify-content:center; font-size:18px; margin-bottom:6px;" data-i18n="preflop_title">Pre-flop Ranges &amp; GTO Trainer</div>
-      <div style="font-size:13px; color:var(--text-secondary); max-width:420px; margin:0 auto 14px;" data-i18n="preflop_soon">This feature is currently in development. Stay tuned for interactive pre-flop charts and range comparisons.</div>
-      <span class="audit-badge audit-warn" data-i18n="coming_soon_badge">Coming Soon</span>
     </section>
   </main>
 
@@ -4643,7 +4643,6 @@
       const dashboardPageEl = document.getElementById('dashboardPage');
       const trendPageEl = document.getElementById('trendPage');
       const leakPageEl = document.getElementById('leakPage');
-      const preflopPageEl = document.getElementById('preflopPage');
       const bankrollPageEl = document.getElementById('bankrollPage');
       const proPageEl = document.getElementById('proPage');
       const historyPageEl = document.getElementById('historyPage');
@@ -4664,7 +4663,6 @@
         dashboardPageEl.style.display = page === 'dashboard' ? '' : 'none';
         if (trendPageEl) trendPageEl.style.display = page === 'trend' ? '' : 'none';
         if (leakPageEl) leakPageEl.style.display = page === 'leak' ? '' : 'none';
-        if (preflopPageEl) preflopPageEl.style.display = page === 'preflop' ? '' : 'none';
         if (bankrollPageEl) bankrollPageEl.style.display = page === 'bankroll' ? '' : 'none';
         if (proPageEl) proPageEl.style.display = page === 'pro' ? '' : 'none';
         historyPageEl.style.display = page === 'history' ? '' : 'none';
@@ -4679,8 +4677,6 @@
         } else if (page === 'leak') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Leak Analysis';
           renderLeakAnalysis();
-        } else if (page === 'preflop') {
-          if (pageSubTagEl) pageSubTagEl.textContent = 'Pre-flop';
         } else if (page === 'bankroll') {
           if (pageSubTagEl) pageSubTagEl.textContent = 'Bankroll';
           renderBankroll();
@@ -8951,6 +8947,7 @@
 
       let dsCurveChart = null;
       let dsUnit = 'MONEY';
+      let dsMinBi = Math.max(0.1, parseFloat(localStorage.getItem('np_poker_ds_min_bi')) || 1);
 
       function renderDownswingTab() {
         const isTh = currentLang === 'th';
@@ -9269,8 +9266,23 @@
         }
 
         // Downswing Events Table
-        const sigEpisodes = episodes.filter(ep => ep.depthBI >= 1.0).sort((a, b) => useMoneyMode ? (b.depthMoney - a.depthMoney) : (b.depthBI - a.depthBI));
-        const fallbackEps = sigEpisodes.length ? sigEpisodes : episodes.filter(ep => ep.depthBI >= 0.3).sort((a, b) => b.depthMoney - a.depthMoney).slice(0, 5);
+        const minBiVal = Math.max(0.1, Number(dsMinBi) || 1);
+        const minBiLabel = Number.isInteger(minBiVal) ? String(minBiVal) : minBiVal.toFixed(1);
+        const dsTitleEl = document.getElementById('dsTableTitle');
+        if (dsTitleEl) {
+          dsTitleEl.textContent = isTh
+            ? `สรุปช่วง Downswing (≥ ${minBiLabel} BI)`
+            : `Downswing Episodes (≥ ${minBiLabel} BI)`;
+        }
+        const dsMinInput = document.getElementById('dsMinBiInput');
+        if (dsMinInput && document.activeElement !== dsMinInput) {
+          dsMinInput.value = minBiLabel;
+        }
+        document.querySelectorAll('#dsMinBiGroup .seg-btn').forEach(b => {
+          b.classList.toggle('active', parseFloat(b.dataset.dsBi) === minBiVal);
+        });
+        const sigEpisodes = episodes.filter(ep => ep.depthBI >= minBiVal).sort((a, b) => useMoneyMode ? (b.depthMoney - a.depthMoney) : (b.depthBI - a.depthBI));
+        const fallbackEps = sigEpisodes;
         const sumEl = document.getElementById('dsTableSummary');
         if (sumEl) {
           const avgBi = sigEpisodes.length ? (sigEpisodes.reduce((s, e) => s + e.depthBI, 0) / sigEpisodes.length).toFixed(1) : '0.0';
@@ -9288,7 +9300,7 @@
         }
         if (dsBody) {
           if (!fallbackEps.length) {
-            dsBody.innerHTML = `<tr><td colspan="5" class="empty-state">${isTh ? 'ไม่พบช่วง Downswing ที่ลึกเกิน 1 BI' : 'No downswings deeper than 1.0 BI found.'}</td></tr>`;
+            dsBody.innerHTML = `<tr><td colspan="5" class="empty-state">${isTh ? `ไม่พบช่วง Downswing ที่ลึกตั้งแต่ ${minBiLabel} BI ขึ้นไป` : `No downswings ≥ ${minBiLabel} BI found.`}</td></tr>`;
           } else {
             const shownEps = fallbackEps.slice(0, 20);
             dsBody.innerHTML = shownEps.map((ep, idx) => {
@@ -9674,6 +9686,29 @@
           renderDownswingTab();
         });
       });
+
+      document.querySelectorAll('#dsMinBiGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = Math.max(0.1, parseFloat(btn.dataset.dsBi) || 1);
+          dsMinBi = v;
+          localStorage.setItem('np_poker_ds_min_bi', String(v));
+          const inp = document.getElementById('dsMinBiInput');
+          if (inp) inp.value = String(v);
+          renderDownswingTab();
+        });
+      });
+
+      const dsMinBiInputEl = document.getElementById('dsMinBiInput');
+      if (dsMinBiInputEl) {
+        dsMinBiInputEl.addEventListener('input', () => {
+          const val = parseFloat(dsMinBiInputEl.value);
+          if (!Number.isNaN(val) && val > 0) {
+            dsMinBi = val;
+            localStorage.setItem('np_poker_ds_min_bi', String(val));
+            renderDownswingTab();
+          }
+        });
+      }
 
       document.querySelectorAll('#trRollingWinGroup .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -12182,7 +12217,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       // ==================== SETTINGS: LANGUAGE & THEME ====================
       const I18N = {
         en: {
-          nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', nav_preflop: 'Pre-flop', preflop_title: 'Pre-flop Ranges & GTO Trainer', preflop_soon: 'This feature is currently in development. Stay tuned for interactive pre-flop charts and range comparisons.', coming_soon_badge: 'Coming Soon',
+          nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', nav_preflop: 'Pre-flop', pftab_range: 'Range Chart', pftab_mistakes: 'Preflop Mistakes', pftab_quiz: 'Trainer & Sizing', pf_vs_you: 'vs Your Data', pf_mis_title: 'Preflop Mistake Spotter', pf_next_q: 'Next Hand →', pf_sizing_title: '6-Max Sizing & Pot Odds Cheat Sheet', pf_sz_spot: 'Spot', pf_sz_size: 'Recommended Size', pf_sz_note: 'Notes',
           nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
@@ -12201,11 +12236,11 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
           lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
           lt_low_warn: '⚠ Low sample size (n < 500 hands) — more hands required for accurate postflop stats.',
-          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'Downswing & Drawdown Curve', ds_table_title: 'Downswing Episodes (≥ 1.0 BI)', ds_col_period: 'Peak → Trough → Recovery', ds_col_depth: 'Depth (BI / ₮)', ds_col_ev: 'EV in Swing', ds_col_hands: 'Swing Hands', ds_col_rec: 'Recovery', ds_col_status: 'Status', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
+          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'Downswing & Drawdown Curve', ds_table_title: 'Downswing Episodes (≥ 1 BI)', ds_min_lbl: 'Min:', ds_col_period: 'Peak → Trough → Recovery', ds_col_depth: 'Depth (BI / ₮)', ds_col_ev: 'EV in Swing', ds_col_hands: 'Swing Hands', ds_col_rec: 'Recovery', ds_col_status: 'Status', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
           ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
         },
         th: {
-          nav_dashboard: 'แดชบอร์ด', nav_trend: 'Variance', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)', nav_preflop: 'Pre-flop', preflop_title: 'Pre-flop (รอพัฒนา)', preflop_soon: 'ฟีเจอร์นี้กำลังอยู่ระหว่างการพัฒนา เพื่อใช้วิเคราะห์และเปรียบเทียบ Range ไพ่ก่อนเปิดฟล็อปในเวอร์ชันถัดไป', coming_soon_badge: 'รอพัฒนา (Coming Soon)',
+          nav_dashboard: 'แดชบอร์ด', nav_trend: 'Variance', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)', nav_preflop: 'Pre-flop', pftab_range: 'ตาราง Range', pftab_mistakes: 'จุดพลาดก่อนฟล็อป', pftab_quiz: 'ฝึกซ้อม & Sizing', pf_vs_you: 'เทียบข้อมูลจริง', pf_mis_title: 'สแกนจุดพลาดก่อนฟล็อป', pf_next_q: 'ข้อถัดไป →', pf_sizing_title: 'สูตรขนาด Bet (Sizing) & Pot Odds 6-Max', pf_sz_spot: 'สถานการณ์', pf_sz_size: 'ขนาดแนะนำ', pf_sz_note: 'หมายเหตุ',
           nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: 'ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: 'ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: 'เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
@@ -12224,7 +12259,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           ltab_rb: 'เส้นแดง / เส้นน้ำเงิน', ltab_tilt: 'จับอาการ Tilt & ล้า', ltab_summary: 'สรุปจุดที่ต้องแก้',
           lt_title: 'เกณฑ์มาตรฐาน Stat', lt_tap: 'แตะที่แถวเพื่อดูคำอธิบาย',
           lt_low_warn: '⚠ จำนวนมือยังน้อย (ต่ำกว่า 500 มือ) — ควรมีข้อมูลมากกว่านี้เพื่อความแม่นยำ',
-          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'กราฟช่วง Downswing & Drawdown', ds_table_title: 'สรุปช่วง Downswing ที่เกิดขึ้น (≥ 1.0 BI)', ds_col_period: 'จุดสูงสุด → ต่ำสุด → ฟื้นตัว', ds_col_depth: 'ความลึก (BI / ₮)', ds_col_ev: 'EV ในช่วงนี้', ds_col_hands: 'จำนวนมือที่ตก', ds_col_rec: 'มือที่ฟื้นตัว', ds_col_status: 'สถานะ', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
+          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'กราฟช่วง Downswing & Drawdown', ds_table_title: 'สรุปช่วง Downswing (≥ 1 BI)', ds_min_lbl: 'ขั้นต่ำ:', ds_col_period: 'จุดสูงสุด → ต่ำสุด → ฟื้นตัว', ds_col_depth: 'ความลึก (BI / ₮)', ds_col_ev: 'EV ในช่วงนี้', ds_col_hands: 'จำนวนมือที่ตก', ds_col_rec: 'มือที่ฟื้นตัว', ds_col_status: 'สถานะ', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
           ls_title: 'สรุปจุดรั่วเรียงตามความสำคัญ', ltilt_title: 'ตรวจจับอาการ Tilt และความล้า'
         }
       };

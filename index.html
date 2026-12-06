@@ -2801,162 +2801,176 @@
     body.theme-light .leak-rank-pill { background: rgba(15, 23, 42, 0.08); color: #0f172a; }
 
 
-    /* Bankroll Ladder (My Position / Take Shot / Move Down) */
+    /* Bankroll Ladder (Ultra-Clean Focus View) */
     .br-ladder-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #08151d;
+      gap: 8px;
+      border: none;
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
     }
-    body.theme-light .br-ladder-wrap {
-      background: #f8fafc;
+    body.theme-light .br-ladder-wrap,
+    body.theme-gtavi .br-ladder-wrap,
+    body.theme-retro .br-ladder-wrap {
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
-    .br-rung {
-      display: grid;
-      grid-template-columns: minmax(120px, 1.1fr) minmax(110px, 1.2fr) 50px;
-      align-items: stretch;
-      min-height: 74px;
-      border-bottom: 1px solid rgba(91, 180, 229, 0.14);
-      padding: 0 0 0 14px;
+    .br-focus-card {
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14) 0%, rgba(12, 30, 40, 0.96) 100%);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      position: relative;
-      transition: background 0.15s;
     }
-    .br-rung.is-shot {
-      min-height: 44px;
+    .br-focus-card.is-shot {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16) 0%, rgba(28, 21, 12, 0.94) 100%);
+      border-color: #f59e0b;
     }
-    .br-rung.is-cushion {
-      min-height: 48px;
-      background: rgba(245, 158, 11, 0.04);
+    body.theme-light .br-focus-card {
+      background: linear-gradient(145deg, rgba(2, 132, 199, 0.08) 0%, #ffffff 100%);
     }
-    .br-rung:last-child { border-bottom: none; }
-    .br-rung.active-rung {
-      background: rgba(250, 204, 21, 0.08);
+    body.theme-light .br-focus-card.is-shot {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.12) 0%, #fffbeb 100%);
     }
-    .br-rung-label {
-      font-size: 13.5px;
-      font-weight: 700;
+    body.theme-retro .br-focus-card {
+      background: #e0f2fe;
+      border: 2px solid #000080;
+      border-radius: 0;
+    }
+    body.theme-retro .br-focus-card.is-shot {
+      background: #fef3c7;
+      border: 2px solid #b45309;
+    }
+    .br-focus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .br-focus-title {
+      font-size: 16px;
+      font-weight: 800;
       color: var(--text-primary);
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 0;
+      gap: 7px;
     }
-    .br-rung.is-shot .br-rung-label,
-    .br-rung.is-cushion .br-rung-label {
-      padding: 5px 0;
-    }
-    .br-rung.is-shot .br-rung-label {
+    .br-focus-bi {
       font-size: 12.5px;
-      color: #fbbf24;
-    }
-    .br-rung.is-cushion .br-rung-label {
-      font-size: 12px;
-      color: #fb923c;
-    }
-    body.theme-light .br-rung.is-shot .br-rung-label { color: #b45309; }
-    body.theme-light .br-rung.is-cushion .br-rung-label { color: #c2410c; }
-    .br-rung-range {
-      text-align: right;
-      font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
-      line-height: 1.25;
+    }
+    .br-tier-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .br-tier-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.20);
+      overflow: hidden;
+    }
+    .br-tier-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.35s ease;
+    }
+    .br-focus-card.is-shot .br-tier-fill {
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+    }
+    body.theme-retro .br-tier-track,
+    body.theme-retro .br-tier-fill { border-radius: 0; }
+    .br-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .br-rule-box {
+      border-radius: 9px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: 8px 0;
+      gap: 2px;
+      min-width: 0;
     }
-    .br-rung.is-shot .br-rung-range,
-    .br-rung.is-cushion .br-rung-range {
+    .br-rule-box.up {
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+    }
+    .br-rule-box.down {
+      background: rgba(244, 63, 94, 0.10);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+    }
+    body.theme-retro .br-rule-box { border-radius: 0; }
+    .br-rule-lbl {
       font-size: 11px;
-      padding: 5px 0;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
-    .br-pillar-cell {
-      height: 100%;
+    .br-rule-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .br-rule-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+    .br-mini-step {
       display: flex;
-      align-items: stretch;
-      justify-content: flex-end;
-      position: relative;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(9, 23, 32, 0.55);
+      font-size: 12px;
+      color: var(--text-secondary);
     }
-    .br-pillar-bg {
-      width: 46px;
-      height: 100%;
-      background: rgba(148, 163, 184, 0.08);
-      border-left: 1px solid rgba(239, 68, 68, 0.22);
-      position: relative;
-      overflow: visible;
+    .br-mini-step.is-prev { opacity: 0.55; }
+    .br-mini-step.is-next-shot {
+      border-style: dashed;
+      border-color: rgba(245, 158, 11, 0.5);
     }
-    .br-coin-stack {
-      position: absolute;
-      left: 2px;
-      right: 2px;
-      bottom: 0;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='42' height='45' viewBox='0 0 42 45'><defs><linearGradient id='r' x1='0' y1='0' x2='1' y2='0'><stop offset='0%25' stop-color='%237f1d1d'/><stop offset='22%25' stop-color='%23dc2626'/><stop offset='46%25' stop-color='%23f87171'/><stop offset='74%25' stop-color='%23b91c1c'/><stop offset='100%25' stop-color='%236b1111'/></linearGradient></defs><rect x='6.5' y='36.5' width='31' height='8' rx='3' fill='url(%23r)' stroke='%23450a0a' stroke-width='0.7'/><rect x='9.5' y='37' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.88'/><rect x='20.2' y='37' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.92'/><rect x='31' y='37' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.82'/><rect x='3.8' y='27.5' width='31' height='8' rx='3' fill='url(%23r)' stroke='%23450a0a' stroke-width='0.7'/><rect x='7' y='28' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.85'/><rect x='17.5' y='28' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.92'/><rect x='28.2' y='28' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.82'/><rect x='5.8' y='18.5' width='31' height='8' rx='3' fill='url(%23r)' stroke='%23450a0a' stroke-width='0.7'/><rect x='9' y='19' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.88'/><rect x='19.5' y='19' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.92'/><rect x='30.2' y='19' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.82'/><rect x='3.4' y='9.5' width='31' height='8' rx='3' fill='url(%23r)' stroke='%23450a0a' stroke-width='0.7'/><rect x='6.5' y='10' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.86'/><rect x='17' y='10' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.92'/><rect x='27.8' y='10' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.82'/><rect x='6.2' y='0.5' width='31' height='8' rx='3' fill='url(%23r)' stroke='%23450a0a' stroke-width='0.7'/><rect x='9.2' y='1' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.88'/><rect x='20' y='1' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.92'/><rect x='30.8' y='1' width='3.5' height='7' rx='0.6' fill='%23f8fafc' fill-opacity='0.82'/></svg>");
-      background-repeat: repeat-y;
-      background-position: center bottom;
-      background-size: 42px 45px;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
-      transition: height 0.3s ease;
+    body.theme-light .br-mini-step { background: #f8fafc; }
+    body.theme-gtavi .br-mini-step { background: rgba(26, 10, 44, 0.7); }
+    body.theme-retro .br-mini-step { background: #ffffff; border-radius: 0; }
+    .br-all-list {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
     }
-    .br-coin-cap {
-      position: absolute;
-      left: 5px;
-      right: 5px;
-      height: 10px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at 38% 35%, #fca5a5 0%, #dc2626 52%, #7f1d1d 100%);
-      border: 1.5px dashed rgba(248, 250, 252, 0.92);
-      box-shadow: inset 0 0 0 2px rgba(127, 29, 29, 0.65), 0 0 10px rgba(239, 68, 68, 0.65);
-      transform: translateY(-5px);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .br-gold-line {
-      position: absolute;
-      left: -6px;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(248, 113, 113, 0.25) 0%, #fca5a5 100%);
-      box-shadow: 0 0 6px rgba(239, 68, 68, 0.65);
-      z-index: 2;
-      transform: translateY(50%);
-      pointer-events: none;
-    }
-    @media (max-width: 600px) {
-      .br-rung {
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 46px;
-        min-height: 62px;
-        padding: 0 0 0 10px;
-        gap: 6px;
-      }
-      .br-rung.is-shot { min-height: 46px; }
-      .br-rung.is-cushion { min-height: 50px; }
-      .br-rung-label {
+    .br-all-list.open { display: flex; }
+    .br-advice-bar {
         flex-direction: column;
         align-items: flex-start;
-        justify-content: center;
-        gap: 3px;
-        font-size: 13px;
+        gap: 6px;
+        font-size: 12px;
+        line-height: 1.45;
       }
-      .br-rung-label > span:first-child {
-        white-space: nowrap;
-      }
-      .br-rung.is-shot .br-rung-label { font-size: 12px; }
-      .br-rung-range {
-        font-size: 11px;
-        white-space: nowrap;
-      }
-      .br-rung.is-shot .br-rung-range { font-size: 10.5px; }
-      .br-pillar-bg { width: 44px; }
-      .br-coin-stack { left: 1px; right: 1px; }
-      .br-coin-cap { left: 4px; right: 4px; }
-      .br-advice-bar {
+    }
+    .br-advice-bar {
         flex-direction: column;
         align-items: flex-start;
         gap: 6px;
@@ -3906,19 +3920,23 @@
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <select class="select" id="brRuleSelect" style="width:auto; height:32px; font-size:12px;">
             <option value="30">30 BI (Aggressive)</option>
-            <option value="50" selected>50 BI (Standard)</option>
-            <option value="100">100 BI (Safe)</option>
+            <option value="50">50 BI (Standard)</option>
+            <option value="80">80 BI (Semi-Safe)</option>
+            <option value="100" selected>100 BI (Safe)</option>
             <option value="120">120 BI (Ultra Safe)</option>
           </select>
           <select class="select" id="brShotBiSelect" style="width:auto; height:32px; font-size:12px;">
+            <option value="2">Take Shot: 2 BI</option>
+            <option value="3">Take Shot: 3 BI</option>
             <option value="5" selected>Take Shot: 5 BI</option>
+            <option value="8">Take Shot: 8 BI</option>
             <option value="10">Take Shot: 10 BI</option>
           </select>
 
         </div>
       </div>
       <div class="br-ladder-wrap" id="brLadderWrap"></div>
-      <div class="br-advice-bar" id="brAdviceBar"></div>
+      <div class="br-advice-bar" id="brAdviceBar" style="display:none;"></div>
       </section>
     </div>
 
@@ -4081,11 +4099,23 @@
           <input class="input" id="proBufferInput" type="number" min="0" max="500" step="5" value="20" />
         </div>
         <div>
-          <label class="field-label" data-i18n="pro_lbl_br_rule">Pro Bankroll Rule</label>
+          <label class="field-label" data-i18n="pro_lbl_br_rule">Base Bankroll Rule</label>
           <select class="select" id="proBrRuleSelect">
-            <option value="80">80 BI</option>
-            <option value="100" selected>100 BI (Recommended)</option>
+            <option value="30">30 BI (Aggressive)</option>
+            <option value="50">50 BI (Standard)</option>
+            <option value="80">80 BI (Semi-Safe)</option>
+            <option value="100" selected>100 BI (Safe)</option>
             <option value="120">120 BI (Ultra Safe)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" data-i18n="pro_lbl_shot_bi">Take Shot Rule</label>
+          <select class="select" id="proShotBiSelect">
+            <option value="2">Take Shot: 2 BI</option>
+            <option value="3">Take Shot: 3 BI</option>
+            <option value="5" selected>Take Shot: 5 BI</option>
+            <option value="8">Take Shot: 8 BI</option>
+            <option value="10">Take Shot: 10 BI</option>
           </select>
         </div>
         <div>
@@ -11026,16 +11056,16 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           if (raw) {
             const parsed = JSON.parse(raw);
             return {
-              shotBi: (parsed.shotBi === '5' || parsed.shotBi === '10') ? parsed.shotBi : '5',
+              shotBi: ['2', '3', '5', '8', '10'].includes(String(parsed.shotBi)) ? String(parsed.shotBi) : '5',
 
-              rule: Number(parsed.rule) || 50,
+              rule: [30, 50, 80, 100, 120].includes(Number(parsed.rule)) ? Number(parsed.rule) : 100,
               offApp: Number(parsed.offApp) || 0,
               autoReserve: parsed.autoReserve !== false,
               txs: Array.isArray(parsed.txs) ? parsed.txs : []
             };
           }
         } catch (_) {}
-        return { shotBi: '5', rule: 50, offApp: 0, autoReserve: true, txs: [] };
+        return { shotBi: '5', rule: 100, offApp: 0, autoReserve: true, txs: [] };
       }
 
       function saveBankrollState(st) {
@@ -11059,7 +11089,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
             } else {
               saveBankrollState({
                 goal: Number(remote.goal) || 500,
-                rule: Number(remote.rule) || 50,
+                rule: [30, 50, 80, 100, 120].includes(Number(remote.rule)) ? Number(remote.rule) : 100,
                 offApp: Number(remote.offApp) || 0,
                 autoReserve: remote.autoReserve !== false,
                 txs: remote.txs
@@ -11078,6 +11108,151 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         runGas('saveBankrollSettings', {
           goal: st.goal, rule: st.rule, offApp: st.offApp, autoReserve: st.autoReserve
         }).catch(() => {});
+      }
+
+      const BR_STAKES_LIST = [
+        { name: 'NL2', bi: 2, step: 0 },
+        { name: 'NL5', bi: 5, step: 0 },
+        { name: 'NL10', bi: 10, step: 1 },
+        { name: 'NL25', bi: 25, step: 2 },
+        { name: 'NL50', bi: 50, step: 3 },
+        { name: 'NL100', bi: 100, step: 4 },
+        { name: 'NL200', bi: 200, step: 5 },
+        { name: 'NL500', bi: 500, step: 6 }
+      ];
+
+      function buildBankrollRungs(baseBI, shotBI, isTh) {
+        const allRungs = [];
+        const firstBaseTarget = BR_STAKES_LIST[0].bi * baseBI;
+        allRungs.push({
+          key: `BUILD_${BR_STAKES_LIST[0].name}`,
+          kind: 'BUILDING_BASE',
+          stake: BR_STAKES_LIST[0],
+          currStake: BR_STAKES_LIST[0],
+          prevStake: null,
+          label: isTh ? `${BR_STAKES_LIST[0].name} (สร้างฐาน)` : `${BR_STAKES_LIST[0].name} (Build Base)`,
+          min: 0,
+          max: firstBaseTarget,
+          baseTarget: 0,
+          stopTarget: 0,
+          startBI: 0
+        });
+
+        for (let i = 0; i < BR_STAKES_LIST.length; i++) {
+          const st = BR_STAKES_LIST[i];
+          const prevSt = i > 0 ? BR_STAKES_LIST[i - 1] : null;
+          const nextSt = BR_STAKES_LIST[i + 1] || null;
+          const baseTarget = st.bi * baseBI;
+          const shotAmmo = nextSt ? nextSt.bi * shotBI : 0;
+          const shotTrigger = nextSt ? baseTarget + shotAmmo : Infinity;
+          const shotClearTarget = nextSt ? baseTarget + (shotAmmo * 2) : Infinity;
+          const nextBaseTarget = nextSt ? nextSt.bi * baseBI : Infinity;
+
+          const grindMax = (nextSt && shotTrigger < nextBaseTarget) ? shotTrigger : nextBaseTarget;
+          allRungs.push({
+            key: `GRIND_${st.name}`,
+            kind: 'GRIND_FOR_SHOT',
+            stake: st,
+            currStake: st,
+            prevStake: prevSt,
+            label: nextSt
+              ? (isTh ? `${st.name} (สะสมกระสุน)` : `${st.name} (Grind for Shot)`)
+              : `${st.name}+`,
+            min: baseTarget,
+            max: grindMax,
+            baseTarget: baseTarget,
+            stopTarget: baseTarget
+          });
+
+          if (nextSt && nextBaseTarget > shotTrigger) {
+            const shotEnd = Math.min(shotClearTarget, nextBaseTarget);
+            allRungs.push({
+              key: `SHOT_${nextSt.name}`,
+              kind: 'TAKE_SHOT',
+              stake: nextSt,
+              currStake: st,
+              prevStake: st,
+              label: `Take Shot ${nextSt.name}`,
+              min: shotTrigger,
+              max: shotEnd,
+              baseTarget: baseTarget,
+              stopTarget: baseTarget,
+              shotWindowBI: shotBI
+            });
+
+            if (shotEnd < nextBaseTarget) {
+              const startBI = Math.round(shotEnd / nextSt.bi);
+              allRungs.push({
+                key: `BUILD_${nextSt.name}`,
+                kind: 'BUILDING_BASE',
+                stake: nextSt,
+                currStake: nextSt,
+                prevStake: st,
+                label: isTh
+                  ? `${nextSt.name} (สร้างฐาน ${startBI}→${baseBI} BI)`
+                  : `${nextSt.name} (Build ${startBI}→${baseBI} BI)`,
+                min: shotEnd,
+                max: nextBaseTarget,
+                baseTarget: baseTarget,
+                stopTarget: shotTrigger,
+                startBI: startBI
+              });
+            }
+          }
+        }
+        return allRungs;
+      }
+
+      function resolveCurrentBankrollRung(allRungs, totalBankroll, baseBI, shotBI, dailyMap, offAppBalance) {
+        const datesChrono = Object.keys(dailyMap || {}).sort();
+        let chronoBal = offAppBalance || 0;
+        let histInShotKey = null;
+        for (let di = 0; di < datesChrono.length; di++) {
+          const d = datesChrono[di];
+          chronoBal += dailyMap[d].cash + dailyMap[d].poker;
+          if (histInShotKey) {
+            const sr = allRungs.find(r => r.key === histInShotKey);
+            if (!sr || chronoBal < sr.baseTarget || chronoBal >= sr.max) {
+              histInShotKey = null;
+            }
+          }
+          if (!histInShotKey) {
+            const hit = allRungs.find(r => r.kind === 'TAKE_SHOT' && chronoBal >= r.min && chronoBal < r.max);
+            if (hit) histInShotKey = hit.key;
+          }
+        }
+
+        const shotStoreKey = 'np_poker_br_shot_v3';
+        let savedShot = null;
+        try { savedShot = JSON.parse(localStorage.getItem(shotStoreKey) || 'null'); } catch (_) {}
+        const sameCfg = savedShot && savedShot.rule === baseBI && savedShot.shotBI === shotBI;
+        let persistedShotKey = (sameCfg && savedShot.key) ? savedShot.key : null;
+        if (persistedShotKey) {
+          const pr = allRungs.find(r => r.key === persistedShotKey);
+          if (!pr || totalBankroll < pr.baseTarget || totalBankroll >= pr.max) {
+            persistedShotKey = null;
+          }
+        }
+
+        let curRungIdx = allRungs.findIndex(r => totalBankroll >= r.min && totalBankroll < r.max);
+        if (curRungIdx === -1) curRungIdx = totalBankroll < 0 ? 0 : allRungs.length - 1;
+
+        const activeShotKey = persistedShotKey || histInShotKey;
+        if (allRungs[curRungIdx].kind === 'GRIND_FOR_SHOT' && activeShotKey) {
+          const shotIdx = allRungs.findIndex(r => r.key === activeShotKey);
+          if (shotIdx !== -1 && totalBankroll >= allRungs[shotIdx].baseTarget && totalBankroll < allRungs[shotIdx].max) {
+            curRungIdx = shotIdx;
+          }
+        }
+
+        const curRung = allRungs[curRungIdx];
+        if (curRung.kind === 'TAKE_SHOT') {
+          try { localStorage.setItem(shotStoreKey, JSON.stringify({ rule: baseBI, shotBI: shotBI, key: curRung.key })); } catch (_) {}
+        } else {
+          try { localStorage.removeItem(shotStoreKey); } catch (_) {}
+        }
+
+        return { curRungIdx, curRung };
       }
 
       function renderBankroll() {
@@ -11124,49 +11299,14 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const inAppBalance = (dep - wd) + rbBonus + adjTotal + pokerWinloss;
         const offAppBalance = Number(state.offApp) || 0;
         const totalBankroll = inAppBalance + offAppBalance;
-        const ruleBI = state.rule || 50;
+        const baseBI = [30, 50, 80, 100, 120].includes(Number(state.rule)) ? Number(state.rule) : 100;
+        const shotBI = [2, 3, 5, 8, 10].includes(Number(state.shotBi)) ? Number(state.shotBi) : 5;
 
-        const stakesList = [
-          { name: 'NL2', bi: 2 }, { name: 'NL5', bi: 5 }, { name: 'NL10', bi: 10 }, { name: 'NL25', bi: 25 },
-          { name: 'NL50', bi: 50 }, { name: 'NL100', bi: 100 }, { name: 'NL200', bi: 200 }, { name: 'NL500', bi: 500 }
-        ];
-        // Build non-overlapping Bankroll Ladder Rungs (< and >= boundaries)
-        const shotWindowBI = (state.shotBi === '10') ? 10 : 5;
-
-        const allRungs = [];
-        for (let i = 0; i < stakesList.length; i++) {
-          const st = stakesList[i];
-          const minSolid = i === 0 ? 0 : st.bi * ruleBI;
-          const nextSt = stakesList[i + 1];
-          const nextSolid = nextSt ? nextSt.bi * ruleBI : Infinity;
-          const shotStart = nextSt ? Math.max(minSolid, nextSolid - (shotWindowBI * nextSt.bi)) : Infinity;
-
-          if (i === 0 || shotStart > minSolid) {
-            allRungs.push({
-              kind: 'SOLID',
-              stake: st,
-              label: nextSt ? st.name : `${st.name}+`,
-              min: minSolid,
-              max: shotStart
-            });
-          }
-          if (nextSt && nextSolid > shotStart) {
-            allRungs.push({
-              kind: 'SHOT',
-              stake: nextSt,
-              label: `Take Shot ${nextSt.name}`,
-              min: shotStart,
-              max: nextSolid,
-              shotWindowBI: Math.round((nextSolid - shotStart) / nextSt.bi)
-            });
-          }
-        }
-
-        let curRungIdx = allRungs.findIndex(r => totalBankroll >= r.min && totalBankroll < r.max);
-        if (curRungIdx === -1) curRungIdx = totalBankroll < 0 ? 0 : allRungs.length - 1;
-        const curRung = allRungs[curRungIdx];
-        const nextRung = allRungs[curRungIdx + 1];
-        const prevRung = allRungs[curRungIdx - 1];
+        const stakesList = BR_STAKES_LIST;
+        const allRungs = buildBankrollRungs(baseBI, shotBI, isTh);
+        const { curRungIdx, curRung } = resolveCurrentBankrollRung(allRungs, totalBankroll, baseBI, shotBI, dailyMap, offAppBalance);
+        const nextRung = allRungs[curRungIdx + 1] || null;
+        const prevRung = allRungs[curRungIdx - 1] || null;
 
         const totEl = document.getElementById('brKpiTotal');
         totEl.textContent = formatMoney(totalBankroll, '₮').replace(/^\+/, '');
@@ -11187,73 +11327,147 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         pkEl.className = 'kpi-value ' + (pokerWinloss >= 0 ? 'pos-val' : 'neg-val');
         document.getElementById('brKpiHands').textContent = `${allHands.length.toLocaleString()} ${isTh ? 'มือ' : 'hands'}`;
 
-        const startIdx = Math.max(0, Math.min(allRungs.length - 5, curRungIdx - 1));
-        const visibleRungs = allRungs.slice(startIdx, startIdx + 5).reverse();
+        const isShot = (curRung.kind === 'TAKE_SHOT');
+        const isBuild = (curRung.kind === 'BUILDING_BASE');
+        const stageIcon = isShot ? '🎯' : (isBuild ? '🛡️' : '🪙');
+        const stageBadge = isShot
+          ? (isTh ? 'กำลัง Take Shot' : 'Taking Shot')
+          : (isBuild ? (isTh ? 'กำลังสร้างฐาน' : 'Building Base') : (isTh ? 'สะสมกระสุน' : 'Grind for Shot'));
 
-        const ladderWrap = document.getElementById('brLadderWrap');
-        ladderWrap.innerHTML = visibleRungs.map(r => {
-          const isCur = curRung === r;
-          let fillPct = 0;
-          if (totalBankroll >= r.max) {
-            fillPct = 100;
-          } else if (isCur) {
-            const span = (r.max === Infinity) ? (r.stake.bi * ruleBI) : Math.max(1, r.max - r.min);
-            fillPct = Math.max(4, Math.min(96, ((totalBankroll - r.min) / span) * 100));
+        // Accurate Progress Bar inside the current stage window [curRung.min -> curRung.max]
+        let fillPct = 0;
+        let progLeft = '';
+        let progRight = '';
+        if (curRung.max === Infinity) {
+          fillPct = 100;
+          progLeft = `₮${totalBankroll.toFixed(2)}`;
+          progRight = `≥ ₮${curRung.min.toLocaleString()}`;
+        } else {
+          const span = Math.max(1, curRung.max - curRung.min);
+          fillPct = Math.max(0, Math.min(100, ((totalBankroll - curRung.min) / span) * 100));
+          progLeft = `₮${totalBankroll.toFixed(2)} / ₮${curRung.max.toLocaleString()}`;
+          progRight = `${Math.round(fillPct)}%`;
+        }
+
+        // Next (Up) Box
+        let upVal = isTh ? 'ระดับสูงสุดแล้ว' : 'Max Tier';
+        let upSub = '';
+        if (nextRung) {
+          const need = Math.max(0, nextRung.min - totalBankroll);
+          upVal = `≥ ₮${nextRung.min.toLocaleString()}`;
+          if (isShot) {
+            upSub = isTh
+              ? `อีก +₮${need.toFixed(2)} ➔ เล่น ${curRung.stake.name} เต็มตัว`
+              : `+₮${need.toFixed(2)} more ➔ Full ${curRung.stake.name}`;
+          } else {
+            upSub = isTh
+              ? `อีก +₮${need.toFixed(2)} ➔ ${nextRung.label}`
+              : `+₮${need.toFixed(2)} more ➔ ${nextRung.label}`;
           }
+        }
 
-          const rangeText = r.max === Infinity
-            ? `≥ ₮${r.min.toLocaleString()}`
-            : `₮${r.min.toLocaleString()} – < ₮${r.max.toLocaleString()}`;
-          const biSub = r.kind === 'SHOT'
-            ? `(${r.shotWindowBI} BI shot @ ${r.stake.name})`
-            : `(${ruleBI}+ BI)`;
-          const kindCls = r.kind === 'SHOT' ? 'is-shot' : '';
-          const badgeCls = 'audit-warn';
+        // Prev (Down / Stop-Loss) Box
+        let downVal = isTh ? 'ไม่มี (ฐานแรก)' : 'None (Base)';
+        let downSub = isTh ? 'เล่นได้ต่อเนื่อง' : 'Keep grinding';
+        if (isShot) {
+          const cushionUsd = Math.max(0, totalBankroll - curRung.stopTarget);
+          const cushionBI = cushionUsd / curRung.stake.bi;
+          downVal = `< ₮${curRung.stopTarget.toLocaleString()}`;
+          downSub = isTh
+            ? `กันชน ${cushionBI.toFixed(1)} BI (₮${cushionUsd.toFixed(0)}) ➔ กลับ ${curRung.currStake.name}`
+            : `${cushionBI.toFixed(1)} BI cushion (₮${cushionUsd.toFixed(0)}) ➔ ${curRung.currStake.name}`;
+        } else if (prevRung && curRung.stopTarget > 0) {
+          const cushionUsd = Math.max(0, totalBankroll - curRung.stopTarget);
+          downVal = `< ₮${curRung.stopTarget.toLocaleString()}`;
+          downSub = isTh
+            ? `เหลือกันชน ₮${cushionUsd.toFixed(0)} ➔ กลับ ${prevRung.label}`
+            : `₮${cushionUsd.toFixed(0)} buffer ➔ ${prevRung.label}`;
+        }
+
+        const nextStepHtml = nextRung ? `
+          <div class="br-mini-step ${nextRung.kind === 'TAKE_SHOT' ? 'is-next-shot' : ''}">
+            <span><strong>${isTh ? 'ขั้นถัดไป:' : 'Next:'}</strong> ${nextRung.kind === 'TAKE_SHOT' ? '🎯' : '🔒'} ${escapeHtml(nextRung.label)}</span>
+            <span style="font-variant-numeric:tabular-nums; font-weight:700;">₮${nextRung.min.toLocaleString()}${nextRung.max === Infinity ? '+' : ' ➔ ₮' + nextRung.max.toLocaleString()}</span>
+          </div>
+        ` : '';
+
+        const prevStepHtml = prevRung ? `
+          <div class="br-mini-step is-prev">
+            <span>✓ ${escapeHtml(prevRung.label)}</span>
+            <span style="font-variant-numeric:tabular-nums;">₮${prevRung.min.toLocaleString()} ➔ ₮${prevRung.max.toLocaleString()}</span>
+          </div>
+        ` : '';
+
+        const allStepsHtml = allRungs.slice().reverse().map(r => {
+          const rIdx = allRungs.indexOf(r);
+          const isCur = (rIdx === curRungIdx);
+          const isDone = (rIdx < curRungIdx);
+          const ico = isCur ? '👉' : (isDone ? '✓' : (r.kind === 'TAKE_SHOT' ? '🎯' : '🔒'));
+          const rng = r.max === Infinity ? `≥ ₮${r.min.toLocaleString()}` : `₮${r.min.toLocaleString()} ➔ ₮${r.max.toLocaleString()}`;
           return `
-            <div class="br-rung ${kindCls} ${isCur ? 'active-rung' : ''}">
-              <div class="br-rung-label">
-                <span>${escapeHtml(r.label)}</span>
-                ${isCur ? `<span class="audit-badge ${badgeCls}" style="margin:0;">₮${totalBankroll.toFixed(0)} (${Math.round(fillPct)}%)</span>` : ''}
-              </div>
-              <div class="br-rung-range">
-                <div>${rangeText}</div>
-                <div style="font-size:10.5px; color:var(--text-muted);">${biSub}</div>
-              </div>
-              <div class="br-pillar-cell">
-                <div class="br-pillar-bg">
-                  ${fillPct > 0 ? `<div class="br-coin-stack" style="height:${fillPct.toFixed(1)}%;">${isCur ? '<div class="br-coin-cap"></div>' : ''}</div>` : ''}
-                  ${isCur ? `<div class="br-gold-line" style="bottom:${fillPct.toFixed(1)}%;"></div>` : ''}
-                </div>
-              </div>
+            <div class="br-mini-step ${isDone ? 'is-prev' : ''}" style="${isCur ? 'border-color:var(--accent); background:var(--accent-soft); color:var(--text-primary); font-weight:700;' : ''}">
+              <span>${ico} ${escapeHtml(r.label)}</span>
+              <span style="font-variant-numeric:tabular-nums;">${rng}</span>
             </div>
           `;
         }).join('');
 
-        const adviceBar = document.getElementById('brAdviceBar');
-        const upText = nextRung
-          ? (isTh
-            ? `<span style="color:var(--green); font-weight:700;">&#9650; อีก +₮${Math.max(0, nextRung.min - totalBankroll).toFixed(2)} จะถึง ${nextRung.label} (ที่ ₮${nextRung.min.toLocaleString()})</span>`
-            : `<span style="color:var(--green); font-weight:700;">&#9650; +₮${Math.max(0, nextRung.min - totalBankroll).toFixed(2)} to ${nextRung.label} (at ₮${nextRung.min.toLocaleString()})</span>`)
-          : '';
-
-        const downText = (prevRung && curRung.min > 0)
-          ? (isTh
-            ? `<span style="color:var(--amber); font-weight:700;">&#9660; ถอยกลับ ${prevRung.label} หากทุน &lt; ₮${curRung.min.toLocaleString()}</span>`
-            : `<span style="color:var(--amber); font-weight:700;">&#9660; Move down to ${prevRung.label} if &lt; ₮${curRung.min.toLocaleString()}</span>`)
-          : '';
-
-        adviceBar.innerHTML = `
-          <div><strong>${isTh ? 'สถานะปัจจุบัน:' : 'Current:'}</strong> <span style="color:var(--accent); font-weight:800;">${escapeHtml(curRung.label)}</span> (${biAtCur.toFixed(1)} BI @ ${curRung.stake.name})</div>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">${upText}${downText}</div>
+        const ladderWrap = document.getElementById('brLadderWrap');
+        ladderWrap.innerHTML = `
+          ${nextStepHtml}
+          <div class="br-focus-card ${isShot ? 'is-shot' : ''}">
+            <div class="br-focus-head">
+              <div class="br-focus-title">
+                <span>${stageIcon} ${escapeHtml(curRung.stake.name)}</span>
+                <span class="audit-badge ${isShot ? 'audit-warn' : 'audit-info'}" style="margin:0;">${escapeHtml(stageBadge)}</span>
+              </div>
+              <div class="br-focus-bi">${biAtCur.toFixed(1)} BI @ ${escapeHtml(curRung.stake.name)}</div>
+            </div>
+            <div>
+              <div class="br-tier-prog-meta" style="margin-bottom:4px;">
+                <span>${escapeHtml(progLeft)}</span>
+                <span style="color:${isShot ? 'var(--amber)' : 'var(--accent)'};">${escapeHtml(progRight)}</span>
+              </div>
+              <div class="br-tier-track"><div class="br-tier-fill" style="width:${fillPct.toFixed(1)}%;"></div></div>
+            </div>
+            <div class="br-rule-grid">
+              <div class="br-rule-box down">
+                <div class="br-rule-lbl" style="color:var(--red);">&#9660; ${isTh ? 'ถอยลงเมื่อ' : 'Drop Down'}</div>
+                <div class="br-rule-val">${escapeHtml(downVal)}</div>
+                <div class="br-rule-sub">${escapeHtml(downSub)}</div>
+              </div>
+              <div class="br-rule-box up">
+                <div class="br-rule-lbl" style="color:var(--green);">&#9650; ${isTh ? 'ขึ้นต่อเมื่อ' : 'Level Up'}</div>
+                <div class="br-rule-val">${escapeHtml(upVal)}</div>
+                ${upSub ? `<div class="br-rule-sub">${escapeHtml(upSub)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+          ${prevStepHtml}
+          <div style="display:flex; justify-content:center; margin-top:2px;">
+            <button class="chip-btn" id="brToggleAllStepsBtn" type="button">${isTh ? 'ดูบันไดทั้งหมด ▾' : 'Show Full Ladder ▾'}</button>
+          </div>
+          <div class="br-all-list" id="brAllList">${allStepsHtml}</div>
         `;
+
+        const togAllBtn = document.getElementById('brToggleAllStepsBtn');
+        const allListEl = document.getElementById('brAllList');
+        if (togAllBtn && allListEl) {
+          togAllBtn.addEventListener('click', () => {
+            const isOpen = allListEl.classList.toggle('open');
+            togAllBtn.textContent = isOpen
+              ? (isTh ? 'ซ่อนบันไดทั้งหมด ▴' : 'Hide Full Ladder ▴')
+              : (isTh ? 'ดูบันไดทั้งหมด ▾' : 'Show Full Ladder ▾');
+          });
+        }
 
         const gridEl = document.getElementById('brStakesGrid');
         gridEl.innerHTML = stakesList.map(s => {
           const bis = totalBankroll / s.bi;
-          const isSafe = bis >= ruleBI;
-          const isAgg = !isSafe && bis >= 25;
+          const isSafe = bis >= baseBI;
+          const isAgg = !isSafe && bis >= Math.max(20, Math.round(baseBI * 0.6));
           const badgeCls = isSafe ? 'audit-verified' : (isAgg ? 'audit-warn' : 'audit-danger');
-          const statusTxt = isSafe ? (isTh ? 'พร้อมเล่น' : 'Ready') : (isAgg ? (isTh ? 'เสี่ยงสูง' : 'Aggressive') : (isTh ? 'ทุนยังไม่พอ' : 'Under-rolled'));
+          const statusTxt = isSafe ? (isTh ? 'พร้อมเล่น' : 'Ready') : (isAgg ? (isTh ? 'ใกล้ถึงเกณฑ์' : 'Almost') : (isTh ? 'ทุนยังไม่พอ' : 'Under-rolled'));
           return `
             <div class="br-stake-card">
               <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -11261,7 +11475,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
                 <span class="audit-badge ${badgeCls}" style="margin:0;">${statusTxt}</span>
               </div>
               <div style="font-size:13px; font-weight:700; color:${isSafe ? 'var(--green)' : (isAgg ? 'var(--amber)' : 'var(--red)')};">${bis.toFixed(1)} Buy-ins</div>
-              <div style="font-size:11px; color:var(--text-muted);">${isTh ? 'ต้องมี' : 'Need'} ₮${(s.bi * ruleBI).toLocaleString()} (${ruleBI} BI)</div>
+              <div style="font-size:11px; color:var(--text-muted);">${isTh ? 'ต้องมี' : 'Need'} ₮${(s.bi * baseBI).toLocaleString()} (${baseBI} BI)</div>
             </div>
           `;
         }).join('');
@@ -11621,7 +11835,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
 
       document.getElementById('brRuleSelect').addEventListener('change', (e) => {
         const st = loadBankrollState();
-        st.rule = parseInt(e.target.value, 10) || 50;
+        st.rule = parseInt(e.target.value, 10) || 100;
         saveBankrollState(st);
         pushBrSettingsToSheet(st);
         renderBankroll();
@@ -11639,7 +11853,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
               expenseThb: Math.max(1000, Number(p.expenseThb) || 25000),
               bufferPct: Math.max(0, Math.min(500, Number(p.bufferPct ?? 20))),
               targetStake: [2, 5, 10, 25, 50, 100, 200].includes(Number(p.targetStake)) ? Number(p.targetStake) : 25,
-              brRule: [80, 100, 120].includes(Number(p.brRule)) ? Number(p.brRule) : 100,
+              brRule: [30, 50, 80, 100, 120].includes(Number(p.brRule)) ? Number(p.brRule) : 100,
               wrDecay: [0, 1, 1.5].includes(Number(p.wrDecay)) ? Number(p.wrDecay) : 0,
               includeRb: p.includeRb !== false,
               wrMode: ['ACTUAL', 'EV', 'CUSTOM'].includes(p.wrMode) ? p.wrMode : 'ACTUAL',
@@ -11661,7 +11875,11 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
 
         const expEl = document.getElementById('proExpenseInput');
         const bufEl = document.getElementById('proBufferInput');
+        const brStateSync = loadBankrollState();
+        plan.brRule = [30, 50, 80, 100, 120].includes(Number(brStateSync.rule)) ? Number(brStateSync.rule) : plan.brRule;
         const ruleEl = document.getElementById('proBrRuleSelect');
+        const shotProEl = document.getElementById('proShotBiSelect');
+        if (shotProEl) shotProEl.value = String(brStateSync.shotBi || '5');
         const decEl = document.getElementById('proWrDecaySelect');
         const cWrWrap = document.getElementById('proCustomWrWrap');
         const cWrEl = document.getElementById('proCustomWrInput');
@@ -11691,13 +11909,26 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           sumBbSize += Number(h.bbSize) || 0.05;
           if (h.date) activeDays.add(h.date);
         }
+        const proDailyMap = {};
+        for (let i = 0; i < allHands.length; i++) {
+          const h = allHands[i];
+          if (h.date) {
+            if (!proDailyMap[h.date]) proDailyMap[h.date] = { poker: 0, cash: 0 };
+            proDailyMap[h.date].poker += Number(h.netPL) || 0;
+          }
+        }
         let dep = 0, wd = 0, rbBonus = 0, adjTotal = 0;
         brState.txs.forEach(tx => {
           const amt = Number(tx.amount) || 0;
-          if (tx.type === 'DEPOSIT') dep += amt;
-          else if (tx.type === 'WITHDRAW') wd += amt;
-          else if (tx.type === 'ADJUST') adjTotal += amt;
-          else rbBonus += amt;
+          let delta = 0;
+          if (tx.type === 'DEPOSIT') { dep += amt; delta = amt; }
+          else if (tx.type === 'WITHDRAW') { wd += amt; delta = -amt; }
+          else if (tx.type === 'ADJUST') { adjTotal += amt; delta = amt; }
+          else { rbBonus += amt; delta = amt; }
+          if (tx.date) {
+            if (!proDailyMap[tx.date]) proDailyMap[tx.date] = { poker: 0, cash: 0 };
+            proDailyMap[tx.date].cash += delta;
+          }
         });
         const inAppBalance = (dep - wd) + rbBonus + adjTotal + pokerWinloss;
         const currentTotalBR = Math.max(0, inAppBalance + (Number(brState.offApp) || 0));
@@ -11769,27 +12000,23 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
             : `💡 <strong>Pro Tip:</strong> Before going full-time, keep ~6 months of living expenses (~<strong>฿${recLifeReserve.toLocaleString()}</strong>) saved separately outside your poker bankroll.`;
         }
 
-        // Month-by-month compounding stake-climb simulation (purely Bankroll climb)
+        // Month-by-month compounding stake-climb simulation (synced 100% with Bankroll 3-Phase Progression)
         const monthlyHandsNow = handsPerDay * 26;
-        const ladderRuleBI = Number(brState.rule) || 50;
-        const ladderShotBI = (brState.shotBi === '10') ? 10 : 5;
-        const climbStakes = [
-          { name: 'NL2', bi: 2, step: 0 },
-          { name: 'NL5', bi: 5, step: 0 },
-          { name: 'NL10', bi: 10, step: 1 },
-          { name: 'NL25', bi: 25, step: 2 },
-          { name: 'NL50', bi: 50, step: 3 },
-          { name: 'NL100', bi: 100, step: 4 },
-          { name: 'NL200', bi: 200, step: 5 }
-        ];
+        const ladderRuleBI = [30, 50, 80, 100, 120].includes(Number(brState.rule)) ? Number(brState.rule) : 100;
+        const ladderShotBI = [2, 3, 5, 8, 10].includes(Number(brState.shotBi)) ? Number(brState.shotBi) : 5;
+        const proRungs = buildBankrollRungs(ladderRuleBI, ladderShotBI, isTh);
+        const { curRung: startRung } = resolveCurrentBankrollRung(proRungs, currentTotalBR, ladderRuleBI, ladderShotBI, proDailyMap, Number(brState.offApp) || 0);
         const maxClimbBi = Math.max(plan.targetStake, 5);
         function getActiveClimbStake(brVal) {
-          let active = climbStakes[0];
-          for (let k = 1; k < climbStakes.length; k++) {
-            const st = climbStakes[k];
-            if (st.bi > maxClimbBi) break;
-            const shotThresh = Math.max(climbStakes[k - 1].bi * ladderRuleBI, (st.bi * ladderRuleBI) - (ladderShotBI * st.bi));
-            if (brVal >= shotThresh) active = st;
+          let active = BR_STAKES_LIST[0];
+          for (let i = 0; i < proRungs.length; i++) {
+            const r = proRungs[i];
+            if (r.stake.bi > maxClimbBi) break;
+            if (brVal >= r.min && brVal < r.max) {
+              active = r.stake;
+              break;
+            }
+            if (brVal >= r.min) active = r.stake;
           }
           return active;
         }
@@ -11798,22 +12025,21 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const fcBrArr = [];
         const fcStakeNames = [];
         let simBr = currentTotalBR;
-        const startActSt = getActiveClimbStake(simBr);
+        const startActSt = startRung.stake;
+        const startLabel = startRung.kind === 'TAKE_SHOT' ? `Take Shot ${startRung.stake.name}` : startRung.stake.name;
 
         const milestones = [
-          { key: 'cur', label: isTh ? `จุดปัจจุบัน (${startActSt.name})` : `Current (${startActSt.name})`, type: 'CUR', target: currentTotalBR, hitMo: 0 }
+          { key: 'cur', label: isTh ? `จุดปัจจุบัน (${startLabel})` : `Current (${startLabel})`, type: 'CUR', target: currentTotalBR, hitMo: 0 }
         ];
-        for (let k = 1; k < climbStakes.length; k++) {
-          const st = climbStakes[k];
-          if (st.bi > plan.targetStake) break;
-          const prevSt = climbStakes[k - 1];
-          const shotT = Math.max(prevSt.bi * ladderRuleBI, (st.bi * ladderRuleBI) - (ladderShotBI * st.bi));
-          const solidT = st.bi * ladderRuleBI;
-          if (shotT < solidT) {
-            milestones.push({ key: `shot_${st.name}`, label: `Take Shot ${st.name}`, type: 'BR', target: shotT, hitMo: null });
-          }
-          if (solidT < targetBrUsd * 0.99) {
-            milestones.push({ key: `solid_${st.name}`, label: isTh ? `ยืนฐาน ${st.name}` : `Solid ${st.name}`, type: 'BR', target: solidT, hitMo: null });
+        for (let i = 0; i < proRungs.length; i++) {
+          const r = proRungs[i];
+          if (r.stake.bi > plan.targetStake) break;
+          if (r.min <= 0 || r.min >= targetBrUsd * 0.99) continue;
+          if (r.kind === 'TAKE_SHOT' || r.kind === 'GRIND_FOR_SHOT') {
+            const mLabel = r.kind === 'TAKE_SHOT'
+              ? `🎯 ${r.label} (${ladderShotBI} BI)`
+              : (isTh ? `ขึ้น ${r.stake.name} (${ladderRuleBI} BI)` : `${r.stake.name} (${ladderRuleBI} BI)`);
+            milestones.push({ key: r.key, label: mLabel, type: 'BR', target: r.min, hitMo: null });
           }
         }
         milestones.push(
@@ -11826,7 +12052,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
 
         fcMonths.push(isTh ? 'ปัจจุบัน' : 'Now');
         fcBrArr.push(Number(simBr.toFixed(1)));
-        fcStakeNames.push(startActSt.name);
+        fcStakeNames.push(startLabel);
 
         const MAX_SIM_MO = 36;
         for (let mo = 1; mo <= MAX_SIM_MO; mo++) {
@@ -11881,8 +12107,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const fcSubEl = document.getElementById('proFcSubtitle');
         if (fcSubEl) {
           fcSubEl.textContent = isTh
-            ? `จำลองการไต่ลิมิตอัตโนมัติ (ตามกฎ ${ladderRuleBI} BI / Shot ${ladderShotBI} BI) คำนวณใหม่ตามเวลาจริงเสมอ`
-            : `Dynamic stake climb (${ladderRuleBI} BI / ${ladderShotBI} BI shot) — recalculates live as your BR & pace update`;
+            ? `จำลองการไต่ลิมิต 3-Phase (${ladderRuleBI} BI / Shot ${ladderShotBI} BI) ซิงค์ตรงกับหน้า Bankroll`
+            : `3-Phase stake climb (${ladderRuleBI} BI / ${ladderShotBI} BI shot) — synced live with Bankroll`;
         }
 
         if (typeof Chart !== 'undefined') {
@@ -12138,14 +12364,22 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         });
       });
 
-      ['proBrRuleSelect', 'proWrDecaySelect'].forEach(id => {
+      ['proBrRuleSelect', 'proShotBiSelect', 'proWrDecaySelect'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('change', () => {
           const st = loadProPlanState();
-          st.brRule = parseInt(document.getElementById('proBrRuleSelect').value, 10) || 100;
+          const newRule = parseInt(document.getElementById('proBrRuleSelect').value, 10) || 100;
+          const newShot = document.getElementById('proShotBiSelect') ? (document.getElementById('proShotBiSelect').value || '5') : '5';
+          st.brRule = newRule;
           st.wrDecay = parseFloat(document.getElementById('proWrDecaySelect').value) || 0;
           saveProPlanState(st);
+
+          const brSt = loadBankrollState();
+          brSt.rule = newRule;
+          brSt.shotBi = newShot;
+          saveBankrollState(brSt);
+          pushBrSettingsToSheet(brSt);
           renderProPlanner();
         });
       });
@@ -12218,7 +12452,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       const I18N = {
         en: {
           nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', nav_preflop: 'Pre-flop', pftab_range: 'Range Chart', pftab_mistakes: 'Preflop Mistakes', pftab_quiz: 'Trainer & Sizing', pf_vs_you: 'vs Your Data', pf_mis_title: 'Preflop Mistake Spotter', pf_next_q: 'Next Hand →', pf_sizing_title: '6-Max Sizing & Pot Odds Cheat Sheet', pf_sz_spot: 'Spot', pf_sz_size: 'Recommended Size', pf_sz_note: 'Notes',
-          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Pro Bankroll Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
+          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Base Bankroll Rule', pro_lbl_shot_bi: 'Take Shot Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
@@ -12241,7 +12475,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         },
         th: {
           nav_dashboard: 'แดชบอร์ด', nav_trend: 'Variance', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)', nav_preflop: 'Pre-flop', pftab_range: 'ตาราง Range', pftab_mistakes: 'จุดพลาดก่อนฟล็อป', pftab_quiz: 'ฝึกซ้อม & Sizing', pf_vs_you: 'เทียบข้อมูลจริง', pf_mis_title: 'สแกนจุดพลาดก่อนฟล็อป', pf_next_q: 'ข้อถัดไป →', pf_sizing_title: 'สูตรขนาด Bet (Sizing) & Pot Odds 6-Max', pf_sz_spot: 'สถานการณ์', pf_sz_size: 'ขนาดแนะนำ', pf_sz_note: 'หมายเหตุ',
-          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: 'ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: 'ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: 'เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนสายโปร (BI)', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: 'ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: 'ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: 'เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนฐาน (Base BI)', pro_lbl_shot_bi: 'กระสุน Take Shot', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',

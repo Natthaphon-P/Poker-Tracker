@@ -3650,7 +3650,7 @@
         <span class="app-loading-pct" id="appLoadingPct">0%</span>
       </div>
       <div class="progress-track">
-        <div class="progress-fill" id="appLoadingFill" style="width: 8%;"></div>
+        <div class="progress-fill" id="appLoadingFill" style="width: 0%;"></div>
       </div>
       <div class="app-loading-meta" id="appLoadingMeta" style="display:none;">
         <span id="appLoadingSpeed"></span>
@@ -5095,6 +5095,7 @@
         if (drawerChip && appLoadingChip) appLoadingChip.src = drawerChip.src;
       })();
 
+      let currentOverlayPct = 0;
       function showAppLoadingOverlay(statusMsg, pct) {
         if (!appLoadingOverlay) return;
         if (appLoadingHeading) {
@@ -5104,14 +5105,16 @@
         }
         if (statusMsg && appLoadingText) appLoadingText.textContent = statusMsg;
         if (typeof pct === 'number') {
-          if (appLoadingFill) appLoadingFill.style.width = pct + '%';
-          if (appLoadingPct) appLoadingPct.textContent = pct + '%';
+          currentOverlayPct = Math.max(0, Math.min(100, pct));
+          if (appLoadingFill) appLoadingFill.style.width = currentOverlayPct + '%';
+          if (appLoadingPct) appLoadingPct.textContent = currentOverlayPct + '%';
         }
         appLoadingOverlay.classList.add('show');
       }
 
       function hideAppLoadingOverlay() {
         if (!appLoadingOverlay) return;
+        currentOverlayPct = 0;
         appLoadingOverlay.classList.remove('show');
         if (appLoadingMeta) appLoadingMeta.style.display = 'none';
       }
@@ -5119,8 +5122,9 @@
       function syncLoadingOverlayProgress(text, pct) {
         if (appLoadingText && text) appLoadingText.textContent = text;
         if (typeof pct === 'number') {
-          if (appLoadingFill) appLoadingFill.style.width = pct + '%';
-          if (appLoadingPct) appLoadingPct.textContent = pct + '%';
+          currentOverlayPct = Math.max(currentOverlayPct, Math.min(100, pct));
+          if (appLoadingFill) appLoadingFill.style.width = currentOverlayPct + '%';
+          if (appLoadingPct) appLoadingPct.textContent = currentOverlayPct + '%';
         }
       }
 
@@ -8504,7 +8508,7 @@
             (typeof currentLang !== 'undefined' && currentLang === 'th')
               ? 'กำลังเชื่อมต่อฐานข้อมูล...'
               : 'Connecting to database...',
-            8
+            0
           );
         }
         syncBankrollFromSheet(Boolean(forceFullReload));
@@ -8534,7 +8538,7 @@
               (typeof currentLang !== 'undefined' && currentLang === 'th')
                 ? 'กำลังตรวจสอบข้อมูลล่าสุด...'
                 : 'Checking latest hands...',
-              12
+              0
             );
           }
 

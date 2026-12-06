@@ -3798,7 +3798,7 @@
             <tr>
               <td style="position:static;padding:8px 10px;font-weight:600;white-space:normal;line-height:1.25;">
                 <span id="rbBackLabel">Rakeback (0%)</span>
-                <span id="rbBackSub" style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">RB &amp; Bonus · % incl. <span class="splash-val" style="font-weight:600;">Splash</span></span>
+                <span id="rbBackSub" style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">RB &amp; Bonus</span>
               </td>
               <td class="num" id="rbBackBB" style="position:static;text-align:right;padding:8px 6px;font-weight:700;color:#38bdf8;white-space:nowrap;">+0.0</td>
               <td class="num" id="rbBackAmt" style="position:static;text-align:right;padding:8px 10px;font-weight:600;color:#38bdf8;white-space:nowrap;">+₮0.00</td>
@@ -8943,8 +8943,7 @@
         const splashBB100 = total > 0 ? (splashBB / total) * 100 : 0;
         const rbBB = avgBB > 0 ? (rbAmt / avgBB) : 0;
         const rbBB100 = total > 0 ? (rbBB / total) * 100 : 0;
-        // Include Splash in Rakeback % calculation (Splash + RB + Bonus) / Rake
-        const rbPctInclSplash = rake > 0 ? ((rbAmt + splash) / rake) * 100 : 0;
+        const rbPct = rake > 0 ? (rbAmt / rake) * 100 : 0;
 
         const postRakeTotalBB100 = rakeCardBasis === 'EV' ? evBB100 : bb100;
         const postRakeTotalAmt = rakeCardBasis === 'EV' ? evPL : netPL;
@@ -8995,7 +8994,7 @@
             postAmtEl.className = 'num ' + (postRakeTotalAmt >= 0 ? 'pos-val' : 'neg-val');
           }
 
-          document.getElementById('rbBackLabel').textContent = `Rakeback (${rbPctInclSplash.toFixed(0)}%)`;
+          document.getElementById('rbBackLabel').textContent = `Rakeback (${rbPct.toFixed(0)}%)`;
           document.getElementById('rbBackBB').textContent = `+${rbBB100.toFixed(1)}`;
           document.getElementById('rbBackAmt').textContent = `+${cur}${rbAmt.toFixed(2)}`;
 

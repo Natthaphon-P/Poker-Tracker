@@ -3587,35 +3587,55 @@
           <button class="seg-btn" data-rb-basis="EV" type="button">EV</button>
         </div>
       </div>
-      <div class="table-wrap" style="border-radius:10px;overflow:hidden;">
-        <table style="width:100%;min-width:0;border-collapse:collapse;font-size:12px;">
+      <div class="table-wrap" style="border-radius:12px;overflow:hidden;">
+        <table style="width:100%;min-width:0;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;">
           <thead>
-            <tr>
-              <th style="text-align:left;padding:8px 10px;">Metric</th>
-              <th style="text-align:right;padding:8px 10px;">BB / 100</th>
-              <th style="text-align:right;padding:8px 10px;">Amount</th>
+            <tr style="border-bottom:1px solid var(--border);">
+              <th style="text-align:left;padding:8px 12px;font-size:10.5px;letter-spacing:0.05em;">Metric</th>
+              <th style="text-align:right;padding:8px 10px;font-size:10.5px;letter-spacing:0.05em;">BB / 100</th>
+              <th style="text-align:right;padding:8px 12px;font-size:10.5px;letter-spacing:0.05em;">Amount</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="padding:8px 10px;font-weight:600;">Pre-Rake Winrate</td>
-              <td class="num" id="rbPreRakeBB" style="text-align:right;padding:8px 10px;font-weight:700;">+0.0 BB/100</td>
-              <td class="num" id="rbPreRakeAmt" style="text-align:right;padding:8px 10px;">₮0.00</td>
+              <td style="padding:9px 12px;font-weight:600;">
+                <span>Pre-Rake Winrate</span>
+                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">Before table rake</span>
+              </td>
+              <td class="num" id="rbPreRakeBB" style="text-align:right;padding:9px 10px;font-weight:700;">+0.0 BB/100</td>
+              <td class="num" id="rbPreRakeAmt" style="text-align:right;padding:9px 12px;font-weight:600;">₮0.00</td>
             </tr>
             <tr>
-              <td style="padding:8px 10px;font-weight:600;">Rake</td>
-              <td class="num" id="rbRakeBB" style="text-align:right;padding:8px 10px;font-weight:700;color:#fb923c;">-0.0 BB/100</td>
-              <td class="num" id="rbRakeAmt" style="text-align:right;padding:8px 10px;color:#fb923c;">-₮0.00</td>
+              <td style="padding:9px 12px;font-weight:600;">
+                <span>Rake</span>
+                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">Weighted contributed</span>
+              </td>
+              <td class="num" id="rbRakeBB" style="text-align:right;padding:9px 10px;font-weight:700;color:#fb923c;">-0.0 BB/100</td>
+              <td class="num" id="rbRakeAmt" style="text-align:right;padding:9px 12px;font-weight:600;color:#fb923c;">-₮0.00</td>
+            </tr>
+            <tr style="background:rgba(255,255,255,0.03);border-top:1px dashed var(--border);border-bottom:1px solid var(--border);">
+              <td style="padding:9px 12px;font-weight:700;">
+                <span id="rbPostLabel">Post-Rake Winloss</span>
+                <span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:700;background:rgba(148,163,184,0.14);color:var(--text-secondary);vertical-align:middle;">No RB</span>
+              </td>
+              <td class="num" id="rbPostBB" style="text-align:right;padding:9px 10px;font-weight:800;">+0.0 BB/100</td>
+              <td class="num" id="rbPostAmt" style="text-align:right;padding:9px 12px;font-weight:700;">₮0.00</td>
             </tr>
             <tr>
-              <td style="padding:8px 10px;font-weight:600;" id="rbBackLabel">Rakeback (0%)</td>
-              <td class="num" id="rbBackBB" style="text-align:right;padding:8px 10px;font-weight:700;color:#38bdf8;">+0.0 BB/100</td>
-              <td class="num" id="rbBackAmt" style="text-align:right;padding:8px 10px;color:#38bdf8;">+₮0.00</td>
+              <td style="padding:9px 12px;font-weight:600;">
+                <span id="rbBackLabel">Rakeback (0%)</span>
+                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">RB &amp; Bonus from Bankroll</span>
+              </td>
+              <td class="num" id="rbBackBB" style="text-align:right;padding:9px 10px;font-weight:700;color:#38bdf8;">+0.0 BB/100</td>
+              <td class="num" id="rbBackAmt" style="text-align:right;padding:9px 12px;font-weight:600;color:#38bdf8;">+₮0.00</td>
             </tr>
-            <tr style="background:rgba(56,189,248,0.08);border-top:1px solid var(--border);">
-              <td style="padding:9px 10px;font-weight:800;">Net Profit</td>
-              <td class="num" id="rbNetBB" style="text-align:right;padding:9px 10px;font-weight:800;">+0.0 BB/100</td>
-              <td class="num" id="rbNetAmt" style="text-align:right;padding:9px 10px;font-weight:800;">₮0.00</td>
+            <tr style="background:linear-gradient(90deg, rgba(34,197,94,0.10) 0%, rgba(56,189,248,0.10) 100%);border-top:1.5px solid rgba(56,189,248,0.28);">
+              <td style="padding:10px 12px;font-weight:800;">
+                <span>Net Profit</span>
+                <span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:700;background:rgba(56,189,248,0.18);color:#7dd3fc;vertical-align:middle;">+RB</span>
+              </td>
+              <td class="num" id="rbNetBB" style="text-align:right;padding:10px 10px;font-weight:800;font-size:13px;">+0.0 BB/100</td>
+              <td class="num" id="rbNetAmt" style="text-align:right;padding:10px 12px;font-weight:800;font-size:13px;">₮0.00</td>
             </tr>
           </tbody>
         </table>
@@ -4159,9 +4179,13 @@
           <span class="kpi-sub" id="brKpiTotalSub">0 BI</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label" data-i18n="br_poker_wl">Poker Winloss</span>
+          <span class="kpi-label" data-i18n="br_poker_wl">Net Profit (+RB)</span>
           <span class="kpi-value" id="brKpiPoker">₮0.00</span>
-          <span class="kpi-sub" id="brKpiHands">0 hands</span>
+          <div id="brKpiHands" style="margin-top:6px;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">
+            <div style="display:flex;justify-content:space-between;gap:6px;"><span>Winloss</span><span>₮0.00</span></div>
+            <div style="display:flex;justify-content:space-between;gap:6px;"><span>Rakeback</span><span>+₮0.00</span></div>
+            <div style="display:flex;justify-content:space-between;gap:6px;"><span>Bonus</span><span>+₮0.00</span></div>
+          </div>
         </div>
         <div class="kpi-card">
           <span class="kpi-label" data-i18n="br_inapp">In-App (CoinPoker)</span>
@@ -8634,6 +8658,17 @@
           document.getElementById('rbRakeBB').textContent = `-${rakeBB100.toFixed(1)} BB/100`;
           document.getElementById('rbRakeAmt').textContent = `-${cur}${rake.toFixed(2)}`;
 
+          const postLbl = document.getElementById('rbPostLabel');
+          const postBBEl = document.getElementById('rbPostBB');
+          const postAmtEl = document.getElementById('rbPostAmt');
+          if (postLbl && postBBEl && postAmtEl) {
+            postLbl.textContent = rakeCardBasis === 'EV' ? 'Post-Rake EV' : 'Post-Rake Winloss';
+            postBBEl.textContent = fmtBB100(baseBB100);
+            postBBEl.className = 'num ' + (baseBB100 >= 0 ? 'pos-val' : 'neg-val');
+            postAmtEl.textContent = formatMoney(baseAmt, cur);
+            postAmtEl.className = 'num ' + (baseAmt >= 0 ? 'pos-val' : 'neg-val');
+          }
+
           document.getElementById('rbBackLabel').textContent = `Rakeback (${rbPct.toFixed(0)}%)`;
           document.getElementById('rbBackBB').textContent = `+${rbBB100.toFixed(1)} BB/100`;
           document.getElementById('rbBackAmt').textContent = `+${cur}${rbAmt.toFixed(2)}`;
@@ -11768,14 +11803,15 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           }
         }
 
-        let dep = 0, wd = 0, rbBonus = 0, adjTotal = 0;
+        let dep = 0, wd = 0, rbOnly = 0, bonusOnly = 0, rbBonus = 0, adjTotal = 0;
         state.txs.forEach(tx => {
           const amt = Number(tx.amount) || 0;
           let delta = 0;
           if (tx.type === 'DEPOSIT') { dep += amt; delta = amt; }
           else if (tx.type === 'WITHDRAW') { wd += amt; delta = -amt; }
           else if (tx.type === 'ADJUST') { adjTotal += amt; delta = amt; }
-          else { rbBonus += amt; delta = amt; }
+          else if (tx.type === 'RAKEBACK') { rbOnly += amt; rbBonus += amt; delta = amt; }
+          else { bonusOnly += amt; rbBonus += amt; delta = amt; }
           if (tx.date) {
             if (!dailyMap[tx.date]) dailyMap[tx.date] = { poker: 0, cash: 0 };
             dailyMap[tx.date].cash += delta;
@@ -11808,10 +11844,26 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         document.getElementById('brKpiOffApp').textContent = `₮${offAppBalance.toFixed(2)}`;
         document.getElementById('brKpiBonusSub').textContent = `RB/Bonus: +₮${rbBonus.toFixed(2)}`;
 
+        const netWithRb = pokerWinloss + rbBonus;
         const pkEl = document.getElementById('brKpiPoker');
-        pkEl.textContent = formatMoney(pokerWinloss, '₮');
-        pkEl.className = 'kpi-value ' + (pokerWinloss >= 0 ? 'pos-val' : 'neg-val');
-        document.getElementById('brKpiHands').textContent = `${allHands.length.toLocaleString()} ${isTh ? 'มือ' : 'hands'}`;
+        pkEl.textContent = formatMoney(netWithRb, '₮');
+        pkEl.className = 'kpi-value ' + (netWithRb >= 0 ? 'pos-val' : 'neg-val');
+        const wlCls = pokerWinloss >= 0 ? 'pos-val' : 'neg-val';
+        const handsShort = allHands.length >= 1000 ? `${(allHands.length / 1000).toFixed(1)}k` : `${allHands.length}`;
+        document.getElementById('brKpiHands').innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <span>Winloss (${handsShort})</span>
+            <span class="${wlCls}" style="font-weight:700;">${formatMoney(pokerWinloss, '₮')}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <span>Rakeback</span>
+            <span style="color:#38bdf8;font-weight:700;">+₮${rbOnly.toFixed(2)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <span>Bonus</span>
+            <span style="color:#fbbf24;font-weight:700;">+₮${bonusOnly.toFixed(2)}</span>
+          </div>
+        `;
 
         const isShot = (curRung.kind === 'TAKE_SHOT');
         const isBuild = (curRung.kind === 'BUILDING_BASE');
@@ -12944,7 +12996,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         en: {
           nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', dock_dash: 'Home', dock_var: 'Variance', dock_leak: 'Leak', dock_br: 'Bankroll', dock_pro: 'Pro', dock_hist: 'History', nav_preflop: 'Pre-flop', pftab_range: 'Range Chart', pftab_mistakes: 'Preflop Mistakes', pftab_quiz: 'Trainer & Sizing', pf_vs_you: 'vs Your Data', pf_mis_title: 'Preflop Mistake Spotter', pf_next_q: 'Next Hand →', pf_sizing_title: '6-Max Sizing & Pot Odds Cheat Sheet', pf_sz_spot: 'Spot', pf_sz_size: 'Recommended Size', pf_sz_note: 'Notes',
           nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Base Bankroll Rule', pro_lbl_shot_bi: 'Take Shot Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date', pro_btn_monthly: 'Monthly Breakdown ▾', pro_mo_col_mo: 'Month', pro_mo_col_gain: 'Gain', pro_mo_col_end: 'End BR',
-          br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
+          br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Net Profit (+RB)', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
           br_ladder_title: 'Stake Ladder & Take Shot Plan', br_stakes_title: 'Stake Readiness (100 BB Buy-ins)', br_tx_title: 'Deposits, Withdrawals & Rakeback',

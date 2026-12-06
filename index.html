@@ -61,7 +61,8 @@
       color: var(--text-primary);
       min-height: 100vh;
       min-height: 100dvh;
-      padding-bottom: calc(92px + var(--safe-bottom));
+      padding-bottom: calc(96px + var(--safe-bottom));
+      scroll-padding-bottom: calc(96px + var(--safe-bottom));
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       overscroll-behavior: none;
@@ -842,7 +843,7 @@
     /* iOS Liquid Glass Bottom Dock */
     .glass-dock {
       position: fixed;
-      bottom: calc(14px + var(--safe-bottom));
+      bottom: max(12px, calc(6px + var(--safe-bottom)));
       left: 50%;
       transform: translateX(-50%);
       width: min(500px, calc(100vw - 32px - var(--safe-left) - var(--safe-right)));
@@ -1337,11 +1338,14 @@
       max-width: 1240px;
       width: 100%;
       margin: 0 auto;
-      padding: 14px calc(16px + var(--safe-right)) 14px calc(16px + var(--safe-left));
+      padding: 14px calc(16px + var(--safe-right)) 18px calc(16px + var(--safe-left));
       display: flex;
       flex-direction: column;
       gap: 14px;
       overflow-x: clip;
+    }
+    main.container {
+      min-height: calc(100dvh - 160px - var(--safe-top) - var(--safe-bottom));
     }
 
     /* Upload & Sync Progress Banner with Live Countdown */

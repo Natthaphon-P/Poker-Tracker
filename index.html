@@ -61,7 +61,7 @@
       color: var(--text-primary);
       min-height: 100vh;
       min-height: 100dvh;
-      padding-bottom: calc(20px + var(--safe-bottom));
+      padding-bottom: calc(92px + var(--safe-bottom));
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       overscroll-behavior: none;
@@ -837,6 +837,224 @@
       .rp-seat { width: 92px; padding: 3px 4px; }
       .rp-seat-cards .pcard, .rp-seat-cards .pcard-back { width: 21px; height: 28px; }
       .rp-felt { inset: 32px 16px 38px 16px; }
+    }
+
+    /* iOS Liquid Glass Bottom Dock */
+    .glass-dock {
+      position: fixed;
+      bottom: calc(10px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, calc(100vw - 20px - var(--safe-left) - var(--safe-right)));
+      z-index: 55;
+      border-radius: 999px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: center;
+      background: linear-gradient(180deg, rgba(22, 34, 48, 0.72) 0%, rgba(10, 17, 26, 0.82) 100%);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.58),
+        0 2px 8px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      overflow: visible;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .glass-dock-pill {
+      --glint-x: 50%;
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 5px;
+      width: calc((100% - 10px) / 6);
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at var(--glint-x) 18%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 46%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(56, 189, 248, 0.14) 55%, rgba(255, 255, 255, 0.07) 100%);
+      backdrop-filter: blur(12px) saturate(180%) brightness(1.16);
+      -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+        inset 0 -1.5px 2px rgba(56, 189, 248, 0.28),
+        0 6px 18px rgba(0, 0, 0, 0.38),
+        0 0 16px rgba(56, 189, 248, 0.16);
+      transition: transform 0.44s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+    .glass-dock-pill::after {
+      content: '';
+      position: absolute;
+      inset: 1px 6px auto 6px;
+      height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .glass-dock-pill.dragging {
+      transition: none !important;
+      background:
+        radial-gradient(circle at var(--glint-x) 20%, rgba(255, 255, 255, 0.46) 0%, rgba(125, 211, 252, 0.22) 48%, rgba(255, 255, 255, 0.09) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(56, 189, 248, 0.18) 100%);
+      border-color: rgba(255, 255, 255, 0.56);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.78),
+        inset 0 -2px 4px rgba(56, 189, 248, 0.45),
+        inset 2px 0 4px rgba(251, 146, 60, 0.22),
+        inset -2px 0 4px rgba(56, 189, 248, 0.28),
+        0 12px 28px rgba(0, 0, 0, 0.54),
+        0 0 24px rgba(56, 189, 248, 0.34);
+    }
+    .glass-tab-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      color: rgba(203, 213, 225, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5px;
+      padding: 6px 2px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.22s ease;
+      min-width: 0;
+    }
+    .glass-tab-btn:active {
+      transform: scale(0.91);
+    }
+    .glass-tab-btn svg {
+      width: 19px;
+      height: 19px;
+      transition: transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1), filter 0.24s ease;
+    }
+    .glass-tab-btn span {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      transition: text-shadow 0.22s ease;
+    }
+    .glass-tab-btn.active {
+      color: #e0f2fe;
+    }
+    .glass-tab-btn.active svg {
+      transform: translateY(-1px) scale(1.1);
+      color: #7dd3fc;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
+    }
+    .glass-tab-btn.active span {
+      color: #7dd3fc;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+    .glass-tab-btn.scrub-hover svg {
+      transform: translateY(-2px) scale(1.18);
+    }
+    /* Theme overrides for Glass Dock */
+    body.theme-light .glass-dock {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(241, 245, 249, 0.78) 100%);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    body.theme-light .glass-dock-pill {
+      background:
+        radial-gradient(circle at var(--glint-x) 18%, rgba(255, 255, 255, 0.85) 0%, rgba(14, 165, 233, 0.14) 58%, rgba(2, 132, 199, 0.12) 100%);
+      border-color: rgba(2, 132, 199, 0.34);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 2px rgba(2, 132, 199, 0.22),
+        0 4px 14px rgba(2, 132, 199, 0.18);
+    }
+    body.theme-light .glass-dock-pill.dragging {
+      border-color: rgba(2, 132, 199, 0.55);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        0 8px 22px rgba(2, 132, 199, 0.28);
+    }
+    body.theme-light .glass-tab-btn {
+      color: rgba(51, 65, 85, 0.74);
+    }
+    body.theme-light .glass-tab-btn.active,
+    body.theme-light .glass-tab-btn.active svg,
+    body.theme-light .glass-tab-btn.active span {
+      color: #0284c7;
+      filter: none;
+      text-shadow: none;
+    }
+    body.theme-gtavi .glass-dock {
+      background: linear-gradient(180deg, rgba(42, 14, 68, 0.78) 0%, rgba(22, 8, 40, 0.86) 100%);
+      border-color: rgba(244, 114, 182, 0.34);
+      box-shadow: 0 18px 42px rgba(15, 4, 28, 0.65), inset 0 1px 0 rgba(255, 200, 230, 0.28);
+    }
+    body.theme-gtavi .glass-dock-pill {
+      background:
+        radial-gradient(circle at var(--glint-x) 20%, rgba(255, 255, 255, 0.34) 0%, transparent 55%),
+        linear-gradient(135deg, rgba(236, 72, 153, 0.36) 0%, rgba(251, 146, 60, 0.26) 100%);
+      border-color: rgba(244, 114, 182, 0.56);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1.5px 2px rgba(251, 146, 60, 0.36),
+        0 6px 18px rgba(236, 72, 153, 0.28);
+    }
+    body.theme-gtavi .glass-tab-btn {
+      color: rgba(244, 214, 238, 0.68);
+    }
+    body.theme-gtavi .glass-tab-btn.active,
+    body.theme-gtavi .glass-tab-btn.active svg,
+    body.theme-gtavi .glass-tab-btn.active span {
+      color: #fbcfe8;
+      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.55));
+      text-shadow: 0 0 10px rgba(244, 114, 182, 0.42);
+    }
+    body.theme-retro .glass-dock {
+      border-radius: 0;
+      background: #c0c0c0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      box-shadow: 2px 2px 0 #000000;
+    }
+    body.theme-retro .glass-dock-pill {
+      border-radius: 0;
+      background: #000080;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid #ffffff;
+      box-shadow: none;
+    }
+    body.theme-retro .glass-dock-pill::after {
+      display: none;
+    }
+    body.theme-retro .glass-tab-btn {
+      color: #222222;
+    }
+    body.theme-retro .glass-tab-btn.active,
+    body.theme-retro .glass-tab-btn.active svg,
+    body.theme-retro .glass-tab-btn.active span {
+      color: #ffffff;
+      filter: none;
+      text-shadow: none;
     }
 
     /* Top Header */
@@ -1841,7 +2059,7 @@
 
     .toast {
       position: fixed;
-      bottom: calc(18px + var(--safe-bottom));
+      bottom: calc(88px + var(--safe-bottom));
       right: 16px;
       left: 16px;
       max-width: 420px;
@@ -3100,7 +3318,7 @@
   <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="hamburger-btn" id="menuToggleBtn" type="button" aria-label="Open menu">
+      <button class="hamburger-btn" id="menuToggleBtn" type="button" aria-label="Open menu" style="display:none;">
         <span></span>
         <span></span>
         <span></span>
@@ -3126,7 +3344,7 @@
         <span data-i18n="btn_upload">Upload</span>
       </label>
       <button class="btn btn-danger history-only-ctrl" id="clearAllBtn" type="button" data-i18n="btn_clear_all">Clear All</button>
-      <button class="btn btn-sm" id="filterToggleBtn" type="button" title="Open Filters" aria-label="Open Filters">
+      <button class="btn btn-sm" id="filterToggleBtn" type="button" title="Open Filters" aria-label="Open Filters" style="padding:6px 9px;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"></line>
           <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -3135,9 +3353,9 @@
           <circle cx="15" cy="12" r="2" fill="currentColor"></circle>
           <circle cx="10" cy="18" r="2" fill="currentColor"></circle>
         </svg>
-        <span data-i18n="btn_filter">Filter</span>
         <span class="filter-badge-count" id="filterActiveBadge" style="display:none;">0</span>
       </button>
+      <button class="btn btn-sm" id="topbarSettingsBtn" type="button" title="Settings" aria-label="Settings" style="padding:6px 9px;">&#9881;&#65039;</button>
     </div>
   </header>
 
@@ -4175,11 +4393,12 @@
         </div>
       </div>
       <div class="table-wrap" style="margin-top:12px;">
-        <table class="sticky-col-table" style="min-width:480px;">
+        <table style="min-width:460px;">
           <thead>
             <tr>
               <th data-i18n="pro_fc_col_ms">Milestone</th>
               <th class="num" data-i18n="pro_fc_col_target">Target</th>
+              <th class="num">BI</th>
               <th class="num" data-i18n="pro_fc_col_eta">Est. Month</th>
               <th data-i18n="pro_fc_col_date">Est. Date</th>
             </tr>
@@ -4187,6 +4406,7 @@
           <tbody id="proMilestoneBody"></tbody>
         </table>
       </div>
+
     </section>
   </main>
 
@@ -4431,6 +4651,35 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating iOS Liquid Glass Bottom Dock -->
+  <nav class="glass-dock" id="glassDock" aria-label="Bottom Navigation">
+    <div class="glass-dock-pill" id="glassDockPill"></div>
+    <button class="glass-tab-btn active" data-page="dashboard" data-idx="0" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      <span data-i18n="dock_dash">Home</span>
+    </button>
+    <button class="glass-tab-btn" data-page="trend" data-idx="1" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg>
+      <span data-i18n="dock_var">Variance</span>
+    </button>
+    <button class="glass-tab-btn" data-page="leak" data-idx="2" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span data-i18n="dock_leak">Leak</span>
+    </button>
+    <button class="glass-tab-btn" data-page="bankroll" data-idx="3" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 12h4"/><path d="M6 6V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></svg>
+      <span data-i18n="dock_br">Bankroll</span>
+    </button>
+    <button class="glass-tab-btn" data-page="pro" data-idx="4" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+      <span data-i18n="dock_pro">Pro</span>
+    </button>
+    <button class="glass-tab-btn" data-page="history" data-idx="5" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+      <span data-i18n="dock_hist">History</span>
+    </button>
+  </nav>
 
   <!-- Chart & Table Guide Modal -->
   <div class="modal-backdrop" id="infoGuideModalBackdrop">
@@ -4685,6 +4934,18 @@
         document.querySelectorAll('.nav-item').forEach(b => {
           b.classList.toggle('active', b.dataset.page === page);
         });
+        const dockBtns = document.querySelectorAll('#glassDock .glass-tab-btn');
+        const dockPill = document.getElementById('glassDockPill');
+        dockBtns.forEach(b => {
+          const isAct = (b.dataset.page === page);
+          b.classList.toggle('active', isAct);
+          b.classList.remove('scrub-hover');
+          if (isAct && dockPill) {
+            const idx = parseInt(b.dataset.idx, 10) || 0;
+            dockPill.style.setProperty('--glint-x', '50%');
+            dockPill.style.transform = `translateX(${idx * 100}%) scale(1.02, 1.04)`;
+          }
+        });
         updateFilterBadge();
         const filterToggleBtnEl = document.getElementById('filterToggleBtn');
         if (filterToggleBtnEl) {
@@ -4727,6 +4988,111 @@
           closeDrawer();
         });
       });
+      (function initLiquidGlassDock() {
+        const dock = document.getElementById('glassDock');
+        const pill = document.getElementById('glassDockPill');
+        if (!dock || !pill) return;
+        const btns = Array.from(dock.querySelectorAll('.glass-tab-btn[data-page]'));
+        const count = btns.length;
+        let isDown = false;
+        let hasDragged = false;
+        let startX = 0;
+        let lastX = 0;
+        let lastIdx = -1;
+        let rafId = 0;
+        let targetClientX = 0;
+        let smoothPct = 0;
+        let velStretch = 0;
+
+        const getMetrics = () => {
+          const rect = dock.getBoundingClientRect();
+          const innerW = Math.max(1, rect.width - 10);
+          const tabW = innerW / count;
+          return { rect, innerW, tabW };
+        };
+
+        const renderDragFrame = () => {
+          if (!isDown) { rafId = 0; return; }
+          const { rect, innerW, tabW } = getMetrics();
+          const relX = Math.max(0, Math.min(innerW - tabW, targetClientX - rect.left - 5 - tabW / 2));
+          const targetPct = (relX / tabW) * 100;
+          const delta = targetPct - smoothPct;
+          smoothPct += delta * 0.42;
+          const instantStretch = Math.min(0.16, Math.abs(delta) * 0.0045);
+          velStretch += (instantStretch - velStretch) * 0.35;
+
+          const sx = 1.12 + velStretch;
+          const sy = 1.22 - velStretch * 0.35;
+          const glintX = Math.max(15, Math.min(85, 50 + delta * 0.45));
+          pill.style.setProperty('--glint-x', `${glintX.toFixed(1)}%`);
+          pill.style.transform = `translateX(${smoothPct.toFixed(2)}%) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+
+          const centerIdx = Math.max(0, Math.min(count - 1, Math.floor((targetClientX - rect.left - 5) / tabW)));
+          if (centerIdx !== lastIdx) {
+            lastIdx = centerIdx;
+            if (hasDragged && navigator.vibrate) { try { navigator.vibrate(6); } catch (_) {} }
+          }
+          btns.forEach((b, i) => {
+            b.classList.toggle('active', i === centerIdx);
+            b.classList.toggle('scrub-hover', i === centerIdx);
+          });
+
+          rafId = requestAnimationFrame(renderDragFrame);
+        };
+
+        dock.addEventListener('pointerdown', (e) => {
+          isDown = true;
+          hasDragged = false;
+          startX = e.clientX;
+          lastX = e.clientX;
+          targetClientX = e.clientX;
+          const activeIdx = Math.max(0, btns.findIndex(b => b.dataset.page === activePage));
+          smoothPct = activeIdx * 100;
+          lastIdx = activeIdx;
+          velStretch = 0;
+          try { dock.setPointerCapture(e.pointerId); } catch (_) {}
+          pill.classList.add('dragging');
+          if (!rafId) rafId = requestAnimationFrame(renderDragFrame);
+        });
+
+        dock.addEventListener('pointermove', (e) => {
+          if (!isDown) return;
+          if (Math.abs(e.clientX - startX) > 4) hasDragged = true;
+          targetClientX = e.clientX;
+          lastX = e.clientX;
+        });
+
+        const finishPointer = (e) => {
+          if (!isDown) return;
+          isDown = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          pill.classList.remove('dragging');
+          btns.forEach(b => b.classList.remove('scrub-hover'));
+          const { rect, tabW } = getMetrics();
+          const finalX = (typeof e.clientX === 'number' && e.clientX > 0) ? e.clientX : lastX;
+          const idx = Math.max(0, Math.min(count - 1, Math.floor((finalX - rect.left - 5) / tabW)));
+          const targetPage = btns[idx] && btns[idx].dataset.page;
+          if (targetPage) switchPage(targetPage);
+        };
+
+        dock.addEventListener('pointerup', finishPointer);
+        dock.addEventListener('pointercancel', () => {
+          if (!isDown) return;
+          isDown = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          pill.classList.remove('dragging');
+          btns.forEach(b => b.classList.remove('scrub-hover'));
+          switchPage(activePage);
+        });
+
+        btns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            if (hasDragged) { e.preventDefault(); return; }
+            const targetPage = btn.dataset.page;
+            if (targetPage) switchPage(targetPage);
+          });
+        });
+      })();
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -12029,7 +12395,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const startLabel = startRung.kind === 'TAKE_SHOT' ? `Take Shot ${startRung.stake.name}` : startRung.stake.name;
 
         const milestones = [
-          { key: 'cur', label: isTh ? `จุดปัจจุบัน (${startLabel})` : `Current (${startLabel})`, type: 'CUR', target: currentTotalBR, hitMo: 0 }
+          { key: 'cur', label: isTh ? `จุดปัจจุบัน (${startLabel})` : `Current (${startLabel})`, type: 'CUR', target: currentTotalBR, stakeBi: startActSt.bi, stakeName: startActSt.name, hitMo: 0 }
         ];
         for (let i = 0; i < proRungs.length; i++) {
           const r = proRungs[i];
@@ -12039,11 +12405,11 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
             const mLabel = r.kind === 'TAKE_SHOT'
               ? `🎯 ${r.label} (${ladderShotBI} BI)`
               : (isTh ? `ขึ้น ${r.stake.name} (${ladderRuleBI} BI)` : `${r.stake.name} (${ladderRuleBI} BI)`);
-            milestones.push({ key: r.key, label: mLabel, type: 'BR', target: r.min, hitMo: null });
+            milestones.push({ key: r.key, label: mLabel, type: 'BR', target: r.min, stakeBi: r.stake.bi, stakeName: r.stake.name, hitMo: null });
           }
         }
         milestones.push(
-          { key: 'proBr', label: isTh ? `ทุนสายโปร (${plan.brRule} BI @ NL${plan.targetStake})` : `Pro BR (${plan.brRule} BI @ NL${plan.targetStake})`, type: 'BR', target: targetBrUsd, hitMo: null }
+          { key: 'proBr', label: isTh ? `ทุนสายโปร (${plan.brRule} BI @ NL${plan.targetStake})` : `Pro BR (${plan.brRule} BI @ NL${plan.targetStake})`, type: 'BR', target: targetBrUsd, stakeBi: plan.targetStake, stakeName: `NL${plan.targetStake}`, hitMo: null }
         );
 
         milestones.forEach(ms => {
@@ -12073,9 +12439,10 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
             }
           });
 
+          const endSt = getActiveClimbStake(simBr);
           fcMonths.push(isTh ? `ด.${mo}` : `M${mo}`);
           fcBrArr.push(Number(simBr.toFixed(1)));
-          fcStakeNames.push(getActiveClimbStake(simBr).name);
+          fcStakeNames.push(endSt.name);
 
           if (simBr >= targetBrUsd * 1.1 && mo >= 4) break;
         }
@@ -12237,15 +12604,19 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
               dateTxt = '-';
               cls = 'neg-val';
             }
+            const biVal = ms.stakeBi > 0 ? (ms.target / ms.stakeBi).toFixed(1) + ' BI' : '-';
             return `
               <tr class="pro-ms-row" data-ms-key="${escapeHtml(ms.key)}" style="cursor:pointer; ${isCurRow ? 'background:rgba(250, 204, 21, 0.10);' : ''}">
                 <td><strong>${escapeHtml(ms.label)}</strong> ${isCurRow ? `<span class="audit-badge audit-warn" style="margin:0 0 0 4px;">${isTh ? 'คุณอยู่ที่นี่' : 'You'}</span>` : ''}</td>
                 <td class="num">${tgtStr}</td>
+                <td class="num" style="color:var(--accent); font-weight:700;">${biVal}</td>
                 <td class="num ${cls}">${etaTxt}</td>
                 <td>${dateTxt}</td>
               </tr>
             `;
           }).join('');
+
+
 
           msBody.querySelectorAll('.pro-ms-row').forEach(row => {
             row.addEventListener('click', () => {
@@ -12451,8 +12822,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       // ==================== SETTINGS: LANGUAGE & THEME ====================
       const I18N = {
         en: {
-          nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', nav_preflop: 'Pre-flop', pftab_range: 'Range Chart', pftab_mistakes: 'Preflop Mistakes', pftab_quiz: 'Trainer & Sizing', pf_vs_you: 'vs Your Data', pf_mis_title: 'Preflop Mistake Spotter', pf_next_q: 'Next Hand →', pf_sizing_title: '6-Max Sizing & Pot Odds Cheat Sheet', pf_sz_spot: 'Spot', pf_sz_size: 'Recommended Size', pf_sz_note: 'Notes',
-          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Base Bankroll Rule', pro_lbl_shot_bi: 'Take Shot Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date',
+          nav_dashboard: 'Dashboard', nav_trend: 'Variance', nav_leak: 'Leak Analysis', dock_dash: 'Home', dock_var: 'Variance', dock_leak: 'Leak', dock_br: 'Bankroll', dock_pro: 'Pro', dock_hist: 'History', nav_preflop: 'Pre-flop', pftab_range: 'Range Chart', pftab_mistakes: 'Preflop Mistakes', pftab_quiz: 'Trainer & Sizing', pf_vs_you: 'vs Your Data', pf_mis_title: 'Preflop Mistake Spotter', pf_next_q: 'Next Hand →', pf_sizing_title: '6-Max Sizing & Pot Odds Cheat Sheet', pf_sz_spot: 'Spot', pf_sz_size: 'Recommended Size', pf_sz_note: 'Notes',
+          nav_history: 'History', nav_settings: 'Settings', nav_bankroll: 'Bankroll', nav_pro: 'Pro Player Planner', pro_title: 'Pro Player Planner', pro_subtitle: 'Full-Time Readiness, Stake Climb & Required Volume', pro_overall_ready: 'Overall Full-Time Readiness', pro_b1_title: 'Poker Bankroll', pro_b2_title: '2. Life Runway', pro_b3_title: 'Sample Verification', pro_eta_title: 'Est. Time to Target BR', pro_mo_tgt_title: 'Target Income / Mo', pro_peak_to_ath: 'Peak', pro_settings_title: 'Full-Time Parameters', pro_lbl_expense: 'Monthly Expense (฿ THB)', pro_lbl_buffer: 'Savings / Tax Buffer (%)', pro_lbl_lifefund: 'Life Fund Saved (฿ THB)', pro_lbl_stake: 'Target Pro Stake', pro_lbl_br_rule: 'Base Bankroll Rule', pro_lbl_shot_bi: 'Take Shot Rule', pro_lbl_runway: 'Life Runway Target', pro_lbl_custom_wr: 'Custom Winrate (BB/100)', pro_matrix_title: 'Minimum Viable Stake & Volume Matrix', pro_col_req_br: 'Required BR', pro_col_mo_hands: 'Hands / Mo', pro_col_hrs_day: 'Hours / Day', pro_col_feas: 'Feasibility', pro_lbl_lifesave: 'Save for Life / Mo (฿)', pro_lbl_wr_decay: 'Higher Stake WR', pro_fc_title: 'Future Forecast & Stake Climb Roadmap', pro_fc_col_ms: 'Milestone', pro_fc_col_target: 'Target', pro_fc_col_eta: 'Est. Month', pro_fc_col_date: 'Est. Date', pro_btn_monthly: 'Monthly Breakdown ▾', pro_mo_col_mo: 'Month', pro_mo_col_gain: 'Gain', pro_mo_col_end: 'End BR',
           br_current: 'Total Bankroll', br_inapp: 'In-App (CoinPoker)', br_offapp: 'Off-App Reserve', br_poker_wl: 'Poker Winloss', br_ocr_btn: '📷 Scan Screenshot', br_offapp_edit: 'Off-App Reserve (₮):', br_auto_reserve: 'Auto-move withdrawals to Off-App Reserve',
           br_rakeback: 'Rakeback & Bonus', br_extra_sub: 'Manual entries', br_safe_stake: 'Recommended Stake',
           br_goal_lbl: 'Goal Progress', br_chart_title: 'Bankroll Growth Curve', br_target_lbl: 'Goal (₮):',
@@ -12474,8 +12845,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
         },
         th: {
-          nav_dashboard: 'แดชบอร์ด', nav_trend: 'Variance', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)', nav_preflop: 'Pre-flop', pftab_range: 'ตาราง Range', pftab_mistakes: 'จุดพลาดก่อนฟล็อป', pftab_quiz: 'ฝึกซ้อม & Sizing', pf_vs_you: 'เทียบข้อมูลจริง', pf_mis_title: 'สแกนจุดพลาดก่อนฟล็อป', pf_next_q: 'ข้อถัดไป →', pf_sizing_title: 'สูตรขนาด Bet (Sizing) & Pot Odds 6-Max', pf_sz_spot: 'สถานการณ์', pf_sz_size: 'ขนาดแนะนำ', pf_sz_note: 'หมายเหตุ',
-          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: 'ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: 'ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: 'เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนฐาน (Base BI)', pro_lbl_shot_bi: 'กระสุน Take Shot', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง',
+          nav_dashboard: 'แดชบอร์ด', nav_trend: 'Variance', nav_leak: 'วิเคราะห์จุดรั่ว (Leak)', dock_dash: 'หน้าหลัก', dock_var: 'Variance', dock_leak: 'จุดรั่ว', dock_br: 'ทุน', dock_pro: 'โปร', dock_hist: 'ประวัติ', nav_preflop: 'Pre-flop', pftab_range: 'ตาราง Range', pftab_mistakes: 'จุดพลาดก่อนฟล็อป', pftab_quiz: 'ฝึกซ้อม & Sizing', pf_vs_you: 'เทียบข้อมูลจริง', pf_mis_title: 'สแกนจุดพลาดก่อนฟล็อป', pf_next_q: 'ข้อถัดไป →', pf_sizing_title: 'สูตรขนาด Bet (Sizing) & Pot Odds 6-Max', pf_sz_spot: 'สถานการณ์', pf_sz_size: 'ขนาดแนะนำ', pf_sz_note: 'หมายเหตุ',
+          nav_history: 'ประวัติการเล่น', nav_settings: 'ตั้งค่า', nav_bankroll: 'จัดการทุน (Bankroll)', nav_pro: 'วางแผนโปรเต็มตัว (Pro Planner)', pro_title: 'วางแผนโปรเต็มตัว (Pro Player Planner)', pro_subtitle: 'ประเมินความพร้อม, เส้นทางไต่ลิมิต และปริมาณมือที่ต้องเล่นต่อเดือน', pro_overall_ready: 'ความพร้อมสู่ Full-Time โดยรวม', pro_b1_title: 'ทุนโป๊กเกอร์ (Bankroll)', pro_b2_title: '2. เงินสำรองชีวิต (Runway)', pro_b3_title: 'ยืนยัน Sample Size', pro_eta_title: 'คาดการณ์เวลาถึงเป้าทุน', pro_mo_tgt_title: 'เป้ารายได้ / เดือน', pro_settings_title: 'ตั้งค่าเป้าหมาย Full-Time', pro_lbl_expense: 'ค่าใช้จ่ายต่อเดือน (฿ THB)', pro_lbl_buffer: 'เงินออม/สำรองเพิ่ม (%)', pro_lbl_lifefund: 'เงินสำรองชีวิตที่มีอยู่ (฿ THB)', pro_lbl_stake: 'ลิมิตเป้าหมาย', pro_lbl_br_rule: 'กฎทุนฐาน (Base BI)', pro_lbl_shot_bi: 'กระสุน Take Shot', pro_lbl_runway: 'เป้าหมายเงินสำรองชีวิต', pro_lbl_custom_wr: 'กำหนด Winrate เอง (BB/100)', pro_matrix_title: 'ตารางเทียบลิมิตและชั่วโมงเล่นขั้นต่ำ', pro_col_req_br: 'ทุนที่ต้องมี', pro_col_mo_hands: 'มือ / เดือน', pro_col_hrs_day: 'ชั่วโมง / วัน', pro_col_feas: 'ความเป็นไปได้', pro_lbl_lifesave: 'เก็บเงินสำรองชีวิต/เดือน (฿)', pro_lbl_wr_decay: 'WR เมื่อขึ้นลิมิตสูง', pro_fc_title: 'พยากรณ์อนาคต & เส้นทางไต่ลิมิต', pro_fc_col_ms: 'เป้าหมายย่อย', pro_fc_col_target: 'ยอดเป้าหมาย', pro_fc_col_eta: 'อีกกี่เดือน', pro_fc_col_date: 'คาดว่าจะถึง', pro_btn_monthly: 'ดูตารางรายเดือน ▾', pro_mo_col_mo: 'เดือนที่', pro_mo_col_gain: 'กำไร/เดือน', pro_mo_col_end: 'ทุนปลายเดือน',
           br_current: 'ทุนโป๊กเกอร์รวมทั้งหมด', br_inapp: 'เงินในแอป (CoinPoker)', br_offapp: 'เงินทุนนอกแอป (Reserve)', br_poker_wl: 'กำไร/ขาดทุนจากโป๊กเกอร์', br_ocr_btn: '📷 สแกนรูปสลิป/ธุรกรรม', br_offapp_edit: 'เงินนอกแอป (₮):', br_auto_reserve: 'ย้ายยอดถอนเข้าเงินนอกแอปอัตโนมัติ',
           br_rakeback: 'Rakeback & โบนัส', br_extra_sub: 'รายการที่บันทึกเพิ่ม', br_safe_stake: 'ระดับ Stake ที่แนะนำ',
           br_goal_lbl: 'ความคืบหน้าเป้าหมาย', br_chart_title: 'กราฟการเติบโตของ Bankroll', br_target_lbl: 'เป้าหมาย (₮):',
@@ -12546,6 +12917,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       const openSettings = () => { closeDrawer(); settingsBackdrop.classList.add('open'); };
       const closeSettings = () => { settingsBackdrop.classList.remove('open'); };
       if (openSettingsBtn) openSettingsBtn.addEventListener('click', openSettings);
+      const topbarSettingsBtn = document.getElementById('topbarSettingsBtn');
+      if (topbarSettingsBtn) topbarSettingsBtn.addEventListener('click', openSettings);
       document.getElementById('settingsModalClose').addEventListener('click', closeSettings);
       document.getElementById('settingsModalDone').addEventListener('click', closeSettings);
       settingsBackdrop.addEventListener('click', (e) => { if (e.target === settingsBackdrop) closeSettings(); });

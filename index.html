@@ -3425,6 +3425,27 @@
       color: var(--text-muted);
     }
 
+  
+    .net-profit-pie-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .net-profit-pie-box {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+    }
+    .net-profit-pie-legend {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11.5px;
+    }
+
   </style>
 </head>
 <body class="page-dashboard">
@@ -3737,10 +3758,26 @@
             <tr>
               <td style="position:static;padding:8px 10px;font-weight:600;white-space:normal;line-height:1.25;">
                 <span>Pre-Rake Winrate</span>
-                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">Before table rake</span>
+                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">True skill (excl. Splash &amp; Rake)</span>
               </td>
               <td class="num" id="rbPreRakeBB" style="position:static;text-align:right;padding:8px 6px;font-weight:700;white-space:nowrap;">+0.0</td>
               <td class="num" id="rbPreRakeAmt" style="position:static;text-align:right;padding:8px 10px;font-weight:600;white-space:nowrap;">₮0.00</td>
+            </tr>
+            <tr>
+              <td style="position:static;padding:8px 10px;font-weight:600;white-space:normal;line-height:1.25;">
+                <span>Splash</span>
+                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">Mega Splash bonus</span>
+              </td>
+              <td class="num splash-val" id="rbSplashBB" style="position:static;text-align:right;padding:8px 6px;font-weight:700;white-space:nowrap;">+0.0</td>
+              <td class="num splash-val" id="rbSplashAmt" style="position:static;text-align:right;padding:8px 10px;font-weight:600;white-space:nowrap;">+₮0.00</td>
+            </tr>
+            <tr style="background:rgba(255,255,255,0.02);border-top:1px dashed var(--border);">
+              <td style="position:static;padding:8px 10px;font-weight:700;white-space:normal;line-height:1.25;">
+                <span>Pre-Rake Total</span>
+                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">Winrate + Splash (before rake)</span>
+              </td>
+              <td class="num" id="rbPreTotalBB" style="position:static;text-align:right;padding:8px 6px;font-weight:700;white-space:nowrap;">+0.0</td>
+              <td class="num" id="rbPreTotalAmt" style="position:static;text-align:right;padding:8px 10px;font-weight:700;white-space:nowrap;">₮0.00</td>
             </tr>
             <tr>
               <td style="position:static;padding:8px 10px;font-weight:600;white-space:normal;line-height:1.25;">
@@ -3761,7 +3798,7 @@
             <tr>
               <td style="position:static;padding:8px 10px;font-weight:600;white-space:normal;line-height:1.25;">
                 <span id="rbBackLabel">Rakeback (0%)</span>
-                <span style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">RB &amp; Bonus</span>
+                <span id="rbBackSub" style="display:block;font-size:10px;font-weight:500;color:var(--text-muted);margin-top:1px;">RB &amp; Bonus · % incl. <span class="splash-val" style="font-weight:600;">Splash</span></span>
               </td>
               <td class="num" id="rbBackBB" style="position:static;text-align:right;padding:8px 6px;font-weight:700;color:#38bdf8;white-space:nowrap;">+0.0</td>
               <td class="num" id="rbBackAmt" style="position:static;text-align:right;padding:8px 10px;font-weight:600;color:#38bdf8;white-space:nowrap;">+₮0.00</td>
@@ -3776,6 +3813,19 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div id="netProfitPieSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span id="netProfitPieTitle" style="font-size:12.5px;font-weight:700;color:var(--text-primary);">Net Profit Breakdown</span>
+          <span id="netProfitPieSub" style="font-size:11px;color:var(--text-muted);">Share of positive profit</span>
+        </div>
+        <div id="netProfitPieWrap" class="net-profit-pie-wrap">
+          <div class="net-profit-pie-box">
+            <canvas id="netProfitPieCanvas"></canvas>
+          </div>
+          <div id="netProfitPieLegend" class="net-profit-pie-legend"></div>
+        </div>
       </div>
     </section>
 
@@ -8829,6 +8879,7 @@
       function updateDashKPIs() {
         const total = dashFilteredHands.length;
         let netPL = 0, netBB = 0, evPL = 0, evBB = 0, rake = 0, rakeBB = 0, splash = 0;
+        let evExclSplashPL = 0, evExclSplashBB = 0;
         let bbSum = 0, bbCount = 0;
         const daysSet = new Set();
         let cur = '₮';
@@ -8838,21 +8889,29 @@
           if (i === 0 && h.currency) cur = h.currency;
           const hPL = Number(h.netPL) || 0;
           const hBB = Number(h.netBB) || 0;
+          const hEvPL = getHandEvPL(h);
+          const hEvBB = getHandEvBB(h);
           const hRake = Number(h.rake) || 0;
+          const hSplash = Number(h.splash) || 0;
           netPL += hPL;
           netBB += hBB;
-          evPL += getHandEvPL(h);
-          evBB += getHandEvBB(h);
+          evPL += hEvPL;
+          evBB += hEvBB;
           rake += hRake;
           const bbSize = (Number(h.bbSize) > 0)
             ? Number(h.bbSize)
             : (Math.abs(hBB) > 0.001 ? Math.abs(hPL / hBB) : 0);
+          const hSplashBB = bbSize > 0 ? (hSplash / bbSize) : 0;
+          // Non-all-in hands have evPL === netPL (which includes hSplash); all-in hands already exclude splash in evPL
+          const evIncludesSplash = Math.abs(hEvPL - hPL) <= 0.005;
+          evExclSplashPL += evIncludesSplash ? (hEvPL - hSplash) : hEvPL;
+          evExclSplashBB += evIncludesSplash ? (hEvBB - hSplashBB) : hEvBB;
           if (bbSize > 0) {
             rakeBB += (hRake / bbSize);
             bbSum += bbSize;
             bbCount++;
           }
-          splash += (Number(h.splash) || 0);
+          splash += hSplash;
           if (h.date) daysSet.add(h.date);
         }
 
@@ -8862,7 +8921,8 @@
         const rakeBB100 = total > 0 ? (rakeBB / total) * 100 : 0;
 
         // Pull Rakeback / Bonus from Bankroll ledger (filtered by date if active)
-        let rbAmt = 0;
+        let rbOnlyAmt = 0;
+        let bonusOnlyAmt = 0;
         try {
           const brState = loadBankrollState();
           const df = (sharedFilter && sharedFilter.dateFrom) || '';
@@ -8871,30 +8931,55 @@
             if (tx.type === 'DEPOSIT' || tx.type === 'WITHDRAW' || tx.type === 'ADJUST') return;
             if (df && tx.date && tx.date < df) return;
             if (dt && tx.date && tx.date > dt) return;
-            rbAmt += (Number(tx.amount) || 0);
+            const amt = Number(tx.amount) || 0;
+            if (tx.type === 'RAKEBACK') rbOnlyAmt += amt;
+            else bonusOnlyAmt += amt;
           });
         } catch (_) {}
+        const rbAmt = rbOnlyAmt + bonusOnlyAmt;
 
         const avgBB = bbCount > 0 ? (bbSum / bbCount) : 0;
+        const splashBB = avgBB > 0 ? (splash / avgBB) : 0;
+        const splashBB100 = total > 0 ? (splashBB / total) * 100 : 0;
         const rbBB = avgBB > 0 ? (rbAmt / avgBB) : 0;
         const rbBB100 = total > 0 ? (rbBB / total) * 100 : 0;
-        const rbPct = rake > 0 ? (rbAmt / rake) * 100 : 0;
+        // Include Splash in Rakeback % calculation (Splash + RB + Bonus) / Rake
+        const rbPctInclSplash = rake > 0 ? ((rbAmt + splash) / rake) * 100 : 0;
 
-        const baseBB100 = rakeCardBasis === 'EV' ? evBB100 : bb100;
-        const baseAmt = rakeCardBasis === 'EV' ? evPL : netPL;
-        const preRakeBB100 = baseBB100 + rakeBB100;
-        const preRakeAmt = baseAmt + rake;
-        const netProfitBB100 = preRakeBB100 - rakeBB100 + rbBB100;
-        const netProfitAmt = baseAmt + rbAmt;
+        const postRakeTotalBB100 = rakeCardBasis === 'EV' ? evBB100 : bb100;
+        const postRakeTotalAmt = rakeCardBasis === 'EV' ? evPL : netPL;
+        const preRakeTotalBB100 = postRakeTotalBB100 + rakeBB100;
+        const preRakeTotalAmt = postRakeTotalAmt + rake;
+        const preRakeExclSplashBB100 = preRakeTotalBB100 - splashBB100;
+        const preRakeExclSplashAmt = preRakeTotalAmt - splash;
+        const trueWinlossExclSplashAmt = postRakeTotalAmt - splash;
+        const netProfitBB100 = postRakeTotalBB100 + rbBB100;
+        const netProfitAmt = postRakeTotalAmt + rbAmt;
 
         const fmtBB100 = (v) => `${v > 0 ? '+' : v < 0 ? '-' : ''}${Math.abs(v).toFixed(1)}`;
         const preBBEl = document.getElementById('rbPreRakeBB');
         const preAmtEl = document.getElementById('rbPreRakeAmt');
         if (preBBEl && preAmtEl) {
-          preBBEl.textContent = fmtBB100(preRakeBB100);
-          preBBEl.className = 'num ' + (preRakeBB100 >= 0 ? 'pos-val' : 'neg-val');
-          preAmtEl.textContent = formatMoney(preRakeAmt, cur);
-          preAmtEl.className = 'num ' + (preRakeAmt >= 0 ? 'pos-val' : 'neg-val');
+          preBBEl.textContent = fmtBB100(preRakeExclSplashBB100);
+          preBBEl.className = 'num ' + (preRakeExclSplashBB100 >= 0 ? 'pos-val' : 'neg-val');
+          preAmtEl.textContent = formatMoney(preRakeExclSplashAmt, cur);
+          preAmtEl.className = 'num ' + (preRakeExclSplashAmt >= 0 ? 'pos-val' : 'neg-val');
+
+          const spBBEl = document.getElementById('rbSplashBB');
+          const spAmtEl = document.getElementById('rbSplashAmt');
+          if (spBBEl && spAmtEl) {
+            spBBEl.textContent = `+${splashBB100.toFixed(1)}`;
+            spAmtEl.textContent = `+${cur}${splash.toFixed(2)}`;
+          }
+
+          const ptBBEl = document.getElementById('rbPreTotalBB');
+          const ptAmtEl = document.getElementById('rbPreTotalAmt');
+          if (ptBBEl && ptAmtEl) {
+            ptBBEl.textContent = fmtBB100(preRakeTotalBB100);
+            ptBBEl.className = 'num ' + (preRakeTotalBB100 >= 0 ? 'pos-val' : 'neg-val');
+            ptAmtEl.textContent = formatMoney(preRakeTotalAmt, cur);
+            ptAmtEl.className = 'num ' + (preRakeTotalAmt >= 0 ? 'pos-val' : 'neg-val');
+          }
 
           document.getElementById('rbRakeBB').textContent = `-${rakeBB100.toFixed(1)}`;
           document.getElementById('rbRakeAmt').textContent = `-${cur}${rake.toFixed(2)}`;
@@ -8904,13 +8989,13 @@
           const postAmtEl = document.getElementById('rbPostAmt');
           if (postLbl && postBBEl && postAmtEl) {
             postLbl.textContent = rakeCardBasis === 'EV' ? 'Post-Rake EV' : 'Post-Rake Winloss';
-            postBBEl.textContent = fmtBB100(baseBB100);
-            postBBEl.className = 'num ' + (baseBB100 >= 0 ? 'pos-val' : 'neg-val');
-            postAmtEl.textContent = formatMoney(baseAmt, cur);
-            postAmtEl.className = 'num ' + (baseAmt >= 0 ? 'pos-val' : 'neg-val');
+            postBBEl.textContent = fmtBB100(postRakeTotalBB100);
+            postBBEl.className = 'num ' + (postRakeTotalBB100 >= 0 ? 'pos-val' : 'neg-val');
+            postAmtEl.textContent = formatMoney(postRakeTotalAmt, cur);
+            postAmtEl.className = 'num ' + (postRakeTotalAmt >= 0 ? 'pos-val' : 'neg-val');
           }
 
-          document.getElementById('rbBackLabel').textContent = `Rakeback (${rbPct.toFixed(0)}%)`;
+          document.getElementById('rbBackLabel').textContent = `Rakeback (${rbPctInclSplash.toFixed(0)}%)`;
           document.getElementById('rbBackBB').textContent = `+${rbBB100.toFixed(1)}`;
           document.getElementById('rbBackAmt').textContent = `+${cur}${rbAmt.toFixed(2)}`;
 
@@ -8921,6 +9006,15 @@
           netAmtEl.textContent = formatMoney(netProfitAmt, cur);
           netAmtEl.className = 'num ' + (netProfitAmt >= 0 ? 'pos-val' : 'neg-val');
         }
+
+        window._lastNetProfitPieData = {
+          trueWinloss: trueWinlossExclSplashAmt,
+          splash: splash,
+          rb: rbOnlyAmt,
+          bonus: bonusOnlyAmt,
+          cur: cur
+        };
+        if (typeof renderNetProfitPieChart === 'function') renderNetProfitPieChart();
 
         document.getElementById('dashKpiHands').textContent = total.toLocaleString();
         document.getElementById('dashKpiDays').textContent = `${daysSet.size} ${daysSet.size === 1 ? 'day' : 'days'}`;
@@ -13188,8 +13282,91 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         });
       });
 
+      let netProfitPieInst = null;
+      function renderNetProfitPieChart() {
+        const d = window._lastNetProfitPieData;
+        const canvas = document.getElementById('netProfitPieCanvas');
+        const legendEl = document.getElementById('netProfitPieLegend');
+        const titleEl = document.getElementById('netProfitPieTitle');
+        const subEl = document.getElementById('netProfitPieSub');
+        if (!d || !canvas || !legendEl) return;
+
+        const isTh = (typeof currentLang !== 'undefined' && currentLang === 'th');
+        if (titleEl) titleEl.textContent = isTh ? 'สัดส่วน Net Profit' : 'Net Profit Breakdown';
+        if (subEl) subEl.textContent = isTh ? 'แบ่งตามแหล่งที่มาของกำไร' : 'Share of positive profit';
+
+        const items = [
+          { key: 'winrate', label: isTh ? 'ฝีมือจริง' : 'Winrate', val: d.trueWinloss, color: '#22c55e' },
+          { key: 'rb', label: 'RB', val: d.rb, color: '#38bdf8' },
+          { key: 'bonus', label: 'Bonus', val: d.bonus, color: '#a855f7' },
+          { key: 'splash', label: 'Splash', val: d.splash, color: '#facc15' }
+        ];
+
+        const posTotal = items.reduce((acc, it) => acc + Math.max(0, it.val), 0);
+        legendEl.innerHTML = items.map(it => {
+          const pct = (posTotal > 0 && it.val > 0) ? ((it.val / posTotal) * 100).toFixed(1) : '0.0';
+          const amtStr = formatMoney(it.val, d.cur);
+          const amtCls = it.val > 0 ? 'pos-val' : it.val < 0 ? 'neg-val' : '';
+          const pctBadge = it.val < 0 ? (isTh ? 'ติดลบ' : 'Loss') : `${pct}%`;
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                <span style="width:9px;height:9px;border-radius:50%;background:${it.color};flex-shrink:0;"></span>
+                <span style="color:var(--text-secondary);white-space:nowrap;">${it.label}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                <span style="font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;min-width:36px;text-align:right;">${pctBadge}</span>
+                <span class="${amtCls}" style="font-weight:600;font-variant-numeric:tabular-nums;min-width:56px;text-align:right;">${amtStr}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (typeof Chart === 'undefined') return;
+        if (netProfitPieInst) {
+          netProfitPieInst.destroy();
+          netProfitPieInst = null;
+        }
+        const chartVals = posTotal > 0 ? items.map(it => Math.max(0, it.val)) : [1];
+        const chartColors = posTotal > 0 ? items.map(it => it.color) : ['rgba(148,163,184,0.2)'];
+        const chartLabels = posTotal > 0 ? items.map(it => it.label) : ['No profit'];
+
+        netProfitPieInst = new Chart(canvas.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: chartLabels,
+            datasets: [{
+              data: chartVals,
+              backgroundColor: chartColors,
+              borderColor: 'rgba(11, 21, 32, 0.85)',
+              borderWidth: 2,
+              hoverOffset: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '58%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                enabled: posTotal > 0,
+                callbacks: {
+                  label: (ctx) => {
+                    const v = ctx.raw || 0;
+                    const p = posTotal > 0 ? ((v / posTotal) * 100).toFixed(1) : '0.0';
+                    return ` ${ctx.label}: ${p}% (${formatMoney(v, d.cur)})`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
       window._onChartJsReady = function () {
         if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
+          renderNetProfitPieChart();
           renderCumChart();
           renderTimeBarChart();
           renderEvCompChart();
@@ -13297,6 +13474,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         document.querySelectorAll('#langSelectGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.lang === currentLang);
         });
+        if (typeof renderNetProfitPieChart === 'function') renderNetProfitPieChart();
         if (leakPageEl && leakPageEl.style.display !== 'none') renderLeakAnalysis();
         if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); if (currentTrendTab === 'downswing') renderDownswingTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();

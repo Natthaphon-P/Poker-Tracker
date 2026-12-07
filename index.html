@@ -3446,6 +3446,49 @@
       font-size: 11.5px;
     }
 
+  
+    .play-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .play-stat-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      min-width: 0;
+    }
+    .play-stat-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 3px;
+    }
+    .play-stat-val {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .play-stat-sub {
+      display: block;
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
   </style>
 </head>
 <body class="page-dashboard">
@@ -3875,6 +3918,33 @@
         <div class="chart-box">
           <canvas id="evCompCanvas"></canvas>
         </div>
+      </div>
+    </section>
+
+    <section class="card" id="playHoursCard">
+      <div class="card-header-row" style="margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <div class="card-title"><span id="playHoursTitle">Play Hours &amp; Volume / Day</span></div>
+        <span id="playHoursDaysBadge" style="font-size:11px;font-weight:600;color:var(--text-secondary);">0 days</span>
+      </div>
+      <div class="play-stats-strip">
+        <div class="play-stat-pill">
+          <span class="play-stat-lbl" id="avgHrsLbl">Avg / Day</span>
+          <span class="play-stat-val" id="avgHrsVal" style="color:var(--accent);">0.0 hrs</span>
+          <span class="play-stat-sub" id="totalHrsSub">Total: 0.0 hrs</span>
+        </div>
+        <div class="play-stat-pill">
+          <span class="play-stat-lbl" id="avgHandsLbl">Hands / Day</span>
+          <span class="play-stat-val" id="avgHandsVal" style="color:#22c55e;">0</span>
+          <span class="play-stat-sub" id="handsPerHrSub">0 hands/hr</span>
+        </div>
+        <div class="play-stat-pill">
+          <span class="play-stat-lbl" id="avgTablesLbl">Approx. Tables</span>
+          <span class="play-stat-val" id="avgTablesVal" style="color:#facc15;">~1.0</span>
+          <span class="play-stat-sub" id="avgTablesSub">Multi-table avg</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="playHoursCanvas"></canvas>
       </div>
     </section>
 
@@ -8870,6 +8940,7 @@
         updateDashKPIs();
         renderCumChart();
         renderTimeBarChart();
+        renderPlayHoursChart();
         renderEvCompChart();
         renderDashCalendar();
         renderDashBreakdowns();
@@ -9014,6 +9085,7 @@
           cur: cur
         };
         if (typeof renderNetProfitPieChart === 'function') renderNetProfitPieChart();
+        if (typeof renderPlayHoursChart === 'function') renderPlayHoursChart();
 
         document.getElementById('dashKpiHands').textContent = total.toLocaleString();
         document.getElementById('dashKpiDays').textContent = `${daysSet.size} ${daysSet.size === 1 ? 'day' : 'days'}`;
@@ -9148,6 +9220,231 @@
                   callback: (v) => isBB ? `${v} BB` : `${cur}${v}`
                 },
                 grid: { color: getChartColors().grid }
+              }
+            }
+          }
+        });
+      }
+
+      let playHoursChartInst = null;
+      function renderPlayHoursChart() {
+        const canvas = document.getElementById('playHoursCanvas');
+        const isTh = (typeof currentLang !== 'undefined' && currentLang === 'th');
+
+        const titleEl = document.getElementById('playHoursTitle');
+        const daysBadgeEl = document.getElementById('playHoursDaysBadge');
+        const avgHrsLbl = document.getElementById('avgHrsLbl');
+        const avgHrsVal = document.getElementById('avgHrsVal');
+        const totalHrsSub = document.getElementById('totalHrsSub');
+        const avgHandsLbl = document.getElementById('avgHandsLbl');
+        const avgHandsVal = document.getElementById('avgHandsVal');
+        const handsPerHrSub = document.getElementById('handsPerHrSub');
+        const avgTablesLbl = document.getElementById('avgTablesLbl');
+        const avgTablesVal = document.getElementById('avgTablesVal');
+        const avgTablesSub = document.getElementById('avgTablesSub');
+
+        if (titleEl) titleEl.textContent = isTh ? 'ชั่วโมงและปริมาณการเล่นต่อวัน' : 'Play Hours & Volume / Day';
+        if (avgHrsLbl) avgHrsLbl.textContent = isTh ? 'เฉลี่ย/วัน' : 'Avg Hours / Day';
+        if (avgHandsLbl) avgHandsLbl.textContent = isTh ? 'แฮนด์/วัน' : 'Avg Hands / Day';
+        if (avgTablesLbl) avgTablesLbl.textContent = isTh ? 'เล่นประมาณ' : 'Approx. Tables';
+
+        const byDate = {};
+        const globalBuckets = {};
+        let hasTableNames = false;
+
+        for (let i = 0; i < dashFilteredHands.length; i++) {
+          const h = dashFilteredHands[i];
+          const d = h.date || '';
+          if (!d) continue;
+          const tsRaw = String(h.timestamp || `${d} ${h.time || '00:00:00'}`).replace(/\//g, '-').replace(' ', 'T');
+          const ms = Date.parse(tsRaw);
+          if (!byDate[d]) byDate[d] = { times: [], hands: 0, buckets: {} };
+          byDate[d].hands++;
+          if (!Number.isNaN(ms)) {
+            byDate[d].times.push(ms);
+            const bKey = Math.floor(ms / 300000); // 5-minute window
+            const tbl = String(h.table || '').trim();
+            if (tbl) {
+              hasTableNames = true;
+              if (!byDate[d].buckets[bKey]) byDate[d].buckets[bKey] = new Set();
+              byDate[d].buckets[bKey].add(tbl);
+              if (!globalBuckets[bKey]) globalBuckets[bKey] = new Set();
+              globalBuckets[bKey].add(tbl);
+            }
+          }
+        }
+
+        const dates = Object.keys(byDate).sort();
+        const SESSION_GAP_MS = 20 * 60 * 1000;
+        const SESSION_PAD_MS = 60 * 1000;
+
+        let totalActiveMs = 0;
+        let totalHands = 0;
+        const dailyHours = [];
+        const dailyHands = [];
+        const dailyTables = [];
+
+        for (let i = 0; i < dates.length; i++) {
+          const info = byDate[dates[i]];
+          const times = info.times.sort((a, b) => a - b);
+          let dayMs = 0;
+          if (times.length > 0) {
+            dayMs = SESSION_PAD_MS;
+            for (let j = 1; j < times.length; j++) {
+              const dt = times[j] - times[j - 1];
+              if (dt > 0 && dt <= SESSION_GAP_MS) dayMs += dt;
+              else if (dt > SESSION_GAP_MS) dayMs += SESSION_PAD_MS;
+            }
+          }
+          const hrs = dayMs / 3600000;
+          totalActiveMs += dayMs;
+          totalHands += info.hands;
+          dailyHours.push(round2(hrs));
+          dailyHands.push(info.hands);
+
+          const bKeys = Object.keys(info.buckets);
+          const dayHph = hrs > 0.05 ? (info.hands / hrs) : 75;
+          let dayBucketAvg = 0;
+          if (hasTableNames && bKeys.length > 0) {
+            let sumT = 0;
+            for (let k = 0; k < bKeys.length; k++) sumT += info.buckets[bKeys[k]].size;
+            dayBucketAvg = sumT / bKeys.length;
+          }
+          if (dayBucketAvg >= 1.2) {
+            dailyTables.push(round2(dayBucketAvg));
+          } else if (dayHph >= 110) {
+            dailyTables.push(round2(Math.max(1, dayHph / 75)));
+          } else {
+            dailyTables.push(round2(Math.max(1, dayBucketAvg || (dayHph / 75))));
+          }
+        }
+
+        const dayCount = dates.length;
+        const totalHours = totalActiveMs / 3600000;
+        const avgHoursPerDay = dayCount > 0 ? (totalHours / dayCount) : 0;
+        const avgHandsPerDay = dayCount > 0 ? Math.round(totalHands / dayCount) : 0;
+        const handsPerHr = totalHours > 0.05 ? Math.round(totalHands / totalHours) : 0;
+
+        const gKeys = Object.keys(globalBuckets);
+        let avgTables = 0;
+        let usedBucketAvg = false;
+        if (dayCount > 0) {
+          let gBucketAvg = 0;
+          if (hasTableNames && gKeys.length > 0) {
+            let sumT = 0;
+            for (let k = 0; k < gKeys.length; k++) sumT += globalBuckets[gKeys[k]].size;
+            gBucketAvg = sumT / gKeys.length;
+          }
+          if (gBucketAvg >= 1.2) {
+            avgTables = gBucketAvg;
+            usedBucketAvg = true;
+          } else if (handsPerHr >= 110) {
+            avgTables = handsPerHr / 75;
+          } else {
+            avgTables = gBucketAvg > 0 ? gBucketAvg : (handsPerHr > 0 ? Math.max(1, handsPerHr / 75) : 1);
+            usedBucketAvg = gBucketAvg > 0;
+          }
+        }
+
+        if (daysBadgeEl) daysBadgeEl.textContent = isTh ? `${dayCount} วันที่เล่น` : `${dayCount} active ${dayCount === 1 ? 'day' : 'days'}`;
+        if (avgHrsVal) avgHrsVal.textContent = isTh ? `${avgHoursPerDay.toFixed(1)} ชม.` : `${avgHoursPerDay.toFixed(1)} hrs`;
+        if (totalHrsSub) totalHrsSub.textContent = isTh ? `รวม ${totalHours.toFixed(1)} ชม.` : `Total: ${totalHours.toFixed(1)} hrs`;
+        if (avgHandsVal) avgHandsVal.textContent = avgHandsPerDay.toLocaleString();
+        if (handsPerHrSub) handsPerHrSub.textContent = isTh ? `${handsPerHr.toLocaleString()} แฮนด์/ชม.` : `${handsPerHr.toLocaleString()} hands/hr`;
+        if (avgTablesVal) avgTablesVal.textContent = isTh ? `~${avgTables.toFixed(1)} ห้อง` : `~${avgTables.toFixed(1)} tables`;
+        if (avgTablesSub) avgTablesSub.textContent = usedBucketAvg
+          ? (isTh ? 'เฉลี่ยพร้อมกัน' : 'Avg concurrent')
+          : (isTh ? 'ประมาณจาก ~75 h/ชม.' : 'Est. (~75 h/hr/tbl)');
+
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (playHoursChartInst) { playHoursChartInst.destroy(); playHoursChartInst = null; }
+
+        // Compute Exponential Moving Average (EMA) of daily play hours
+        const emaPeriod = Math.min(7, Math.max(3, Math.round(dailyHours.length / 4)));
+        const emaK = 2 / (emaPeriod + 1);
+        const dailyEma = [];
+        for (let i = 0; i < dailyHours.length; i++) {
+          const val = i === 0 ? dailyHours[0] : (dailyHours[i] * emaK + dailyEma[i - 1] * (1 - emaK));
+          dailyEma.push(round2(val));
+        }
+
+        playHoursChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: dates,
+            datasets: [
+              {
+                type: 'line',
+                label: isTh ? `เส้นเฉลี่ย EMA (${emaPeriod} วัน)` : `EMA (${emaPeriod}d)`,
+                data: dailyEma,
+                borderColor: '#facc15',
+                backgroundColor: '#facc15',
+                borderWidth: 2.2,
+                tension: 0.35,
+                pointRadius: 0,
+                pointHoverRadius: 4,
+                fill: false,
+                order: 1
+              },
+              {
+                type: 'bar',
+                label: isTh ? 'ชั่วโมงที่เล่น (ชม.)' : 'Hours Played',
+                data: dailyHours,
+                backgroundColor: 'rgba(56, 189, 248, 0.70)',
+                borderColor: '#38bdf8',
+                borderWidth: 1,
+                borderRadius: 4,
+                order: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                display: true,
+                labels: {
+                  color: '#94a3b8',
+                  boxWidth: 12,
+                  boxHeight: 8,
+                  font: { size: 11 }
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const idx = ctx.dataIndex;
+                    if (ctx.datasetIndex === 0) {
+                      const emaVal = dailyEma[idx] || 0;
+                      return isTh
+                        ? ` EMA (${emaPeriod} วัน): ${emaVal.toFixed(2)} ชม.`
+                        : ` EMA (${emaPeriod}d): ${emaVal.toFixed(2)} hrs`;
+                    }
+                    const hVal = dailyHours[idx] || 0;
+                    const nVal = dailyHands[idx] || 0;
+                    const tVal = dailyTables[idx] || 1;
+                    return isTh
+                      ? ` ${hVal.toFixed(2)} ชม. (${nVal.toLocaleString()} แฮนด์ · ~${tVal.toFixed(1)} ห้อง)`
+                      : ` ${hVal.toFixed(2)} hrs (${nVal.toLocaleString()} hands · ~${tVal.toFixed(1)} tables)`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#94a3b8', font: { size: 10 }, maxTicksLimit: 8 },
+                grid: { display: false }
+              },
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  color: '#94a3b8',
+                  font: { size: 10 },
+                  callback: (v) => v + (isTh ? ' ชม.' : 'h')
+                },
+                grid: { color: 'rgba(148, 163, 184, 0.12)' }
               }
             }
           }
@@ -13368,6 +13665,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           renderNetProfitPieChart();
           renderCumChart();
           renderTimeBarChart();
+          renderPlayHoursChart();
           renderEvCompChart();
         }
         if (trendPageEl && trendPageEl.style.display !== 'none') {
@@ -13493,7 +13791,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         });
         if (typeof Chart !== 'undefined') {
           if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
-            renderCumChart(); renderTimeBarChart(); renderEvCompChart();
+            renderCumChart(); renderTimeBarChart(); renderPlayHoursChart(); renderEvCompChart();
           }
           if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); if (currentTrendTab === 'downswing') renderDownswingTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();

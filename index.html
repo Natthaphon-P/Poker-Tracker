@@ -9830,9 +9830,37 @@
         const avgBbSize = bbCount > 0 ? round2(sumBbSize / bbCount) : 0.05;
         const wrBB100 = round2((sumBB / n) * 100);
         const evWrBB100 = round2((sumEvBB / n) * 100);
+        // Compute real handsPerHour from active play timestamps (20-min session gap)
+        const byDateTimes = {};
+        for (let i = 0; i < n; i++) {
+          const h = src[i];
+          const d = h.date || '';
+          if (!d) continue;
+          const tsRaw = String(h.timestamp || `${d} ${h.time || '00:00:00'}`).replace(/\//g, '-').replace(' ', 'T');
+          const ms = Date.parse(tsRaw);
+          if (!Number.isNaN(ms)) {
+            if (!byDateTimes[d]) byDateTimes[d] = [];
+            byDateTimes[d].push(ms);
+          }
+        }
+        let activeMs = 0;
+        const GAP_MS = 20 * 60 * 1000;
+        const PAD_MS = 60 * 1000;
+        Object.keys(byDateTimes).forEach(d => {
+          const arr = byDateTimes[d].sort((a, b) => a - b);
+          if (!arr.length) return;
+          activeMs += PAD_MS;
+          for (let j = 1; j < arr.length; j++) {
+            const dt = arr[j] - arr[j - 1];
+            if (dt > 0 && dt <= GAP_MS) activeMs += dt;
+            else if (dt > GAP_MS) activeMs += PAD_MS;
+          }
+        });
+        const totalHrs = activeMs / 3600000;
+        const handsPerHour = totalHrs > 0.1 ? Math.round(n / totalHrs) : 250;
         const days = Math.max(1, daysSet.size);
         const handsPerDay = Math.round(n / days);
-        return { n, days, handsPerDay, wrBB100, evWrBB100, stdBB100, bbSize: avgBbSize };
+        return { n, days, handsPerDay, handsPerHour, wrBB100, evWrBB100, stdBB100, bbSize: avgBbSize };
       }
 
       function syncTrendFromHistory(force, preferEv) {

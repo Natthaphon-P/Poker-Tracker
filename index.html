@@ -4227,70 +4227,10 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .hist-zoom-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-left: auto;
-    }
-
-    .hist-zoom-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 26px;
-      height: 24px;
-      padding: 0 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-      user-select: none;
-      touch-action: manipulation;
-    }
-
-    .hist-zoom-btn:hover:not(:disabled) {
-      color: var(--text-primary);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .hist-zoom-btn:disabled {
-      opacity: 0.38;
-      cursor: default;
-    }
-
-    .hist-zoom-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      padding: 0 4px;
-      font-variant-numeric: tabular-nums;
-      display: none;
-    }
-
-    .hist-zoom-badge.show {
-      display: inline;
-    }
-
     .hist-chart-canvas-wrap {
       position: relative;
       width: 100%;
-      height: 230px;
-      touch-action: pan-y;
-    }
-
-    .hist-chart-canvas-wrap.is-zoomed {
-      cursor: grab;
-      touch-action: none;
-    }
-
-    .hist-chart-canvas-wrap.is-dragging {
-      cursor: grabbing;
+      height: 225px;
     }
 
     .hist-chart-popover {
@@ -5772,16 +5712,10 @@
         </label>
       </div>
       <div class="hist-chart-stage">
-        <div class="hist-chart-pl-readout" style="flex-wrap:wrap;">
+        <div class="hist-chart-pl-readout">
           <div style="display:inline-flex; align-items:center; gap:12px;">
             <span>P/L: <strong id="histChartTotalPL" class="pos-val">₮0.00</strong></span>
             <span id="histChartTotalEVWrap" style="font-size:11.5px; color:var(--text-muted);">EV: <strong id="histChartTotalEV" style="color:#38bdf8;">₮0.00</strong></span>
-          </div>
-          <div class="hist-zoom-controls" aria-label="Chart zoom controls">
-            <span class="hist-zoom-badge" id="histZoomBadge">1.0x</span>
-            <button class="hist-zoom-btn" id="histZoomOutBtn" type="button" title="Zoom Out" aria-label="Zoom Out">−</button>
-            <button class="hist-zoom-btn" id="histZoomInBtn" type="button" title="Zoom In" aria-label="Zoom In">+</button>
-            <button class="hist-zoom-btn" id="histZoomResetBtn" type="button" title="Reset Zoom" aria-label="Reset Zoom" disabled>Reset</button>
           </div>
         </div>
         <div class="hist-chart-canvas-wrap" id="histChartCanvasWrap">
@@ -5796,9 +5730,6 @@
             <div class="hist-pop-row ev-row" id="histPopEvRow"><span>EV P/L:</span><span id="histPopEvVal">₮0.00</span></div>
             <div class="hist-pop-row hands-row"><span>Hands:</span><span id="histPopHandsVal">0</span></div>
           </div>
-        </div>
-        <div class="hist-chart-slider-wrap" id="histChartSliderWrap">
-          <input class="hist-chart-slider" id="histChartSlider" type="range" min="0" max="0" value="0" aria-label="Scroll chart window" />
         </div>
         <div class="hist-chart-footer" id="histChartFooterCount">Sessions (0)</div>
       </div>
@@ -9040,23 +8971,27 @@
           ctx.strokeStyle = 'rgba(226, 232, 240, 0.78)';
           ctx.stroke();
 
-          // Highlight ring on primary point (or EV point if visible)
-          const ringMeta = (chart.data.datasets.length > 1 && chart.getDatasetMeta(1)?.data?.[histChartActiveIdx])
-            ? chart.getDatasetMeta(1)
-            : meta0;
-          const rpt = ringMeta.data[histChartActiveIdx];
-          if (rpt) {
+          // Draw highlight rings on BOTH P/L (green) and EV (sky blue) points
+          const drawRing = (pObj, dotColor) => {
+            if (!pObj) return;
             ctx.beginPath();
-            ctx.arc(rpt.x, rpt.y, 9, 0, Math.PI * 2);
+            ctx.arc(pObj.x, pObj.y, 8, 0, Math.PI * 2);
             ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
             ctx.fill();
             ctx.lineWidth = 2;
             ctx.strokeStyle = '#e2e8f0';
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(rpt.x, rpt.y, 4.2, 0, Math.PI * 2);
-            ctx.fillStyle = ringMeta === meta0 ? '#22c55e' : '#38bdf8';
+            ctx.arc(pObj.x, pObj.y, 3.8, 0, Math.PI * 2);
+            ctx.fillStyle = dotColor;
             ctx.fill();
+          };
+          drawRing(pt, '#22c55e');
+          if (chart.data.datasets.length > 1) {
+            const meta1 = chart.getDatasetMeta(1);
+            if (meta1 && meta1.data && meta1.data[histChartActiveIdx]) {
+              drawRing(meta1.data[histChartActiveIdx], '#38bdf8');
+            }
           }
           ctx.restore();
         }
@@ -9276,28 +9211,10 @@
         const sliderWrap = document.getElementById('histChartSliderWrap');
         const sliderEl = document.getElementById('histChartSlider');
 
-        if (resetWindowToEnd) {
-          histZoomStart = 0;
-          histZoomEnd = 1;
-        }
-        const { points, totalPL, totalEV, totalCount, cur, firstDate, lastDate, preSliced } = buildHistChartSeries();
+        histZoomStart = 0;
+        histZoomEnd = 1;
+        const { points, totalPL, totalEV, totalCount, cur, firstDate, lastDate } = buildHistChartSeries();
         histChartFullPoints = points;
-
-        const zoomSpan = Math.max(0.01, histZoomEnd - histZoomStart);
-        const isZoomed = zoomSpan < 0.995;
-        const zoomFactor = 1 / zoomSpan;
-
-        const zoomBadge = document.getElementById('histZoomBadge');
-        const zoomOutBtn = document.getElementById('histZoomOutBtn');
-        const zoomResetBtn = document.getElementById('histZoomResetBtn');
-        const canvasWrap = document.getElementById('histChartCanvasWrap');
-        if (zoomBadge) {
-          zoomBadge.textContent = `${zoomFactor.toFixed(1)}x`;
-          zoomBadge.classList.toggle('show', isZoomed);
-        }
-        if (zoomOutBtn) zoomOutBtn.disabled = !isZoomed;
-        if (zoomResetBtn) zoomResetBtn.disabled = !isZoomed;
-        if (canvasWrap) canvasWrap.classList.toggle('is-zoomed', isZoomed);
 
         if (titleEl) {
           titleEl.textContent = histChartMode === 'daily'
@@ -9325,28 +9242,11 @@
         }
         if (footerEl) {
           const unitLbl = histChartMode === 'daily' ? 'Days' : (histChartMode === 'hands' ? 'Hands' : 'Sessions');
-          footerEl.textContent = `${unitLbl} (${totalCount.toLocaleString()})${isZoomed ? ' • Drag or slide to pan' : ''}`;
+          footerEl.textContent = `${unitLbl} (${totalCount.toLocaleString()})`;
         }
 
         const isMobile = window.innerWidth < 640;
-        let slice = points;
-        if (!preSliced && points.length > 2 && isZoomed) {
-          const sIdx = Math.max(0, Math.min(points.length - 2, Math.floor(histZoomStart * points.length)));
-          const eIdx = Math.max(sIdx + 2, Math.min(points.length, Math.ceil(histZoomEnd * points.length)));
-          slice = points.slice(sIdx, eIdx);
-        }
-
-        if (sliderWrap && sliderEl) {
-          if (isZoomed) {
-            sliderWrap.classList.add('show');
-            const maxPan = Math.max(0.0001, 1 - zoomSpan);
-            sliderEl.min = '0';
-            sliderEl.max = '1000';
-            sliderEl.value = String(Math.round((histZoomStart / maxPan) * 1000));
-          } else {
-            sliderWrap.classList.remove('show');
-          }
-        }
+        const slice = points;
         const labels = slice.map(p => p.xLabel);
         const plData = slice.map(p => p.cumPL);
         const evData = slice.map(p => p.cumEV);
@@ -9483,149 +9383,6 @@
             renderHistoryProfitChart(false);
           });
         }
-        function applyHistZoom(factor, centerRatio) {
-          const span = histZoomEnd - histZoomStart;
-          const minSpan = histChartMode === 'hands' ? 0.004 : (histChartMode === 'sessions' ? 0.03 : 0.15);
-          const nextSpan = Math.min(1, Math.max(minSpan, span / factor));
-          const cRatio = (centerRatio !== undefined && centerRatio !== null) ? centerRatio : 0.5;
-          const anchor = histZoomStart + span * cRatio;
-          let nextStart = anchor - nextSpan * cRatio;
-          let nextEnd = nextStart + nextSpan;
-          if (nextStart < 0) { nextEnd -= nextStart; nextStart = 0; }
-          if (nextEnd > 1) { nextStart -= (nextEnd - 1); nextEnd = 1; }
-          histZoomStart = Math.max(0, nextStart);
-          histZoomEnd = Math.min(1, nextEnd);
-          renderHistoryProfitChart(false);
-        }
-
-        function panHistChart(deltaNormalized) {
-          const span = histZoomEnd - histZoomStart;
-          if (span >= 0.995) return;
-          let nextStart = histZoomStart + deltaNormalized;
-          if (nextStart < 0) nextStart = 0;
-          if (nextStart + span > 1) nextStart = 1 - span;
-          histZoomStart = nextStart;
-          histZoomEnd = nextStart + span;
-          renderHistoryProfitChart(false);
-        }
-
-        const zInBtn = document.getElementById('histZoomInBtn');
-        const zOutBtn = document.getElementById('histZoomOutBtn');
-        const zResetBtn = document.getElementById('histZoomResetBtn');
-        if (zInBtn) zInBtn.addEventListener('click', () => applyHistZoom(1.8, 0.5));
-        if (zOutBtn) zOutBtn.addEventListener('click', () => applyHistZoom(1 / 1.8, 0.5));
-        if (zResetBtn) zResetBtn.addEventListener('click', () => renderHistoryProfitChart(true));
-
-        const sliderEl = document.getElementById('histChartSlider');
-        if (sliderEl) {
-          sliderEl.addEventListener('input', () => {
-            const span = histZoomEnd - histZoomStart;
-            const maxPan = Math.max(0, 1 - span);
-            const ratio = (parseFloat(sliderEl.value) || 0) / 1000;
-            histZoomStart = ratio * maxPan;
-            histZoomEnd = histZoomStart + span;
-            renderHistoryProfitChart(false);
-          });
-        }
-
-        const cWrap = document.getElementById('histChartCanvasWrap');
-        if (cWrap) {
-          // Mouse wheel zoom (PC)
-          cWrap.addEventListener('wheel', (e) => {
-            if (!histProfitChartInst) return;
-            e.preventDefault();
-            const rect = cWrap.getBoundingClientRect();
-            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
-            const factor = e.deltaY < 0 ? 1.35 : (1 / 1.35);
-            applyHistZoom(factor, ratio);
-          }, { passive: false });
-
-          // Mouse drag pan (PC)
-          let isMouseDown = false, dragStartX = 0, dragOrigStart = 0;
-          cWrap.addEventListener('mousedown', (e) => {
-            if ((histZoomEnd - histZoomStart) >= 0.995) return;
-            isMouseDown = true;
-            histLastDragMoved = false;
-            dragStartX = e.clientX;
-            dragOrigStart = histZoomStart;
-            cWrap.classList.add('is-dragging');
-          });
-          window.addEventListener('mousemove', (e) => {
-            if (!isMouseDown) return;
-            const dx = e.clientX - dragStartX;
-            if (Math.abs(dx) > 5) histLastDragMoved = true;
-            const span = histZoomEnd - histZoomStart;
-            const w = Math.max(1, cWrap.clientWidth);
-            const nextStart = Math.min(Math.max(0, dragOrigStart - (dx / w) * span), 1 - span);
-            histZoomStart = nextStart;
-            histZoomEnd = nextStart + span;
-            renderHistoryProfitChart(false);
-          });
-          window.addEventListener('mouseup', () => {
-            if (isMouseDown) {
-              isMouseDown = false;
-              cWrap.classList.remove('is-dragging');
-            }
-          });
-
-          // Touch pinch-to-zoom & 1-finger pan (iPhone)
-          let pinchStartDist = 0, pinchStartSpan = 1, pinchCenterRatio = 0.5, pinchAnchor = 0.5;
-          let touchPanX = 0, touchOrigStart = 0, isTouchPanning = false;
-          cWrap.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 2) {
-              isTouchPanning = false;
-              const dx = e.touches[0].clientX - e.touches[1].clientX;
-              const dy = e.touches[0].clientY - e.touches[1].clientY;
-              pinchStartDist = Math.hypot(dx, dy) || 1;
-              pinchStartSpan = histZoomEnd - histZoomStart;
-              const rect = cWrap.getBoundingClientRect();
-              const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
-              pinchCenterRatio = Math.min(1, Math.max(0, (midX - rect.left) / Math.max(1, rect.width)));
-              pinchAnchor = histZoomStart + pinchStartSpan * pinchCenterRatio;
-            } else if (e.touches.length === 1 && (histZoomEnd - histZoomStart) < 0.995) {
-              isTouchPanning = true;
-              histLastDragMoved = false;
-              touchPanX = e.touches[0].clientX;
-              touchOrigStart = histZoomStart;
-            }
-          }, { passive: true });
-
-          cWrap.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 2 && pinchStartDist > 0) {
-              e.preventDefault();
-              const dx = e.touches[0].clientX - e.touches[1].clientX;
-              const dy = e.touches[0].clientY - e.touches[1].clientY;
-              const dist = Math.hypot(dx, dy) || 1;
-              const scale = dist / pinchStartDist;
-              const minSpan = histChartMode === 'hands' ? 0.004 : (histChartMode === 'sessions' ? 0.03 : 0.15);
-              const nextSpan = Math.min(1, Math.max(minSpan, pinchStartSpan / scale));
-              let nextStart = pinchAnchor - nextSpan * pinchCenterRatio;
-              let nextEnd = nextStart + nextSpan;
-              if (nextStart < 0) { nextEnd -= nextStart; nextStart = 0; }
-              if (nextEnd > 1) { nextStart -= (nextEnd - 1); nextEnd = 1; }
-              histZoomStart = Math.max(0, nextStart);
-              histZoomEnd = Math.min(1, nextEnd);
-              histLastDragMoved = true;
-              renderHistoryProfitChart(false);
-            } else if (isTouchPanning && e.touches.length === 1) {
-              e.preventDefault();
-              const dx = e.touches[0].clientX - touchPanX;
-              if (Math.abs(dx) > 5) histLastDragMoved = true;
-              const span = histZoomEnd - histZoomStart;
-              const w = Math.max(1, cWrap.clientWidth);
-              const nextStart = Math.min(Math.max(0, touchOrigStart - (dx / w) * span), 1 - span);
-              histZoomStart = nextStart;
-              histZoomEnd = nextStart + span;
-              renderHistoryProfitChart(false);
-            }
-          }, { passive: false });
-
-          cWrap.addEventListener('touchend', () => {
-            pinchStartDist = 0;
-            isTouchPanning = false;
-          }, { passive: true });
-        }
-
         const closeBtn = document.getElementById('histPopCloseBtn');
         if (closeBtn) {
           closeBtn.addEventListener('click', (e) => {

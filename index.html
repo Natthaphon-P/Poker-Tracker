@@ -5695,10 +5695,11 @@
           <div class="hist-chart-title" id="histChartTitle">Profit across Sessions</div>
           <div class="hist-chart-sub" id="histChartDateRange">-</div>
         </div>
-        <button class="hist-unit-switch" id="histChartUnitToggle" data-unit="MONEY" type="button" title="Toggle Currency / BB" aria-label="Toggle Currency or BB">
-          <span class="hist-unit-switch-knob"></span>
-          <span class="hist-unit-switch-text" id="histChartUnitText">₮</span>
-        </button>
+        <div class="seg-group" id="histChartUnitGroup" role="group" aria-label="Chart unit">
+          <button class="seg-btn active" data-hcunit="MONEY" type="button">₮ USDT</button>
+          <button class="seg-btn" data-hcunit="THB" type="button">฿ THB</button>
+          <button class="seg-btn" data-hcunit="BB" type="button">BB</button>
+        </div>
       </div>
       <div class="hist-chart-controls">
         <div class="hist-chart-modes" id="histChartModeBtns">
@@ -5922,8 +5923,6 @@
           <div class="seg-group" id="themeSelectGroup" style="width:100%;">
             <button class="seg-btn active" data-theme="dark" type="button" style="flex:1;" data-i18n="theme_dark">Dark</button>
             <button class="seg-btn" data-theme="light" type="button" style="flex:1;" data-i18n="theme_light">Light</button>
-            <button class="seg-btn" data-theme="gtavi" type="button" style="flex:1;">GTA VI</button>
-            <button class="seg-btn" data-theme="retro" type="button" style="flex:1;">Retro</button>
           </div>
         </div>
       </div>
@@ -9009,6 +9008,7 @@
         const sign = v < 0 ? '-' : (withSign && v > 0 ? '+' : '');
         const abs = Math.abs(v);
         if (unit === 'BB') return `${sign}${abs.toFixed(1)}BB`;
+        if (unit === 'THB') return `${sign}฿${abs.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
         return `${sign}${cur}${abs.toFixed(2)}`;
       }
 
@@ -9022,6 +9022,8 @@
         const firstDate = chrono[0].date || '';
         const lastDate = chrono[chrono.length - 1].date || '';
         const isBB = histChartUnit === 'BB';
+        const isTHB = histChartUnit === 'THB';
+        const thbMult = isTHB ? (typeof TREND_THB_RATE === 'number' ? TREND_THB_RATE : 34.5) : 1;
 
         if (histChartMode === 'daily') {
           const map = new Map();
@@ -9030,8 +9032,8 @@
             const d = h.date || 'Unknown';
             if (!map.has(d)) map.set(d, { date: d, hands: 0, pl: 0, ev: 0, runPeak: 0, runLow: 0 });
             const rec = map.get(d);
-            const hPL = isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
-            const hEV = isBB ? getHandEvBB(h) : getHandEvPL(h);
+            const hPL = isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0) * thbMult;
+            const hEV = isBB ? getHandEvBB(h) : getHandEvPL(h) * thbMult;
             rec.hands++;
             rec.pl += hPL;
             rec.ev += hEV;
@@ -9076,8 +9078,8 @@
           let cumPL = 0, cumEV = 0;
           for (let i = 0; i < n; i++) {
             const h = chrono[i];
-            cumPL += isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
-            cumEV += isBB ? getHandEvBB(h) : getHandEvPL(h);
+            cumPL += isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0) * thbMult;
+            cumEV += isBB ? getHandEvBB(h) : getHandEvPL(h) * thbMult;
             cumPLArr[i] = cumPL;
             cumEVArr[i] = cumEV;
           }
@@ -9085,7 +9087,8 @@
           const startIdx = Math.max(0, Math.min(n - 1, Math.floor(histZoomStart * n)));
           const endIdx = Math.max(startIdx + 1, Math.min(n, Math.ceil(histZoomEnd * n)));
           const visibleN = endIdx - startIdx;
-          const step = Math.max(1, Math.ceil(visibleN / 700));
+          const maxHandPts = window.innerWidth < 640 ? 160 : 260;
+          const step = Math.max(1, Math.ceil(visibleN / maxHandPts));
 
           const points = startIdx === 0
             ? [{ xLabel: '0', cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }]
@@ -9130,8 +9133,8 @@
               if (run < runLow) runLow = run;
             }
           }
-          const sPL = isBB ? (Number(s.netBB) || 0) : (Number(s.netPL) || 0);
-          const sEV = isBB ? (Number(s.evBB) || 0) : (Number(s.evPL) || 0);
+          const sPL = isBB ? (Number(s.netBB) || 0) : (Number(s.netPL) || 0) * thbMult;
+          const sEV = isBB ? (Number(s.evBB) || 0) : (Number(s.evPL) || 0) * thbMult;
           if (sPL > runPeak) runPeak = sPL;
           if (sPL < runLow) runLow = sPL;
           cumPL += sPL;
@@ -9152,7 +9155,16 @@
             meta: `Session #${idx + 1} • ${formatCpDateTime(s.startTime)}`
           });
         });
-        return { points, totalPL: cumPL, totalEV: cumEV, totalCount: sessions.length, cur, firstDate, lastDate };
+        const maxSessPts = window.innerWidth < 640 ? 160 : 260;
+        let finalPts = points;
+        if (points.length > maxSessPts) {
+          const step = Math.ceil((points.length - 1) / maxSessPts);
+          finalPts = [points[0]];
+          for (let i = 1; i < points.length; i++) {
+            if (i % step === 0 || i === points.length - 1) finalPts.push(points[i]);
+          }
+        }
+        return { points: finalPts, totalPL: cumPL, totalEV: cumEV, totalCount: sessions.length, cur, firstDate, lastDate };
       }
 
       function showHistChartPopover(sliceIdx, slicePoints, cur) {
@@ -9265,9 +9277,10 @@
             label: 'P/L',
             data: plData,
             borderColor: '#22c55e',
-            backgroundColor: '#22c55e',
-            borderWidth: 2,
-            tension: 0,
+            backgroundColor: 'transparent',
+            borderWidth: 2.2,
+            fill: false,
+            tension: 0.15,
             pointRadius: 0,
             pointHitRadius: 10,
             pointHoverRadius: 5,
@@ -9282,9 +9295,10 @@
             label: 'EV P/L',
             data: evData,
             borderColor: '#38bdf8',
-            backgroundColor: '#38bdf8',
+            backgroundColor: 'transparent',
             borderWidth: 2,
-            tension: 0,
+            fill: false,
+            tension: 0.15,
             pointRadius: 0,
             pointHitRadius: 10,
             pointHoverRadius: 5,
@@ -9344,6 +9358,7 @@
                   callback: (val) => {
                     const n = Number(val);
                     if (histChartUnit === 'BB') return `${n}BB`;
+                    if (histChartUnit === 'THB') return `${n < 0 ? '-' : ''}฿${Math.abs(n).toLocaleString()}`;
                     return `${n < 0 ? '-' : ''}${cur}${Math.abs(n)}`;
                   }
                 }
@@ -9355,16 +9370,14 @@
       }
 
       (function bindHistoryChartControls() {
-        const unitBtn = document.getElementById('histChartUnitToggle');
-        const unitTxt = document.getElementById('histChartUnitText');
-        if (unitBtn) {
-          unitBtn.addEventListener('click', () => {
-            histChartUnit = histChartUnit === 'MONEY' ? 'BB' : 'MONEY';
-            unitBtn.dataset.unit = histChartUnit;
-            if (unitTxt) unitTxt.textContent = histChartUnit === 'BB' ? 'BB' : '₮';
+        document.querySelectorAll('#histChartUnitGroup .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#histChartUnitGroup .seg-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            histChartUnit = btn.dataset.hcunit || 'MONEY';
             renderHistoryProfitChart(false);
           });
-        }
+        });
         document.querySelectorAll('#histChartModeBtns .hist-mode-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const targetMode = btn.dataset.hcmode || 'sessions';
@@ -15794,13 +15807,12 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       }
 
       function applyTheme(theme) {
-        currentTheme = (theme === 'light' || theme === 'gtavi' || theme === 'retro') ? theme : 'dark';
+        currentTheme = (theme === 'light') ? 'light' : 'dark';
         localStorage.setItem('np_poker_theme', currentTheme);
         document.body.classList.toggle('theme-light', currentTheme === 'light');
-        document.body.classList.toggle('theme-gtavi', currentTheme === 'gtavi');
-        document.body.classList.toggle('theme-retro', currentTheme === 'retro');
+        document.body.classList.remove('theme-gtavi', 'theme-retro');
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : (currentTheme === 'gtavi' ? '#19092b' : (currentTheme === 'retro' ? '#000080' : '#07131a')));
+        if (metaTheme) metaTheme.setAttribute('content', currentTheme === 'light' ? '#f1f5f9' : '#07131a');
         document.querySelectorAll('#themeSelectGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.theme === currentTheme);
         });

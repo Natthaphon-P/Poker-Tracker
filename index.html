@@ -3489,6 +3489,8 @@
       text-overflow: ellipsis;
     }
 
+    .edit-dirty { border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-soft); }
+    .hand-inline-input { width:72px; height:30px; padding:0 5px; text-align:right; font-size:12.5px; }
   </style>
 </head>
 <body class="page-dashboard">
@@ -3672,15 +3674,15 @@
       </div>
 
       <div class="flt-section">
-        <div class="flt-sec-title"><span>Winloss</span></div>
+        <div class="flt-sec-title"><span>P/L</span></div>
         <div class="flt-row-2">
           <div class="field">
             <label for="fltProfitFrom">From</label>
-            <input class="input" type="number" step="0.01" id="fltProfitFrom" placeholder="Min Winloss" />
+            <input class="input" type="number" step="0.01" id="fltProfitFrom" placeholder="Min P/L" />
           </div>
           <div class="field">
             <label for="fltProfitTo">To</label>
-            <input class="input" type="number" step="0.01" id="fltProfitTo" placeholder="Max Winloss" />
+            <input class="input" type="number" step="0.01" id="fltProfitTo" placeholder="Max P/L" />
           </div>
         </div>
       </div>
@@ -3749,14 +3751,14 @@
         <span class="kpi-sub" id="dashKpiDays">0 days</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Winloss</span>
+        <span class="kpi-label">P/L</span>
         <span class="kpi-value" id="dashKpiNetPL">₮0.00</span>
         <span class="kpi-sub" id="dashKpiNetBB">+0.0 BB</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">EV</span>
         <span class="kpi-value" id="dashKpiEvPL">₮0.00</span>
-        <span class="kpi-sub" id="dashKpiEvDiff">Winloss vs EV: ₮0.00</span>
+        <span class="kpi-sub" id="dashKpiEvDiff">P/L vs EV: ₮0.00</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">BB / 100</span>
@@ -3832,7 +3834,7 @@
             </tr>
             <tr style="background:rgba(255,255,255,0.03);border-top:1px dashed var(--border);border-bottom:1px solid var(--border);">
               <td style="position:static;padding:8px 10px;font-weight:700;white-space:normal;line-height:1.25;">
-                <span id="rbPostLabel">Post-Rake Winloss</span>
+                <span id="rbPostLabel">Post-Rake P/L</span>
                 <span style="display:inline-block;margin-left:4px;padding:1px 5px;border-radius:999px;font-size:9px;font-weight:700;background:rgba(148,163,184,0.14);color:var(--text-secondary);vertical-align:middle;">No RB</span>
               </td>
               <td class="num" id="rbPostBB" style="position:static;text-align:right;padding:8px 6px;font-weight:800;white-space:nowrap;">+0.0</td>
@@ -3874,7 +3876,7 @@
 
     <section class="card">
       <div class="card-header-row">
-        <div class="card-title"><span data-i18n="chart_cum">Cumulative Winloss &amp; EV</span><button class="info-help-btn" data-guide="cum_winloss" type="button" aria-label="Info">?</button></div>
+        <div class="card-title"><span data-i18n="chart_cum">Cumulative P/L &amp; EV</span><button class="info-help-btn" data-guide="cum_winloss" type="button" aria-label="Info">?</button></div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div class="seg-group" id="cumUnitGroup">
             <button class="seg-btn active" data-cum-unit="MONEY" type="button">₮ USDT</button>
@@ -3895,7 +3897,7 @@
     <section class="dash-grid-2">
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title"><span data-i18n="chart_time">Winloss by Time</span><button class="info-help-btn" data-guide="time_bar" type="button" aria-label="Info">?</button></div>
+          <div class="card-title"><span data-i18n="chart_time">P/L by Time</span><button class="info-help-btn" data-guide="time_bar" type="button" aria-label="Info">?</button></div>
           <div class="seg-group" id="timeBarModeGroup">
             <button class="seg-btn active" data-time-mode="DAILY" type="button">Daily</button>
             <button class="seg-btn" data-time-mode="HOURLY" type="button">Hourly (00–23)</button>
@@ -3908,7 +3910,7 @@
 
       <div class="card">
         <div class="card-header-row">
-          <div class="card-title"><span data-i18n="chart_ev">Winloss vs EV</span><button class="info-help-btn" data-guide="ev_comp" type="button" aria-label="Info">?</button></div>
+          <div class="card-title"><span data-i18n="chart_ev">P/L vs EV</span><button class="info-help-btn" data-guide="ev_comp" type="button" aria-label="Info">?</button></div>
           <div class="seg-group" id="evCompModeGroup">
             <button class="seg-btn active" data-ev-mode="OVERALL" type="button">Overall</button>
             <button class="seg-btn" data-ev-mode="STAKES" type="button">By Stakes</button>
@@ -3951,7 +3953,7 @@
     <section class="card">
       <div class="card-header-row">
         <div class="card-title">
-          <span data-i18n="chart_cal">Winloss Calendar</span><button class="info-help-btn" data-guide="winloss_cal" type="button" aria-label="Info">?</button>
+          <span data-i18n="chart_cal">P/L Calendar</span><button class="info-help-btn" data-guide="winloss_cal" type="button" aria-label="Info">?</button>
           <span id="calMonthSummary" style="font-size:12px; font-weight:600; color:var(--text-secondary);"></span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
@@ -3984,7 +3986,7 @@
               <tr id="dashPosHeadRow">
                 <th class="sortable" data-psort="position">Pos <span class="sort-ind"></span></th>
                 <th class="num sortable" data-psort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable active-sort" data-psort="netPL">Winloss <span class="sort-ind">▼</span></th>
+                <th class="num sortable active-sort" data-psort="netPL">P/L <span class="sort-ind">▼</span></th>
                 <th class="num sortable" data-psort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-psort="bb100">BB/100 <span class="sort-ind"></span></th>
                 <th class="num sortable" data-psort="rake">Rake <span class="sort-ind"></span></th>
@@ -4007,7 +4009,7 @@
               <tr id="dashStakesHeadRow">
                 <th class="sortable" data-ksort="stakes">Stakes <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable active-sort" data-ksort="netPL">Winloss <span class="sort-ind">▼</span></th>
+                <th class="num sortable active-sort" data-ksort="netPL">P/L <span class="sort-ind">▼</span></th>
                 <th class="num sortable" data-ksort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="bb100">BB/100 <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ksort="rake">Rake <span class="sort-ind"></span></th>
@@ -4034,6 +4036,16 @@
       <div id="trendPanelDownswing" style="display:none; flex-direction:column; gap:14px; min-width:0; max-width:100%;">
         <!-- 1. Downswing & Recovery KPIs -->
         <div class="kpi-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px;">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="tr_ath">All-Time High (ATH)</span>
+            <span class="kpi-value pos-val" id="trKpiAth">+₮0.00</span>
+            <span class="kpi-sub" id="trKpiAthSub">+0 BB (+0.0 BI)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="tr_current">Current</span>
+            <span class="kpi-value" id="trKpiCurrent">₮0.00</span>
+            <span class="kpi-sub" id="trKpiCurrentSub">0 BB (0.0 BI)</span>
+          </div>
           <div class="kpi-card">
             <span class="kpi-label" data-i18n="tr_max_dd">Max Downswing</span>
             <span class="kpi-value neg-val" id="trKpiMaxDD">0.0 BI</span>
@@ -4120,6 +4132,11 @@
           <button class="seg-btn active" id="trUseActualBtn" type="button">Actual WR</button>
           <button class="seg-btn" id="trUseEvBtn" type="button">EV WR</button>
         </div>
+        <div class="seg-group" id="trRbToggleGroup" title="Include Rakeback BB/100">
+          <button class="seg-btn active" id="trRbOffBtn" data-tr-rb="OFF" type="button">RB: OFF</button>
+          <button class="seg-btn" id="trRbOnBtn" data-tr-rb="ON" type="button">+ RB: ON</button>
+        </div>
+        <span id="trRbBadge" style="font-size:12px; color:var(--text-secondary); font-weight:600;"></span>
       </div>
 
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -4202,7 +4219,7 @@
                 <th>Position</th>
                 <th class="num">Hands (n)</th>
                 <th class="num">VPIP %</th>
-                <th class="num">Winloss</th>
+                <th class="num">P/L</th>
                 <th class="num">EV</th>
                 <th class="num">BB/100</th>
                 <th class="num">EV BB/100</th>
@@ -4249,7 +4266,7 @@
             <span id="leakMatrixNote" style="font-size:12px; font-weight:500; color:var(--text-secondary);">Click any cell to view hands</span>
           </div>
           <div class="seg-group" id="leakMatrixModeGroup">
-            <button class="seg-btn active" data-hm-mode="BB100" type="button">Winloss (BB/100)</button>
+            <button class="seg-btn active" data-hm-mode="BB100" type="button">P/L (BB/100)</button>
             <button class="seg-btn" data-hm-mode="FREQ" type="button">Frequency (VPIP %)</button>
           </div>
         </div>
@@ -4263,7 +4280,7 @@
       <div id="leakPanelRedBlue" style="display:none;">
         <div class="kpi-grid" style="margin-bottom:14px; grid-template-columns: repeat(3, minmax(0, 1fr));">
           <div class="kpi-card">
-            <span class="kpi-label">Total Winloss</span>
+            <span class="kpi-label">Total P/L</span>
             <span class="kpi-value" id="rbTotalVal">₮0.00</span>
             <span class="kpi-sub" id="rbTotalSub">n = 0 hands</span>
           </div>
@@ -4311,7 +4328,7 @@
                     <th>Phase</th>
                     <th class="num">Hands (n)</th>
                     <th class="num">VPIP %</th>
-                    <th class="num">Winloss</th>
+                    <th class="num">P/L</th>
                     <th class="num">BB/100</th>
                   </tr>
                 </thead>
@@ -4347,7 +4364,7 @@
                   <th>Time Window</th>
                   <th class="num">Hands (n)</th>
                   <th class="num">VPIP %</th>
-                  <th class="num">Winloss</th>
+                  <th class="num">P/L</th>
                   <th class="num">BB/100</th>
                 </tr>
               </thead>
@@ -4374,7 +4391,7 @@
                   <th class="num">VPIP %</th>
                   <th class="num">PFR %</th>
                   <th class="num">3-Bet %</th>
-                  <th class="num">Winloss</th>
+                  <th class="num">P/L</th>
                   <th class="num">BB/100</th>
                   <th class="num">EV BB/100</th>
                 </tr>
@@ -4439,7 +4456,7 @@
           <span class="kpi-label" data-i18n="br_poker_wl">Net Profit (+RB)</span>
           <span class="kpi-value" id="brKpiPoker">₮0.00</span>
           <div id="brKpiHands" style="margin-top:6px;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">
-            <div style="display:flex;justify-content:space-between;gap:6px;"><span>Winloss</span><span>₮0.00</span></div>
+            <div style="display:flex;justify-content:space-between;gap:6px;"><span>P/L</span><span>₮0.00</span></div>
             <div style="display:flex;justify-content:space-between;gap:6px;"><span>Rakeback</span><span>+₮0.00</span></div>
             <div style="display:flex;justify-content:space-between;gap:6px;"><span>Bonus</span><span>+₮0.00</span></div>
           </div>
@@ -4743,14 +4760,14 @@
         <span class="kpi-sub" id="kpiDays">0 days</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Winloss</span>
+        <span class="kpi-label">P/L</span>
         <span class="kpi-value" id="kpiNetPL">₮0.00</span>
         <span class="kpi-sub" id="kpiNetBB">+0.0 BB</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">EV</span>
         <span class="kpi-value" id="kpiEvPL">₮0.00</span>
-        <span class="kpi-sub" id="kpiEvDiff">Winloss vs EV: ₮0.00</span>
+        <span class="kpi-sub" id="kpiEvDiff">P/L vs EV: ₮0.00</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">BB / 100</span>
@@ -4787,7 +4804,7 @@
               <tr id="dailyHeadRow">
                 <th class="sortable active-sort" data-dsort="date">Date <span class="sort-ind">▼</span></th>
                 <th class="num sortable" data-dsort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable" data-dsort="netPL">Winloss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-dsort="netPL">P/L <span class="sort-ind"></span></th>
                 <th class="num sortable" data-dsort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-dsort="netBB">BB <span class="sort-ind"></span></th>
                 <th class="num sortable" data-dsort="bb100">BB/100 <span class="sort-ind"></span></th>
@@ -4810,7 +4827,7 @@
                 <th class="sortable" data-ssort="stakes">Stakes <span class="sort-ind"></span></th>
                 <th class="sortable" data-ssort="firstId">Hand ID Range <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="hands">Hands <span class="sort-ind"></span></th>
-                <th class="num sortable" data-ssort="netPL">Winloss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-ssort="netPL">P/L <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="netBB">BB <span class="sort-ind"></span></th>
                 <th class="num sortable" data-ssort="bb100">BB/100 <span class="sort-ind"></span></th>
@@ -4838,6 +4855,7 @@
               <span id="sessionFilterLabel"></span>
               <button type="button" id="clearSessionFilterBtn" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;">&times;</button>
             </span>
+            <button class="btn btn-sm btn-primary batch-save-hands-btn" id="handsSaveAllBtn" type="button" style="display:none;">Save Changes (0)</button>
           </div>
           <div class="pagination">
             <span id="pageInfo">Page 1/1 (0 hands)</span>
@@ -4855,7 +4873,7 @@
                 <th class="sortable" data-hsort="stakes">Stakes <span class="sort-ind"></span></th>
                 <th class="sortable" data-hsort="position">Pos <span class="sort-ind"></span></th>
                 <th class="sortable" data-hsort="heroCards">Hero Cards <span class="sort-ind"></span></th>
-                <th class="num sortable" data-hsort="netPL">Winloss <span class="sort-ind"></span></th>
+                <th class="num sortable" data-hsort="netPL">P/L <span class="sort-ind"></span></th>
                 <th class="num sortable" data-hsort="evPL">EV <span class="sort-ind"></span></th>
                 <th class="num sortable" data-hsort="netBB">BB <span class="sort-ind"></span></th>
                 <th class="num sortable" data-hsort="rake">Rake <span class="sort-ind"></span></th>
@@ -4879,6 +4897,7 @@
               <option value="VERIFIED">Verified / Edited</option>
               <option value="SPLASH_EST">Splash (Estimated)</option>
             </select>
+            <button class="btn btn-sm btn-primary batch-save-hands-btn" id="auditSaveAllBtn" type="button" style="display:none;">Save Changes (0)</button>
           </div>
           <span id="auditSummaryText" style="font-size:12px; color:var(--text-secondary);"></span>
         </div>
@@ -4892,7 +4911,7 @@
                 <th>Status</th>
                 <th>Risk Flags</th>
                 <th>Details / Trigger Line</th>
-                <th class="num">Winloss</th>
+                <th class="num">P/L</th>
                 <th class="num">EV</th>
                 <th class="num">Splash</th>
                 <th style="text-align:center;">Action</th>
@@ -6750,7 +6769,7 @@
           <div class="hd-tags-row">
             <span style="color:var(--text-muted); font-weight:700;">Hero:</span>
             ${renderMiniCards(hand.heroCards, 0)}
-            <span class="hd-tag-pill">Winloss: <strong class="${plClass}">${plSign}${cur}${Math.abs(hand.netPL).toFixed(2)} (${bbSign}${hand.netBB.toFixed(1)}BB)</strong></span>
+            <span class="hd-tag-pill">P/L: <strong class="${plClass}">${plSign}${cur}${Math.abs(hand.netPL).toFixed(2)} (${bbSign}${hand.netBB.toFixed(1)}BB)</strong></span>
             ${Math.abs(evPL - hand.netPL) >= 0.01 ? `<span class="hd-tag-pill">EV: <strong>${formatMoney(evPL, cur)}</strong></span>` : ''}
             ${splashDropped > 0 || splashAmt > 0 ? `<span class="splash-badge">Mega Splash ${cur}${(splashDropped || splashAmt).toFixed(2)}</span>` : ''}
           </div>
@@ -7956,7 +7975,7 @@
         evEl.textContent = formatMoney(evPL, currency);
         evEl.className = 'kpi-value ' + (evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : '');
         const diffEl = document.getElementById('kpiEvDiff');
-        diffEl.textContent = `Winloss vs EV: ${formatMoney(evDiff, currency)}`;
+        diffEl.textContent = `P/L vs EV: ${formatMoney(evDiff, currency)}`;
         diffEl.style.color = '#facc15';
 
         const bb100El = document.getElementById('kpiBB100');
@@ -8000,86 +8019,178 @@
         } else {
           renderAuditTab(flaggedAll);
         }
+        updateBatchSaveButtons();
       }
 
-      async function updateEvForHand(hand, newEvVal) {
-        if (!hand.streetsJson && !hand.streets && hasRemoteBackend) {
-          hand.streetsJson = await runGas('getHandDetail', hand.handId);
-        }
-        let streets = {};
-        try {
-          streets = hand.streets || JSON.parse(hand.streetsJson || '{}');
-        } catch (_) {
-          streets = {};
+      const pendingHandEdits = new Map(); // handId -> { hand, evVal, splashVal }
+
+      function updateBatchSaveButtons() {
+        const count = pendingHandEdits.size;
+        document.querySelectorAll('.batch-save-hands-btn').forEach(btn => {
+          btn.style.display = count > 0 ? 'inline-flex' : 'none';
+          if (!btn.disabled) btn.textContent = `Save Changes (${count})`;
+        });
+      }
+
+      function markHandEdit(hand, evVal, splashVal, trEl) {
+        const hid = String(hand.handId);
+        const origEv = round2(getHandEvPL(hand));
+        const origSp = round2(Number(hand.splash) || 0);
+        const curEv = round2(parseFloat(evVal) || 0);
+        const curSp = round2(parseFloat(splashVal) || 0);
+        const evChanged = Math.abs(curEv - origEv) > 0.0001;
+        const spChanged = Math.abs(curSp - origSp) > 0.0001;
+
+        if (trEl) {
+          const evInp = trEl.querySelector('.inline-ev-input, .audit-ev-input');
+          const spInp = trEl.querySelector('.inline-splash-input, .audit-splash-input');
+          if (evInp) evInp.classList.toggle('edit-dirty', evChanged);
+          if (spInp) spInp.classList.toggle('edit-dirty', spChanged);
         }
 
-        const newEv = round2(parseFloat(newEvVal) || 0);
-        hand.evPL = newEv;
-        hand.evBB = hand.bbSize > 0 ? round2(newEv / hand.bbSize) : 0;
-        streets.evPL = newEv;
-        streets.evBB = hand.evBB;
-        streets.auditVerified = true;
-        streets.auditVerifiedAt = new Date().toISOString();
+        if (evChanged || spChanged) {
+          pendingHandEdits.set(hid, { hand, evVal: curEv, splashVal: curSp });
+        } else {
+          pendingHandEdits.delete(hid);
+        }
+        updateBatchSaveButtons();
+      }
+
+      function applyEditsToHandLocal(hand, evVal, splashVal) {
+        const nowIso = new Date().toISOString();
+        let streets = null;
+        if (hand.streets || hand.streetsJson) {
+          try {
+            streets = hand.streets || JSON.parse(hand.streetsJson || '{}');
+          } catch (_) {
+            streets = null;
+          }
+        }
+
+        if (evVal !== undefined && evVal !== null && evVal !== '') {
+          const newEv = round2(parseFloat(evVal) || 0);
+          hand.evPL = newEv;
+          hand.evBB = hand.bbSize > 0 ? round2(newEv / hand.bbSize) : 0;
+          if (streets) {
+            streets.evPL = newEv;
+            streets.evBB = hand.evBB;
+          }
+        }
+
+        if (splashVal !== undefined && splashVal !== null && splashVal !== '') {
+          const newSplash = round2(parseFloat(splashVal) || 0);
+          const oldSplash = Number(hand.splash) || 0;
+          const diff = round2(newSplash - oldSplash);
+          hand.splash = newSplash;
+          hand.collected = round2((Number(hand.collected) || 0) + diff);
+          hand.netPL = round2(hand.collected - (Number(hand.invested) || 0));
+          hand.netBB = hand.bbSize > 0 ? round2(hand.netPL / hand.bbSize) : 0;
+          if (streets) {
+            streets.splash = newSplash;
+          }
+        }
+
         hand.auditVerified = true;
-        hand.auditVerifiedAt = streets.auditVerifiedAt;
+        hand.auditVerifiedAt = nowIso;
         hand._auditCache = null;
-        hand.streetsJson = JSON.stringify(streets);
+        if (streets) {
+          streets.auditVerified = true;
+          streets.auditVerifiedAt = nowIso;
+          hand.streets = streets;
+          hand.streetsJson = JSON.stringify(streets);
+        }
+      }
+
+      async function saveHandsEditsBatch(edits) {
+        if (!edits || !edits.length) return;
+        const payload = edits.map(({ hand, evVal, splashVal }) => {
+          applyEditsToHandLocal(hand, evVal, splashVal);
+          return {
+            handId: hand.handId,
+            invested: hand.invested,
+            collected: hand.collected,
+            netPL: hand.netPL,
+            netBB: hand.netBB,
+            evPL: hand.evPL,
+            evBB: hand.evBB,
+            rake: hand.rake,
+            splash: hand.splash,
+            board: hand.board || '',
+            auditVerified: true,
+            auditVerifiedAt: hand.auditVerifiedAt,
+            streetsJson: hand.streetsJson || ''
+          };
+        });
 
         if (!hasRemoteBackend) {
           saveLocalDb(allHands);
         } else {
-          await runGas('updateHandRecord', hand);
-          const curCache = await readIdbCache();
-          const newMeta = await runGas('getHandsMeta');
-          await writeIdbCache({
-            hands: allHands,
-            totalHands: allHands.length,
-            mutateVersion: (newMeta && newMeta.mutateVersion) ? String(newMeta.mutateVersion) : (curCache ? curCache.mutateVersion : '1'),
-            cachedAt: Date.now()
-          });
+          let newMutateVer = '';
+          try {
+            const res = await runGas('updateHandsBatch', payload);
+            if (res && res.mutateVersion) newMutateVer = String(res.mutateVersion);
+          } catch (batchErr) {
+            // Fallback for older Code.gs deployment without updateHandsBatch
+            if (String(batchErr && batchErr.message || '').includes('Unknown action')) {
+              for (let i = 0; i < edits.length; i++) {
+                const h = edits[i].hand;
+                if (!h.streetsJson && !h.streets) {
+                  try { h.streetsJson = await runGas('getHandDetail', h.handId); } catch (_) {}
+                  applyEditsToHandLocal(h, edits[i].evVal, edits[i].splashVal);
+                }
+                const r = await runGas('updateHandRecord', h);
+                if (r && r.mutateVersion) newMutateVer = String(r.mutateVersion);
+              }
+            } else {
+              throw batchErr;
+            }
+          }
+
+          // Update IndexedDB cache in background without blocking UI
+          (async () => {
+            try {
+              const curCache = await readIdbCache();
+              await writeIdbCache({
+                hands: allHands,
+                totalHands: allHands.length,
+                mutateVersion: newMutateVer || (curCache ? curCache.mutateVersion : String(Date.now())),
+                cachedAt: Date.now()
+              });
+            } catch (_) {}
+          })();
         }
+
+        edits.forEach(({ hand }) => pendingHandEdits.delete(String(hand.handId)));
+        updateBatchSaveButtons();
+      }
+
+      document.querySelectorAll('.batch-save-hands-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const edits = Array.from(pendingHandEdits.values());
+          if (!edits.length) return;
+          document.querySelectorAll('.batch-save-hands-btn').forEach(b => {
+            b.disabled = true;
+            b.textContent = `Saving ${edits.length}...`;
+          });
+          try {
+            await saveHandsEditsBatch(edits);
+            applyFilters();
+            showToast(`Saved ${edits.length} hand${edits.length > 1 ? 's' : ''}`);
+          } catch (err) {
+            showToast('Save failed: ' + (err.message || err));
+          } finally {
+            document.querySelectorAll('.batch-save-hands-btn').forEach(b => { b.disabled = false; });
+            updateBatchSaveButtons();
+          }
+        });
+      });
+
+      async function updateEvForHand(hand, newEvVal) {
+        await saveHandsEditsBatch([{ hand, evVal: newEvVal }]);
       }
 
       async function updateSplashForHand(hand, newSplashVal) {
-        if (!hand.streetsJson && !hand.streets && hasRemoteBackend) {
-          hand.streetsJson = await runGas('getHandDetail', hand.handId);
-        }
-        let streets = {};
-        try {
-          streets = hand.streets || JSON.parse(hand.streetsJson || '{}');
-        } catch (_) {
-          streets = {};
-        }
-
-        const newSplash = round2(parseFloat(newSplashVal) || 0);
-        const oldSplash = Number(hand.splash) || 0;
-        const diff = round2(newSplash - oldSplash);
-
-        hand.splash = newSplash;
-        hand.collected = round2((Number(hand.collected) || 0) + diff);
-        hand.netPL = round2(hand.collected - (Number(hand.invested) || 0));
-        hand.netBB = hand.bbSize > 0 ? round2(hand.netPL / hand.bbSize) : 0;
-        streets.splash = newSplash;
-        streets.auditVerified = true;
-        streets.auditVerifiedAt = new Date().toISOString();
-        hand.auditVerified = true;
-        hand.auditVerifiedAt = streets.auditVerifiedAt;
-        hand._auditCache = null;
-        hand.streetsJson = JSON.stringify(streets);
-
-        if (!hasRemoteBackend) {
-          saveLocalDb(allHands);
-        } else {
-          await runGas('updateHandRecord', hand);
-          const curCache = await readIdbCache();
-          const newMeta = await runGas('getHandsMeta');
-          await writeIdbCache({
-            hands: allHands,
-            totalHands: allHands.length,
-            mutateVersion: (newMeta && newMeta.mutateVersion) ? String(newMeta.mutateVersion) : (curCache ? curCache.mutateVersion : '1'),
-            cachedAt: Date.now()
-          });
-        }
+        await saveHandsEditsBatch([{ hand, splashVal: newSplashVal }]);
       }
 
       function renderAuditTab(flaggedAll) {
@@ -8154,16 +8265,31 @@
           const evInp = tr.querySelector('.audit-ev-input');
           const viewBtn = tr.querySelector('.audit-view-btn');
 
+          const existingEdit = pendingHandEdits.get(hid);
+          if (existingEdit) {
+            if (evInp) evInp.value = Number(existingEdit.evVal).toFixed(2);
+            if (inp) inp.value = Number(existingEdit.splashVal).toFixed(2);
+            markHandEdit(hand, evInp ? evInp.value : getHandEvPL(hand), inp ? inp.value : hand.splash, tr);
+          }
+
+          if (evInp) {
+            evInp.addEventListener('input', () => markHandEdit(hand, evInp.value, inp ? inp.value : hand.splash, tr));
+          }
+          if (inp) {
+            inp.addEventListener('input', () => markHandEdit(hand, evInp ? evInp.value : getHandEvPL(hand), inp.value, tr));
+          }
+
           if (saveBtn && inp) {
             saveBtn.addEventListener('click', async (e) => {
               e.stopPropagation();
               saveBtn.disabled = true;
               saveBtn.textContent = '...';
               try {
-                if (evInp) {
-                  await updateEvForHand(hand, evInp.value);
-                }
-                await updateSplashForHand(hand, inp.value);
+                await saveHandsEditsBatch([{
+                  hand,
+                  evVal: evInp ? evInp.value : undefined,
+                  splashVal: inp.value
+                }]);
                 applyFilters();
                 showToast(`Saved EV & Splash for #${hand.handId}`);
               } catch (err) {
@@ -8395,32 +8521,82 @@
         const slice = sourceHands.slice(start, start + PAGE_SIZE);
 
         handsTableBody.innerHTML = slice.map((h, idx) => {
+          const hid = String(h.handId);
+          const pending = pendingHandEdits.get(hid);
           const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
-          const evPL = getHandEvPL(h);
+          const evPL = pending ? Number(pending.evVal) : getHandEvPL(h);
           const evCls = evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : 'zero-val';
+          const cur = escapeHtml(h.currency || '₮');
+          const spVal = pending ? Number(pending.splashVal).toFixed(2) : (Number(h.splash) || 0).toFixed(2);
           return `
-            <tr class="clickable" data-idx="${start + idx}">
+            <tr class="clickable" data-idx="${start + idx}" data-hand-id="${escapeHtml(hid)}">
               <td>${escapeHtml(h.timestamp.slice(0, 16))}</td>
-              <td style="color:var(--text-secondary);">#${escapeHtml(h.handId)}</td>
+              <td style="color:var(--text-secondary);">#${escapeHtml(hid)}</td>
               <td>${escapeHtml(h.stakes)}</td>
               <td>${h.position ? `<span class="pos-badge">${escapeHtml(h.position)}</span>` : '-'}</td>
               <td>${renderCardsHtml(h.heroCards)}</td>
               <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
-              <td class="num ${evCls}">${formatMoney(evPL, h.currency || '₮')}</td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-ev-input hand-inline-input ${evCls}" type="number" step="0.01" value="${evPL.toFixed(2)}" />
+                </div>
+              </td>
               <td class="num ${plCls}">${h.netBB > 0 ? '+' : ''}${h.netBB.toFixed(1)}</td>
-              <td class="num ${(Number(h.rake) || 0) > 0 ? 'rake-val' : 'zero-val'}">${escapeHtml(h.currency || '₮')}${(Number(h.rake) || 0).toFixed(2)}</td>
-              <td class="num">${(Number(h.splash) || 0) > 0 ? `<span class="splash-badge">+${escapeHtml(h.currency || '₮')}${Number(h.splash).toFixed(2)}</span>` : '<span style="color:var(--text-muted);">-</span>'}</td>
+              <td class="num ${(Number(h.rake) || 0) > 0 ? 'rake-val' : 'zero-val'}">${cur}${(Number(h.rake) || 0).toFixed(2)}</td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-splash-input hand-inline-input" type="number" step="0.01" value="${spVal}" />
+                </div>
+              </td>
               <td style="text-align:center;">
-                <button class="btn btn-sm btn-primary view-hand-btn" type="button">View</button>
+                <div style="display:inline-flex; align-items:center; gap:4px;">
+                  <button class="btn btn-sm inline-save-btn" type="button">Save</button>
+                  <button class="btn btn-sm btn-primary view-hand-btn" type="button">View</button>
+                </div>
               </td>
             </tr>
           `;
         }).join('');
 
         handsTableBody.querySelectorAll('tr[data-idx]').forEach(tr => {
+          const hand = sourceHands[parseInt(tr.dataset.idx, 10)];
+          if (!hand) return;
+          const hid = String(hand.handId);
+          const evInp = tr.querySelector('.inline-ev-input');
+          const spInp = tr.querySelector('.inline-splash-input');
+          const saveBtn = tr.querySelector('.inline-save-btn');
+
+          if (pendingHandEdits.has(hid)) {
+            markHandEdit(hand, evInp.value, spInp.value, tr);
+          }
+
+          [evInp, spInp].forEach(el => {
+            if (!el) return;
+            el.addEventListener('click', e => e.stopPropagation());
+            el.addEventListener('input', () => markHandEdit(hand, evInp.value, spInp.value, tr));
+          });
+
+          if (saveBtn) {
+            saveBtn.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              saveBtn.disabled = true;
+              saveBtn.textContent = '...';
+              try {
+                await saveHandsEditsBatch([{ hand, evVal: evInp.value, splashVal: spInp.value }]);
+                applyFilters();
+                showToast(`Saved EV & Splash for #${hand.handId}`);
+              } catch (err) {
+                showToast('Save failed: ' + (err.message || err));
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Save';
+              }
+            });
+          }
+
           tr.addEventListener('click', () => {
-            const hand = sourceHands[parseInt(tr.dataset.idx, 10)];
-            if (hand) openHandModal(hand);
+            openHandModal(hand);
           });
         });
       }
@@ -8502,6 +8678,8 @@
             bodyObj.batch = arg;
           } else if (fnName === 'updateHandRecord') {
             bodyObj.hand = arg;
+          } else if (fnName === 'updateHandsBatch') {
+            bodyObj.hands = arg;
           } else if (fnName === 'saveBankrollTxsBatch') {
             bodyObj.txs = arg;
           } else if (fnName === 'deleteBankrollTx') {
@@ -9058,7 +9236,7 @@
           const postBBEl = document.getElementById('rbPostBB');
           const postAmtEl = document.getElementById('rbPostAmt');
           if (postLbl && postBBEl && postAmtEl) {
-            postLbl.textContent = rakeCardBasis === 'EV' ? 'Post-Rake EV' : 'Post-Rake Winloss';
+            postLbl.textContent = rakeCardBasis === 'EV' ? 'Post-Rake EV' : 'Post-Rake P/L';
             postBBEl.textContent = fmtBB100(postRakeTotalBB100);
             postBBEl.className = 'num ' + (postRakeTotalBB100 >= 0 ? 'pos-val' : 'neg-val');
             postAmtEl.textContent = formatMoney(postRakeTotalAmt, cur);
@@ -9099,7 +9277,7 @@
         evEl.textContent = formatMoney(evPL, cur);
         evEl.className = 'kpi-value ' + (evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : '');
         const diffEl = document.getElementById('dashKpiEvDiff');
-        diffEl.textContent = `Winloss vs EV: ${formatMoney(evDiff, cur)}`;
+        diffEl.textContent = `P/L vs EV: ${formatMoney(evDiff, cur)}`;
         diffEl.style.color = '#facc15';
 
         const bbEl = document.getElementById('dashKpiBB100');
@@ -9163,7 +9341,7 @@
         }
 
         const datasets = [{
-          label: isBB ? 'Winloss (BB)' : `Winloss (${cur})`,
+          label: isBB ? 'P/L (BB)' : `P/L (${cur})`,
           data: actualPts,
           borderColor: '#22c55e',
           backgroundColor: 'rgba(34, 197, 94, 0.12)',
@@ -9496,7 +9674,7 @@
           data: {
             labels,
             datasets: [{
-              label: `Winloss (${cur})`,
+              label: `P/L (${cur})`,
               data: vals,
               backgroundColor: bgColors,
               borderColor: bdColors,
@@ -9571,7 +9749,7 @@
             labels,
             datasets: [
               {
-                label: 'Winloss',
+                label: 'P/L',
                 data: actualArr,
                 backgroundColor: 'rgba(34, 197, 94, 0.78)',
                 borderColor: '#22c55e',
@@ -9587,7 +9765,7 @@
                 borderRadius: 4
               },
               {
-                label: 'EV Diff (Winloss - EV)',
+                label: 'EV Diff (P/L - EV)',
                 data: diffArr,
                 backgroundColor: 'rgba(250, 204, 21, 0.78)',
                 borderColor: '#eab308',
@@ -9797,13 +9975,14 @@
       let trendChartInst = null;
       let trendInitialized = false;
       let trendPreferEv = false;
+      let trendIncludeRb = localStorage.getItem('np_poker_tr_inc_rb') === '1';
       let trendSampleHands = 50000;
 
       function computeHistoryStatsForTrend() {
         const src = dashFilteredHands.length ? dashFilteredHands : allHands;
         const n = src.length;
         if (!n) {
-          return { n: 0, days: 0, handsPerDay: 0, wrBB100: 5.0, evWrBB100: 5.0, stdBB100: 85, bbSize: 0.05 };
+          return { n: 0, days: 0, handsPerDay: 0, wrBB100: 5.0, evWrBB100: 5.0, rbBB100: 0, stdBB100: 85, bbSize: 0.05 };
         }
 
         let sumBB = 0, sumEvBB = 0, sumBbSize = 0, bbCount = 0;
@@ -9858,9 +10037,23 @@
         });
         const totalHrs = activeMs / 3600000;
         const handsPerHour = totalHrs > 0.1 ? Math.round(n / totalHrs) : 250;
+        let rbAmt = 0;
+        try {
+          const brState = loadBankrollState();
+          const df = (sharedFilter && sharedFilter.dateFrom) || '';
+          const dt = (sharedFilter && sharedFilter.dateTo) || '';
+          (brState.txs || []).forEach(tx => {
+            if (tx.type === 'DEPOSIT' || tx.type === 'WITHDRAW' || tx.type === 'ADJUST') return;
+            if (df && tx.date && tx.date < df) return;
+            if (dt && tx.date && tx.date > dt) return;
+            rbAmt += Number(tx.amount) || 0;
+          });
+        } catch (_) {}
+        const rbBB = avgBbSize > 0 ? (rbAmt / avgBbSize) : 0;
+        const rbBB100 = n > 0 ? round2((rbBB / n) * 100) : 0;
         const days = Math.max(1, daysSet.size);
         const handsPerDay = Math.round(n / days);
-        return { n, days, handsPerDay, handsPerHour, wrBB100, evWrBB100, stdBB100, bbSize: avgBbSize };
+        return { n, days, handsPerDay, handsPerHour, wrBB100, evWrBB100, rbBB100, stdBB100, bbSize: avgBbSize };
       }
 
       function syncTrendFromHistory(force, preferEv) {
@@ -9893,7 +10086,21 @@
 
       function runTrendSimulation() {
         const stats = computeHistoryStatsForTrend();
-        const effWr = trendPreferEv ? stats.evWrBB100 : stats.wrBB100;
+        const baseWr = trendPreferEv ? stats.evWrBB100 : stats.wrBB100;
+        const rbAdd = trendIncludeRb ? (stats.rbBB100 || 0) : 0;
+        const effWr = round2(baseWr + rbAdd);
+        const rbBadgeEl = document.getElementById('trRbBadge');
+        if (rbBadgeEl) {
+          const rbVal = Number(stats.rbBB100) || 0;
+          rbBadgeEl.textContent = `(${rbVal >= 0 ? '+' : ''}${rbVal.toFixed(2)} BB/100)`;
+          rbBadgeEl.style.color = trendIncludeRb ? 'var(--green)' : 'var(--text-secondary)';
+        }
+        const rbOnBtn = document.getElementById('trRbOnBtn');
+        const rbOffBtn = document.getElementById('trRbOffBtn');
+        if (rbOnBtn && rbOffBtn) {
+          rbOnBtn.classList.toggle('active', trendIncludeRb);
+          rbOffBtn.classList.toggle('active', !trendIncludeRb);
+        }
         const std100 = stats.stdBB100;
         const totalHands = trendSampleHands;
         const bbSize = getSelectedTrendBbSize(stats.bbSize);
@@ -9968,7 +10175,8 @@
         document.getElementById('trSumHands').textContent = totalHands >= 1000
           ? `${(totalHands / 1000).toFixed(totalHands % 1000 === 0 ? 0 : 1)}k`
           : totalHands.toLocaleString();
-        document.getElementById('trSumWrLabel').textContent = trendPreferEv ? 'BB/100 (EV WR)' : 'BB/100 (Actual WR)';
+        const wrBaseLbl = trendPreferEv ? 'EV WR' : 'Actual WR';
+        document.getElementById('trSumWrLabel').textContent = trendIncludeRb ? `BB/100 (${wrBaseLbl} + RB)` : `BB/100 (${wrBaseLbl})`;
 
         const sumWrEl = document.getElementById('trSumWR');
         sumWrEl.textContent = `${effWr >= 0 ? '+' : ''}${effWr.toFixed(2)}`;
@@ -10119,6 +10327,16 @@
         syncTrendFromHistory(true, true);
         runTrendSimulation();
       });
+      document.querySelectorAll('#trRbToggleGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          trendIncludeRb = (btn.dataset.trRb === 'ON');
+          localStorage.setItem('np_poker_tr_inc_rb', trendIncludeRb ? '1' : '0');
+          document.querySelectorAll('#trRbToggleGroup .seg-btn').forEach(b => {
+            b.classList.toggle('active', (b.dataset.trRb === 'ON') === trendIncludeRb);
+          });
+          runTrendSimulation();
+        });
+      });
       document.querySelectorAll('.tr-sample-chip').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tr-sample-chip').forEach(b => b.classList.remove('active'));
@@ -10167,6 +10385,7 @@
 
         let cumBB = 0, cumBI = 0, cumMoney = 0, cumEvBB = 0, cumEvMoney = 0;
         let peakBB = 0, peakBI = 0, peakMoney = 0, peakIdx = 0;
+        let athBB = 0, athBI = 0, athMoney = 0;
         let maxDdBB = 0, maxDdBI = 0, maxDdMoney = 0;
         let maxDdMoneyBI = 0;
         let longestRec = 0, curStretch = 0;
@@ -10201,6 +10420,8 @@
           cumMoney += pl;
           cumEvBB += evb;
           cumEvMoney += evp;
+          if (cumMoney > athMoney) athMoney = cumMoney;
+          if (cumBB > athBB) { athBB = cumBB; athBI = cumBI; }
 
           const curTrack = useMoneyMode ? cumMoney : cumBB;
           if (curTrack >= peakTrack - 1e-6) {
@@ -10309,6 +10530,35 @@
         const winDays = daysArr.filter(v => v > 0).length;
         const winDayPct = daysArr.length ? (winDays / daysArr.length) * 100 : 0;
 
+        const athEl = document.getElementById('trKpiAth');
+        const athSubEl = document.getElementById('trKpiAthSub');
+        if (athEl) {
+          athEl.textContent = useMoneyMode
+            ? formatMoney(athMoney, cur)
+            : `${athBB >= 0 ? '+' : ''}${Math.round(athBB).toLocaleString()} BB`;
+          athEl.className = 'kpi-value ' + ((useMoneyMode ? athMoney : athBB) > 0 ? 'pos-val' : '');
+        }
+        if (athSubEl) {
+          athSubEl.textContent = useMoneyMode
+            ? `${athBB >= 0 ? '+' : ''}${Math.round(athBB).toLocaleString()} BB (${athBI >= 0 ? '+' : ''}${athBI.toFixed(1)} BI)`
+            : `${formatMoney(athMoney, cur)} (${athBI >= 0 ? '+' : ''}${athBI.toFixed(1)} BI)`;
+        }
+
+        const curValEl = document.getElementById('trKpiCurrent');
+        const curValSubEl = document.getElementById('trKpiCurrentSub');
+        if (curValEl) {
+          curValEl.textContent = useMoneyMode
+            ? formatMoney(cumMoney, cur)
+            : `${cumBB >= 0 ? '+' : ''}${Math.round(cumBB).toLocaleString()} BB`;
+          const curPrimary = useMoneyMode ? cumMoney : cumBB;
+          curValEl.className = 'kpi-value ' + (curPrimary > 0 ? 'pos-val' : curPrimary < 0 ? 'neg-val' : '');
+        }
+        if (curValSubEl) {
+          curValSubEl.textContent = useMoneyMode
+            ? `${cumBB >= 0 ? '+' : ''}${Math.round(cumBB).toLocaleString()} BB (${cumBI >= 0 ? '+' : ''}${cumBI.toFixed(1)} BI)`
+            : `${formatMoney(cumMoney, cur)} (${cumBI >= 0 ? '+' : ''}${cumBI.toFixed(1)} BI)`;
+        }
+
         const maxDdEl = document.getElementById('trKpiMaxDD');
         const maxDdSubEl = document.getElementById('trKpiMaxDDSub');
         if (maxDdEl) {
@@ -10385,7 +10635,7 @@
                   tension: 0.05
                 },
                 {
-                  label: isBB ? 'Winloss (BB)' : `Winloss (${cur})`,
+                  label: isBB ? 'P/L (BB)' : `P/L (${cur})`,
                   data: wlPts,
                   borderColor: '#22c55e',
                   backgroundColor: 'rgba(244, 63, 94, 0.22)',
@@ -10769,7 +11019,7 @@
                 labels: wkLabels,
                 datasets: [
                   {
-                    label: trendWeeklyUnit === 'BB' ? 'Winloss (BB)' : `Winloss (${cur})`,
+                    label: trendWeeklyUnit === 'BB' ? 'P/L (BB)' : `P/L (${cur})`,
                     data: wkVal,
                     backgroundColor: wkColors,
                     borderRadius: 4,
@@ -11646,12 +11896,12 @@
             handModalBody.innerHTML = `
               <div class="hd-tags-row">
                 <span class="hd-tag-pill">VPIP: <strong>${freq.toFixed(1)}%</strong></span>
-                <span class="hd-tag-pill">Winloss: <strong class="${st.netPL >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(st.netPL, cur)}</strong></span>
+                <span class="hd-tag-pill">P/L: <strong class="${st.netPL >= 0 ? 'pos-val' : 'neg-val'}">${formatMoney(st.netPL, cur)}</strong></span>
                 <span class="hd-tag-pill">BB/100: <strong class="${bb100 >= 0 ? 'pos-val' : 'neg-val'}">${bb100 >= 0 ? '+' : ''}${bb100.toFixed(1)}</strong></span>
               </div>
               <div class="table-wrap">
                 <table style="min-width:0;">
-                  <thead><tr><th>Date</th><th>Pos</th><th>Cards</th><th class="num">Winloss</th><th class="num">BB</th></tr></thead>
+                  <thead><tr><th>Date</th><th>Pos</th><th>Cards</th><th class="num">P/L</th><th class="num">BB</th></tr></thead>
                   <tbody>
                     ${sortedList.map((hh, idx) => `
                       <tr class="clickable hm-drill-row" data-hidx="${idx}">
@@ -11742,7 +11992,7 @@
         if (hands.length > 0) {
           const isTh = currentLang === 'th';
           let diagTitle = isTh ? 'สมดุลระหว่าง Showdown และ Non-Showdown ดีแล้ว' : 'Balanced Showdown & Non-Showdown Profile';
-          let diagDesc = isTh ? 'เส้นทั้งสองฝั่งเคลื่อนไหวสอดคล้องกับ Winloss รวมของคุณได้ดี' : 'Both lines are tracking reasonably relative to your total winrate.';
+          let diagDesc = isTh ? 'เส้นทั้งสองฝั่งเคลื่อนไหวสอดคล้องกับ P/L รวมของคุณได้ดี' : 'Both lines are tracking reasonably relative to your total winrate.';
           let sev = 'ok';
           if (red < 0 && blue > 0 && Math.abs(red) > blue * 0.85) {
             sev = 'med';
@@ -11763,7 +12013,7 @@
           data: {
             labels,
             datasets: [
-              { label: 'Total Winloss', data: totPts, borderColor: '#22c55e', borderWidth: 2.4, pointRadius: 0, fill: false, tension: 0.15 },
+              { label: 'Total P/L', data: totPts, borderColor: '#22c55e', borderWidth: 2.4, pointRadius: 0, fill: false, tension: 0.15 },
               { label: 'Showdown (Blue Line)', data: bluePts, borderColor: '#38bdf8', borderWidth: 2, pointRadius: 0, fill: false, tension: 0.15 },
               { label: 'Non-Showdown (Red Line)', data: redPts, borderColor: '#f43f5e', borderWidth: 2, pointRadius: 0, fill: false, tension: 0.15 }
             ]
@@ -12513,7 +12763,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         const handsShort = allHands.length >= 1000 ? `${(allHands.length / 1000).toFixed(1)}k` : `${allHands.length}`;
         document.getElementById('brKpiHands').innerHTML = `
           <div style="display:flex;justify-content:space-between;gap:6px;">
-            <span>Winloss (${handsShort})</span>
+            <span>P/L (${handsShort})</span>
             <span class="${wlCls}" style="font-weight:700;">${formatMoney(pokerWinloss, '₮')}</span>
           </div>
           <div style="display:flex;justify-content:space-between;gap:6px;">
@@ -13751,14 +14001,14 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           btn_filter: 'Filter', btn_upload: 'Upload', btn_clear_all: 'Clear All',
           flt_quick: 'Quick Range', flt_all: 'All', flt_today: 'Today', flt_week: 'This Week', flt_month: 'This Month',
           flt_prev_day: '‹ Prev Day', flt_next_day: 'Next Day ›', flt_reset: 'Reset', flt_apply: '✓ Apply Filter',
-          chart_cum: 'Cumulative Winloss & EV', chart_time: 'Winloss by Time', chart_ev: 'Winloss vs EV',
-          chart_cal: 'Winloss Calendar', tbl_pos: 'Breakdown by Position', tbl_stakes: 'Breakdown by Stakes',
+          chart_cum: 'Cumulative P/L & EV', chart_time: 'P/L by Time', chart_ev: 'P/L vs EV',
+          chart_cal: 'P/L Calendar', tbl_pos: 'Breakdown by Position', tbl_stakes: 'Breakdown by Stakes',
           tab_daily: 'Daily Log', tab_sessions: 'Sessions', tab_hands: 'All Hands',
           ltab_pos: 'Position & Stakes', ltab_tracker: 'Leak Tracker', ltab_matrix: 'Heatmap',
           ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
           lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
           lt_low_warn: '⚠ Low sample size (n < 500 hands) — more hands required for accurate postflop stats.',
-          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'Downswing & Drawdown Curve', ds_table_title: 'Downswing Episodes (≥ 1 BI)', ds_min_lbl: 'Min:', ds_col_period: 'Peak → Trough → Recovery', ds_col_depth: 'Depth (BI / ₮)', ds_col_ev: 'EV in Swing', ds_col_hands: 'Swing Hands', ds_col_rec: 'Recovery', ds_col_status: 'Status', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
+          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'Downswing & Drawdown Curve', ds_table_title: 'Downswing Episodes (≥ 1 BI)', ds_min_lbl: 'Min:', ds_col_period: 'Peak → Trough → Recovery', ds_col_depth: 'Depth (BI / ₮)', ds_col_ev: 'EV in Swing', ds_col_hands: 'Swing Hands', ds_col_rec: 'Recovery', ds_col_status: 'Status', tr_ath: 'All-Time High (ATH)', tr_current: 'Current', tr_max_dd: 'Max Downswing', tr_cur_dd: 'Current Drawdown', tr_long_rec: 'Longest Recovery', tr_peak_to_ath: 'Peak to new ATH', tr_winday: 'Win-Day Rate', tr_rolling_title: 'Rolling Winrate (BB/100)', tr_weekly_title: 'Weekly Pace & Consistency', tr_stat_evo_title: 'Stat Evolution', tr_evo_weekly: 'Weekly', tr_evo_chunk: 'Per 5k Hands', tr_col_period: 'Period', ltilt_fatigue: 'Session Fatigue (Hand # in Session)', ltilt_postloss: 'Post-Loss Behavior (15 Hands After ≤ -25 BB)', ltilt_timewin: 'Time Window Performance (4-Hour Blocks)',
           ls_title: 'Prioritized Leak Summary', ltilt_title: 'Leak Finder & Tilt Detector'
         },
         th: {
@@ -13774,14 +14024,14 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           btn_filter: 'ตัวกรอง', btn_upload: 'อัปโหลด', btn_clear_all: 'ลบทั้งหมด',
           flt_quick: 'ช่วงเวลาด่วน', flt_all: 'ทั้งหมด', flt_today: 'วันนี้', flt_week: 'สัปดาห์นี้', flt_month: 'เดือนนี้',
           flt_prev_day: '‹ วันก่อนหน้า', flt_next_day: 'วันถัดไป ›', flt_reset: 'รีเซ็ต', flt_apply: '✓ ใช้ตัวกรอง',
-          chart_cum: 'กราฟ Winloss & EV สะสม', chart_time: 'Winloss ตามช่วงเวลา', chart_ev: 'เปรียบเทียบ Winloss กับ EV',
-          chart_cal: 'ปฏิทิน Winloss', tbl_pos: 'สรุปตามตำแหน่ง (Position)', tbl_stakes: 'สรุปตามระดับ Stake',
+          chart_cum: 'กราฟ P/L & EV สะสม', chart_time: 'P/L ตามช่วงเวลา', chart_ev: 'เปรียบเทียบ P/L กับ EV',
+          chart_cal: 'ปฏิทิน P/L', tbl_pos: 'สรุปตามตำแหน่ง (Position)', tbl_stakes: 'สรุปตามระดับ Stake',
           tab_daily: 'รายวัน', tab_sessions: 'เซสชัน', tab_hands: 'ทุกแฮนด์',
           ltab_pos: 'ตำแหน่ง & Stake', ltab_tracker: 'เทียบเกณฑ์มาตรฐาน', ltab_matrix: 'Heatmap',
           ltab_rb: 'เส้นแดง / เส้นน้ำเงิน', ltab_tilt: 'จับอาการ Tilt & ล้า', ltab_summary: 'สรุปจุดที่ต้องแก้',
           lt_title: 'เกณฑ์มาตรฐาน Stat', lt_tap: 'แตะที่แถวเพื่อดูคำอธิบาย',
           lt_low_warn: '⚠ จำนวนมือยังน้อย (ต่ำกว่า 500 มือ) — ควรมีข้อมูลมากกว่านี้เพื่อความแม่นยำ',
-          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'กราฟช่วง Downswing & Drawdown', ds_table_title: 'สรุปช่วง Downswing (≥ 1 BI)', ds_min_lbl: 'ขั้นต่ำ:', ds_col_period: 'จุดสูงสุด → ต่ำสุด → ฟื้นตัว', ds_col_depth: 'ความลึก (BI / ₮)', ds_col_ev: 'EV ในช่วงนี้', ds_col_hands: 'จำนวนมือที่ตก', ds_col_rec: 'มือที่ฟื้นตัว', ds_col_status: 'สถานะ', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
+          ttab_variance: 'Variance', ttab_downswing: 'Downswing', ds_curve_title: 'กราฟช่วง Downswing & Drawdown', ds_table_title: 'สรุปช่วง Downswing (≥ 1 BI)', ds_min_lbl: 'ขั้นต่ำ:', ds_col_period: 'จุดสูงสุด → ต่ำสุด → ฟื้นตัว', ds_col_depth: 'ความลึก (BI / ₮)', ds_col_ev: 'EV ในช่วงนี้', ds_col_hands: 'จำนวนมือที่ตก', ds_col_rec: 'มือที่ฟื้นตัว', ds_col_status: 'สถานะ', tr_ath: 'กำไรสูงสุด (ATH)', tr_current: 'ปัจจุบัน (Current)', tr_max_dd: 'ช่วงขาลงลึกสุด (Max DD)', tr_cur_dd: 'ระยะห่างจากยอดสูงสุด', tr_long_rec: 'ฟื้นตัวนานสุด', tr_peak_to_ath: 'จากจุดสูงสุดเดิมสู่จุดใหม่', tr_winday: 'อัตราวันปิดบวก (Win-Day)', tr_rolling_title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', tr_weekly_title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', tr_stat_evo_title: 'พัฒนาการสไตล์การเล่น (Stat Evolution)', tr_evo_weekly: 'รายสัปดาห์', tr_evo_chunk: 'ทีละ 5k มือ', tr_col_period: 'ช่วงเวลา', ltilt_fatigue: 'ความล้าตามจำนวนมือในเซสชัน', ltilt_postloss: 'พฤติกรรมหลังเสียพ็อตใหญ่ (15 มือถัดไปหลัง ≤ -25 BB)', ltilt_timewin: 'ผลงานตามช่วงเวลา (ทุก 4 ชั่วโมง)',
           ls_title: 'สรุปจุดรั่วเรียงตามความสำคัญ', ltilt_title: 'ตรวจจับอาการ Tilt และความล้า'
         }
       };
@@ -13851,39 +14101,39 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       // ==================== CHART & TABLE GUIDE POPUP ====================
       const GUIDE_DATA = {
         rake_breakdown: {
-          en: { title: 'True Winrate & Rakeback', purpose: 'Breaks down your Pre-Rake Winrate (table skill before rake), Rake paid, Rakeback earned (from Bankroll), and true Net Profit in BB/100.', watch: 'Since Hand History Winloss is already Post-Rake, Pre-Rake = Winloss + Rake. Net Profit = Pre-Rake - Rake + Rakeback.', good: 'Good: Even a small table winrate or breakeven game becomes clearly profitable when Rakeback is added.' },
-          th: { title: 'สรุป Winrate ก่อน/หลัง Rake และ Rakeback', purpose: 'แจกแจงฝีมือจริงก่อนหักค่าต๋ง (Pre-Rake Winrate), ค่า Rake ที่เสีย, เงินคืน Rakeback (ดึงจากหน้า Bankroll) และกำไรสุทธิ (Net Profit)', watch: 'เนื่องจาก Winloss ใน Hand History ถูกหัก Rake ไปแล้ว ระบบจึงคำนวณย้อนกลับ Pre-Rake = Winloss + Rake แล้วบวก Rakeback เพื่อให้ได้ Net Profit ที่แท้จริง', good: 'แบบไหนดี: เห็นผลชัดเจนว่าแม้ Winrate บนโต๊ะจะบวกน้อย แต่เมื่อรวม Rakeback แล้วกำไรสุทธิโตขึ้นมาก' }
+          en: { title: 'True Winrate & Rakeback', purpose: 'Breaks down your Pre-Rake Winrate (table skill before rake), Rake paid, Rakeback earned (from Bankroll), and true Net Profit in BB/100.', watch: 'Since Hand History P/L is already Post-Rake, Pre-Rake = P/L + Rake. Net Profit = Pre-Rake - Rake + Rakeback.', good: 'Good: Even a small table winrate or breakeven game becomes clearly profitable when Rakeback is added.' },
+          th: { title: 'สรุป Winrate ก่อน/หลัง Rake และ Rakeback', purpose: 'แจกแจงฝีมือจริงก่อนหักค่าต๋ง (Pre-Rake Winrate), ค่า Rake ที่เสีย, เงินคืน Rakeback (ดึงจากหน้า Bankroll) และกำไรสุทธิ (Net Profit)', watch: 'เนื่องจาก P/L ใน Hand History ถูกหัก Rake ไปแล้ว ระบบจึงคำนวณย้อนกลับ Pre-Rake = P/L + Rake แล้วบวก Rakeback เพื่อให้ได้ Net Profit ที่แท้จริง', good: 'แบบไหนดี: เห็นผลชัดเจนว่าแม้ Winrate บนโต๊ะจะบวกน้อย แต่เมื่อรวม Rakeback แล้วกำไรสุทธิโตขึ้นมาก' }
         },
         cum_winloss: {
-          en: { title: 'Cumulative Winloss & EV', purpose: 'Tracks your total profit/loss (green) against All-in Expected Value (blue dashed) over time.', watch: 'Compare the gap between Winloss and EV. If Winloss is far below EV, you are running unlucky in all-ins ("running under EV").', good: 'Good: Both lines trending upward steadily. A healthy long-term winrate is +4 to +10 BB/100. Warning: EV line trending downward means strategy adjustments are needed, not just luck.' },
-          th: { title: 'กราฟ Winloss & EV สะสม', purpose: 'ใช้ดูแนวโน้มกำไร/ขาดทุนจริง (เส้นเขียว) เทียบกับค่าคาดหวังทางคณิตศาสตร์เมื่อ All-in (เส้นประฟ้า EV)', watch: 'ดูระยะห่างระหว่างเส้น Winloss กับ EV หากเส้นจริงต่ำกว่า EV แปลว่าคุณกำลังเจอจังหวะแพ้ดวง (Run Bad)', good: 'แบบไหนดี: ทั้งสองเส้นชี้ขึ้นต่อเนื่อง (+4 ถึง +10 BB/100 ถือว่าแกร่งมาก) | แบบไหนไม่ดี: เส้น EV ดิ่งลงต่อเนื่อง แปลว่าต้องทบทวนแผนการเล่น ไม่ใช่แค่เรื่องดวง' }
+          en: { title: 'Cumulative P/L & EV', purpose: 'Tracks your total profit/loss (green) against All-in Expected Value (blue dashed) over time.', watch: 'Compare the gap between P/L and EV. If P/L is far below EV, you are running unlucky in all-ins ("running under EV").', good: 'Good: Both lines trending upward steadily. A healthy long-term winrate is +4 to +10 BB/100. Warning: EV line trending downward means strategy adjustments are needed, not just luck.' },
+          th: { title: 'กราฟ P/L & EV สะสม', purpose: 'ใช้ดูแนวโน้มกำไร/ขาดทุนจริง (เส้นเขียว) เทียบกับค่าคาดหวังทางคณิตศาสตร์เมื่อ All-in (เส้นประฟ้า EV)', watch: 'ดูระยะห่างระหว่างเส้น P/L กับ EV หากเส้นจริงต่ำกว่า EV แปลว่าคุณกำลังเจอจังหวะแพ้ดวง (Run Bad)', good: 'แบบไหนดี: ทั้งสองเส้นชี้ขึ้นต่อเนื่อง (+4 ถึง +10 BB/100 ถือว่าแกร่งมาก) | แบบไหนไม่ดี: เส้น EV ดิ่งลงต่อเนื่อง แปลว่าต้องทบทวนแผนการเล่น ไม่ใช่แค่เรื่องดวง' }
         },
         time_bar: {
-          en: { title: 'Winloss by Time', purpose: 'Shows your net Winloss grouped by Day or by Hour of the day (00:00–23:00).', watch: 'Identify which hours you perform best or consistently lose (e.g., late-night fatigue or tough player pools).', good: 'Good: Consistent green bars during your main grinding hours. Warning: Repeated red bars at specific late hours — consider setting a stop-time.' },
-          th: { title: 'Winloss ตามช่วงเวลา', purpose: 'ดูผลกำไร/ขาดทุนแยกตามรายวัน หรือรายชั่วโมง (00:00–23:00)', watch: 'สังเกตช่วงชั่วโมงที่แท่งสีแดงโผล่ซ้ำๆ เช่น ช่วงดึกที่เริ่มล้า หรือช่วงเวลาที่เจอผู้เล่นเก่งเยอะ', good: 'แบบไหนดี: ช่วงเวลาหลักที่เล่นมีแท่งเขียวสม่ำเสมอ | แบบไหนไม่ดี: ขาดทุนซ้ำๆ ในช่วงเวลาเดิมทุกวัน ควรเลี่ยงหรือลดจำนวนโต๊ะช่วงนั้น' }
+          en: { title: 'P/L by Time', purpose: 'Shows your net P/L grouped by Day or by Hour of the day (00:00–23:00).', watch: 'Identify which hours you perform best or consistently lose (e.g., late-night fatigue or tough player pools).', good: 'Good: Consistent green bars during your main grinding hours. Warning: Repeated red bars at specific late hours — consider setting a stop-time.' },
+          th: { title: 'P/L ตามช่วงเวลา', purpose: 'ดูผลกำไร/ขาดทุนแยกตามรายวัน หรือรายชั่วโมง (00:00–23:00)', watch: 'สังเกตช่วงชั่วโมงที่แท่งสีแดงโผล่ซ้ำๆ เช่น ช่วงดึกที่เริ่มล้า หรือช่วงเวลาที่เจอผู้เล่นเก่งเยอะ', good: 'แบบไหนดี: ช่วงเวลาหลักที่เล่นมีแท่งเขียวสม่ำเสมอ | แบบไหนไม่ดี: ขาดทุนซ้ำๆ ในช่วงเวลาเดิมทุกวัน ควรเลี่ยงหรือลดจำนวนโต๊ะช่วงนั้น' }
         },
         ev_comp: {
-          en: { title: 'Winloss vs EV', purpose: 'Compares Actual Winloss, Expected Value (EV), and EV Difference (luck factor) overall, by stake, or by day.', watch: 'Yellow bar (Winloss - EV) shows how much above (+) or below (-) expectation you ran.', good: 'Good: EV bar (blue) is positive across your main stakes. Warning: Negative EV bar over a large sample (>10k hands) at a specific stake.' },
-          th: { title: 'เปรียบเทียบ Winloss กับ EV', purpose: 'เทียบกำไรจริง, EV และส่วนต่างของดวง (EV Diff) แยกตามภาพรวม, ระดับ Stake หรือรายวัน', watch: 'ดูแท่งสีฟ้า (EV) เป็นหลักเพื่อประเมินฝีมือที่แท้จริง และดูแท่งเหลืองเพื่อเช็กว่าได้ดวงหรือเสียดวง', good: 'แบบไหนดี: แท่ง EV สีฟ้าเป็นบวก | แบบไหนไม่ดี: แท่ง EV ติดลบต่อเนื่องใน Stake ใด Stake หนึ่งเป็นเวลานาน' }
+          en: { title: 'P/L vs EV', purpose: 'Compares Actual P/L, Expected Value (EV), and EV Difference (luck factor) overall, by stake, or by day.', watch: 'Yellow bar (P/L - EV) shows how much above (+) or below (-) expectation you ran.', good: 'Good: EV bar (blue) is positive across your main stakes. Warning: Negative EV bar over a large sample (>10k hands) at a specific stake.' },
+          th: { title: 'เปรียบเทียบ P/L กับ EV', purpose: 'เทียบกำไรจริง, EV และส่วนต่างของดวง (EV Diff) แยกตามภาพรวม, ระดับ Stake หรือรายวัน', watch: 'ดูแท่งสีฟ้า (EV) เป็นหลักเพื่อประเมินฝีมือที่แท้จริง และดูแท่งเหลืองเพื่อเช็กว่าได้ดวงหรือเสียดวง', good: 'แบบไหนดี: แท่ง EV สีฟ้าเป็นบวก | แบบไหนไม่ดี: แท่ง EV ติดลบต่อเนื่องใน Stake ใด Stake หนึ่งเป็นเวลานาน' }
         },
         winloss_cal: {
-          en: { title: 'Winloss Calendar', purpose: 'Visualizes daily Winloss and hand volume across each calendar month.', watch: 'Look at consistency of green days vs big red days (often caused by tilt or playing too long on bad days).', good: 'Good: Controlled losses on red days and steady volume. Warning: One giant red day wiping out a whole week of green days.' },
-          th: { title: 'ปฏิทิน Winloss', purpose: 'แสดงผลกำไร/ขาดทุนรายวันและจำนวนมือที่เล่นในแต่ละเดือน', watch: 'สังเกตขนาดของวันสีแดงเทียบกับวันสีเขียว และจำนวนวันที่เล่นสม่ำเสมอ', good: 'แบบไหนดี: วันแพ้เสียไม่หนักเกิน Stop-loss และคุมอารมณ์ได้ | แบบไหนไม่ดี: วันสีแดงวันเดียวเสียหนักจนล้างกำไรทั้งสัปดาห์ (สัญญาณ Tilt)' }
+          en: { title: 'P/L Calendar', purpose: 'Visualizes daily P/L and hand volume across each calendar month.', watch: 'Look at consistency of green days vs big red days (often caused by tilt or playing too long on bad days).', good: 'Good: Controlled losses on red days and steady volume. Warning: One giant red day wiping out a whole week of green days.' },
+          th: { title: 'ปฏิทิน P/L', purpose: 'แสดงผลกำไร/ขาดทุนรายวันและจำนวนมือที่เล่นในแต่ละเดือน', watch: 'สังเกตขนาดของวันสีแดงเทียบกับวันสีเขียว และจำนวนวันที่เล่นสม่ำเสมอ', good: 'แบบไหนดี: วันแพ้เสียไม่หนักเกิน Stop-loss และคุมอารมณ์ได้ | แบบไหนไม่ดี: วันสีแดงวันเดียวเสียหนักจนล้างกำไรทั้งสัปดาห์ (สัญญาณ Tilt)' }
         },
         pos_stakes: {
-          en: { title: 'Breakdown by Position', purpose: 'Evaluates your VPIP, Winloss, EV, and BB/100 from every seat at the table.', watch: 'In 6-max, BTN and CO should be your biggest winners; SB and BB are naturally negative because of forced blinds.', good: 'Good benchmarks: BTN +20 to +35 BB/100, CO +10 to +20 BB/100, MP/UTG +2 to +12 BB/100, SB better than -20 BB/100, BB better than -35 BB/100. Bad: Losing on BTN/CO or bleeding worse than -45 BB/100 in BB.' },
+          en: { title: 'Breakdown by Position', purpose: 'Evaluates your VPIP, P/L, EV, and BB/100 from every seat at the table.', watch: 'In 6-max, BTN and CO should be your biggest winners; SB and BB are naturally negative because of forced blinds.', good: 'Good benchmarks: BTN +20 to +35 BB/100, CO +10 to +20 BB/100, MP/UTG +2 to +12 BB/100, SB better than -20 BB/100, BB better than -35 BB/100. Bad: Losing on BTN/CO or bleeding worse than -45 BB/100 in BB.' },
           th: { title: 'สรุปตามตำแหน่ง (Position)', purpose: 'วัดประสิทธิภาพการทำเงิน (BB/100 และ VPIP) ในแต่ละตำแหน่งบนโต๊ะ', watch: 'BTN และ CO ต้องเป็นตำแหน่งที่ทำกำไรสูงสุด ส่วน SB และ BB จะติดลบเป็นเรื่องปกติเพราะเสียค่า Blind บังคับ', good: 'เกณฑ์ดี: BTN (+20 ถึง +35 BB/100), CO (+10 ถึง +20), SB (ดีกว่า -20), BB (ดีกว่า -35) | แบบไหนไม่ดี: ขาดทุนในตำแหน่ง BTN/CO หรือเสียใน BB เกิน -45 BB/100' }
         },
         stakes_tbl: {
           en: { title: 'Breakdown by Stakes', purpose: 'Compares your results, BB/100, Rake, and Mega Splash across each stake level.', watch: 'Check if moving up to a higher stake is hurting your EV BB/100.', good: 'Good: Positive EV BB/100 (+4 or higher) before moving up. Warning: Negative EV BB/100 over >5k hands at a higher stake.' },
-          th: { title: 'สรุปตามระดับ Stake', purpose: 'เปรียบเทียบ Winloss, EV, BB/100, ค่า Rake และ Splash แยกตามระดับเงินเดิมพัน', watch: 'เช็กว่าเมื่อขยับขึ้น Stake สูงขึ้นแล้ว EV BB/100 ยังบวกอยู่หรือไม่', good: 'แบบไหนดี: EV BB/100 ยืนบวกได้ (+4 ขึ้นไป) | แบบไหนไม่ดี: ขึ้น Stake แล้ว EV ติดลบหนัก ควรพิจารณาถอยลงมาเก็บฐานทุน' }
+          th: { title: 'สรุปตามระดับ Stake', purpose: 'เปรียบเทียบ P/L, EV, BB/100, ค่า Rake และ Splash แยกตามระดับเงินเดิมพัน', watch: 'เช็กว่าเมื่อขยับขึ้น Stake สูงขึ้นแล้ว EV BB/100 ยังบวกอยู่หรือไม่', good: 'แบบไหนดี: EV BB/100 ยืนบวกได้ (+4 ขึ้นไป) | แบบไหนไม่ดี: ขึ้น Stake แล้ว EV ติดลบหนัก ควรพิจารณาถอยลงมาเก็บฐานทุน' }
         },
         monte_carlo: {
           en: { title: 'Monte Carlo Variance Simulation', purpose: 'Simulates 1,000 possible random runs using your winrate and standard deviation (SD) to show realistic luck swings.', watch: 'Compare Best Case (95%) vs Worst Case (5%) and check "Prob. of Profit" and "Min. Bankroll for ROR < 5%".', good: 'Good: Prob. of Profit > 80% and your actual Bankroll is larger than the Min. Bankroll for ROR < 5%. Warning: Winrate ≤ 2 BB/100 creates huge variance and long breakeven stretches.' },
           th: { title: 'จำลองความผันผวน (Monte Carlo 1,000 รอบ)', purpose: 'จำลองความเป็นไปได้ 1,000 เส้นทางจาก Winrate และค่าความผันผวน (SD) ของคุณ เพื่อดูกรอบของดวงดีสุด–แย่สุด', watch: 'ดูช่อง Best Case (95%) vs Worst Case (5%), โอกาสทำกำไร (Prob. of Profit) และทุนขั้นต่ำที่ปลอดภัย (Min. Bankroll)', good: 'แบบไหนดี: โอกาสกำไร > 80% และมีทุนจริงมากกว่า Min. Bankroll | แบบไหนไม่ดี: Winrate ต่ำกว่า 2 BB/100 จะทำให้เส้น Worst Case ติดลบลึกและฟื้นตัวยาก' }
         },
         downswing_curve: {
-          en: { title: 'Downswing & Drawdown Curve', purpose: 'Overlays your Cumulative Winloss (green) against your All-Time High Peak (amber dashed), shading every drawdown in red.', watch: 'Look at the width (how many hands to recover) and depth (how many BI below peak) of the red shaded areas, and compare with EV (blue).', good: 'Good: Shallow red zones (under 5–10 BI) with quick recoveries to new peaks, while EV stays above or steady. Warning: Deep (>15–20 BI) or very long drawdowns where EV also drops.' },
+          en: { title: 'Downswing & Drawdown Curve', purpose: 'Overlays your Cumulative P/L (green) against your All-Time High Peak (amber dashed), shading every drawdown in red.', watch: 'Look at the width (how many hands to recover) and depth (how many BI below peak) of the red shaded areas, and compare with EV (blue).', good: 'Good: Shallow red zones (under 5–10 BI) with quick recoveries to new peaks, while EV stays above or steady. Warning: Deep (>15–20 BI) or very long drawdowns where EV also drops.' },
           th: { title: 'กราฟช่วง Downswing & Drawdown', purpose: 'แสดงเส้นกำไรสะสม (เขียว) เทียบกับยอดสูงสุดเดิม (เส้นประส้ม) โดยระบายสีแดงในช่วงที่ทุนตกลงมาจากจุดสูงสุด', watch: 'ดูความลึก (ตกกี่ BI) และความกว้าง (ใช้กี่มือกว่าจะฟื้นกลับจุดเดิม) ของพื้นที่สีแดง รวมถึงดูเส้น EV ประกอบว่าตกเพราะดวงหรือฝีมือ', good: 'แบบไหนดี: พื้นที่สีแดงตื้น (ไม่เกิน 5–10 BI) และฟื้นตัวไว โดยที่เส้น EV ยังทรงตัวดี | แบบไหนไม่ดี: ตกลึกเกิน 15–20 BI พร้อมกับเส้น EV ที่ร่วงลงด้วย' }
         },
         downswing_table: {
@@ -13911,8 +14161,8 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           th: { title: 'แนวโน้ม Winrate เฉลี่ย (Rolling BB/100)', purpose: 'คำนวณอัตราชนะเฉลี่ยแบบเคลื่อนที่ทีละ 1k, 2.5k หรือ 5k มือ เพื่อดูว่าฟอร์มช่วงหลังดีขึ้นหรือแย่ลง', watch: 'ดูทิศทางของเส้น EV BB/100 (เส้นประฟ้า) ว่ากำลังไต่ขึ้นหรือตกลงต่ำกว่าเส้น 0', good: 'แบบไหนดี: เส้น EV ยืนเหนือ 0 ได้ต่อเนื่อง (+3 ถึง +8 BB/100) | แบบไหนไม่ดี: เส้น EV ตกต่ำกว่า 0 ยาวนาน' }
         },
         weekly_pace: {
-          en: { title: 'Weekly Pace & Consistency', purpose: 'Combines weekly Winloss (bars), EV (blue line), and hand volume (amber dashed) in one view.', watch: 'Check if high-volume weeks maintain solid EV, or if volume spikes lead to lower winrates.', good: 'Good: Steady weekly volume with positive EV line. Warning: Sudden volume drops after losing weeks or negative EV during high-volume weeks.' },
-          th: { title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', purpose: 'รวมยอด Winloss รายสัปดาห์ (แท่งกราฟ), EV (เส้นฟ้า) และจำนวนมือที่เล่น (เส้นประส้ม) ไว้ด้วยกัน', watch: 'ดูว่าสัปดาห์ที่เล่นเยอะ (Volume สูง) ยังรักษาระดับ EV ให้บวกได้หรือไม่', good: 'แบบไหนดี: จำนวนมือสม่ำเสมอและเส้น EV เป็นบวก | แบบไหนไม่ดี: เล่นเยอะขึ้นแต่ EV กลับตกลง (อาจเกิดจากเปิดหลายโต๊ะเกินไปหรือล้า)' }
+          en: { title: 'Weekly Pace & Consistency', purpose: 'Combines weekly P/L (bars), EV (blue line), and hand volume (amber dashed) in one view.', watch: 'Check if high-volume weeks maintain solid EV, or if volume spikes lead to lower winrates.', good: 'Good: Steady weekly volume with positive EV line. Warning: Sudden volume drops after losing weeks or negative EV during high-volume weeks.' },
+          th: { title: 'ปริมาณการเล่นและผลงานรายสัปดาห์', purpose: 'รวมยอด P/L รายสัปดาห์ (แท่งกราฟ), EV (เส้นฟ้า) และจำนวนมือที่เล่น (เส้นประส้ม) ไว้ด้วยกัน', watch: 'ดูว่าสัปดาห์ที่เล่นเยอะ (Volume สูง) ยังรักษาระดับ EV ให้บวกได้หรือไม่', good: 'แบบไหนดี: จำนวนมือสม่ำเสมอและเส้น EV เป็นบวก | แบบไหนไม่ดี: เล่นเยอะขึ้นแต่ EV กลับตกลง (อาจเกิดจากเปิดหลายโต๊ะเกินไปหรือล้า)' }
         },
         stat_evo: {
           en: { title: 'Stat Evolution', purpose: 'Tracks how your core preflop stats (VPIP, PFR, 3-Bet) and winrates evolve week by week or every 5k hands.', watch: 'For 6-max NLHE, healthy overall ranges are roughly VPIP 20–27%, PFR 17–23%, 3-Bet 7–11%.', good: 'Good: PFR close to VPIP (gap ≤ 5%) and steady 3-Bet%. Warning: VPIP drifting >30% with wide VPIP-PFR gap (too much cold-calling/limping).' },
@@ -13923,11 +14173,11 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           th: { title: 'เทียบเกณฑ์มาตรฐาน (Leak Tracker)', purpose: 'เทียบค่าสถิติ 23 ตัว (Preflop, Flop, Turn, River, Steal, Showdown) กับเกณฑ์ของผู้เล่นที่ทำกำไรได้', watch: 'แถบสีเขียว = เกณฑ์ดี (Optimal), สีเหลือง = ก้ำกึ่ง, ขีดตั้ง = ค่าของคุณ (แตะที่แถวเพื่อดูคำอธิบาย)', good: 'แบบไหนดี: ขีดของคุณอยู่ในโซนสีเขียว | แบบไหนไม่ดี: ตัวเลขสีแดงหลุดออกนอกโซน (ควรมีอย่างน้อย 500–1,000 มือขึ้นไปเพื่อความแม่นยำ)' }
         },
         heatmap: {
-          en: { title: 'Heatmap (13×13 Hand Matrix)', purpose: 'Displays your Winloss (BB/100) or VPIP frequency for all 169 starting hands. Tap any cell to inspect those hands.', watch: 'Check suited connectors, small pocket pairs, and offsuit broadways (KTo, QJo, A9o) for hidden leaks.', good: 'Good: Premiums & strong broadways bright green; trash offsuit hands played near 0%. Warning: Big red cells on hands you play too often (e.g., KJo/A8o OOP).' },
+          en: { title: 'Heatmap (13×13 Hand Matrix)', purpose: 'Displays your P/L (BB/100) or VPIP frequency for all 169 starting hands. Tap any cell to inspect those hands.', watch: 'Check suited connectors, small pocket pairs, and offsuit broadways (KTo, QJo, A9o) for hidden leaks.', good: 'Good: Premiums & strong broadways bright green; trash offsuit hands played near 0%. Warning: Big red cells on hands you play too often (e.g., KJo/A8o OOP).' },
           th: { title: 'ตารางไพ่ Heatmap (13×13)', purpose: 'แสดงผลกำไร (BB/100) หรือความถี่การเข้าเล่น (VPIP%) ของไพ่เริ่มต้นทั้ง 169 แบบ (แตะที่ช่องเพื่อดูประวัติมือ)', watch: 'เช็กช่องสีแดงเข้มในกลุ่มไพ่ Offsuit กลางๆ เช่น KTo, QJo, A8o หรือคู่เล็กที่อาจเล่นกว้างเกินไป', good: 'แบบไหนดี: ไพ่ใหญ่เป็นสีเขียวเข้ม และไพ่ขยะเล่นความถี่ต่ำมาก | แบบไหนไม่ดี: ไพ่กลุ่มกลาง/ล่างมีสีแดงเข้มและเสียหลาย BB' }
         },
         red_blue: {
-          en: { title: 'Showdown (Blue) vs Non-Showdown (Red)', purpose: 'Splits your total Winloss (green) into pots won at Showdown (blue) and pots won without Showdown (red).', watch: 'In micro/low stakes, a rising Blue line with a gently sloping Red line is normal; a steeply crashing Red line means over-folding.', good: 'Good: Blue line climbs faster than Red line drops, pushing Green up. Warning: Red line crashing faster than Blue rises, or positive Red line with negative Total (too much bluffing/calling down).' },
+          en: { title: 'Showdown (Blue) vs Non-Showdown (Red)', purpose: 'Splits your total P/L (green) into pots won at Showdown (blue) and pots won without Showdown (red).', watch: 'In micro/low stakes, a rising Blue line with a gently sloping Red line is normal; a steeply crashing Red line means over-folding.', good: 'Good: Blue line climbs faster than Red line drops, pushing Green up. Warning: Red line crashing faster than Blue rises, or positive Red line with negative Total (too much bluffing/calling down).' },
           th: { title: 'เส้นน้ำเงิน (Showdown) vs เส้นแดง (Non-Showdown)', purpose: 'แยกกำไรรวม (เขียว) ออกเป็นกำไรจากการเปิดไพ่ตัดสิน (น้ำเงิน) และพ็อตที่จบก่อนเปิดไพ่ (แดง)', watch: 'ดูความชันของเส้นแดง: หากเส้นแดงดิ่งลงแรงมาก แปลว่าคุณอาจหมอบง่ายเกินไปเวลาไม่ได้ไพ่ หรือไม่ค่อย C-Bet/ขโมย Blind', good: 'แบบไหนดี: เส้นน้ำเงินพุ่งขึ้นชัดเจนและเส้นแดงไม่ตกชันเกินไป | แบบไหนไม่ดี: เส้นแดงดิ่งจนฉุดเส้นเขียวลง หรือเส้นแดงสูงแต่เส้นเขียวติดลบ (Bluff เยอะเกิน)' }
         },
         leak_summary: {
@@ -13939,7 +14189,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           th: { title: 'บันไดระดับ Stake & จุด Take Shot', purpose: 'แสดงตำแหน่งทุนปัจจุบันของคุณบนกองชิปแดง พร้อมจุดที่อนุญาตให้ลองเล่นลิมิตถัดไป (Take Shot) และจุดถอยกลับ', watch: 'ปฏิบัติตามกฎ BI ที่เลือก (เช่น 50 BI) อย่างเคร่งครัด เพื่อป้องกันโอกาสหมดตัวจาก Variance', good: 'แบบไหนดี: เล่นตามลิมิตที่ทุนถึงเกณฑ์ และยอมถอยลงทันทีหากทุนหลุดขอบล่างของชั้นนั้น' }
         },
         br_curve: {
-          en: { title: 'Bankroll Growth Curve', purpose: 'Plots your In-App CoinPoker balance over time combining deposits, withdrawals, rakeback, and poker Winloss.', watch: 'Check steady upward slope after combining table results and rakeback.', good: 'Good: Smooth upward trajectory. Warning: Sharp drops caused by playing above your bankroll or tilt.' },
+          en: { title: 'Bankroll Growth Curve', purpose: 'Plots your In-App CoinPoker balance over time combining deposits, withdrawals, rakeback, and poker P/L.', watch: 'Check steady upward slope after combining table results and rakeback.', good: 'Good: Smooth upward trajectory. Warning: Sharp drops caused by playing above your bankroll or tilt.' },
           th: { title: 'กราฟการเติบโตของ Bankroll', purpose: 'แสดงยอดเงินในแอป CoinPoker ตามเวลาจริง โดยรวมทั้งยอดฝาก, ถอน, Rakeback และผลกำไรจากโต๊ะ', watch: 'ดูภาพรวมการเติบโตของทุนเมื่อรวม Rakeback แล้ว', good: 'แบบไหนดี: กราฟไต่ขึ้นต่อเนื่องอย่างมั่นคง | แบบไหนไม่ดี: กราฟดิ่งลงแรงจากการเล่นเกินทุนหรืออาการ Tilt' }
         },
         br_stakes: {

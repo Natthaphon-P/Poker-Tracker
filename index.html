@@ -4199,30 +4199,11 @@
       user-select: none;
     }
 
-    .hist-chart-toggles {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
     .hist-ev-check input {
       width: 16px;
       height: 16px;
       accent-color: #38bdf8;
       cursor: pointer;
-    }
-
-    .hist-ev-check.candle-check input {
-      accent-color: #22c55e;
-    }
-
-    .hist-pop-row.ohlc-row {
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      margin-top: 2px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
     }
 
     .hist-chart-stage {
@@ -5785,16 +5766,10 @@
           <button class="hist-mode-btn" data-hcmode="sessions" type="button">Sessions</button>
           <button class="hist-mode-btn" data-hcmode="hands" type="button">Hands</button>
         </div>
-        <div class="hist-chart-toggles">
-          <label class="hist-ev-check candle-check">
-            <span>Candlestick</span>
-            <input type="checkbox" id="histChartCandleToggle" />
-          </label>
-          <label class="hist-ev-check">
-            <span>EV Chart</span>
-            <input type="checkbox" id="histChartEvToggle" checked />
-          </label>
-        </div>
+        <label class="hist-ev-check">
+          <span>EV Chart</span>
+          <input type="checkbox" id="histChartEvToggle" checked />
+        </label>
       </div>
       <div class="hist-chart-stage">
         <div class="hist-chart-pl-readout" style="flex-wrap:wrap;">
@@ -5820,7 +5795,6 @@
             <div class="hist-pop-row pl-row" id="histPopPlRow"><span>P/L:</span><span id="histPopPlVal">₮0.00</span></div>
             <div class="hist-pop-row ev-row" id="histPopEvRow"><span>EV P/L:</span><span id="histPopEvVal">₮0.00</span></div>
             <div class="hist-pop-row hands-row"><span>Hands:</span><span id="histPopHandsVal">0</span></div>
-            <div class="hist-pop-row ohlc-row" id="histPopOhlcRow" style="display:none;"><span>High / Low:</span><span id="histPopOhlcVal">-</span></div>
           </div>
         </div>
         <div class="hist-chart-slider-wrap" id="histChartSliderWrap">
@@ -9042,65 +9016,12 @@
       }
       let histChartUnit = 'MONEY';    // 'MONEY' | 'BB'
       let histChartShowEv = true;
-      let histChartCandlestick = false;
       let histChartWindowStart = 0;
       let histChartActiveIdx = null;
       let histChartFullPoints = [];
       let histZoomStart = 0; // normalized 0..1
       let histZoomEnd = 1;   // normalized 0..1
       let histLastDragMoved = false;
-
-      const histCandlestickPlugin = {
-        id: 'histCandlestickPlugin',
-        beforeDatasetsDraw(chart) {
-          if (!histChartCandlestick) return;
-          const pts = chart.$candlePoints;
-          if (!pts || !pts.length) return;
-          const xScale = chart.scales.x;
-          const yScale = chart.scales.y;
-          const area = chart.chartArea;
-          if (!xScale || !yScale || !area) return;
-
-          const ctx = chart.ctx;
-          const n = pts.length;
-          const slotW = area.width / Math.max(1, n);
-          const bodyW = Math.max(2, Math.min(14, slotW * 0.62));
-          const wickW = n > 120 ? 1 : 1.4;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(area.left, area.top, area.width, area.height);
-          ctx.clip();
-
-          for (let i = 0; i < n; i++) {
-            const p = pts[i];
-            if (p.open === undefined || p.close === undefined) continue;
-            const x = xScale.getPixelForValue(i);
-            const yO = yScale.getPixelForValue(p.open);
-            const yC = yScale.getPixelForValue(p.close);
-            const yH = yScale.getPixelForValue(p.high);
-            const yL = yScale.getPixelForValue(p.low);
-            const isUp = p.close >= p.open;
-            const color = isUp ? '#22c55e' : '#f43f5e';
-
-            // Wick
-            ctx.strokeStyle = color;
-            ctx.lineWidth = wickW;
-            ctx.beginPath();
-            ctx.moveTo(x, yH);
-            ctx.lineTo(x, yL);
-            ctx.stroke();
-
-            // Body
-            const top = Math.min(yO, yC);
-            const h = Math.max(2, Math.abs(yC - yO));
-            ctx.fillStyle = color;
-            ctx.fillRect(x - bodyW / 2, top, bodyW, h);
-          }
-
-          ctx.restore();
-        }
-      };
 
       const histCrosshairPlugin = {
         id: 'histCrosshairPlugin',
@@ -9229,52 +9150,26 @@
           const startIdx = Math.max(0, Math.min(n - 1, Math.floor(histZoomStart * n)));
           const endIdx = Math.max(startIdx + 1, Math.min(n, Math.ceil(histZoomEnd * n)));
           const visibleN = endIdx - startIdx;
-          // High-res target: ~700 buckets when zoomed out (finer than Sessions!), down to 1 hand/candle when zoomed in!
-          const isZoomed = (histZoomEnd - histZoomStart) < 0.999;
-          const targetPts = histChartCandlestick ? (isZoomed ? 140 : 650) : 700;
-          const step = Math.max(1, Math.ceil(visibleN / targetPts));
+          const step = Math.max(1, Math.ceil(visibleN / 700));
 
-          const points = (!histChartCandlestick && startIdx === 0)
-            ? [{ xLabel: '0', open: 0, high: 0, low: 0, close: 0, swingHigh: 0, swingLow: 0, cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }]
+          const points = startIdx === 0
+            ? [{ xLabel: '0', cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }]
             : [];
 
-          let bOpen = 0, bHigh = 0, bLow = 0, bHands = 0, bStart = 1, bEvStart = 0;
           for (let i = startIdx; i < endIdx; i++) {
-            const prevPL = i > 0 ? cumPLArr[i - 1] : 0;
-            const prevEV = i > 0 ? cumEVArr[i - 1] : 0;
-            const curPL = cumPLArr[i];
-            const curEV = cumEVArr[i];
-            if (bHands === 0) {
-              bOpen = prevPL;
-              bHigh = Math.max(prevPL, curPL);
-              bLow = Math.min(prevPL, curPL);
-              bEvStart = prevEV;
-              bStart = i + 1;
-            } else {
-              if (curPL > bHigh) bHigh = curPL;
-              if (curPL < bLow) bLow = curPL;
-            }
-            bHands++;
-            if (bHands >= step || i === endIdx - 1) {
+            if (((i - startIdx + 1) % step === 0) || i === endIdx - 1) {
               const h = chrono[i];
+              const curPL = cumPLArr[i];
+              const curEV = cumEVArr[i];
               points.push({
                 xLabel: String(i + 1),
-                open: round2(bOpen),
-                high: round2(bHigh),
-                low: round2(bLow),
-                close: round2(curPL),
-                swingHigh: round2(bHigh - bOpen),
-                swingLow: round2(bLow - bOpen),
                 cumPL: round2(curPL),
                 cumEV: round2(curEV),
-                stepPL: histChartCandlestick ? round2(curPL - bOpen) : round2(curPL),
-                stepEV: histChartCandlestick ? round2(curEV - bEvStart) : round2(curEV),
-                hands: histChartCandlestick ? bHands : (i + 1),
-                meta: (histChartCandlestick && bHands > 1)
-                  ? `Hands #${bStart.toLocaleString()}–#${(i + 1).toLocaleString()}`
-                  : `Hand #${(i + 1).toLocaleString()} • ${formatCpDateOnly(h.date || '')}`
+                stepPL: round2(curPL),
+                stepEV: round2(curEV),
+                hands: i + 1,
+                meta: `Hand #${(i + 1).toLocaleString()} • ${formatCpDateOnly(h.date || '')}`
               });
-              bHands = 0;
             }
           }
           return { points, totalPL: cumPL, totalEV: cumEV, totalCount: n, cur, firstDate, lastDate, preSliced: true };
@@ -9286,7 +9181,7 @@
         for (let i = 0; i < chrono.length; i++) handsById.set(String(chrono[i].handId), chrono[i]);
 
         let cumPL = 0, cumEV = 0;
-        const points = histChartCandlestick ? [] : [{ xLabel: '0', open: 0, high: 0, low: 0, close: 0, swingHigh: 0, swingLow: 0, cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }];
+        const points = [{ xLabel: '0', cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }];
         sessions.forEach((s, idx) => {
           const open = cumPL;
           let run = 0, runPeak = 0, runLow = 0;
@@ -9349,18 +9244,6 @@
         evValEl.textContent = formatHistChartVal(ptData.stepEV, histChartUnit, cur, false);
         evRow.style.display = histChartShowEv ? '' : 'none';
         handsEl.textContent = Number(ptData.hands || 0).toLocaleString();
-        const ohlcRow = document.getElementById('histPopOhlcRow');
-        const ohlcVal = document.getElementById('histPopOhlcVal');
-        if (ohlcRow && ohlcVal) {
-          if (histChartCandlestick && ptData.swingHigh !== undefined) {
-            ohlcRow.style.display = '';
-            const hiTxt = formatHistChartVal(ptData.swingHigh, histChartUnit, cur, true);
-            const loTxt = formatHistChartVal(ptData.swingLow, histChartUnit, cur, true);
-            ohlcVal.textContent = `${hiTxt} / ${loTxt}`;
-          } else {
-            ohlcRow.style.display = 'none';
-          }
-        }
 
         pop.classList.add('show');
         const meta = histProfitChartInst.getDatasetMeta(0);
@@ -9477,36 +9360,17 @@
         const isLight = currentTheme === 'light';
         const gridColor = isLight ? 'rgba(15, 23, 42, 0.1)' : 'rgba(143, 170, 185, 0.14)';
         const tickColor = isLight ? '#64748b' : '#7b96a6';
-        let yMinBound = undefined, yMaxBound = undefined;
-        if (histChartCandlestick && slice.length) {
-          let lo = Infinity, hi = -Infinity;
-          for (let i = 0; i < slice.length; i++) {
-            const p = slice[i];
-            if (p.low < lo) lo = p.low;
-            if (p.high > hi) hi = p.high;
-            if (histChartShowEv) {
-              if (p.cumEV < lo) lo = p.cumEV;
-              if (p.cumEV > hi) hi = p.cumEV;
-            }
-          }
-          if (Number.isFinite(lo) && Number.isFinite(hi)) {
-            const pad = Math.max((hi - lo) * 0.08, histChartUnit === 'BB' ? 10 : 1);
-            yMinBound = Math.floor(lo - pad);
-            yMaxBound = Math.ceil(hi + pad);
-          }
-        }
-
         const datasets = [
           {
             label: 'P/L',
             data: plData,
-            borderColor: histChartCandlestick ? 'rgba(0,0,0,0)' : '#22c55e',
+            borderColor: '#22c55e',
             backgroundColor: '#22c55e',
-            borderWidth: histChartCandlestick ? 0 : 2,
+            borderWidth: 2,
             tension: 0,
             pointRadius: 0,
             pointHitRadius: 10,
-            pointHoverRadius: histChartCandlestick ? 0 : 5,
+            pointHoverRadius: 5,
             pointBackgroundColor: '#22c55e',
             pointBorderColor: isLight ? '#ffffff' : '#e2e8f0',
             pointBorderWidth: 1.4
@@ -9533,7 +9397,7 @@
         histProfitChartInst = new Chart(canvas.getContext('2d'), {
           type: 'line',
           data: { labels, datasets },
-          plugins: [histCandlestickPlugin, histCrosshairPlugin],
+          plugins: [histCrosshairPlugin],
           options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -9561,13 +9425,12 @@
                 ticks: {
                   color: tickColor,
                   font: { size: isMobile ? 10 : 11 },
-                  maxTicksLimit: isMobile ? 10 : 20,
+                  maxTicksLimit: isMobile ? 5 : 14,
+                  autoSkipPadding: isMobile ? 18 : 14,
                   maxRotation: 0
                 }
               },
               y: {
-                suggestedMin: yMinBound,
-                suggestedMax: yMaxBound,
                 border: { display: false },
                 grid: {
                   color: gridColor,
@@ -9588,8 +9451,7 @@
             }
           }
         });
-        histProfitChartInst.$candlePoints = slice;
-        if (histChartCandlestick) histProfitChartInst.update('none');
+
       }
 
       (function bindHistoryChartControls() {
@@ -9614,13 +9476,6 @@
             }
           });
         });
-        const candleChk = document.getElementById('histChartCandleToggle');
-        if (candleChk) {
-          candleChk.addEventListener('change', () => {
-            histChartCandlestick = Boolean(candleChk.checked);
-            renderHistoryProfitChart(false);
-          });
-        }
         const evChk = document.getElementById('histChartEvToggle');
         if (evChk) {
           evChk.addEventListener('change', () => {

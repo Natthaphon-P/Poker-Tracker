@@ -3490,7 +3490,10 @@
     }
 
     .edit-dirty { border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-soft); }
-    .hand-inline-input { width:72px; height:30px; padding:0 5px; text-align:right; font-size:12.5px; }
+    .hand-inline-input { width:68px; height:30px; padding:0 5px; text-align:right; font-size:12.5px; }
+    .hand-inline-input-bb { width:58px; height:30px; padding:0 5px; text-align:right; font-size:12.5px; }
+    tr.audit-pending-row td { background: rgba(245, 158, 11, 0.13) !important; }
+    tr.audit-pending-row td:first-child { box-shadow: inset 3px 0 0 #f59e0b; }
   </style>
 </head>
 <body class="page-dashboard">
@@ -4132,11 +4135,15 @@
           <button class="seg-btn active" id="trUseActualBtn" type="button">Actual WR</button>
           <button class="seg-btn" id="trUseEvBtn" type="button">EV WR</button>
         </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="quick-label" style="min-width:56px;">RB:</span>
         <div class="seg-group" id="trRbToggleGroup" title="Include Rakeback BB/100">
-          <button class="seg-btn active" id="trRbOffBtn" data-tr-rb="OFF" type="button">RB: OFF</button>
-          <button class="seg-btn" id="trRbOnBtn" data-tr-rb="ON" type="button">+ RB: ON</button>
+          <button class="seg-btn active" id="trRbOffBtn" data-tr-rb="OFF" type="button">OFF</button>
+          <button class="seg-btn" id="trRbOnBtn" data-tr-rb="ON" type="button">+ Include RB</button>
         </div>
-        <span id="trRbBadge" style="font-size:12px; color:var(--text-secondary); font-weight:600;"></span>
+        <span id="trRbBadge" style="font-size:12px; color:var(--text-secondary); font-weight:600; white-space:nowrap;"></span>
       </div>
 
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -4856,6 +4863,7 @@
               <button type="button" id="clearSessionFilterBtn" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:700;">&times;</button>
             </span>
             <button class="btn btn-sm btn-primary batch-save-hands-btn" id="handsSaveAllBtn" type="button" style="display:none;">Save Changes (0)</button>
+            <button class="btn btn-sm batch-discard-hands-btn" id="handsDiscardAllBtn" type="button" style="display:none;">Cancel</button>
           </div>
           <div class="pagination">
             <span id="pageInfo">Page 1/1 (0 hands)</span>
@@ -4898,6 +4906,7 @@
               <option value="SPLASH_EST">Splash (Estimated)</option>
             </select>
             <button class="btn btn-sm btn-primary batch-save-hands-btn" id="auditSaveAllBtn" type="button" style="display:none;">Save Changes (0)</button>
+            <button class="btn btn-sm batch-discard-hands-btn" id="auditDiscardAllBtn" type="button" style="display:none;">Cancel</button>
           </div>
           <span id="auditSummaryText" style="font-size:12px; color:var(--text-secondary);"></span>
         </div>
@@ -4913,12 +4922,14 @@
                 <th>Details / Trigger Line</th>
                 <th class="num">P/L</th>
                 <th class="num">EV</th>
+                <th class="num">BB</th>
+                <th class="num">Rake</th>
                 <th class="num">Splash</th>
                 <th style="text-align:center;">Action</th>
               </tr>
             </thead>
             <tbody id="auditTableBody">
-              <tr><td colspan="9" class="empty-state">No flagged hands found.</td></tr>
+              <tr><td colspan="11" class="empty-state">No flagged hands found.</td></tr>
             </tbody>
           </table>
         </div>
@@ -8022,7 +8033,7 @@
         updateBatchSaveButtons();
       }
 
-      const pendingHandEdits = new Map(); // handId -> { hand, evVal, splashVal }
+      const pendingHandEdits = new Map(); // handId -> { hand, plVal, evVal, bbVal, rakeVal, splashVal }
 
       function updateBatchSaveButtons() {
         const count = pendingHandEdits.size;
@@ -8030,34 +8041,161 @@
           btn.style.display = count > 0 ? 'inline-flex' : 'none';
           if (!btn.disabled) btn.textContent = `Save Changes (${count})`;
         });
+        document.querySelectorAll('.batch-discard-hands-btn').forEach(btn => {
+          btn.style.display = count > 0 ? 'inline-flex' : 'none';
+        });
       }
 
-      function markHandEdit(hand, evVal, splashVal, trEl) {
+      function syncInputColorClasses(plInp, evInp, bbInp, rkInp) {
+        if (plInp) {
+          const v = parseFloat(plInp.value) || 0;
+          plInp.classList.remove('pos-val', 'neg-val', 'zero-val');
+          plInp.classList.add(v > 0 ? 'pos-val' : v < 0 ? 'neg-val' : 'zero-val');
+        }
+        if (evInp) {
+          const v = parseFloat(evInp.value) || 0;
+          evInp.classList.remove('ev-pos', 'ev-neg', 'zero-val');
+          evInp.classList.add(v > 0 ? 'ev-pos' : v < 0 ? 'ev-neg' : 'zero-val');
+        }
+        if (bbInp) {
+          const v = parseFloat(bbInp.value) || 0;
+          bbInp.classList.remove('pos-val', 'neg-val', 'zero-val');
+          bbInp.classList.add(v > 0 ? 'pos-val' : v < 0 ? 'neg-val' : 'zero-val');
+        }
+        if (rkInp) {
+          const v = parseFloat(rkInp.value) || 0;
+          rkInp.classList.remove('rake-val', 'zero-val');
+          rkInp.classList.add(v > 0 ? 'rake-val' : 'zero-val');
+        }
+      }
+
+      function markHandEdit(hand, vals, trEl) {
         const hid = String(hand.handId);
+        const origPL = round2(Number(hand.netPL) || 0);
         const origEv = round2(getHandEvPL(hand));
+        const origBB = round2(Number(hand.netBB) || 0);
+        const origRk = round2(Number(hand.rake) || 0);
         const origSp = round2(Number(hand.splash) || 0);
-        const curEv = round2(parseFloat(evVal) || 0);
-        const curSp = round2(parseFloat(splashVal) || 0);
+
+        const curPL = round2(parseFloat(vals.plVal) || 0);
+        const curEv = round2(parseFloat(vals.evVal) || 0);
+        const curBB = round2(parseFloat(vals.bbVal) || 0);
+        const curRk = Math.max(0, round2(parseFloat(vals.rakeVal) || 0));
+        const curSp = Math.max(0, round2(parseFloat(vals.splashVal) || 0));
+
+        const plChanged = Math.abs(curPL - origPL) > 0.0001;
         const evChanged = Math.abs(curEv - origEv) > 0.0001;
+        const bbChanged = Math.abs(curBB - origBB) > 0.05;
+        const rkChanged = Math.abs(curRk - origRk) > 0.0001;
         const spChanged = Math.abs(curSp - origSp) > 0.0001;
 
         if (trEl) {
-          const evInp = trEl.querySelector('.inline-ev-input, .audit-ev-input');
-          const spInp = trEl.querySelector('.inline-splash-input, .audit-splash-input');
+          const plInp = trEl.querySelector('.inline-pl-input');
+          const evInp = trEl.querySelector('.inline-ev-input');
+          const bbInp = trEl.querySelector('.inline-bb-input');
+          const rkInp = trEl.querySelector('.inline-rake-input');
+          const spInp = trEl.querySelector('.inline-splash-input');
+          if (plInp) plInp.classList.toggle('edit-dirty', plChanged);
           if (evInp) evInp.classList.toggle('edit-dirty', evChanged);
+          if (bbInp) bbInp.classList.toggle('edit-dirty', bbChanged);
+          if (rkInp) rkInp.classList.toggle('edit-dirty', rkChanged);
           if (spInp) spInp.classList.toggle('edit-dirty', spChanged);
+          syncInputColorClasses(plInp, evInp, bbInp, rkInp);
         }
 
-        if (evChanged || spChanged) {
-          pendingHandEdits.set(hid, { hand, evVal: curEv, splashVal: curSp });
+        if (plChanged || evChanged || bbChanged || rkChanged || spChanged) {
+          pendingHandEdits.set(hid, {
+            hand,
+            plVal: curPL,
+            evVal: curEv,
+            bbVal: curBB,
+            rakeVal: curRk,
+            splashVal: curSp
+          });
         } else {
           pendingHandEdits.delete(hid);
         }
         updateBatchSaveButtons();
       }
 
-      function applyEditsToHandLocal(hand, evVal, splashVal) {
+      function bindInlineHandRowEditors(tr, hand) {
+        const hid = String(hand.handId);
+        const bbSize = Number(hand.bbSize) || 0;
+        const plInp = tr.querySelector('.inline-pl-input');
+        const evInp = tr.querySelector('.inline-ev-input');
+        const bbInp = tr.querySelector('.inline-bb-input');
+        const rkInp = tr.querySelector('.inline-rake-input');
+        const spInp = tr.querySelector('.inline-splash-input');
+
+        let prevSplash = round2(parseFloat(spInp ? spInp.value : hand.splash) || 0);
+
+        const readVals = () => ({
+          plVal: plInp ? plInp.value : hand.netPL,
+          evVal: evInp ? evInp.value : getHandEvPL(hand),
+          bbVal: bbInp ? bbInp.value : hand.netBB,
+          rakeVal: rkInp ? rkInp.value : hand.rake,
+          splashVal: spInp ? spInp.value : hand.splash
+        });
+
+        if (pendingHandEdits.has(hid)) {
+          markHandEdit(hand, readVals(), tr);
+        } else {
+          syncInputColorClasses(plInp, evInp, bbInp, rkInp);
+        }
+
+        [plInp, evInp, bbInp, rkInp, spInp].forEach(el => {
+          if (el) el.addEventListener('click', e => e.stopPropagation());
+        });
+
+        if (plInp) {
+          plInp.addEventListener('input', () => {
+            const newPL = round2(parseFloat(plInp.value) || 0);
+            if (bbInp && bbSize > 0) {
+              bbInp.value = round2(newPL / bbSize).toFixed(1);
+            }
+            markHandEdit(hand, readVals(), tr);
+          });
+        }
+
+        if (bbInp) {
+          bbInp.addEventListener('input', () => {
+            const newBB = parseFloat(bbInp.value) || 0;
+            if (plInp && bbSize > 0) {
+              plInp.value = round2(newBB * bbSize).toFixed(2);
+            }
+            markHandEdit(hand, readVals(), tr);
+          });
+        }
+
+        if (spInp) {
+          spInp.addEventListener('input', () => {
+            const newSp = round2(parseFloat(spInp.value) || 0);
+            const diff = round2(newSp - prevSplash);
+            prevSplash = newSp;
+            if (plInp && Math.abs(diff) > 0.0001) {
+              const curPL = round2(parseFloat(plInp.value) || 0);
+              const nextPL = round2(curPL + diff);
+              plInp.value = nextPL.toFixed(2);
+              if (bbInp && bbSize > 0) {
+                bbInp.value = round2(nextPL / bbSize).toFixed(1);
+              }
+            }
+            markHandEdit(hand, readVals(), tr);
+          });
+        }
+
+        if (evInp) {
+          evInp.addEventListener('input', () => markHandEdit(hand, readVals(), tr));
+        }
+
+        if (rkInp) {
+          rkInp.addEventListener('input', () => markHandEdit(hand, readVals(), tr));
+        }
+      }
+
+      function applyEditsToHandLocal(hand, edit) {
         const nowIso = new Date().toISOString();
+        const bbSize = Number(hand.bbSize) || 0;
         let streets = null;
         if (hand.streets || hand.streetsJson) {
           try {
@@ -8067,33 +8205,63 @@
           }
         }
 
-        if (evVal !== undefined && evVal !== null && evVal !== '') {
-          const newEv = round2(parseFloat(evVal) || 0);
+        const hasExplicitPL = (edit.plVal !== undefined && edit.plVal !== null && edit.plVal !== '');
+        const hasExplicitBB = (edit.bbVal !== undefined && edit.bbVal !== null && edit.bbVal !== '');
+        const hasSplash = (edit.splashVal !== undefined && edit.splashVal !== null && edit.splashVal !== '');
+        const hasEv = (edit.evVal !== undefined && edit.evVal !== null && edit.evVal !== '');
+        const hasRake = (edit.rakeVal !== undefined && edit.rakeVal !== null && edit.rakeVal !== '');
+
+        if (hasSplash) {
+          const newSplash = Math.max(0, round2(parseFloat(edit.splashVal) || 0));
+          const oldSplash = Number(hand.splash) || 0;
+          const diff = round2(newSplash - oldSplash);
+          hand.splash = newSplash;
+          if (!hasExplicitPL) {
+            hand.collected = round2((Number(hand.collected) || 0) + diff);
+            hand.netPL = round2(hand.collected - (Number(hand.invested) || 0));
+            hand.netBB = bbSize > 0 ? round2(hand.netPL / bbSize) : 0;
+          }
+          if (streets) streets.splash = newSplash;
+        }
+
+        if (hasExplicitPL) {
+          const newPL = round2(parseFloat(edit.plVal) || 0);
+          hand.netPL = newPL;
+          hand.collected = round2((Number(hand.invested) || 0) + newPL);
+          hand.netBB = hasExplicitBB
+            ? round2(parseFloat(edit.bbVal) || 0)
+            : (bbSize > 0 ? round2(newPL / bbSize) : 0);
+        } else if (hasExplicitBB) {
+          const newBB = round2(parseFloat(edit.bbVal) || 0);
+          hand.netBB = newBB;
+          if (bbSize > 0) {
+            hand.netPL = round2(newBB * bbSize);
+            hand.collected = round2((Number(hand.invested) || 0) + hand.netPL);
+          }
+        }
+
+        if (hasEv) {
+          const newEv = round2(parseFloat(edit.evVal) || 0);
           hand.evPL = newEv;
-          hand.evBB = hand.bbSize > 0 ? round2(newEv / hand.bbSize) : 0;
+          hand.evBB = bbSize > 0 ? round2(newEv / bbSize) : 0;
           if (streets) {
             streets.evPL = newEv;
             streets.evBB = hand.evBB;
           }
         }
 
-        if (splashVal !== undefined && splashVal !== null && splashVal !== '') {
-          const newSplash = round2(parseFloat(splashVal) || 0);
-          const oldSplash = Number(hand.splash) || 0;
-          const diff = round2(newSplash - oldSplash);
-          hand.splash = newSplash;
-          hand.collected = round2((Number(hand.collected) || 0) + diff);
-          hand.netPL = round2(hand.collected - (Number(hand.invested) || 0));
-          hand.netBB = hand.bbSize > 0 ? round2(hand.netPL / hand.bbSize) : 0;
-          if (streets) {
-            streets.splash = newSplash;
-          }
+        if (hasRake) {
+          const newRake = Math.max(0, round2(parseFloat(edit.rakeVal) || 0));
+          hand.rake = newRake;
+          if (streets) streets.rake = newRake;
         }
 
         hand.auditVerified = true;
         hand.auditVerifiedAt = nowIso;
         hand._auditCache = null;
         if (streets) {
+          streets.netPL = hand.netPL;
+          streets.netBB = hand.netBB;
           streets.auditVerified = true;
           streets.auditVerifiedAt = nowIso;
           hand.streets = streets;
@@ -8103,8 +8271,9 @@
 
       async function saveHandsEditsBatch(edits) {
         if (!edits || !edits.length) return;
-        const payload = edits.map(({ hand, evVal, splashVal }) => {
-          applyEditsToHandLocal(hand, evVal, splashVal);
+        const payload = edits.map((edit) => {
+          const hand = edit.hand;
+          applyEditsToHandLocal(hand, edit);
           return {
             handId: hand.handId,
             invested: hand.invested,
@@ -8130,13 +8299,12 @@
             const res = await runGas('updateHandsBatch', payload);
             if (res && res.mutateVersion) newMutateVer = String(res.mutateVersion);
           } catch (batchErr) {
-            // Fallback for older Code.gs deployment without updateHandsBatch
             if (String(batchErr && batchErr.message || '').includes('Unknown action')) {
               for (let i = 0; i < edits.length; i++) {
                 const h = edits[i].hand;
                 if (!h.streetsJson && !h.streets) {
                   try { h.streetsJson = await runGas('getHandDetail', h.handId); } catch (_) {}
-                  applyEditsToHandLocal(h, edits[i].evVal, edits[i].splashVal);
+                  applyEditsToHandLocal(h, edits[i]);
                 }
                 const r = await runGas('updateHandRecord', h);
                 if (r && r.mutateVersion) newMutateVer = String(r.mutateVersion);
@@ -8146,7 +8314,6 @@
             }
           }
 
-          // Update IndexedDB cache in background without blocking UI
           (async () => {
             try {
               const curCache = await readIdbCache();
@@ -8172,6 +8339,7 @@
             b.disabled = true;
             b.textContent = `Saving ${edits.length}...`;
           });
+          document.querySelectorAll('.batch-discard-hands-btn').forEach(b => { b.disabled = true; });
           try {
             await saveHandsEditsBatch(edits);
             applyFilters();
@@ -8180,8 +8348,18 @@
             showToast('Save failed: ' + (err.message || err));
           } finally {
             document.querySelectorAll('.batch-save-hands-btn').forEach(b => { b.disabled = false; });
+            document.querySelectorAll('.batch-discard-hands-btn').forEach(b => { b.disabled = false; });
             updateBatchSaveButtons();
           }
+        });
+      });
+
+      document.querySelectorAll('.batch-discard-hands-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingHandEdits.clear();
+          updateBatchSaveButtons();
+          renderActiveTab();
+          showToast('Discarded unsaved edits');
         });
       });
 
@@ -8208,15 +8386,23 @@
         if (auditSummaryText) auditSummaryText.textContent = `Showing ${rows.length} of ${flaggedAll.length} flagged hands (${verifiedTotal} verified)`;
 
         if (!rows.length) {
-          auditTableBody.innerHTML = '<tr><td colspan="9" class="empty-state">No hands flagged for calculation risk.</td></tr>';
+          auditTableBody.innerHTML = '<tr><td colspan="11" class="empty-state">No hands flagged for calculation risk.</td></tr>';
           return;
         }
 
         auditTableBody.innerHTML = rows.slice(0, 200).map((h) => {
+          const hid = String(h.handId);
+          const pending = pendingHandEdits.get(hid);
           const { flags, notes, verified } = getHandAudit(h);
-          const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
-          const evPL = getHandEvPL(h);
-          const evCls = evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : 'zero-val';
+          const plVal = pending ? Number(pending.plVal) : (Number(h.netPL) || 0);
+          const evVal = pending ? Number(pending.evVal) : getHandEvPL(h);
+          const bbVal = pending ? Number(pending.bbVal) : (Number(h.netBB) || 0);
+          const rkVal = pending ? Number(pending.rakeVal) : (Number(h.rake) || 0);
+          const spVal = pending ? Number(pending.splashVal) : (Number(h.splash) || 0);
+
+          const plCls = plVal > 0 ? 'pos-val' : plVal < 0 ? 'neg-val' : 'zero-val';
+          const evCls = evVal > 0 ? 'ev-pos' : evVal < 0 ? 'ev-neg' : 'zero-val';
+          const rkCls = rkVal > 0 ? 'rake-val' : 'zero-val';
           const statusHtml = verified
             ? '<span class="audit-badge audit-verified">✓ Verified</span>'
             : '<span class="audit-badge audit-pending">Pending</span>';
@@ -8227,27 +8413,39 @@
           }).join('');
 
           const cur = escapeHtml(h.currency || '₮');
-          const splashVal = (Number(h.splash) || 0).toFixed(2);
 
           return `
-            <tr data-audit-id="${escapeHtml(h.handId)}">
+            <tr data-audit-id="${escapeHtml(hid)}">
               <td>${escapeHtml(h.timestamp.slice(0, 16))}</td>
-              <td style="color:var(--text-secondary);">#${escapeHtml(h.handId)}</td>
+              <td style="color:var(--text-secondary);">#${escapeHtml(hid)}</td>
               <td>${statusHtml}</td>
               <td>${flagHtml}</td>
-              <td style="max-width:280px; overflow:hidden; text-overflow:ellipsis; color:var(--text-secondary); font-size:12px;">${escapeHtml(notes.join(' | ') || '-')}</td>
-              <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
+              <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; color:var(--text-secondary); font-size:12px;">${escapeHtml(notes.join(' | ') || '-')}</td>
               <td class="num">
-                <div style="display:inline-flex; align-items:center; gap:4px;">
-                  <span style="color:var(--text-muted); font-size:12px;">${cur}</span>
-                  <input class="input audit-ev-input ${evCls}" type="number" step="0.01" value="${evPL.toFixed(2)}" style="width:78px; height:32px; padding:0 6px; text-align:right;" />
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-pl-input hand-inline-input ${plCls}" type="number" step="0.01" value="${plVal.toFixed(2)}" />
                 </div>
               </td>
               <td class="num">
-                <div style="display:inline-flex; align-items:center; gap:4px;">
-                  <span style="color:var(--text-muted); font-size:12px;">${cur}</span>
-                  <input class="input audit-splash-input" type="number" step="0.01" value="${splashVal}" style="width:78px; height:32px; padding:0 6px; text-align:right;" />
-                  <button class="btn btn-sm btn-primary audit-save-btn" type="button">Save</button>
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-ev-input hand-inline-input ${evCls}" type="number" step="0.01" value="${evVal.toFixed(2)}" />
+                </div>
+              </td>
+              <td class="num">
+                <input class="input inline-bb-input hand-inline-input-bb ${plCls}" type="number" step="0.1" value="${bbVal.toFixed(1)}" />
+              </td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-rake-input hand-inline-input ${rkCls}" type="number" step="0.01" min="0" value="${rkVal.toFixed(2)}" />
+                </div>
+              </td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-splash-input hand-inline-input" type="number" step="0.01" min="0" value="${spVal.toFixed(2)}" />
                 </div>
               </td>
               <td style="text-align:center;"><button class="btn btn-sm audit-view-btn" type="button">View</button></td>
@@ -8260,46 +8458,9 @@
           const hand = filteredHands.find(x => String(x.handId) === hid);
           if (!hand) return;
 
-          const saveBtn = tr.querySelector('.audit-save-btn');
-          const inp = tr.querySelector('.audit-splash-input');
-          const evInp = tr.querySelector('.audit-ev-input');
+          bindInlineHandRowEditors(tr, hand);
+
           const viewBtn = tr.querySelector('.audit-view-btn');
-
-          const existingEdit = pendingHandEdits.get(hid);
-          if (existingEdit) {
-            if (evInp) evInp.value = Number(existingEdit.evVal).toFixed(2);
-            if (inp) inp.value = Number(existingEdit.splashVal).toFixed(2);
-            markHandEdit(hand, evInp ? evInp.value : getHandEvPL(hand), inp ? inp.value : hand.splash, tr);
-          }
-
-          if (evInp) {
-            evInp.addEventListener('input', () => markHandEdit(hand, evInp.value, inp ? inp.value : hand.splash, tr));
-          }
-          if (inp) {
-            inp.addEventListener('input', () => markHandEdit(hand, evInp ? evInp.value : getHandEvPL(hand), inp.value, tr));
-          }
-
-          if (saveBtn && inp) {
-            saveBtn.addEventListener('click', async (e) => {
-              e.stopPropagation();
-              saveBtn.disabled = true;
-              saveBtn.textContent = '...';
-              try {
-                await saveHandsEditsBatch([{
-                  hand,
-                  evVal: evInp ? evInp.value : undefined,
-                  splashVal: inp.value
-                }]);
-                applyFilters();
-                showToast(`Saved EV & Splash for #${hand.handId}`);
-              } catch (err) {
-                showToast('Save failed: ' + (err.message || err));
-                saveBtn.disabled = false;
-                saveBtn.textContent = 'Save';
-              }
-            });
-          }
-
           if (viewBtn) {
             viewBtn.addEventListener('click', (e) => {
               e.stopPropagation();
@@ -8523,38 +8684,58 @@
         handsTableBody.innerHTML = slice.map((h, idx) => {
           const hid = String(h.handId);
           const pending = pendingHandEdits.get(hid);
-          const plCls = h.netPL > 0 ? 'pos-val' : h.netPL < 0 ? 'neg-val' : 'zero-val';
-          const evPL = pending ? Number(pending.evVal) : getHandEvPL(h);
-          const evCls = evPL > 0 ? 'ev-pos' : evPL < 0 ? 'ev-neg' : 'zero-val';
+          const auditInfo = getHandAudit(h);
+          const isPendingAudit = auditInfo.flags.length > 0 && !auditInfo.verified;
+
+          const plVal = pending ? Number(pending.plVal) : (Number(h.netPL) || 0);
+          const evVal = pending ? Number(pending.evVal) : getHandEvPL(h);
+          const bbVal = pending ? Number(pending.bbVal) : (Number(h.netBB) || 0);
+          const rkVal = pending ? Number(pending.rakeVal) : (Number(h.rake) || 0);
+          const spVal = pending ? Number(pending.splashVal) : (Number(h.splash) || 0);
+
+          const plCls = plVal > 0 ? 'pos-val' : plVal < 0 ? 'neg-val' : 'zero-val';
+          const evCls = evVal > 0 ? 'ev-pos' : evVal < 0 ? 'ev-neg' : 'zero-val';
+          const rkCls = rkVal > 0 ? 'rake-val' : 'zero-val';
           const cur = escapeHtml(h.currency || '₮');
-          const spVal = pending ? Number(pending.splashVal).toFixed(2) : (Number(h.splash) || 0).toFixed(2);
+          const rowCls = isPendingAudit ? 'clickable audit-pending-row' : 'clickable';
+          const auditDot = isPendingAudit ? ' <span title="Pending Audit Review" style="color:#f59e0b;font-weight:700;">⚠</span>' : '';
+
           return `
-            <tr class="clickable" data-idx="${start + idx}" data-hand-id="${escapeHtml(hid)}">
+            <tr class="${rowCls}" data-idx="${start + idx}" data-hand-id="${escapeHtml(hid)}">
               <td>${escapeHtml(h.timestamp.slice(0, 16))}</td>
-              <td style="color:var(--text-secondary);">#${escapeHtml(hid)}</td>
+              <td style="color:var(--text-secondary);">#${escapeHtml(hid)}${auditDot}</td>
               <td>${escapeHtml(h.stakes)}</td>
               <td>${h.position ? `<span class="pos-badge">${escapeHtml(h.position)}</span>` : '-'}</td>
               <td>${renderCardsHtml(h.heroCards)}</td>
-              <td class="num ${plCls}">${formatMoney(h.netPL, h.currency || '₮')}</td>
               <td class="num">
                 <div style="display:inline-flex; align-items:center; gap:3px;">
                   <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
-                  <input class="input inline-ev-input hand-inline-input ${evCls}" type="number" step="0.01" value="${evPL.toFixed(2)}" />
+                  <input class="input inline-pl-input hand-inline-input ${plCls}" type="number" step="0.01" value="${plVal.toFixed(2)}" />
                 </div>
               </td>
-              <td class="num ${plCls}">${h.netBB > 0 ? '+' : ''}${h.netBB.toFixed(1)}</td>
-              <td class="num ${(Number(h.rake) || 0) > 0 ? 'rake-val' : 'zero-val'}">${cur}${(Number(h.rake) || 0).toFixed(2)}</td>
               <td class="num">
                 <div style="display:inline-flex; align-items:center; gap:3px;">
                   <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
-                  <input class="input inline-splash-input hand-inline-input" type="number" step="0.01" value="${spVal}" />
+                  <input class="input inline-ev-input hand-inline-input ${evCls}" type="number" step="0.01" value="${evVal.toFixed(2)}" />
+                </div>
+              </td>
+              <td class="num">
+                <input class="input inline-bb-input hand-inline-input-bb ${plCls}" type="number" step="0.1" value="${bbVal.toFixed(1)}" />
+              </td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-rake-input hand-inline-input ${rkCls}" type="number" step="0.01" min="0" value="${rkVal.toFixed(2)}" />
+                </div>
+              </td>
+              <td class="num">
+                <div style="display:inline-flex; align-items:center; gap:3px;">
+                  <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>
+                  <input class="input inline-splash-input hand-inline-input" type="number" step="0.01" min="0" value="${spVal.toFixed(2)}" />
                 </div>
               </td>
               <td style="text-align:center;">
-                <div style="display:inline-flex; align-items:center; gap:4px;">
-                  <button class="btn btn-sm inline-save-btn" type="button">Save</button>
-                  <button class="btn btn-sm btn-primary view-hand-btn" type="button">View</button>
-                </div>
+                <button class="btn btn-sm btn-primary view-hand-btn" type="button">View</button>
               </td>
             </tr>
           `;
@@ -8563,37 +8744,8 @@
         handsTableBody.querySelectorAll('tr[data-idx]').forEach(tr => {
           const hand = sourceHands[parseInt(tr.dataset.idx, 10)];
           if (!hand) return;
-          const hid = String(hand.handId);
-          const evInp = tr.querySelector('.inline-ev-input');
-          const spInp = tr.querySelector('.inline-splash-input');
-          const saveBtn = tr.querySelector('.inline-save-btn');
 
-          if (pendingHandEdits.has(hid)) {
-            markHandEdit(hand, evInp.value, spInp.value, tr);
-          }
-
-          [evInp, spInp].forEach(el => {
-            if (!el) return;
-            el.addEventListener('click', e => e.stopPropagation());
-            el.addEventListener('input', () => markHandEdit(hand, evInp.value, spInp.value, tr));
-          });
-
-          if (saveBtn) {
-            saveBtn.addEventListener('click', async (e) => {
-              e.stopPropagation();
-              saveBtn.disabled = true;
-              saveBtn.textContent = '...';
-              try {
-                await saveHandsEditsBatch([{ hand, evVal: evInp.value, splashVal: spInp.value }]);
-                applyFilters();
-                showToast(`Saved EV & Splash for #${hand.handId}`);
-              } catch (err) {
-                showToast('Save failed: ' + (err.message || err));
-                saveBtn.disabled = false;
-                saveBtn.textContent = 'Save';
-              }
-            });
-          }
+          bindInlineHandRowEditors(tr, hand);
 
           tr.addEventListener('click', () => {
             openHandModal(hand);

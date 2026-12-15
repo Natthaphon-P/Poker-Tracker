@@ -4919,7 +4919,7 @@
                 <th>Hand ID</th>
                 <th>Status</th>
                 <th>Risk Flags</th>
-                <th>Details / Trigger Line</th>
+                <th>Hero Cards</th>
                 <th class="num">P/L</th>
                 <th class="num">EV</th>
                 <th class="num">BB</th>
@@ -8420,7 +8420,7 @@
               <td style="color:var(--text-secondary);">#${escapeHtml(hid)}</td>
               <td>${statusHtml}</td>
               <td>${flagHtml}</td>
-              <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; color:var(--text-secondary); font-size:12px;">${escapeHtml(notes.join(' | ') || '-')}</td>
+              <td>${renderCardsHtml(h.heroCards)}</td>
               <td class="num">
                 <div style="display:inline-flex; align-items:center; gap:3px;">
                   <span style="color:var(--text-muted); font-size:11.5px;">${cur}</span>

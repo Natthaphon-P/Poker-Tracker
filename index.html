@@ -14002,6 +14002,88 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
       applyTheme(currentTheme);
 
       loadHandsFromSheet(false);
+      // ==================== AUTO-INJECT EXPORT / BACKUP (JSON & CSV) ====================
+      (function initExportBackup() {
+        const settingsBody = document.querySelector('#settingsModalBackdrop .modal-body');
+        if (!settingsBody || document.getElementById('exportJsonBtn')) return;
+
+        const sec = document.createElement('div');
+        sec.className = 'flt-section';
+        sec.innerHTML = `
+          <div class="flt-sec-title"><span>Backup / Export Data</span></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-sm btn-primary" id="exportJsonBtn" type="button" style="flex:1;">💾 Export JSON</button>
+            <button class="btn btn-sm" id="exportCsvBtn" type="button" style="flex:1;">📄 Export CSV</button>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted); line-height:1.4;">
+            JSON includes all hands & bankroll records. CSV is formatted for Excel / Google Sheets.
+          </div>
+        `;
+        settingsBody.appendChild(sec);
+
+        function triggerFileDownload(filename, content, mimeType) {
+          const blob = new Blob([content], { type: mimeType });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function csvCell(val) {
+          const s = String(val === undefined || val === null ? '' : val);
+          return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        }
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+          if (!allHands.length) {
+            showToast('No hands available to export');
+            return;
+          }
+          const today = fmtLocalDate(new Date());
+          const payload = {
+            app: 'Poker Tracker',
+            version: '1.2',
+            exportedAt: new Date().toISOString(),
+            totalHands: allHands.length,
+            hands: allHands,
+            bankroll: typeof loadBankrollState === 'function' ? loadBankrollState() : null
+          };
+          triggerFileDownload(
+            `poker-tracker-backup-${today}.json`,
+            JSON.stringify(payload, null, 2),
+            'application/json;charset=utf-8'
+          );
+          showToast(`Exported ${allHands.length.toLocaleString()} hands (JSON)`);
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+          if (!allHands.length) {
+            showToast('No hands available to export');
+            return;
+          }
+          const today = fmtLocalDate(new Date());
+          const cols = [
+            'handId', 'date', 'time', 'timestamp', 'stakes', 'currency', 'bbSize',
+            'table', 'heroCards', 'position', 'invested', 'collected', 'netPL',
+            'netBB', 'evPL', 'evBB', 'rake', 'splash', 'board', 'auditVerified'
+          ];
+          const lines = [cols.join(',')];
+          for (let i = 0; i < allHands.length; i++) {
+            const h = allHands[i];
+            lines.push(cols.map(k => csvCell(h[k])).join(','));
+          }
+          triggerFileDownload(
+            `poker-tracker-hands-${today}.csv`,
+            '\uFEFF' + lines.join('\r\n'),
+            'text/csv;charset=utf-8'
+          );
+          showToast(`Exported ${allHands.length.toLocaleString()} hands (CSV)`);
+        });
+      })();
     })();
   </script>
 </body>

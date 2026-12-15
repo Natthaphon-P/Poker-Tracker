@@ -3576,11 +3576,14 @@
       margin-bottom: 12px;
     }
 
-    .cp-sort-bar .select {
+    .cp-sort-bar .select,
+    .hist-sort-select {
       width: auto;
-      min-width: 148px;
-      font-size: 12.5px;
-      padding: 6px 10px;
+      min-width: 185px;
+      height: 36px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 12px;
     }
 
     .cp-sort-hint {
@@ -4065,6 +4068,419 @@
       .cp-pl-val,
       .cp-pl-bb {
         font-size: 11.8px;
+      }
+    }
+
+    /* ==================== HISTORY PROFIT CHART ==================== */
+    .hist-chart-card {
+      margin-bottom: 14px;
+      padding: 15px 15px 12px;
+    }
+
+    .hist-chart-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hist-chart-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .hist-chart-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .hist-unit-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 64px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease;
+      user-select: none;
+    }
+
+    .hist-unit-switch[data-unit="BB"] {
+      background: #0284c7;
+    }
+
+    .hist-unit-switch-knob {
+      position: absolute;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+      transition: transform 0.18s ease;
+    }
+
+    .hist-unit-switch[data-unit="BB"] .hist-unit-switch-knob {
+      transform: translateX(34px);
+    }
+
+    .hist-unit-switch-text {
+      width: 100%;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: right;
+      padding: 0 8px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hist-unit-switch[data-unit="BB"] .hist-unit-switch-text {
+      text-align: left;
+    }
+
+    .hist-chart-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hist-chart-modes {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hist-mode-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .hist-mode-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .hist-mode-btn.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .hist-ev-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hist-chart-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hist-ev-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .hist-ev-check.candle-check input {
+      accent-color: #22c55e;
+    }
+
+    .hist-pop-row.ohlc-row {
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      margin-top: 2px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .hist-chart-stage {
+      position: relative;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px 8px;
+    }
+
+    .hist-chart-pl-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      padding: 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hist-zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .hist-zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hist-zoom-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hist-zoom-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .hist-zoom-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0 4px;
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+
+    .hist-zoom-badge.show {
+      display: inline;
+    }
+
+    .hist-chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      touch-action: pan-y;
+    }
+
+    .hist-chart-canvas-wrap.is-zoomed {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .hist-chart-canvas-wrap.is-dragging {
+      cursor: grabbing;
+    }
+
+    .hist-chart-popover {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      z-index: 12;
+      min-width: 164px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 9px 11px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      display: none;
+      pointer-events: auto;
+    }
+
+    .hist-chart-popover.show {
+      display: block;
+    }
+
+    .hist-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .hist-pop-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+
+    .hist-pop-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .hist-pop-close:hover {
+      color: var(--text-primary);
+    }
+
+    .hist-pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hist-pop-row.pl-row { color: var(--green); }
+    .hist-pop-row.pl-row.neg { color: var(--red); }
+    .hist-pop-row.ev-row { color: #38bdf8; }
+    .hist-pop-row.hands-row { color: var(--text-primary); }
+
+    .hist-chart-slider-wrap {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+
+    .hist-chart-slider-wrap.show {
+      display: flex;
+    }
+
+    .hist-chart-slider {
+      width: 100%;
+      height: 5px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .hist-chart-footer {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 480px) {
+      .hist-chart-card {
+        padding: 13px 12px 10px;
+      }
+      .hist-chart-title {
+        font-size: 15px;
+      }
+      .hist-chart-canvas-wrap {
+        height: 195px;
+      }
+      .hist-mode-btn {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+      .hist-chart-popover {
+        min-width: 150px;
+        padding: 8px 10px;
+      }
+      .hist-pop-row {
+        font-size: 12px;
+      }
+    }
+
+    /* Rounded Pill Sort Buttons (Daily Log / Sessions / All Hands) */
+    .cp-sort-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cp-sort-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .cp-sort-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .cp-sort-pill.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #07131a;
+      font-weight: 700;
+    }
+
+    body.theme-light .cp-sort-pill.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    @media (max-width: 480px) {
+      .cp-sort-pills {
+        gap: 6px;
+      }
+      .cp-sort-pill {
+        padding: 5.5px 11px;
+        font-size: 12px;
       }
     }
   </style>
@@ -5352,12 +5768,74 @@
       </div>
     </section>
 
+    <section class="card hist-chart-card" id="histProfitChartCard" aria-label="Profit across Sessions chart">
+      <div class="hist-chart-top">
+        <div>
+          <div class="hist-chart-title" id="histChartTitle">Profit across Sessions</div>
+          <div class="hist-chart-sub" id="histChartDateRange">-</div>
+        </div>
+        <button class="hist-unit-switch" id="histChartUnitToggle" data-unit="MONEY" type="button" title="Toggle Currency / BB" aria-label="Toggle Currency or BB">
+          <span class="hist-unit-switch-knob"></span>
+          <span class="hist-unit-switch-text" id="histChartUnitText">₮</span>
+        </button>
+      </div>
+      <div class="hist-chart-controls">
+        <div class="hist-chart-modes" id="histChartModeBtns">
+          <button class="hist-mode-btn active" data-hcmode="daily" type="button">Daily</button>
+          <button class="hist-mode-btn" data-hcmode="sessions" type="button">Sessions</button>
+          <button class="hist-mode-btn" data-hcmode="hands" type="button">Hands</button>
+        </div>
+        <div class="hist-chart-toggles">
+          <label class="hist-ev-check candle-check">
+            <span>Candlestick</span>
+            <input type="checkbox" id="histChartCandleToggle" />
+          </label>
+          <label class="hist-ev-check">
+            <span>EV Chart</span>
+            <input type="checkbox" id="histChartEvToggle" checked />
+          </label>
+        </div>
+      </div>
+      <div class="hist-chart-stage">
+        <div class="hist-chart-pl-readout" style="flex-wrap:wrap;">
+          <div style="display:inline-flex; align-items:center; gap:12px;">
+            <span>P/L: <strong id="histChartTotalPL" class="pos-val">₮0.00</strong></span>
+            <span id="histChartTotalEVWrap" style="font-size:11.5px; color:var(--text-muted);">EV: <strong id="histChartTotalEV" style="color:#38bdf8;">₮0.00</strong></span>
+          </div>
+          <div class="hist-zoom-controls" aria-label="Chart zoom controls">
+            <span class="hist-zoom-badge" id="histZoomBadge">1.0x</span>
+            <button class="hist-zoom-btn" id="histZoomOutBtn" type="button" title="Zoom Out" aria-label="Zoom Out">−</button>
+            <button class="hist-zoom-btn" id="histZoomInBtn" type="button" title="Zoom In" aria-label="Zoom In">+</button>
+            <button class="hist-zoom-btn" id="histZoomResetBtn" type="button" title="Reset Zoom" aria-label="Reset Zoom" disabled>Reset</button>
+          </div>
+        </div>
+        <div class="hist-chart-canvas-wrap" id="histChartCanvasWrap">
+          <canvas id="histProfitCanvas"></canvas>
+          <div class="hist-chart-popover" id="histChartPopover">
+            <div class="hist-pop-head">
+              <span class="cp-badge-nlh">NLH</span>
+              <button class="hist-pop-close" id="histPopCloseBtn" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="hist-pop-meta" id="histPopMeta"></div>
+            <div class="hist-pop-row pl-row" id="histPopPlRow"><span>P/L:</span><span id="histPopPlVal">₮0.00</span></div>
+            <div class="hist-pop-row ev-row" id="histPopEvRow"><span>EV P/L:</span><span id="histPopEvVal">₮0.00</span></div>
+            <div class="hist-pop-row hands-row"><span>Hands:</span><span id="histPopHandsVal">0</span></div>
+            <div class="hist-pop-row ohlc-row" id="histPopOhlcRow" style="display:none;"><span>High / Low:</span><span id="histPopOhlcVal">-</span></div>
+          </div>
+        </div>
+        <div class="hist-chart-slider-wrap" id="histChartSliderWrap">
+          <input class="hist-chart-slider" id="histChartSlider" type="range" min="0" max="0" value="0" aria-label="Scroll chart window" />
+        </div>
+        <div class="hist-chart-footer" id="histChartFooterCount">Sessions (0)</div>
+      </div>
+    </section>
+
     <section class="card">
       <div class="tabs-bar">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="daily" type="button" data-i18n="tab_daily">Daily Log</button>
+          <button class="tab-btn active" data-tab="daily" type="button" data-i18n="tab_daily">Daily</button>
           <button class="tab-btn" data-tab="sessions" type="button" data-i18n="tab_sessions">Sessions</button>
-          <button class="tab-btn" data-tab="hands" type="button" data-i18n="tab_hands">All Hands</button>
+          <button class="tab-btn" data-tab="hands" type="button" data-i18n="tab_hands">Hands</button>
           <button class="tab-btn" data-tab="audit" type="button">Audit <span class="tab-count-pill" id="auditTabCount">0</span></button>
         </div>
         <span id="tabSummaryCount" style="font-size:12px; color:var(--text-secondary);"></span>
@@ -5365,13 +5843,11 @@
 
       <div id="dailyTabPanel" style="margin-top:12px;">
         <div class="cp-sort-bar">
-          <select class="select" id="dailySortSelect" aria-label="Sort daily log">
-            <option value="date:desc">Newest First</option>
-            <option value="date:asc">Oldest First</option>
-            <option value="hands:desc">Most Hands</option>
-            <option value="netPL:desc">Highest P/L</option>
-            <option value="netPL:asc">Lowest P/L</option>
-            <option value="rake:desc">Most Rake</option>
+          <select class="select hist-sort-select" id="dailySortSelect" aria-label="Sort daily log">
+            <option value="date:desc">Latest to oldest</option>
+            <option value="date:asc">Oldest to latest</option>
+            <option value="netPL:desc">Winnings: Max to Min</option>
+            <option value="netPL:asc">Winnings: Min to Max</option>
           </select>
           <span class="cp-sort-hint">Tap a card to view hands</span>
         </div>
@@ -5382,13 +5858,11 @@
 
       <div id="sessionsTabPanel" style="display:none; margin-top:12px;">
         <div class="cp-sort-bar">
-          <select class="select" id="sessionsSortSelect" aria-label="Sort sessions">
-            <option value="startTime:desc">Newest First</option>
-            <option value="startTime:asc">Oldest First</option>
-            <option value="hands:desc">Most Hands</option>
-            <option value="netPL:desc">Highest P/L</option>
-            <option value="netPL:asc">Lowest P/L</option>
-            <option value="rake:desc">Most Rake</option>
+          <select class="select hist-sort-select" id="sessionsSortSelect" aria-label="Sort sessions">
+            <option value="startTime:desc">Latest to oldest</option>
+            <option value="startTime:asc">Oldest to latest</option>
+            <option value="netPL:desc">Winnings: Max to Min</option>
+            <option value="netPL:asc">Winnings: Min to Max</option>
           </select>
           <span class="cp-sort-hint">Tap a card to view hands</span>
         </div>
@@ -5400,11 +5874,11 @@
       <div id="handsTabPanel" style="display:none;">
         <div class="table-toolbar">
           <div class="toolbar-left">
-            <select class="select" id="sortSelect" style="width:auto; min-width:155px;">
-              <option value="NEWEST">Newest First</option>
-              <option value="OLDEST">Oldest First</option>
-              <option value="BIG_WIN">Biggest Win</option>
-              <option value="BIG_LOSS">Biggest Loss</option>
+            <select class="select hist-sort-select" id="sortSelect" aria-label="Sort hands">
+              <option value="NEWEST">Latest to oldest</option>
+              <option value="OLDEST">Oldest to latest</option>
+              <option value="BIG_WIN">Winnings: Max to Min</option>
+              <option value="BIG_LOSS">Winnings: Min to Max</option>
             </select>
             <span id="sessionFilterPill" style="display:none; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--accent-soft); border:1px solid var(--border-strong); color:var(--accent); font-size:12px; font-weight:600;">
               <span id="sessionFilterLabel"></span>
@@ -5959,6 +6433,7 @@
         } else {
           if (pageSubTagEl) pageSubTagEl.textContent = 'History';
           renderActiveTab();
+          renderHistoryProfitChart(true);
         }
       }
 
@@ -6085,6 +6560,9 @@
           handsTabPanel.style.display = currentTab === 'hands' ? '' : 'none';
           auditTabPanel.style.display = currentTab === 'audit' ? '' : 'none';
           updateHistoryKpiCountCard();
+          if (currentTab === 'daily' || currentTab === 'sessions' || currentTab === 'hands') {
+            setHistChartMode(currentTab);
+          }
           renderActiveTab();
         });
       });
@@ -6374,16 +6852,18 @@
         });
       });
 
-      sortSelectEl.addEventListener('change', () => {
-        const v = sortSelectEl.value;
-        if (v === 'NEWEST') handsSort = { key: 'timestamp', dir: 'desc' };
-        else if (v === 'OLDEST') handsSort = { key: 'timestamp', dir: 'asc' };
-        else if (v === 'BIG_WIN') handsSort = { key: 'netPL', dir: 'desc' };
-        else if (v === 'BIG_LOSS') handsSort = { key: 'netPL', dir: 'asc' };
-        updateSortIndicators('handsHeadRow', 'hsort', handsSort);
-        currentPage = 1;
-        applyFilters();
-      });
+      if (sortSelectEl) {
+        sortSelectEl.addEventListener('change', () => {
+          const v = sortSelectEl.value;
+          if (v === 'NEWEST') handsSort = { key: 'timestamp', dir: 'desc' };
+          else if (v === 'OLDEST') handsSort = { key: 'timestamp', dir: 'asc' };
+          else if (v === 'BIG_WIN') handsSort = { key: 'netPL', dir: 'desc' };
+          else if (v === 'BIG_LOSS') handsSort = { key: 'netPL', dir: 'asc' };
+          updateSortIndicators('handsHeadRow', 'hsort', handsSort);
+          currentPage = 1;
+          applyFilters();
+        });
+      }
 
       prevPageBtn.addEventListener('click', () => {
         if (currentPage > 1) {
@@ -8546,7 +9026,759 @@
           wrEl.textContent = `${bb100.toFixed(1)}BB`;
           wrEl.className = 'kpi-value ' + (bb100 > 0 ? 'pos-val' : bb100 < 0 ? 'neg-val' : '');
         }
+        renderHistoryProfitChart(true);
       }
+
+      // ==================== HISTORY PROFIT ACROSS SESSIONS CHART ====================
+      let histProfitChartInst = null;
+      let histChartMode = 'daily'; // 'daily' | 'sessions' | 'hands'
+
+      function setHistChartMode(mode) {
+        histChartMode = mode || 'daily';
+        document.querySelectorAll('#histChartModeBtns .hist-mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.hcmode === histChartMode);
+        });
+        renderHistoryProfitChart(true);
+      }
+      let histChartUnit = 'MONEY';    // 'MONEY' | 'BB'
+      let histChartShowEv = true;
+      let histChartCandlestick = false;
+      let histChartWindowStart = 0;
+      let histChartActiveIdx = null;
+      let histChartFullPoints = [];
+      let histZoomStart = 0; // normalized 0..1
+      let histZoomEnd = 1;   // normalized 0..1
+      let histLastDragMoved = false;
+
+      const histCandlestickPlugin = {
+        id: 'histCandlestickPlugin',
+        beforeDatasetsDraw(chart) {
+          if (!histChartCandlestick) return;
+          const pts = chart.$candlePoints;
+          if (!pts || !pts.length) return;
+          const xScale = chart.scales.x;
+          const yScale = chart.scales.y;
+          const area = chart.chartArea;
+          if (!xScale || !yScale || !area) return;
+
+          const ctx = chart.ctx;
+          const n = pts.length;
+          const slotW = area.width / Math.max(1, n);
+          const bodyW = Math.max(2, Math.min(14, slotW * 0.62));
+          const wickW = n > 120 ? 1 : 1.4;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(area.left, area.top, area.width, area.height);
+          ctx.clip();
+
+          for (let i = 0; i < n; i++) {
+            const p = pts[i];
+            if (p.open === undefined || p.close === undefined) continue;
+            const x = xScale.getPixelForValue(i);
+            const yO = yScale.getPixelForValue(p.open);
+            const yC = yScale.getPixelForValue(p.close);
+            const yH = yScale.getPixelForValue(p.high);
+            const yL = yScale.getPixelForValue(p.low);
+            const isUp = p.close >= p.open;
+            const color = isUp ? '#22c55e' : '#f43f5e';
+
+            // Wick
+            ctx.strokeStyle = color;
+            ctx.lineWidth = wickW;
+            ctx.beginPath();
+            ctx.moveTo(x, yH);
+            ctx.lineTo(x, yL);
+            ctx.stroke();
+
+            // Body
+            const top = Math.min(yO, yC);
+            const h = Math.max(2, Math.abs(yC - yO));
+            ctx.fillStyle = color;
+            ctx.fillRect(x - bodyW / 2, top, bodyW, h);
+          }
+
+          ctx.restore();
+        }
+      };
+
+      const histCrosshairPlugin = {
+        id: 'histCrosshairPlugin',
+        afterDatasetsDraw(chart) {
+          if (histChartActiveIdx === null || histChartActiveIdx === undefined) return;
+          const meta0 = chart.getDatasetMeta(0);
+          if (!meta0 || !meta0.data || !meta0.data[histChartActiveIdx]) return;
+          const pt = meta0.data[histChartActiveIdx];
+          const { ctx, chartArea } = chart;
+          if (!chartArea) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(pt.x, chartArea.top);
+          ctx.lineTo(pt.x, chartArea.bottom);
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.78)';
+          ctx.stroke();
+
+          // Highlight ring on primary point (or EV point if visible)
+          const ringMeta = (chart.data.datasets.length > 1 && chart.getDatasetMeta(1)?.data?.[histChartActiveIdx])
+            ? chart.getDatasetMeta(1)
+            : meta0;
+          const rpt = ringMeta.data[histChartActiveIdx];
+          if (rpt) {
+            ctx.beginPath();
+            ctx.arc(rpt.x, rpt.y, 9, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(rpt.x, rpt.y, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = ringMeta === meta0 ? '#22c55e' : '#38bdf8';
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      };
+
+      function hideHistChartPopover() {
+        const pop = document.getElementById('histChartPopover');
+        if (pop) pop.classList.remove('show');
+        histChartActiveIdx = null;
+        if (histProfitChartInst) histProfitChartInst.draw();
+      }
+
+      function formatHistChartVal(val, unit, cur, withSign) {
+        const v = Number(val) || 0;
+        const sign = v < 0 ? '-' : (withSign && v > 0 ? '+' : '');
+        const abs = Math.abs(v);
+        if (unit === 'BB') return `${sign}${abs.toFixed(1)}BB`;
+        return `${sign}${cur}${abs.toFixed(2)}`;
+      }
+
+      function buildHistChartSeries() {
+        const cur = (filteredHands[0] && filteredHands[0].currency) ? filteredHands[0].currency : '₮';
+        if (!filteredHands.length) {
+          return { points: [], totalPL: 0, totalEV: 0, totalCount: 0, cur, firstDate: '', lastDate: '' };
+        }
+
+        const chrono = filteredHands.slice().sort((a, b) => String(a.timestamp || '').localeCompare(String(b.timestamp || '')));
+        const firstDate = chrono[0].date || '';
+        const lastDate = chrono[chrono.length - 1].date || '';
+        const isBB = histChartUnit === 'BB';
+
+        if (histChartMode === 'daily') {
+          const map = new Map();
+          for (let i = 0; i < chrono.length; i++) {
+            const h = chrono[i];
+            const d = h.date || 'Unknown';
+            if (!map.has(d)) map.set(d, { date: d, hands: 0, pl: 0, ev: 0, runPeak: 0, runLow: 0 });
+            const rec = map.get(d);
+            const hPL = isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
+            const hEV = isBB ? getHandEvBB(h) : getHandEvPL(h);
+            rec.hands++;
+            rec.pl += hPL;
+            rec.ev += hEV;
+            if (rec.pl > rec.runPeak) rec.runPeak = rec.pl;
+            if (rec.pl < rec.runLow) rec.runLow = rec.pl;
+          }
+          const days = Array.from(map.values());
+          let cumPL = 0, cumEV = 0;
+          const points = [];
+          days.forEach((d, idx) => {
+            const open = cumPL;
+            const high = open + d.runPeak;
+            const low = open + d.runLow;
+            cumPL += d.pl;
+            cumEV += d.ev;
+            const mDate = String(d.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+            const shortDate = mDate ? `${parseInt(mDate[3], 10)} ${CP_MONTHS[parseInt(mDate[2], 10) - 1] || mDate[2]}` : d.date;
+            points.push({
+              xLabel: shortDate,
+              open: round2(open),
+              high: round2(high),
+              low: round2(low),
+              close: round2(cumPL),
+              swingHigh: round2(d.runPeak),
+              swingLow: round2(d.runLow),
+              cumPL: round2(cumPL),
+              cumEV: round2(cumEV),
+              stepPL: round2(d.pl),
+              stepEV: round2(d.ev),
+              hands: d.hands,
+              meta: `Day #${idx + 1} • ${formatCpDateOnly(d.date)}`
+            });
+          });
+          return { points, totalPL: cumPL, totalEV: cumEV, totalCount: days.length, cur, firstDate, lastDate };
+        }
+
+        if (histChartMode === 'hands') {
+          const n = chrono.length;
+          // Precompute cumulative P/L & EV across all hands first so zoomed windows stay accurate
+          const cumPLArr = new Float64Array(n);
+          const cumEVArr = new Float64Array(n);
+          let cumPL = 0, cumEV = 0;
+          for (let i = 0; i < n; i++) {
+            const h = chrono[i];
+            cumPL += isBB ? (Number(h.netBB) || 0) : (Number(h.netPL) || 0);
+            cumEV += isBB ? getHandEvBB(h) : getHandEvPL(h);
+            cumPLArr[i] = cumPL;
+            cumEVArr[i] = cumEV;
+          }
+
+          const startIdx = Math.max(0, Math.min(n - 1, Math.floor(histZoomStart * n)));
+          const endIdx = Math.max(startIdx + 1, Math.min(n, Math.ceil(histZoomEnd * n)));
+          const visibleN = endIdx - startIdx;
+          // High-res target: ~700 buckets when zoomed out (finer than Sessions!), down to 1 hand/candle when zoomed in!
+          const isZoomed = (histZoomEnd - histZoomStart) < 0.999;
+          const targetPts = histChartCandlestick ? (isZoomed ? 140 : 650) : 700;
+          const step = Math.max(1, Math.ceil(visibleN / targetPts));
+
+          const points = (!histChartCandlestick && startIdx === 0)
+            ? [{ xLabel: '0', open: 0, high: 0, low: 0, close: 0, swingHigh: 0, swingLow: 0, cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }]
+            : [];
+
+          let bOpen = 0, bHigh = 0, bLow = 0, bHands = 0, bStart = 1, bEvStart = 0;
+          for (let i = startIdx; i < endIdx; i++) {
+            const prevPL = i > 0 ? cumPLArr[i - 1] : 0;
+            const prevEV = i > 0 ? cumEVArr[i - 1] : 0;
+            const curPL = cumPLArr[i];
+            const curEV = cumEVArr[i];
+            if (bHands === 0) {
+              bOpen = prevPL;
+              bHigh = Math.max(prevPL, curPL);
+              bLow = Math.min(prevPL, curPL);
+              bEvStart = prevEV;
+              bStart = i + 1;
+            } else {
+              if (curPL > bHigh) bHigh = curPL;
+              if (curPL < bLow) bLow = curPL;
+            }
+            bHands++;
+            if (bHands >= step || i === endIdx - 1) {
+              const h = chrono[i];
+              points.push({
+                xLabel: String(i + 1),
+                open: round2(bOpen),
+                high: round2(bHigh),
+                low: round2(bLow),
+                close: round2(curPL),
+                swingHigh: round2(bHigh - bOpen),
+                swingLow: round2(bLow - bOpen),
+                cumPL: round2(curPL),
+                cumEV: round2(curEV),
+                stepPL: histChartCandlestick ? round2(curPL - bOpen) : round2(curPL),
+                stepEV: histChartCandlestick ? round2(curEV - bEvStart) : round2(curEV),
+                hands: histChartCandlestick ? bHands : (i + 1),
+                meta: (histChartCandlestick && bHands > 1)
+                  ? `Hands #${bStart.toLocaleString()}–#${(i + 1).toLocaleString()}`
+                  : `Hand #${(i + 1).toLocaleString()} • ${formatCpDateOnly(h.date || '')}`
+              });
+              bHands = 0;
+            }
+          }
+          return { points, totalPL: cumPL, totalEV: cumEV, totalCount: n, cur, firstDate, lastDate, preSliced: true };
+        }
+
+        // Default: 'sessions' — compute true intra-session High/Low from each session's hands
+        const sessions = buildSessions(filteredHands).sort((a, b) => String(a.startTime || '').localeCompare(String(b.startTime || '')));
+        const handsById = new Map();
+        for (let i = 0; i < chrono.length; i++) handsById.set(String(chrono[i].handId), chrono[i]);
+
+        let cumPL = 0, cumEV = 0;
+        const points = histChartCandlestick ? [] : [{ xLabel: '0', open: 0, high: 0, low: 0, close: 0, swingHigh: 0, swingLow: 0, cumPL: 0, cumEV: 0, stepPL: 0, stepEV: 0, hands: 0, meta: 'Start' }];
+        sessions.forEach((s, idx) => {
+          const open = cumPL;
+          let run = 0, runPeak = 0, runLow = 0;
+          if (s.handIds && s.handIds.size) {
+            const sHands = [];
+            s.handIds.forEach(hid => { const hh = handsById.get(String(hid)); if (hh) sHands.push(hh); });
+            sHands.sort((a, b) => compareHandIds(a.handId, b.handId));
+            for (let j = 0; j < sHands.length; j++) {
+              run += isBB ? (Number(sHands[j].netBB) || 0) : (Number(sHands[j].netPL) || 0);
+              if (run > runPeak) runPeak = run;
+              if (run < runLow) runLow = run;
+            }
+          }
+          const sPL = isBB ? (Number(s.netBB) || 0) : (Number(s.netPL) || 0);
+          const sEV = isBB ? (Number(s.evBB) || 0) : (Number(s.evPL) || 0);
+          if (sPL > runPeak) runPeak = sPL;
+          if (sPL < runLow) runLow = sPL;
+          cumPL += sPL;
+          cumEV += sEV;
+          points.push({
+            xLabel: String(idx + 1),
+            open: round2(open),
+            high: round2(open + runPeak),
+            low: round2(open + runLow),
+            close: round2(cumPL),
+            swingHigh: round2(runPeak),
+            swingLow: round2(runLow),
+            cumPL: round2(cumPL),
+            cumEV: round2(cumEV),
+            stepPL: round2(sPL),
+            stepEV: round2(sEV),
+            hands: s.hands,
+            meta: `Session #${idx + 1} • ${formatCpDateTime(s.startTime)}`
+          });
+        });
+        return { points, totalPL: cumPL, totalEV: cumEV, totalCount: sessions.length, cur, firstDate, lastDate };
+      }
+
+      function showHistChartPopover(sliceIdx, slicePoints, cur) {
+        const pop = document.getElementById('histChartPopover');
+        const wrap = document.getElementById('histChartCanvasWrap');
+        if (!pop || !wrap || !histProfitChartInst) return;
+        const ptData = slicePoints[sliceIdx];
+        if (!ptData || ptData.xLabel === '0') {
+          hideHistChartPopover();
+          return;
+        }
+        histChartActiveIdx = sliceIdx;
+        histProfitChartInst.draw();
+
+        document.getElementById('histPopMeta').textContent = ptData.meta || '';
+        const plRow = document.getElementById('histPopPlRow');
+        const plValEl = document.getElementById('histPopPlVal');
+        const evRow = document.getElementById('histPopEvRow');
+        const evValEl = document.getElementById('histPopEvVal');
+        const handsEl = document.getElementById('histPopHandsVal');
+
+        plValEl.textContent = formatHistChartVal(ptData.stepPL, histChartUnit, cur, false);
+        plRow.classList.toggle('neg', ptData.stepPL < 0);
+        evValEl.textContent = formatHistChartVal(ptData.stepEV, histChartUnit, cur, false);
+        evRow.style.display = histChartShowEv ? '' : 'none';
+        handsEl.textContent = Number(ptData.hands || 0).toLocaleString();
+        const ohlcRow = document.getElementById('histPopOhlcRow');
+        const ohlcVal = document.getElementById('histPopOhlcVal');
+        if (ohlcRow && ohlcVal) {
+          if (histChartCandlestick && ptData.swingHigh !== undefined) {
+            ohlcRow.style.display = '';
+            const hiTxt = formatHistChartVal(ptData.swingHigh, histChartUnit, cur, true);
+            const loTxt = formatHistChartVal(ptData.swingLow, histChartUnit, cur, true);
+            ohlcVal.textContent = `${hiTxt} / ${loTxt}`;
+          } else {
+            ohlcRow.style.display = 'none';
+          }
+        }
+
+        pop.classList.add('show');
+        const meta = histProfitChartInst.getDatasetMeta(0);
+        const elem = meta && meta.data ? meta.data[sliceIdx] : null;
+        if (elem) {
+          const wrapW = wrap.clientWidth || 320;
+          const wrapH = wrap.clientHeight || 200;
+          const popW = pop.offsetWidth || 168;
+          const popH = pop.offsetHeight || 110;
+          let left = elem.x + 14;
+          if (left + popW > wrapW - 6) left = Math.max(6, elem.x - popW - 14);
+          let top = Math.min(Math.max(8, elem.y - popH / 2), Math.max(8, wrapH - popH - 8));
+          pop.style.left = `${left}px`;
+          pop.style.top = `${top}px`;
+        }
+      }
+
+      function renderHistoryProfitChart(resetWindowToEnd) {
+        if (typeof Chart === 'undefined') return;
+        const canvas = document.getElementById('histProfitCanvas');
+        if (!canvas) return;
+        if (historyPageEl && historyPageEl.style.display === 'none') return;
+
+        const titleEl = document.getElementById('histChartTitle');
+        const rangeEl = document.getElementById('histChartDateRange');
+        const totalPlEl = document.getElementById('histChartTotalPL');
+        const totalEvEl = document.getElementById('histChartTotalEV');
+        const totalEvWrap = document.getElementById('histChartTotalEVWrap');
+        const footerEl = document.getElementById('histChartFooterCount');
+        const sliderWrap = document.getElementById('histChartSliderWrap');
+        const sliderEl = document.getElementById('histChartSlider');
+
+        if (resetWindowToEnd) {
+          histZoomStart = 0;
+          histZoomEnd = 1;
+        }
+        const { points, totalPL, totalEV, totalCount, cur, firstDate, lastDate, preSliced } = buildHistChartSeries();
+        histChartFullPoints = points;
+
+        const zoomSpan = Math.max(0.01, histZoomEnd - histZoomStart);
+        const isZoomed = zoomSpan < 0.995;
+        const zoomFactor = 1 / zoomSpan;
+
+        const zoomBadge = document.getElementById('histZoomBadge');
+        const zoomOutBtn = document.getElementById('histZoomOutBtn');
+        const zoomResetBtn = document.getElementById('histZoomResetBtn');
+        const canvasWrap = document.getElementById('histChartCanvasWrap');
+        if (zoomBadge) {
+          zoomBadge.textContent = `${zoomFactor.toFixed(1)}x`;
+          zoomBadge.classList.toggle('show', isZoomed);
+        }
+        if (zoomOutBtn) zoomOutBtn.disabled = !isZoomed;
+        if (zoomResetBtn) zoomResetBtn.disabled = !isZoomed;
+        if (canvasWrap) canvasWrap.classList.toggle('is-zoomed', isZoomed);
+
+        if (titleEl) {
+          titleEl.textContent = histChartMode === 'daily'
+            ? 'Profit across Days'
+            : (histChartMode === 'hands' ? 'Profit across Hands' : 'Profit across Sessions');
+        }
+        if (rangeEl) {
+          if (firstDate && lastDate) {
+            const todayIso = fmtLocalDate(new Date());
+            const endLbl = lastDate === todayIso ? 'Today' : formatCpDateOnly(lastDate);
+            rangeEl.textContent = `${formatCpDateOnly(firstDate)} – ${endLbl}`;
+          } else {
+            rangeEl.textContent = 'No data';
+          }
+        }
+        if (totalPlEl) {
+          totalPlEl.textContent = formatHistChartVal(totalPL, histChartUnit, cur, true);
+          totalPlEl.className = totalPL > 0 ? 'pos-val' : totalPL < 0 ? 'neg-val' : '';
+        }
+        if (totalEvEl) {
+          totalEvEl.textContent = formatHistChartVal(totalEV, histChartUnit, cur, true);
+        }
+        if (totalEvWrap) {
+          totalEvWrap.style.display = histChartShowEv ? '' : 'none';
+        }
+        if (footerEl) {
+          const unitLbl = histChartMode === 'daily' ? 'Days' : (histChartMode === 'hands' ? 'Hands' : 'Sessions');
+          footerEl.textContent = `${unitLbl} (${totalCount.toLocaleString()})${isZoomed ? ' • Drag or slide to pan' : ''}`;
+        }
+
+        const isMobile = window.innerWidth < 640;
+        let slice = points;
+        if (!preSliced && points.length > 2 && isZoomed) {
+          const sIdx = Math.max(0, Math.min(points.length - 2, Math.floor(histZoomStart * points.length)));
+          const eIdx = Math.max(sIdx + 2, Math.min(points.length, Math.ceil(histZoomEnd * points.length)));
+          slice = points.slice(sIdx, eIdx);
+        }
+
+        if (sliderWrap && sliderEl) {
+          if (isZoomed) {
+            sliderWrap.classList.add('show');
+            const maxPan = Math.max(0.0001, 1 - zoomSpan);
+            sliderEl.min = '0';
+            sliderEl.max = '1000';
+            sliderEl.value = String(Math.round((histZoomStart / maxPan) * 1000));
+          } else {
+            sliderWrap.classList.remove('show');
+          }
+        }
+        const labels = slice.map(p => p.xLabel);
+        const plData = slice.map(p => p.cumPL);
+        const evData = slice.map(p => p.cumEV);
+
+        hideHistChartPopover();
+        if (histProfitChartInst) {
+          histProfitChartInst.destroy();
+          histProfitChartInst = null;
+        }
+
+        const isLight = currentTheme === 'light';
+        const gridColor = isLight ? 'rgba(15, 23, 42, 0.1)' : 'rgba(143, 170, 185, 0.14)';
+        const tickColor = isLight ? '#64748b' : '#7b96a6';
+        let yMinBound = undefined, yMaxBound = undefined;
+        if (histChartCandlestick && slice.length) {
+          let lo = Infinity, hi = -Infinity;
+          for (let i = 0; i < slice.length; i++) {
+            const p = slice[i];
+            if (p.low < lo) lo = p.low;
+            if (p.high > hi) hi = p.high;
+            if (histChartShowEv) {
+              if (p.cumEV < lo) lo = p.cumEV;
+              if (p.cumEV > hi) hi = p.cumEV;
+            }
+          }
+          if (Number.isFinite(lo) && Number.isFinite(hi)) {
+            const pad = Math.max((hi - lo) * 0.08, histChartUnit === 'BB' ? 10 : 1);
+            yMinBound = Math.floor(lo - pad);
+            yMaxBound = Math.ceil(hi + pad);
+          }
+        }
+
+        const datasets = [
+          {
+            label: 'P/L',
+            data: plData,
+            borderColor: histChartCandlestick ? 'rgba(0,0,0,0)' : '#22c55e',
+            backgroundColor: '#22c55e',
+            borderWidth: histChartCandlestick ? 0 : 2,
+            tension: 0,
+            pointRadius: 0,
+            pointHitRadius: 10,
+            pointHoverRadius: histChartCandlestick ? 0 : 5,
+            pointBackgroundColor: '#22c55e',
+            pointBorderColor: isLight ? '#ffffff' : '#e2e8f0',
+            pointBorderWidth: 1.4
+          }
+        ];
+
+        if (histChartShowEv) {
+          datasets.push({
+            label: 'EV P/L',
+            data: evData,
+            borderColor: '#38bdf8',
+            backgroundColor: '#38bdf8',
+            borderWidth: 2,
+            tension: 0,
+            pointRadius: 0,
+            pointHitRadius: 10,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#38bdf8',
+            pointBorderColor: isLight ? '#ffffff' : '#e2e8f0',
+            pointBorderWidth: 1.4
+          });
+        }
+
+        histProfitChartInst = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: { labels, datasets },
+          plugins: [histCandlestickPlugin, histCrosshairPlugin],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 180 },
+            interaction: { mode: 'index', intersect: false },
+            onClick: (evt, elements) => {
+              if (histLastDragMoved) {
+                histLastDragMoved = false;
+                return;
+              }
+              if (elements && elements.length) {
+                showHistChartPopover(elements[0].index, slice, cur);
+              } else {
+                hideHistChartPopover();
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                border: { display: false },
+                ticks: {
+                  color: tickColor,
+                  font: { size: isMobile ? 10 : 11 },
+                  maxTicksLimit: isMobile ? 10 : 20,
+                  maxRotation: 0
+                }
+              },
+              y: {
+                suggestedMin: yMinBound,
+                suggestedMax: yMaxBound,
+                border: { display: false },
+                grid: {
+                  color: gridColor,
+                  tickLength: 0
+                },
+                borderDash: [5, 5],
+                ticks: {
+                  color: tickColor,
+                  font: { size: isMobile ? 10 : 11 },
+                  maxTicksLimit: 5,
+                  callback: (val) => {
+                    const n = Number(val);
+                    if (histChartUnit === 'BB') return `${n}BB`;
+                    return `${n < 0 ? '-' : ''}${cur}${Math.abs(n)}`;
+                  }
+                }
+              }
+            }
+          }
+        });
+        histProfitChartInst.$candlePoints = slice;
+        if (histChartCandlestick) histProfitChartInst.update('none');
+      }
+
+      (function bindHistoryChartControls() {
+        const unitBtn = document.getElementById('histChartUnitToggle');
+        const unitTxt = document.getElementById('histChartUnitText');
+        if (unitBtn) {
+          unitBtn.addEventListener('click', () => {
+            histChartUnit = histChartUnit === 'MONEY' ? 'BB' : 'MONEY';
+            unitBtn.dataset.unit = histChartUnit;
+            if (unitTxt) unitTxt.textContent = histChartUnit === 'BB' ? 'BB' : '₮';
+            renderHistoryProfitChart(false);
+          });
+        }
+        document.querySelectorAll('#histChartModeBtns .hist-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetMode = btn.dataset.hcmode || 'sessions';
+            const matchingTab = document.querySelector(`.tab-btn[data-tab="${targetMode}"]`);
+            if (matchingTab && currentTab !== targetMode) {
+              matchingTab.click();
+            } else {
+              setHistChartMode(targetMode);
+            }
+          });
+        });
+        const candleChk = document.getElementById('histChartCandleToggle');
+        if (candleChk) {
+          candleChk.addEventListener('change', () => {
+            histChartCandlestick = Boolean(candleChk.checked);
+            renderHistoryProfitChart(false);
+          });
+        }
+        const evChk = document.getElementById('histChartEvToggle');
+        if (evChk) {
+          evChk.addEventListener('change', () => {
+            histChartShowEv = Boolean(evChk.checked);
+            renderHistoryProfitChart(false);
+          });
+        }
+        function applyHistZoom(factor, centerRatio) {
+          const span = histZoomEnd - histZoomStart;
+          const minSpan = histChartMode === 'hands' ? 0.004 : (histChartMode === 'sessions' ? 0.03 : 0.15);
+          const nextSpan = Math.min(1, Math.max(minSpan, span / factor));
+          const cRatio = (centerRatio !== undefined && centerRatio !== null) ? centerRatio : 0.5;
+          const anchor = histZoomStart + span * cRatio;
+          let nextStart = anchor - nextSpan * cRatio;
+          let nextEnd = nextStart + nextSpan;
+          if (nextStart < 0) { nextEnd -= nextStart; nextStart = 0; }
+          if (nextEnd > 1) { nextStart -= (nextEnd - 1); nextEnd = 1; }
+          histZoomStart = Math.max(0, nextStart);
+          histZoomEnd = Math.min(1, nextEnd);
+          renderHistoryProfitChart(false);
+        }
+
+        function panHistChart(deltaNormalized) {
+          const span = histZoomEnd - histZoomStart;
+          if (span >= 0.995) return;
+          let nextStart = histZoomStart + deltaNormalized;
+          if (nextStart < 0) nextStart = 0;
+          if (nextStart + span > 1) nextStart = 1 - span;
+          histZoomStart = nextStart;
+          histZoomEnd = nextStart + span;
+          renderHistoryProfitChart(false);
+        }
+
+        const zInBtn = document.getElementById('histZoomInBtn');
+        const zOutBtn = document.getElementById('histZoomOutBtn');
+        const zResetBtn = document.getElementById('histZoomResetBtn');
+        if (zInBtn) zInBtn.addEventListener('click', () => applyHistZoom(1.8, 0.5));
+        if (zOutBtn) zOutBtn.addEventListener('click', () => applyHistZoom(1 / 1.8, 0.5));
+        if (zResetBtn) zResetBtn.addEventListener('click', () => renderHistoryProfitChart(true));
+
+        const sliderEl = document.getElementById('histChartSlider');
+        if (sliderEl) {
+          sliderEl.addEventListener('input', () => {
+            const span = histZoomEnd - histZoomStart;
+            const maxPan = Math.max(0, 1 - span);
+            const ratio = (parseFloat(sliderEl.value) || 0) / 1000;
+            histZoomStart = ratio * maxPan;
+            histZoomEnd = histZoomStart + span;
+            renderHistoryProfitChart(false);
+          });
+        }
+
+        const cWrap = document.getElementById('histChartCanvasWrap');
+        if (cWrap) {
+          // Mouse wheel zoom (PC)
+          cWrap.addEventListener('wheel', (e) => {
+            if (!histProfitChartInst) return;
+            e.preventDefault();
+            const rect = cWrap.getBoundingClientRect();
+            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+            const factor = e.deltaY < 0 ? 1.35 : (1 / 1.35);
+            applyHistZoom(factor, ratio);
+          }, { passive: false });
+
+          // Mouse drag pan (PC)
+          let isMouseDown = false, dragStartX = 0, dragOrigStart = 0;
+          cWrap.addEventListener('mousedown', (e) => {
+            if ((histZoomEnd - histZoomStart) >= 0.995) return;
+            isMouseDown = true;
+            histLastDragMoved = false;
+            dragStartX = e.clientX;
+            dragOrigStart = histZoomStart;
+            cWrap.classList.add('is-dragging');
+          });
+          window.addEventListener('mousemove', (e) => {
+            if (!isMouseDown) return;
+            const dx = e.clientX - dragStartX;
+            if (Math.abs(dx) > 5) histLastDragMoved = true;
+            const span = histZoomEnd - histZoomStart;
+            const w = Math.max(1, cWrap.clientWidth);
+            const nextStart = Math.min(Math.max(0, dragOrigStart - (dx / w) * span), 1 - span);
+            histZoomStart = nextStart;
+            histZoomEnd = nextStart + span;
+            renderHistoryProfitChart(false);
+          });
+          window.addEventListener('mouseup', () => {
+            if (isMouseDown) {
+              isMouseDown = false;
+              cWrap.classList.remove('is-dragging');
+            }
+          });
+
+          // Touch pinch-to-zoom & 1-finger pan (iPhone)
+          let pinchStartDist = 0, pinchStartSpan = 1, pinchCenterRatio = 0.5, pinchAnchor = 0.5;
+          let touchPanX = 0, touchOrigStart = 0, isTouchPanning = false;
+          cWrap.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+              isTouchPanning = false;
+              const dx = e.touches[0].clientX - e.touches[1].clientX;
+              const dy = e.touches[0].clientY - e.touches[1].clientY;
+              pinchStartDist = Math.hypot(dx, dy) || 1;
+              pinchStartSpan = histZoomEnd - histZoomStart;
+              const rect = cWrap.getBoundingClientRect();
+              const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+              pinchCenterRatio = Math.min(1, Math.max(0, (midX - rect.left) / Math.max(1, rect.width)));
+              pinchAnchor = histZoomStart + pinchStartSpan * pinchCenterRatio;
+            } else if (e.touches.length === 1 && (histZoomEnd - histZoomStart) < 0.995) {
+              isTouchPanning = true;
+              histLastDragMoved = false;
+              touchPanX = e.touches[0].clientX;
+              touchOrigStart = histZoomStart;
+            }
+          }, { passive: true });
+
+          cWrap.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2 && pinchStartDist > 0) {
+              e.preventDefault();
+              const dx = e.touches[0].clientX - e.touches[1].clientX;
+              const dy = e.touches[0].clientY - e.touches[1].clientY;
+              const dist = Math.hypot(dx, dy) || 1;
+              const scale = dist / pinchStartDist;
+              const minSpan = histChartMode === 'hands' ? 0.004 : (histChartMode === 'sessions' ? 0.03 : 0.15);
+              const nextSpan = Math.min(1, Math.max(minSpan, pinchStartSpan / scale));
+              let nextStart = pinchAnchor - nextSpan * pinchCenterRatio;
+              let nextEnd = nextStart + nextSpan;
+              if (nextStart < 0) { nextEnd -= nextStart; nextStart = 0; }
+              if (nextEnd > 1) { nextStart -= (nextEnd - 1); nextEnd = 1; }
+              histZoomStart = Math.max(0, nextStart);
+              histZoomEnd = Math.min(1, nextEnd);
+              histLastDragMoved = true;
+              renderHistoryProfitChart(false);
+            } else if (isTouchPanning && e.touches.length === 1) {
+              e.preventDefault();
+              const dx = e.touches[0].clientX - touchPanX;
+              if (Math.abs(dx) > 5) histLastDragMoved = true;
+              const span = histZoomEnd - histZoomStart;
+              const w = Math.max(1, cWrap.clientWidth);
+              const nextStart = Math.min(Math.max(0, touchOrigStart - (dx / w) * span), 1 - span);
+              histZoomStart = nextStart;
+              histZoomEnd = nextStart + span;
+              renderHistoryProfitChart(false);
+            }
+          }, { passive: false });
+
+          cWrap.addEventListener('touchend', () => {
+            pinchStartDist = 0;
+            isTouchPanning = false;
+          }, { passive: true });
+        }
+
+        const closeBtn = document.getElementById('histPopCloseBtn');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hideHistChartPopover();
+          });
+        }
+      })();
 
       function getHandAudit(h) {
         if (h._auditCache) return h._auditCache;
@@ -14896,7 +16128,7 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
           flt_prev_day: '‹ Prev Day', flt_next_day: 'Next Day ›', flt_reset: 'Reset', flt_apply: '✓ Apply Filter',
           chart_cum: 'Cumulative P/L & EV', chart_time: 'P/L by Time', chart_ev: 'P/L vs EV',
           chart_cal: 'P/L Calendar', tbl_pos: 'Breakdown by Position', tbl_stakes: 'Breakdown by Stakes',
-          tab_daily: 'Daily Log', tab_sessions: 'Sessions', tab_hands: 'All Hands',
+          tab_daily: 'Daily', tab_sessions: 'Sessions', tab_hands: 'Hands',
           ltab_pos: 'Position & Stakes', ltab_tracker: 'Leak Tracker', ltab_matrix: 'Heatmap',
           ltab_rb: 'Red / Blue Line', ltab_tilt: 'Leak Finder & Tilt', ltab_summary: 'Leak Summary',
           lt_title: 'Stat Benchmarks', lt_tap: 'Tap any stat for details',
@@ -14963,6 +16195,9 @@ document.querySelectorAll('#leakSubTabs .leak-tab-btn').forEach(btn => {
         if (typeof Chart !== 'undefined') {
           if (dashboardPageEl && dashboardPageEl.style.display !== 'none') {
             renderCumChart(); renderTimeBarChart(); renderPlayHoursChart(); renderEvCompChart();
+          }
+          if (historyPageEl && historyPageEl.style.display !== 'none') {
+            renderHistoryProfitChart(false);
           }
           if (trendPageEl && trendPageEl.style.display !== 'none') { runTrendSimulation(); if (currentTrendTab === 'downswing') renderDownswingTab(); }
         if (bankrollPageEl && bankrollPageEl.style.display !== 'none') renderBankroll();
